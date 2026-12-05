@@ -37,6 +37,7 @@ import type {
 } from "../api/funderMoney.ts";
 import { MOCK_IDS, USERS, type MockFunderCtx } from "./funder.ts";
 import { bindImportedAwards, publishImportedAward } from "./importedAwards.ts";
+import { DEMO_APPLICATION_STATUSES, DEMO_LOI_APPLICATIONS, demoApplicationCounts } from "./demoSeed.ts";
 import { IDS } from "./store.ts";
 
 const id = (prefix: string, block: string, n: number) => `${prefix}_${block}0000000-0000-7000-8000-${String(n).padStart(12, "0")}`;
@@ -642,13 +643,16 @@ export function createMockFunderMoneyApi(ctx: MockFunderCtx): FunderMoneyApi & M
         return { programId: p.id, name: p.name, currency: "USD", budgetMinor: budget, committedMinor: committed, paidMinor: paid, committedNotPaidMinor: committed - paid, awards: mine.length, overBudgetMinor: budget !== null && committed > budget ? committed - budget : 0 };
       });
       const sum = (k: "committedMinor" | "paidMinor" | "awards") => programs.reduce((n, p) => n + p[k], 0);
-      return { asOf: ctx.now(), paidAsOf: s.disbursedAsOf, totals: { budgetMinor: programs.reduce((n, p) => n + (p.budgetMinor ?? 0), 0), committedMinor: sum("committedMinor"), paidMinor: sum("paidMinor"), awards: sum("awards") }, programs, applications: { submitted: 58, under_review: 28, accepted: 5, declined: 22 }, reporting: { due: s.requirements.filter((r) => r.status === "due").length, overdue: s.requirements.filter((r) => r.status === "overdue").length, submitted: s.requirements.filter((r) => r.status === "submitted").length, accepted: s.requirements.filter((r) => r.status === "accepted").length }, payments: { due: s.tranches.filter((t) => ["due", "ready"].includes(t.status)).length, held: s.tranches.filter((t) => t.status === "held").length, inFlight: s.tranches.filter((t) => t.status === "initiated").length, settled: s.tranches.filter((t) => t.status === "settled").length } };
+      return { asOf: ctx.now(), paidAsOf: s.disbursedAsOf, totals: { budgetMinor: programs.reduce((n, p) => n + (p.budgetMinor ?? 0), 0), committedMinor: sum("committedMinor"), paidMinor: sum("paidMinor"), awards: sum("awards") }, programs, applications: demoApplicationCounts(), reporting: { due: s.requirements.filter((r) => r.status === "due").length, overdue: s.requirements.filter((r) => r.status === "overdue").length, submitted: s.requirements.filter((r) => r.status === "submitted").length, accepted: s.requirements.filter((r) => r.status === "accepted").length }, payments: { due: s.tranches.filter((t) => ["due", "ready"].includes(t.status)).length, held: s.tranches.filter((t) => t.status === "held").length, inFlight: s.tranches.filter((t) => t.status === "initiated").length, settled: s.tranches.filter((t) => t.status === "settled").length } };
     },
     async cycleReport(competitionId) {
       const { w } = await st();
       const c = w.competitions.find((x) => same(x.id, competitionId));
       if (!c) throw ctx.fail(404, "Competition not found");
-      return { competitionId: c.id, title: c.title, status: c.status, started: 71, submitted: 58, submitRate: 0.82, stages: [{ key: "loi", label: "Letter of intent", applications: 58 }, { key: "full", label: "Full proposal", applications: 36 }], byStatus: { submitted: 4, under_review: 28, recommended: 4, accepted: 5, declined: 22 }, eligibility: { true: 40, false: 14, unknown: 4 }, byLevel: { L3: 31, L2: 15, L1: 9, L0: 3 }, reviews: { assigned: 72, submitted: 49 }, decisions: { approve: 5, decline: 22, waitlist: 2 }, requestedMinor: 612_000_000, awardedMinor: 45_600_000, medianDaysToDecision: 41 };
+      const counts = demoApplicationCounts();
+      const started = DEMO_APPLICATION_STATUSES.length;
+      const submitted = counts.submitted ?? 0;
+      return { competitionId: c.id, title: c.title, status: c.status, started, submitted, submitRate: started ? submitted / started : 0, stages: [{ key: "loi", label: "Letter of intent", applications: DEMO_LOI_APPLICATIONS }, { key: "full", label: "Full proposal", applications: started - DEMO_LOI_APPLICATIONS }], byStatus: counts, eligibility: { true: 40, false: 14, unknown: 4 }, byLevel: { L3: 31, L2: 15, L1: 9, L0: 3 }, reviews: { assigned: 72, submitted: 49 }, decisions: { approve: 5, decline: 22, waitlist: 2 }, requestedMinor: 612_000_000, awardedMinor: 45_600_000, medianDaysToDecision: 41 };
     },
     async grantList990(year) {
       const { s } = await st();

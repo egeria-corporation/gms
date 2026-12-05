@@ -4,6 +4,7 @@
 // saves merge by field and never overwrite Passport-owned fields, submit re-validates and answers
 // 422 with the fields to fix, signing needs the typed name and the attestation.
 import { demoNow } from "./clock.ts";
+import { HOUSING_STABILITY_MAX_DOLLARS, HOUSING_STABILITY_MIN_DOLLARS } from "./demoSeed.ts";
 import {
   buildPrefillSource,
   computeResponseStatus,
@@ -257,7 +258,7 @@ export function seedApplicantStore(): ApplicantStore {
         slug: "housing-stability-2027",
         title: "Housing Stability 2027",
         description: "Rental assistance and eviction prevention partnerships.",
-        funding: usd(40000, 200000),
+        funding: usd(HOUSING_STABILITY_MIN_DOLLARS, HOUSING_STABILITY_MAX_DOLLARS),
         funderWorkspaceId: I.riverbend,
         stages: [{ key: "loi", label: "LOI", opens: "2027-04-01T00:00:00Z", closes: "2027-05-31T17:00:00Z", forms: { [I.formLoi]: 2 } }],
         eligibility: () => ({
