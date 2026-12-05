@@ -8,7 +8,7 @@ test.describe("demo coherence", () => {
 
   test("the dashboard, analytics and the applications list agree", async ({ app: page }) => {
     await start(page, "/w/riverbend");
-    await expect(shown(page, /Apr 20, 2027/)).toBeVisible();
+    await expect(shown(page, /Apr 20, 2027/).first()).toBeVisible();
     const openStat = page.getByRole("link", { name: /Open applications/ });
     const openCount = (await openStat.locator(".stat-v").innerText()).trim();
     const health = page.locator(".bar-h").filter({ hasText: "Community Health 2027" });
@@ -20,9 +20,12 @@ test.describe("demo coherence", () => {
     await expect(shown(page, committed).first()).toBeVisible();
 
     await rail(page, "Applications").click();
-    const texts = await page.getByRole("row").allInnerTexts();
-    const openRows = texts.filter((text) => /\b(Submitted|Screening|Under review)\b/.test(text) && !/\b(Accepted|Declined)\b/.test(text));
-    expect(String(openRows.length)).toBe(openCount);
+    const table = page.getByRole("table", { name: "Applications" });
+    await expect(table.locator(".bdg", { hasText: "Under review" }).first()).toBeVisible();
+    const labels = (await table.locator(".bdg").allInnerTexts()).map((text) => text.trim());
+    // A proposed decline keeps the application open; the status cell says so instead of "Submitted".
+    const openLabels = new Set(["Submitted", "Screening", "Under review", "Decline proposed"]);
+    expect(String(labels.filter((text) => openLabels.has(text)).length)).toBe(openCount);
   });
 
   test("Housing Stability shows the same range on the public page and in Find funding", async ({ app: page }) => {
@@ -77,7 +80,7 @@ test.describe("demo coherence in Spanish, dark scheme, phone width", () => {
     const baseURL = test.info().project.use.baseURL ?? "http://localhost:5179";
     await page.context().addCookies([{ name: "gms_lang", value: "es", url: baseURL }]);
     await start(page, "/w/riverbend");
-    await expect(shown(page, /2027/)).toBeVisible();
+    await expect(shown(page, /20 de abr de 2027/).first()).toBeVisible();
     await expect(shown(page, /abr/i).first()).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
