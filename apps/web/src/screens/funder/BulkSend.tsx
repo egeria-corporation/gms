@@ -13,19 +13,31 @@ import { ErrorBanner, Field, Notice } from "../../components/ui.tsx";
 import { t } from "./i18n.ts";
 
 type Audience = { kind: "application"; status: string } | { kind: "award"; status: string };
-const AUDIENCES: { value: string; label: string; audience: Audience }[] = [
-  ...["submitted", "under_review", "revision_requested", "waitlisted", "declined"].map((status) => ({ value: `application:${status}`, label: t("bulkSend.applicants", { label: STATUS.application[status as keyof typeof STATUS.application]?.label ?? status }), audience: { kind: "application" as const, status } })),
-  ...["offered", "active", "completed"].map((status) => ({ value: `award:${status}`, label: t("bulkSend.granteesAward", { label: STATUS.award[status as keyof typeof STATUS.award]?.label ?? status }), audience: { kind: "award" as const, status } })),
-];
+
+/** Built at render, not at import: `t()` at module scope freezes the labels in whichever language loaded the chunk. */
+function audiences(): { value: string; label: string; audience: Audience }[] {
+  const application = (status: string) => ({
+    value: `application:${status}`,
+    label: t("bulkSend.applicants", { label: STATUS.application[status as keyof typeof STATUS.application]?.label ?? status }),
+    audience: { kind: "application" as const, status },
+  });
+  const award = (status: string) => ({
+    value: `award:${status}`,
+    label: t("bulkSend.granteesAward", { label: STATUS.award[status as keyof typeof STATUS.award]?.label ?? status }),
+    audience: { kind: "award" as const, status },
+  });
+  return [...["submitted", "under_review", "revision_requested", "waitlisted", "declined"].map(application), ...["offered", "active", "completed"].map(award)];
+}
 
 export function BulkSend({ templates, onSent }: { templates: Template[]; onSent: () => void }) {
   const emails = templates.filter((item) => item.kind === "email");
   const [templateId, setTemplateId] = useState("");
-  const [audienceKey, setAudienceKey] = useState(AUDIENCES[0]!.value);
+  const options = audiences();
+  const [audienceKey, setAudienceKey] = useState(options[0]!.value);
   const [confirming, setConfirming] = useState(false);
   const [result, setResult] = useState<SendResult | null>(null);
   const chosen = templateId || emails[0]?.id || "";
-  const audience = AUDIENCES.find((a) => a.value === audienceKey)!.audience;
+  const audience = options.find((a) => a.value === audienceKey)!.audience;
   const recipients = useApiQuery(
     async (api) => {
       if (audience.kind === "application") return (await api.listApplications({ status: audience.status, pageSize: 100 })).items.map((a) => ({ id: a.id, name: a.applicant.name ?? a.title, recipient: { applicationId: a.id } }));
@@ -73,7 +85,7 @@ export function BulkSend({ templates, onSent }: { templates: Template[]; onSent:
                 setResult(null);
               }}
             >
-              {AUDIENCES.map((a) => (
+              {options.map((a) => (
                 <option key={a.value} value={a.value}>
                   {a.label}
                 </option>

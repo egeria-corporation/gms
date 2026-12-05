@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { FormDefinition, JsonObject } from "@gms/forms";
+import { countWords, sanitizeRichText, stripTags, type FormDefinition, type JsonObject } from "@gms/forms";
 import { describe, expect, it, vi } from "vitest";
 import { FormView, type FormViewProps } from "../src/forms/FormView.tsx";
 import { LOI_FORM, LOI_PROVENANCE, LOI_RESPONSE } from "../src/mocks/forms.ts";
@@ -67,10 +67,27 @@ describe("FormView · edit widgets", () => {
     expect(await screen.findByText(/must be a phone number/)).toBeInTheDocument();
   });
 
-  it("rich text is flagged when it carries disallowed markup", async () => {
-    draw({ showAllErrors: true });
-    fireEvent.change(screen.getByLabelText(/Describe the main activities/), { target: { value: "<p>ok</p><script>alert(1)</script>" } });
-    expect(await screen.findByText(/not allowed/)).toBeInTheDocument();
+  it("rich text shows words, strips markup the sanitizer rejects, and counts words in the text", () => {
+    const box = () => screen.getByRole("textbox", { name: /Describe the main activities/ });
+    const { last, unmount } = draw();
+    expect(box().textContent).toMatch(/Two navigators/);
+    expect(box().textContent).not.toMatch(/[<>]/);
+    expect(box().querySelector("strong")?.textContent).toBe("scheduling");
+
+    box().innerHTML = "<p>ok</p><script>alert(1)</script>";
+    fireEvent.input(box());
+    expect(last().activities).toBe("<p>ok</p>");
+    expect(sanitizeRichText(String(last().activities)).html).toBe(last().activities);
+    expect(box().textContent).not.toMatch(/[<>]/);
+    expect(box().textContent).not.toContain("alert");
+
+    unmount();
+    const form: FormDefinition = structuredClone(LOI_FORM);
+    const activities = form.jsonSchema.properties?.activities;
+    if (activities && typeof activities === "object") activities["x-wordCount"] = { max: 400 };
+    const html = "<p>Two <strong>navigators</strong> schedule visits</p>";
+    draw({ form, response: { ...LOI_RESPONSE, activities: html } });
+    expect(screen.getByText(new RegExp(`${countWords(stripTags(html))} / 400 words`))).toBeInTheDocument();
   });
 
   it("word counter turns over when the limit is passed", async () => {

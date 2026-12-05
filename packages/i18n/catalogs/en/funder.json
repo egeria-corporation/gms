@@ -14,6 +14,8 @@
   "analyticsExtras.notEnoughAwardsTo": "Not enough awards to chart",
   "analyticsExtras.notShared": "Not shared",
   "analyticsExtras.ofSubmitted": "{submitted} of {assigned} submitted",
+  "analyticsExtras.organizationsLeftOut": "{count, plural, one {# organization was left out of the chart} other {# organizations were left out of the chart}}",
+  "analyticsExtras.otherFewerThan": "Other (fewer than {min} each)",
   "analyticsExtras.reviewer": "Reviewer",
   "analyticsExtras.reviewerLoad": "Reviewer load",
   "analyticsExtras.whoAppliedComparedWith": "Who applied compared with who was funded, by region. Groups under {MIN_GROUP} organizations are not charted.",

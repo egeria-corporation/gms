@@ -1,5 +1,8 @@
 {
   "app.skipLink": "Skip to main content",
+  "demo.ribbon": "Demo data",
+  "demo.ribbonAbout": "About this data",
+  "demo.ribbonHelp": "These are sample workspaces for trying the GMS. They are not a funder's records.",
   "format.awardRange": "{min} – {max}",
   "format.upTo": "Up to {max}",
   "format.from": "From {min}",

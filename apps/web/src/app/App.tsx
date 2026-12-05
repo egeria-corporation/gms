@@ -11,6 +11,7 @@ import { createServices, ServicesProvider, useServices, type Services } from "./
 import { UserbackBridge } from "./UserbackBridge.tsx";
 import { useIsPhone } from "./usePhone.ts";
 import { useCurrentWorkspace, WorkspaceProvider, type WorkspaceKind } from "./workspace.tsx";
+import { DemoRibbon } from "../components/DemoRibbon.tsx";
 import { NotFound } from "../components/NotFound.tsx";
 import { pageChanged, watchActions } from "../lib/announce.ts";
 import { usePublicMessages, useLocale, useT } from "../i18n/index.tsx";
@@ -269,6 +270,7 @@ function AppRoutes() {
     <Suspense fallback={<div className={embedded ? "gms embed" : "gms gms-frame"} aria-busy="true" />}>
       {!embedded && <UserbackBridge />}
       {!embedded && <SkipLink />}
+      {mock && !embedded && <DemoRibbon />}
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/f/:handle" element={<FunderPage />} />

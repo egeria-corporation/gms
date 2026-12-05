@@ -1,5 +1,8 @@
 {
   "app.skipLink": "Saltar al contenido principal",
+  "demo.ribbon": "Datos de demostración",
+  "demo.ribbonAbout": "Sobre estos datos",
+  "demo.ribbonHelp": "Estos son espacios de trabajo de ejemplo para probar el GMS. No son los registros de un financiador.",
   "format.awardRange": "{min} – {max}",
   "format.upTo": "Hasta {max}",
   "format.from": "Desde {min}",
