@@ -144,7 +144,9 @@ export function deadlinesOf(row: Pick<Oa, "loi_due" | "full_due" | "internal_due
 
 /** The next open deadline from today (UTC), or the latest past one when all have passed. */
 export function nextDeadlineOf(row: Pick<Oa, "loi_due" | "full_due" | "internal_due" | "stage">, today: string): { kind: "loi" | "full" | "internal"; date: string } | null {
+  const pastLoi = ["invited", "drafting", "submitted", "awarded", "declined"].includes(row.stage);
   const all = (["internal", "loi", "full"] as const).flatMap((kind) => {
+    if (kind === "loi" && pastLoi) return [];
     const date = kind === "loi" ? row.loi_due : kind === "full" ? row.full_due : row.internal_due;
     return date ? [{ kind, date }] : [];
   });

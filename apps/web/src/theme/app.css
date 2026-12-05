@@ -45,6 +45,7 @@
 /* ---- utilities ---- */
 .muted { color: var(--og-gray-600); }
 .small { font-size: 12px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--og-gray-600); }
 .xs { font-size: 11px; }
 .b { font-weight: 700; }
 .mono { font-family: var(--font-mono); font-size: 12px; }

@@ -33,6 +33,22 @@ export const stageForms = (c: Comp, stageKey: string): Record<string, number> =>
   const stage = stagesOf(c).find((s) => s.key === stageKey);
   return stage ? (stage.forms ?? {}) : unionStageForms([], c.forms as Record<string, number>);
 };
+/** The stage to show: the application's current stage, else the one open now, else the next one that has not closed. */
+export function openStage(stages: StageJson[], now: Date, currentKey?: string | null): StageJson | undefined {
+  if (currentKey) {
+    const mine = stages.find((s) => s.key === currentKey);
+    if (mine) return mine;
+  }
+  const t = now.getTime();
+  const open = stages.find((s) => {
+    const opens = s.opens ? Date.parse(s.opens) : Number.NEGATIVE_INFINITY;
+    const closes = s.closes ? Date.parse(s.closes) : Number.POSITIVE_INFINITY;
+    return Number.isFinite(opens) && Number.isFinite(closes) && opens <= t && t <= closes;
+  });
+  if (open) return open;
+  return stages.find((s) => !s.closes || Date.parse(s.closes) >= t) ?? stages.at(-1);
+}
+
 export const firstStage = (c: Comp): string => {
   const stages = stagesOf(c);
   return (stages.find((s) => !(s.entryFrom ?? []).length) ?? stages[0])?.key ?? "application";

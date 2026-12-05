@@ -11,11 +11,12 @@ import { useWorkspace } from "../../app/workspace.tsx";
 import { accentOf, Avatar, closesPhrase, firstName, FunderChip, greeting, Loaded, timeAgo } from "../../components/applicant.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
 import { LevelBadge, StatusBadge, VerificationBadge } from "../../components/status.tsx";
+import { MetaLine } from "../../components/MetaLine.tsx";
 import { EmptyState, Notice } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
 import { pickUpNext, type UpNextApplication, type UpNextOffer, type UpNextProblem, type UpNextReport } from "../../lib/upNext.ts";
-import { sectionFor, sectionsOf } from "./editorSync.ts";
+import { sectionFor, sectionProgress, sectionsOf } from "./editorSync.ts";
 import { validationMessage } from "../../forms/FormView.tsx";
 import { formatList } from "@gms/i18n";
 import { t, useApplicantText } from "./i18n.ts";
@@ -33,6 +34,8 @@ export interface DashboardData {
   missing: string[];
   /** What `pickUpNext` ranks. The screen adds the workspace path when it draws the card. */
   next: { applications: UpNextApplication[]; reports: UpNextReport[]; offers: UpNextOffer[] };
+  /** Required sections done, for drafts. The editor counts the same way. */
+  progress: Record<string, { done: number; total: number }>;
 }
 
 /** A part of the dashboard that could not be loaded, by name. */
@@ -56,18 +59,22 @@ export async function loadDashboard(api: ApplicantApi): Promise<DashboardData> {
   const threadsFlat = threads.flat();
   const drafts = active.filter((a) => a.status === "draft" || a.status === "revision_requested");
   const problems = new Map<string, UpNextProblem[]>();
+  const progress: Record<string, { done: number; total: number }> = {};
   await Promise.all(
     drafts.map(async (summary) => {
       try {
         const full = await api.application(summary.id);
         const found: UpNextProblem[] = [];
+        const open = [];
         for (const form of full.forms) {
-          if (form.lockedAt || form.validationErrors.length === 0) continue;
+          if (form.lockedAt) continue;
           const def = await api.form(form.formId, form.version);
+          open.push({ lockedAt: null, response: form.response, validationErrors: form.validationErrors, definition: def });
           const sections = sectionsOf(def);
           for (const error of form.validationErrors) found.push({ ...error, section: sectionFor(sections, error.field)?.label ?? null });
         }
         problems.set(summary.id, found);
+        progress[summary.id] = sectionProgress(open);
       } catch {
         problems.set(summary.id, []);
       }
@@ -78,7 +85,7 @@ export async function loadDashboard(api: ApplicantApi): Promise<DashboardData> {
     reports: awards.flatMap((w) => w.requirements.map((r) => ({ id: r.id, title: r.title, awardTitle: w.title, status: r.status, dueAt: r.dueAt }))),
     offers: awards.flatMap((w): UpNextOffer[] => (w.status === "offered" ? [{ id: w.id, title: w.title, kind: "accept" }] : w.agreement?.status === "sent" && !w.agreement.granteeSignedAt ? [{ id: w.id, title: w.title, kind: "sign" }] : [])),
   };
-  return { readiness, applications: active, awards, threads: threadsFlat, tasks, missing, next };
+  return { readiness, applications: active, awards, threads: threadsFlat, tasks, missing, next, progress };
 }
 
 const CHECK = {
@@ -170,7 +177,7 @@ function ReadinessCard({ readiness, base }: { readiness: ApplicantReadiness; bas
   );
 }
 
-function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
+function ApplicationCard({ app, base, progress }: { app: MyApplication; base: string; progress?: { done: number; total: number } }) {
   const editable = app.status === "draft" || app.status === "revision_requested";
   const closes = editable ? closesPhrase(app.stage.closes) : null;
   return (
@@ -184,30 +191,19 @@ function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
         <StatusBadge kind="application" status={app.status} />
       </div>
       <h3 style={{ fontSize: "17px" }}>{app.title}</h3>
-      <div className="row" style={{ gap: "14px", flexWrap: "wrap", fontSize: "14px", color: "var(--og-gray-600)" }}>
-        {app.opportunity.title && <span>{app.opportunity.title}</span>}
-        <span>·</span>
-        <span>{t("dashboard.stage", { stage: app.stage.label })}</span>
-        {closes && (
-          <>
-            <span>·</span>
+      <MetaLine
+        parts={[
+          app.opportunity.title,
+          t("dashboard.stage", { stage: app.stage.label }),
+          closes && (
             <span className="b" style={closes.urgent ? { color: "var(--s-warn-fg)" } : undefined}>
               {closes.text}
             </span>
-          </>
-        )}
-        {!editable && app.submittedAt && (
-          <>
-            <span>·</span>
-            <span>{t("dashboard.submittedOn", { date: formatDate(app.submittedAt) })}</span>
-          </>
-        )}
-        {editable && (
-          <span style={{ marginLeft: "auto" }}>
-            {t("dashboard.formsComplete", { complete: app.forms.complete, total: app.forms.total })}
-          </span>
-        )}
-      </div>
+          ),
+          !editable && app.submittedAt ? t("dashboard.submittedOn", { date: formatDate(app.submittedAt) }) : null,
+          progress && progress.total > 0 ? t("dashboard.sectionsOf", { done: progress.done, total: progress.total }) : null,
+        ]}
+      />
     </Link>
   );
 }
@@ -556,7 +552,7 @@ export default function Dashboard() {
                           </div>
                           <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                             {d.applications.length ? (
-                              d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} />)
+                              d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} progress={d.progress[a.id]} />)
                             ) : (
                               <p className="muted">
                                 {t("dashboard.nothingInProgress")} <Link to={`${base}/find`}>{t("dashboard.findFunding")}</Link>

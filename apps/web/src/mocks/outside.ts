@@ -424,7 +424,8 @@ export function createMockOutsideApi(opts: MockOutsideOptions): OutsideApi & { s
     const outside = store.applications
       .filter((a) => !a.archivedAt)
       .map((a): PipelineItem => {
-        const next = [a.internalDue, a.loiDue, a.fullDue].filter((d): d is string => !!d && d >= now().slice(0, 10)).sort()[0] ?? null;
+        const pastLoi = ["invited", "drafting", "submitted", "awarded", "declined"].includes(a.stage);
+        const next = [a.internalDue, pastLoi ? null : a.loiDue, a.fullDue].filter((d): d is string => !!d && d >= now().slice(0, 10)).sort()[0] ?? null;
         return { kind: "outside_application", id: a.id, title: a.title, funderName: a.funderName, stage: a.stage, nextDeadline: CLOSED.has(a.stage) || a.stage === "submitted" ? null : next, url: `/outside/${a.id}` };
       });
     return [...outside, ...gms, ...saved];

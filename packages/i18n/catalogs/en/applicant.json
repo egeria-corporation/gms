@@ -324,6 +324,7 @@
   "dashboard.stage": "{stage} stage",
   "dashboard.submittedOn": "Submitted {date}",
   "dashboard.formsComplete": "{complete} of {total, plural, one {# form} other {# forms}} complete",
+  "dashboard.sectionsOf": "{done} of {total}",
   "dashboard.condition.onExecution": "on execution",
   "dashboard.condition.onReportAccepted": "after report accepted",
   "dashboard.condition.onDate": "on a date",

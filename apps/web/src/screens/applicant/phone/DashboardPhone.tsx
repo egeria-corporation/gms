@@ -63,7 +63,7 @@ function Readiness({ readiness, base }: { readiness: ApplicantReadiness; base: s
   );
 }
 
-function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
+function ApplicationCard({ app, base, progress }: { app: MyApplication; base: string; progress?: { done: number; total: number } }) {
   const editable = app.status === "draft" || app.status === "revision_requested";
   const closes = editable ? closesPhrase(app.stage.closes) : null;
   return (
@@ -83,11 +83,7 @@ function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
         ) : (
           <span className="small muted">{app.submittedAt ? t("dashboard.submittedOn", { date: formatDate(app.submittedAt) }) : app.opportunity.title}</span>
         )}
-        {editable && (
-          <span className="small muted">
-            {t("dashboard.formsComplete", { complete: app.forms.complete, total: app.forms.total })}
-          </span>
-        )}
+        {progress && progress.total > 0 && <span className="small muted">{t("dashboard.sectionsOf", { done: progress.done, total: progress.total })}</span>}
       </div>
     </Link>
   );
@@ -124,7 +120,7 @@ export default function DashboardPhone() {
                     </Link>
                   </div>
                   {d.applications.length ? (
-                    d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} />)
+                    d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} progress={d.progress[a.id]} />)
                   ) : (
                     <div className="card">
                       <EmptyState icon={Search} title={t("dashboardPhone.nothingInProgress")} actions={<Link to={`${base}/find`} className="btn btn-primary">{t("dashboardPhone.findFunding")}</Link>}>

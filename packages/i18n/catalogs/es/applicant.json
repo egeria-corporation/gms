@@ -110,6 +110,7 @@
   "dashboard.dueOn": "vence el {date}",
   "dashboard.releasesTranche": "libera el tramo {seq}",
   "dashboard.openCount": "{count, plural, one {# pendiente} other {# pendientes}}",
+  "dashboard.sectionsOf": "{done} de {total}",
   "dashboard.pageTitle": "Panel principal — {workspace}",
   "dashboard.upNext": "Siguiente",
   "dashboard.upNext.fix": "Corregir",
