@@ -16,6 +16,7 @@ import { Dialog } from "../../../components/Dialog.tsx";
 import { StatusBadge } from "../../../components/status.tsx";
 import { ErrorBanner, Field, problemFor } from "../../../components/ui.tsx";
 import { formatDate } from "../../../lib/format.ts";
+import { appNow } from "../../../lib/now.ts";
 import { addMonths, movesFrom, SERIES_MAX, seriesDates } from "../../../lib/writeKeep.ts";
 import { DocumentRow } from "./ChecklistTab.tsx";
 import { PasteQuestionsDialog, QuestionCard } from "./QuestionsTab.tsx";
@@ -29,7 +30,7 @@ export const KIND_LABELS: Record<ObligationKind, string> = {
   get payment_expected() { return t("outsideObligations.kind.paymentExpected"); },
   get payment_received() { return t("outsideObligations.kind.paymentReceived"); },
 };
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => appNow().toISOString().slice(0, 10);
 
 function Head({ id, title, sub, onClose }: { id: string; title: string; sub?: string; onClose: () => void }) {
   return (

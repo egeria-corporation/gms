@@ -2069,6 +2069,7 @@
   "paymentsCenter.status": "Status",
   "paymentsCenter.theRowSaysWhat": "The row says what clears it and when.",
   "paymentsCenter.throughPassport": "Through Passport",
+  "paymentsCenter.sentBeforeSwitchOff": "Sent through Passport before payments through Passport were switched off",
   "paymentsCenter.to": "to {date}",
   "paymentsCenter.to2": "To {destinationLabel}",
   "paymentsCenter.totalInWindow": "Total in window",

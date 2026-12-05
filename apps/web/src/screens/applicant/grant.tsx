@@ -16,6 +16,7 @@ import { LevelBadge } from "../../components/status.tsx";
 import { ErrorBanner, Field, SaveNote } from "../../components/ui.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { formatDate, formatMinor, parseDollars } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { applicantAccess } from "../../lib/roles.ts";
 import { t } from "./i18n.ts";
 
@@ -64,7 +65,7 @@ export function periodOf(keyDates: Record<string, unknown>): { start: string; en
 }
 
 /** Share of the grant period that has passed, 0–100. */
-export function periodProgress(keyDates: Record<string, unknown>, now: Date = new Date()): number | null {
+export function periodProgress(keyDates: Record<string, unknown>, now: Date = appNow()): number | null {
   const p = periodOf(keyDates);
   if (!p) return null;
   const start = Date.parse(`${p.start}T00:00:00Z`);

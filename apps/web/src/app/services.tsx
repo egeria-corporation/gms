@@ -6,6 +6,7 @@ import { createSupabaseAuth } from "../auth/supabase.ts";
 import type { AuthClient, Session } from "../auth/types.ts";
 import { env } from "../env.ts";
 import { createMockApi } from "../mocks/api.ts";
+import { demoNow } from "../mocks/clock.ts";
 import { createMockAuth } from "../mocks/auth.ts";
 
 
@@ -19,7 +20,7 @@ export interface Services {
 export function createServices(): Services {
   if (env.useMocks) {
     const auth = createMockAuth();
-    return { auth, api: createMockApi({ session: () => auth.getSession() }), mock: true };
+    return { auth, api: createMockApi({ session: () => auth.getSession(), now: demoNow }), mock: true };
   }
   const auth = createSupabaseAuth(env.supabaseUrl, env.supabaseAnonKey);
   const api = createHttpApi({

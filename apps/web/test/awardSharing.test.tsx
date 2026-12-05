@@ -49,9 +49,11 @@ describe("Settings › Public page › Grants awarded", () => {
 });
 
 describe("the public pages", () => {
-  it("are not found while the funder does not list awards", async () => {
+  it("explains that nothing is listed, with a way back, while the funder does not list awards", async () => {
     open("/f/riverbend/awards");
-    expect(await screen.findByRole("heading", { name: /not found|could not find/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "No grants listed yet" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Funding opportunities" }).some((a) => a.getAttribute("href") === "/f/riverbend")).toBe(true);
+    expect(screen.queryByRole("heading", { name: /not found|could not find/i })).not.toBeInTheDocument();
   });
 
   it("list the award by year and program, and open its page", async () => {

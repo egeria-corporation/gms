@@ -165,7 +165,7 @@ describe("the outside application screen", () => {
     await screen.findByRole("heading", { level: 1, name: "Family Navigation Expansion" });
     await userEvent.click(screen.getByRole("button", { name: "Get help writing this" }));
     const dialog = screen.getByRole("dialog", { name: "Get help writing this" });
-    expect(within(dialog).getByLabelText(/Your name/)).toHaveValue("Maria Santos");
+    expect(within(dialog).getByLabelText(/Your name/)).toHaveValue("Dana Ortiz");
     await userEvent.clear(within(dialog).getByLabelText(/Your email/));
     await userEvent.type(within(dialog).getByLabelText(/Your email/), "maria@aldercreek.example");
     await userEvent.click(within(dialog).getByRole("button", { name: "Preview what will be sent" }));

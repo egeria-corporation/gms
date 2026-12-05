@@ -2,6 +2,7 @@
 // The connected-apps port in the browser (VITE_USE_MOCKS=true): Slack, a person's Google Calendar,
 // Google Drive and Salesforce, with the same rules the server applies (an admin connects; agents
 // cannot; events by workspace kind). Nothing leaves the page.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { AlertEvent, AppConnection, CalendarEntry, CalendarLink, ConnectedAppsApi, SlackAlerts, SlackChannel, WorkspaceApp } from "../api/connectedApps.ts";
 
@@ -51,7 +52,7 @@ const SCOPES: Record<WorkspaceApp, string[]> = { slack: ["chat:write", "channels
 
 export function createMockConnectedAppsApi(opts: MockConnectedAppsOptions): ConnectedAppsApi {
   const { store } = opts;
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
+  const now = () => (opts.now ?? demoNow)().toISOString();
   const ws = () => opts.workspace() ?? { id: "", kind: "funder" as const, role: "admin" };
   // The server's rules (who may connect, which workspace kind) are tested against the API; the mock keeps what the screens show.
   const admin = ws;

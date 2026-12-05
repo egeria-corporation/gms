@@ -152,7 +152,7 @@ describe("accepting an award", () => {
     show(`${A}/grants/${award.id}/offer`, services);
     const button = await screen.findByRole("button", { name: "Accept award" });
     const name = await screen.findByLabelText("Your full legal name");
-    expect(screen.getByText(/must match one in Passport: Maria Santos, Jamal Reed\./)).toBeInTheDocument();
+    expect(screen.getByText(/must match one in Passport: Dana Ortiz, Maria Santos, Jamal Reed\./)).toBeInTheDocument();
     expect(button).toBeDisabled();
     await userEvent.type(name, "Maria Santos");
     await userEvent.click(button);

@@ -37,6 +37,7 @@ import type {
 } from "../api/funderMoney.ts";
 import { MOCK_IDS, USERS, type MockFunderCtx } from "./funder.ts";
 import { bindImportedAwards, publishImportedAward } from "./importedAwards.ts";
+import { DEMO_APPLICATION_STATUSES, DEMO_LOI_APPLICATIONS, demoApplicationCounts } from "./demoSeed.ts";
 import { IDS } from "./store.ts";
 
 const id = (prefix: string, block: string, n: number) => `${prefix}_${block}0000000-0000-7000-8000-${String(n).padStart(12, "0")}`;
@@ -156,7 +157,7 @@ function seed(): State {
     tranche(MONEY_IDS.alderT3, MONEY_IDS.awardAlder, 3, 15_000, { type: "onReportAccepted", requirementId: MONEY_IDS.reqAlderFinal }, "scheduled"),
     tranche(MONEY_IDS.harborT1, MONEY_IDS.awardHarbor, 1, 38_000, { type: "onExecution" }, "settled", { dueAt: at("2026-09-01"), mode: "facilitated", passportDisbursementId: "dsb_mock_harbor_1", passportStatus: "settled", releasedAt: at("2026-09-02"), releasedBy: USERS.marcus }),
     tranche(MONEY_IDS.harborT2, MONEY_IDS.awardHarbor, 2, 38_000, { type: "onDate", date: "2027-05-15" }, "held", { dueAt: at("2027-05-15"), holdReason: "destination_change_in_flight" }),
-    tranche(MONEY_IDS.lakesideT1, MONEY_IDS.awardLakeside, 1, 40_000, { type: "onExecution" }, "initiated", { dueAt: at("2027-05-17"), mode: "facilitated", passportDisbursementId: "dsb_mock_lakeside_1", passportStatus: "initiated", releasedAt: at("2027-05-18T16:05"), releasedBy: USERS.marcus }),
+    tranche(MONEY_IDS.lakesideT1, MONEY_IDS.awardLakeside, 1, 40_000, { type: "onExecution" }, "initiated", { dueAt: at("2027-05-17"), mode: null, passportDisbursementId: null, passportStatus: null, releasedAt: at("2027-04-18T16:05"), releasedBy: USERS.marcus }),
     tranche(MONEY_IDS.northgateT1, MONEY_IDS.awardNorthgate, 1, 45_000, { type: "onExecution" }, "settled", { dueAt: at("2026-10-01"), mode: "resolve", passportStatus: "unverified", releasedAt: at("2026-10-03"), releasedBy: USERS.marcus, external: { reference: "Wire 20261003-118", paidAt: "2026-10-03", last4: "9052" } }),
     tranche(MONEY_IDS.northgateT2, MONEY_IDS.awardNorthgate, 2, 45_000, { type: "onReportAccepted", requirementId: MONEY_IDS.reqNorthgateInterim }, "scheduled"),
     tranche(MONEY_IDS.copperT1, MONEY_IDS.awardCopper, 1, 30_000, { type: "onExecution" }, "due", { dueAt: at("2027-05-20") }),
@@ -205,15 +206,15 @@ function seed(): State {
   ];
   const view = (kind: "approved" | "actual", l: BudgetLine[], periodStart: string | null, periodEnd: string | null) => ({ id: bare("6", kind === "approved" ? 1 : 2), kind, currency: "USD", categories: ["personnel", "travel", "supplies", "indirect"], lines: l, totalMinor: l.reduce((n, x) => n + x.amountMinor, 0), source: "user", periodStart, periodEnd, updatedAt: at("2027-12-10") });
   const budgets = new Map<string, BudgetBook>([[MONEY_IDS.awardAlder, { awardId: MONEY_IDS.awardAlder, currency: "USD", awardedAmountMinor: 15_000_000, proposed: null, approved: view("approved", lines(96_000, 28_000, 11_000, 15_000), null, null), actuals: [view("actual", lines(41_500, 15_900, 4_200, 6_100), "2027-07-01", "2027-11-30")] }]]);
-  const orgChanges: OrgChange[] = [{ id: MONEY_IDS.orgChange, passportOrgId: bare("9", 11), changeId: "chg_mock_alder_1", patch: { addresses: { primary: { street1: "418 Mill Road, Suite 2" } }, phones: { primary: { number: "+1 541 555 0142" } } }, status: "pending", receivedAt: at("2027-05-19T15:30"), decidedAt: null, decidedBy: null, grantee: { workspaceId: MONEY_IDS.wsAlder, name: "Alder Creek Family Services" } }];
+  const orgChanges: OrgChange[] = [{ id: MONEY_IDS.orgChange, passportOrgId: bare("9", 11), changeId: "chg_mock_alder_1", patch: { addresses: { primary: { street1: "418 Mill Road, Suite 2" } }, phones: { primary: { number: "+1 541 555 0142" } } }, status: "pending", receivedAt: at("2027-04-19T15:30"), decidedAt: null, decidedBy: null, grantee: { workspaceId: MONEY_IDS.wsAlder, name: "Alder Creek Family Services" } }];
   const bank: BankTransaction[] = [
-    { id: MONEY_IDS.bankTxn, provider: "mercury", amountMinor: 3_000_000, currency: "USD", postedAt: at("2027-05-21T14:10"), counterpartyName: "COPPER VALLEY CLINIC", memo: "Grant payment tranche 1", matchedTrancheId: null, matchedAt: null, proposals: [{ trancheId: MONEY_IDS.copperT1, score: 0.94, amountDeltaMinor: 0, ambiguous: false }] },
+    { id: MONEY_IDS.bankTxn, provider: "mercury", amountMinor: 3_000_000, currency: "USD", postedAt: at("2027-04-18T14:10"), counterpartyName: "COPPER VALLEY CLINIC", memo: "Grant payment tranche 1", matchedTrancheId: null, matchedAt: null, proposals: [{ trancheId: MONEY_IDS.copperT1, score: 0.94, amountDeltaMinor: 0, ambiguous: false }] },
     { id: bare("5", 2), provider: "mercury", amountMinor: 4_500_000, currency: "USD", postedAt: at("2026-10-03T15:00"), counterpartyName: "NORTHGATE HOUSING TRUST", memo: "Wire 20261003-118", matchedTrancheId: MONEY_IDS.northgateT1, matchedAt: at("2026-10-04T16:00") },
   ];
   const ledger: LedgerEvent[] = [
-    { id: bare("7", 3), actor: `user:${USERS.marcus}`, eventType: "tranche.release", subjectType: "tranche", subjectId: MONEY_IDS.lakesideT1.slice(4), data: { from: "ready", to: "releasing", amountMinor: 4_000_000 }, occurredAt: at("2027-05-18T16:05") },
-    { id: bare("7", 2), actor: "passport", eventType: "tranche.passport_hold", subjectType: "tranche", subjectId: MONEY_IDS.harborT2.slice(4), data: { reason: "destination_change_in_flight" }, occurredAt: at("2027-05-15T09:00") },
-    { id: bare("7", 1), actor: `user:${USERS.dana}/client:claude-mcp`, eventType: "decision.proposed", subjectType: "application", subjectId: MOCK_IDS.alder.slice(4), data: { outcome: "decline", count: 14 }, occurredAt: at("2027-04-20T16:40") },
+    { id: bare("7", 3), actor: `user:${USERS.marcus}`, eventType: "tranche.release", subjectType: "tranche", subjectId: MONEY_IDS.lakesideT1.slice(4), data: { from: "ready", to: "releasing", amountMinor: 4_000_000 }, occurredAt: at("2027-04-18T16:05") },
+    { id: bare("7", 2), actor: "passport", eventType: "tranche.passport_hold", subjectType: "tranche", subjectId: MONEY_IDS.harborT2.slice(4), data: { reason: "destination_change_in_flight" }, occurredAt: at("2027-04-15T09:00") },
+    { id: bare("7", 1), actor: `user:${USERS.dana}/client:claude-mcp`, eventType: "decision.proposed", subjectType: "application", subjectId: MOCK_IDS.alder.slice(4), data: { outcome: "decline", count: 14 }, occurredAt: at("2027-04-20T15:40") },
   ];
   return {
     recipients,
@@ -224,12 +225,12 @@ function seed(): State {
     budgets,
     orgChanges,
     bank,
-    webhooks: [{ id: bare("8", 1), url: "https://hooks.riverbendcf.example/gms", events: ["application.submitted", "tranche.status.changed"], active: true, deliveries: [{ id: "dlv_mock_1", eventId: "evt_mock_1", eventType: "tranche.status.changed", status: "delivered", attempts: 1, lastStatusCode: 200, lastError: null, nextAttemptAt: null, deliveredAt: at("2027-05-18T16:06"), createdAt: at("2027-05-18T16:05") }] }],
-    apiClients: [{ id: bare("8", 2), name: "Board dashboard sync", scopes: ["awards:read", "analytics:read"], createdAt: at("2027-01-09"), lastUsedAt: at("2027-05-20T06:10"), revokedAt: null }],
-    connections: [{ id: bare("8", 3), clientId: "claude-mcp", clientName: "Riverbend Triage Agent", clientUri: "https://claude.ai", userId: USERS.dana, mine: true, scopes: ["applications:read", "applications:write", "communications:write"], lastUsedAt: at("2027-04-20T16:40"), revokedAt: null, createdAt: at("2027-03-01") }],
+    webhooks: [{ id: bare("8", 1), url: "https://hooks.riverbendcf.example/gms", events: ["application.submitted", "tranche.status.changed"], active: true, deliveries: [{ id: "dlv_mock_1", eventId: "evt_mock_1", eventType: "tranche.status.changed", status: "delivered", attempts: 1, lastStatusCode: 200, lastError: null, nextAttemptAt: null, deliveredAt: at("2027-04-18T16:06"), createdAt: at("2027-04-18T16:05") }] }],
+    apiClients: [{ id: bare("8", 2), name: "Board dashboard sync", scopes: ["awards:read", "analytics:read"], createdAt: at("2027-01-09"), lastUsedAt: at("2027-04-19T06:10"), revokedAt: null }],
+    connections: [{ id: bare("8", 3), clientId: "claude-mcp", clientName: "Riverbend Triage Agent", clientUri: "https://claude.ai", userId: USERS.dana, mine: true, scopes: ["applications:read", "applications:write", "communications:write"], lastUsedAt: at("2027-04-20T15:40"), revokedAt: null, createdAt: at("2027-03-01") }],
     servers: [{ id: bare("8", 4), name: "Riverbend CRM", url: "https://crm.riverbendcf.example/mcp", hasAuth: true, allowedTools: ["lookup_organization"], readOnly: true, createdAt: at("2027-02-11"), tools: [{ name: "lookup_organization", description: "Prior relationship with an organization, by name or EIN.", readOnly: true }, { name: "list_site_visits", description: "Site visits on record for an organization.", readOnly: true }, { name: "update_contact", description: "Change a contact record.", readOnly: false }] }],
     connectors: {
-      mercury: { provider: "mercury", connected: true, status: "active", scopes: ["transactions:read"], lastSyncAt: at("2027-05-21T18:00") },
+      mercury: { provider: "mercury", connected: true, status: "active", scopes: ["transactions:read"], lastSyncAt: at("2027-04-20T15:00") },
       google_workspace: { provider: "google_workspace", connected: false, status: "not_connected", scopes: [], lastSyncAt: null, connectUrl: null },
       // Import sources (the import wizard keeps its own mock state; these only fill the record).
       google_sheets: { provider: "google_sheets", connected: false, status: "not_connected", scopes: [], lastSyncAt: null, connectUrl: null },
@@ -241,7 +242,7 @@ function seed(): State {
     },
     ledger,
     passportReachable: true,
-    disbursedAsOf: at("2027-05-21T18:00"),
+    disbursedAsOf: at("2027-04-20T15:00"),
     seq: 100,
   };
 }
@@ -642,13 +643,16 @@ export function createMockFunderMoneyApi(ctx: MockFunderCtx): FunderMoneyApi & M
         return { programId: p.id, name: p.name, currency: "USD", budgetMinor: budget, committedMinor: committed, paidMinor: paid, committedNotPaidMinor: committed - paid, awards: mine.length, overBudgetMinor: budget !== null && committed > budget ? committed - budget : 0 };
       });
       const sum = (k: "committedMinor" | "paidMinor" | "awards") => programs.reduce((n, p) => n + p[k], 0);
-      return { asOf: ctx.now(), paidAsOf: s.disbursedAsOf, totals: { budgetMinor: programs.reduce((n, p) => n + (p.budgetMinor ?? 0), 0), committedMinor: sum("committedMinor"), paidMinor: sum("paidMinor"), awards: sum("awards") }, programs, applications: { submitted: 58, under_review: 28, accepted: 5, declined: 22 }, reporting: { due: s.requirements.filter((r) => r.status === "due").length, overdue: s.requirements.filter((r) => r.status === "overdue").length, submitted: s.requirements.filter((r) => r.status === "submitted").length, accepted: s.requirements.filter((r) => r.status === "accepted").length }, payments: { due: s.tranches.filter((t) => ["due", "ready"].includes(t.status)).length, held: s.tranches.filter((t) => t.status === "held").length, inFlight: s.tranches.filter((t) => t.status === "initiated").length, settled: s.tranches.filter((t) => t.status === "settled").length } };
+      return { asOf: ctx.now(), paidAsOf: s.disbursedAsOf, totals: { budgetMinor: programs.reduce((n, p) => n + (p.budgetMinor ?? 0), 0), committedMinor: sum("committedMinor"), paidMinor: sum("paidMinor"), awards: sum("awards") }, programs, applications: demoApplicationCounts(), reporting: { due: s.requirements.filter((r) => r.status === "due").length, overdue: s.requirements.filter((r) => r.status === "overdue").length, submitted: s.requirements.filter((r) => r.status === "submitted").length, accepted: s.requirements.filter((r) => r.status === "accepted").length }, payments: { due: s.tranches.filter((t) => ["due", "ready"].includes(t.status)).length, held: s.tranches.filter((t) => t.status === "held").length, inFlight: s.tranches.filter((t) => t.status === "initiated").length, settled: s.tranches.filter((t) => t.status === "settled").length } };
     },
     async cycleReport(competitionId) {
       const { w } = await st();
       const c = w.competitions.find((x) => same(x.id, competitionId));
       if (!c) throw ctx.fail(404, "Competition not found");
-      return { competitionId: c.id, title: c.title, status: c.status, started: 71, submitted: 58, submitRate: 0.82, stages: [{ key: "loi", label: "Letter of intent", applications: 58 }, { key: "full", label: "Full proposal", applications: 36 }], byStatus: { submitted: 4, under_review: 28, recommended: 4, accepted: 5, declined: 22 }, eligibility: { true: 40, false: 14, unknown: 4 }, byLevel: { L3: 31, L2: 15, L1: 9, L0: 3 }, reviews: { assigned: 72, submitted: 49 }, decisions: { approve: 5, decline: 22, waitlist: 2 }, requestedMinor: 612_000_000, awardedMinor: 45_600_000, medianDaysToDecision: 41 };
+      const counts = demoApplicationCounts();
+      const started = DEMO_APPLICATION_STATUSES.length;
+      const submitted = counts.submitted ?? 0;
+      return { competitionId: c.id, title: c.title, status: c.status, started, submitted, submitRate: started ? submitted / started : 0, stages: [{ key: "loi", label: "Letter of intent", applications: DEMO_LOI_APPLICATIONS }, { key: "full", label: "Full proposal", applications: started - DEMO_LOI_APPLICATIONS }], byStatus: counts, eligibility: { true: 40, false: 14, unknown: 4 }, byLevel: { L3: 31, L2: 15, L1: 9, L0: 3 }, reviews: { assigned: 72, submitted: 49 }, decisions: { approve: 5, decline: 22, waitlist: 2 }, requestedMinor: 612_000_000, awardedMinor: 45_600_000, medianDaysToDecision: 41 };
     },
     async grantList990(year) {
       const { s } = await st();

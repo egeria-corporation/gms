@@ -10,6 +10,7 @@
 // with a few made-up records; zip files are matched by path and kept by name and size only.
 // Imported history (v1.12.0): a funder's past applications, reviews and reports are written to the
 // history store (mocks/history.ts), linked as the server links them.
+import { demoNow } from "./clock.ts";
 import {
   ADAPTERS,
   adapterMapping,
@@ -169,7 +170,7 @@ const invalid = (code: string, message: string) => new ApiError(422, message, [{
 
 export function createMockImportsApi(opts: MockImportsOptions): ImportsApi {
   const store = opts.store;
-  const now = () => (opts.now ?? (() => new Date()))();
+  const now = () => (opts.now ?? demoNow)();
 
   async function where(target: ImportTarget) {
     if (!(await opts.session())) throw new ApiError(401, "Sign in to continue");

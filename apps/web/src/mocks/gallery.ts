@@ -9,6 +9,7 @@ import type { GalleryApi, GalleryCard, GalleryItem, GalleryKind, GalleryPreview,
 import { LICENCE } from "../api/gallery.ts";
 import type { Session } from "../auth/types.ts";
 import starters from "./galleryStarters.json";
+import { demoNow } from "./clock.ts";
 
 const clone = <T>(v: T): T => structuredClone(v);
 const VOCABULARY = {
@@ -281,7 +282,7 @@ export function createMockGalleryApi(deps: MockGalleryDeps): GalleryApi {
       const names = namesFor(workspaceId, input.extraNames);
       const { snapshot, stripped } = stripAll(src.snapshot, names);
       const line = stripAll({ forms: [], rubrics: [], emails: [{ name: input.title, subject: input.summary, body: "" }] }, names).snapshot.emails[0]!;
-      const row: StoredSubmission = { id: crypto.randomUUID(), workspaceId, kind: src.kind, title: line.name, summary: line.subject, tags: clone(input.tags ?? noTags()), status: "pending", source: { type: input.source.type, id: input.source.id, version: src.version }, stripped, decisionReason: null, decidedAt: null, withdrawnAt: null, item: null, licence: LICENCE, createdAt: new Date().toISOString(), snapshot };
+      const row: StoredSubmission = { id: crypto.randomUUID(), workspaceId, kind: src.kind, title: line.name, summary: line.subject, tags: clone(input.tags ?? noTags()), status: "pending", source: { type: input.source.type, id: input.source.id, version: src.version }, stripped, decisionReason: null, decidedAt: null, withdrawnAt: null, item: null, licence: LICENCE, createdAt: demoNow().toISOString(), snapshot };
       store.submissions.push(row);
       return view(row);
     },
@@ -292,7 +293,7 @@ export function createMockGalleryApi(deps: MockGalleryDeps): GalleryApi {
       if (!row) throw new ApiError(404, "Submission not found");
       if (row.status !== "pending" && row.status !== "approved") throw new ApiError(409, `This submission is ${row.status === "rejected" ? "declined" : row.status}; it can no longer be withdrawn.`);
       row.status = "withdrawn";
-      row.withdrawnAt = new Date().toISOString();
+      row.withdrawnAt = demoNow().toISOString();
       const item = row.item ? store.items.find((i) => i.slug === row.item!.slug) : null;
       if (item) item.status = "withdrawn";
       return view(row);
@@ -312,9 +313,9 @@ export function createMockGalleryApi(deps: MockGalleryDeps): GalleryApi {
       const base = (input.slug ?? row.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "template";
       let slug = base;
       for (let n = 2; store.items.some((i) => i.slug === slug); n++) slug = `${base}-${n}`;
-      const item: StoredItem = { id: crypto.randomUUID(), slug, kind: row.kind, title: row.title, summary: row.summary, tags: clone(row.tags), authorWorkspaceId: row.workspaceId, status: "approved", usesCount: 0, version: 1, publishedAt: new Date().toISOString(), snapshot: clone(row.snapshot) };
+      const item: StoredItem = { id: crypto.randomUUID(), slug, kind: row.kind, title: row.title, summary: row.summary, tags: clone(row.tags), authorWorkspaceId: row.workspaceId, status: "approved", usesCount: 0, version: 1, publishedAt: demoNow().toISOString(), snapshot: clone(row.snapshot) };
       store.items.push(item);
-      Object.assign(row, { status: "approved", decidedAt: new Date().toISOString(), item: { slug, live: true } });
+      Object.assign(row, { status: "approved", decidedAt: demoNow().toISOString(), item: { slug, live: true } });
       return { submission: view(row), item: { slug, id: item.id } };
     },
     async reject(id, reason) {
@@ -323,7 +324,7 @@ export function createMockGalleryApi(deps: MockGalleryDeps): GalleryApi {
       if (!row) throw new ApiError(404, "Submission not found");
       if (row.status !== "pending") throw new ApiError(409, "This submission is no longer waiting for review.");
       if (reason.trim().length < 3) throw new ApiError(400, "Say why it is declined, so the author can fix it.");
-      Object.assign(row, { status: "rejected", decidedAt: new Date().toISOString(), decisionReason: reason.trim() });
+      Object.assign(row, { status: "rejected", decidedAt: demoNow().toISOString(), decisionReason: reason.trim() });
       return view(row);
     },
   };

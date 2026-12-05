@@ -18,11 +18,26 @@ import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, ReadinessC
 import { useAppConfig, usePassportFlags } from "../../api/launchHooks.ts";
 import { PaymentsOffNotice, recordOutsideLabel } from "../../components/launch.tsx";
 import { downloadCsv } from "../../lib/browser.ts";
-import { formatDate, formatMinor } from "../../lib/format.ts";
+import { formatDate, formatMinor, openTiming } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { dateTime, usePeople } from "./shared.tsx";
 import { t } from "./i18n.ts";
 
 const ALERT_TONE = { warn: "bnr-warn", danger: "bnr-dng", neutral: "bnr-neu" } as const;
+
+/** Open payments take their state from the due date. Settled and held stay as stored. */
+function TrancheState({ status, dueAt }: { status: string; dueAt?: string | null }) {
+  const derived = openTiming(status, dueAt);
+  if (derived === "overdue") return <StatusBadge kind="requirement" status="overdue" />;
+  if (derived === "scheduled" || derived === "due") return <StatusBadge kind="tranche" status={derived} />;
+  return <StatusBadge kind="tranche" status={status} />;
+}
+
+function paymentHow(mode: string | null | undefined, facilitatedPayments: boolean): string {
+  if (mode === "resolve") return t("paymentsCenter.paidOutsidePassport");
+  if (mode === "facilitated" && !facilitatedPayments) return t("paymentsCenter.sentBeforeSwitchOff");
+  return t("paymentsCenter.throughPassport");
+}
 
 export type PaymentsView = "due" | "in-flight" | "reconcile" | "ledger";
 
@@ -178,7 +193,7 @@ function DueItem({ item, row, base, onChanged }: { item: PaymentsCenterItem; row
             <h3 id={`due-${tr.id}`}>{name}</h3>
             <VerificationBadge verification={row?.recipient?.verification} level={row?.recipient?.verificationLevel} />
             <WorkspaceName name={row?.recipient?.workspaceName} />
-            <StatusBadge kind="tranche" status={tr.status} />
+            <TrancheState status={tr.status} dueAt={tr.dueAt} />
           </div>
           <p className="small muted">
             {t.rich("paymentsCenter.tranche2", { title: item.award.title, seq: tr.seq, link: (chunks) => <Link to={`${base}/awards/${item.award.id}/payments`}>{chunks}</Link> })}
@@ -597,7 +612,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                     </p>
                   </div>
                   <aside style={{ display: "flex", flexDirection: "column", gap: "16px" }} aria-label={t("paymentsCenter.upcomingPaymentsAndHow")}>
-                    <NextThirtyDays rows={d.rows} now={new Date()} />
+                    <NextThirtyDays rows={d.rows} now={appNow()} />
                     <ReadinessExplained />
                   </aside>
                 </div>
@@ -687,7 +702,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                                 </td>
                                 <td>{t("paymentsCenter.tranche5", { seq: r.seq })}</td>
                                 <td className="num">{formatMinor(r.amountMinor, r.currency)}</td>
-                                <td>{r.mode === "resolve" ? t("paymentsCenter.paidOutsidePassport") : t("paymentsCenter.throughPassport")}</td>
+                                <td>{paymentHow(r.mode, facilitatedPayments)}</td>
                                 <td>{r.passportStatus === "unverified" ? <span className="pill-warn">{t("paymentsCenter.settledUnverified")}</span> : <StatusBadge kind="tranche" status={r.status} />}</td>
                               </tr>
                             ))}

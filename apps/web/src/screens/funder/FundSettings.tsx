@@ -15,6 +15,7 @@ import { FundMark } from "../../components/FundSwitcher.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, PageHeader, problemFor, SaveNote } from "../../components/ui.tsx";
 import { formatMinor, parseDollars, slugify } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { SettingsNav } from "./SettingsPassport.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
 
@@ -106,7 +107,7 @@ interface BudgetRow {
 }
 
 function BudgetsDialog({ fund, onClose, onSaved }: { fund: Fund; onClose: () => void; onSaved: () => void }) {
-  const [rows, setRows] = useState<BudgetRow[]>(() => (fund.budgets.length ? fund.budgets.map((b) => ({ fiscalYear: String(b.fiscalYear), amount: String(b.amountMinor / 100) })) : [{ fiscalYear: String(new Date().getFullYear()), amount: "" }]));
+  const [rows, setRows] = useState<BudgetRow[]>(() => (fund.budgets.length ? fund.budgets.map((b) => ({ fiscalYear: String(b.fiscalYear), amount: String(b.amountMinor / 100) })) : [{ fiscalYear: String(appNow().getFullYear()), amount: "" }]));
   const [problem, setProblem] = useState<string | null>(null);
   const save = useApiMutation((api, budgets: FundBudgetInput[]) => api.putFundBudgets(fund.id, budgets));
   const set = (i: number, key: keyof BudgetRow, value: string) => setRows((r) => r.map((x, j) => (j === i ? { ...x, [key]: value } : x)));

@@ -31,6 +31,8 @@ const AWD_HEALTH = "awd_a0000000-0000-7000-8000-000000000001";
 const AWD_CLINIC = "awd_a0000000-0000-7000-8000-000000000002";
 const OAP = (n: number) => `oap_d1000000-0000-7000-8000-00000000000${n}`;
 const OPP = "opp_50000000-0000-7000-8000-000000000001";
+/** Housing Stability still has a PND window on the demo clock; Community Health does not. */
+const HOUSING = "opp_50000000-0000-7000-8000-000000000002";
 const COMP = "cmp_60000000-0000-7000-8000-000000000001";
 const PROGRAM = "40000000-0000-7000-8000-000000000001";
 const FORM = "frm_70000000-0000-7000-8000-000000000001";
@@ -215,7 +217,7 @@ export const ROUTES: Record<string, RouteCase[]> = {
     one(`${F}/opportunities/${OPP}/edit`, "funder-admin"),
     one(`${F}/opportunities/${OPP}/edit#publish`, "funder-admin"),
     // Share this call (E2): the preview of the email to Philanthropy News Digest, shown in place.
-    one(`${F}/opportunities/${OPP}/edit#publish`, "funder-admin", async (page) => {
+    one(`${F}/opportunities/${HOUSING}/edit#publish`, "funder-admin", async (page) => {
       await page.getByRole("button", { name: /^(Preview the email to PND|Ver el correo para PND)$/ }).click();
       await page.getByRole("region", { name: /^(Email to|Correo para) Philanthropy News Digest$/ }).waitFor();
     }),

@@ -3,6 +3,7 @@
 // rule for what goes out (apps/api/src/services/open-data.ts) and the same settings checks. The
 // downloads are built from the fixtures in the 360Giving and CommonGrants shapes.
 import { ApiError } from "../api/client.ts";
+import { demoNow } from "./clock.ts";
 import { fileNameFor, type OpenDataApi, type OpenDataAwardRow, type OpenDataFormat, type OpenDataRange, type OpenDataReason, type OpenDataSettings, type OpenDataSummary } from "../api/openData.ts";
 
 const REASONS: Record<OpenDataReason, string> = {
@@ -122,7 +123,7 @@ export function createMockOpenDataApi(store: OpenDataStore): OpenDataApi {
       }
       const body =
         format === "commongrants-json"
-          ? { commonGrants: "0.5.0", generatedAt: new Date().toISOString(), range, opportunities: store.opportunities.filter((o) => within(o.publishedOn, range)).map((o) => ({ id: o.id, title: o.title })), awards: rows.map((r) => ({ id: r.awardId.slice(4), title: r.title, funding: { awardedAmount: r.awardedAmount } })) }
+          ? { commonGrants: "0.5.0", generatedAt: demoNow().toISOString(), range, opportunities: store.opportunities.filter((o) => within(o.publishedOn, range)).map((o) => ({ id: o.id, title: o.title })), awards: rows.map((r) => ({ id: r.awardId.slice(4), title: r.title, funding: { awardedAmount: r.awardedAmount } })) }
           : { version: "1.4", title: `${s.draft ? "DRAFT: " : ""}${store.funderName} grants`, license: LICENSE.url, publisher: { name: store.funderName, identifier: "US-EIN-38-1234567" }, grants };
       return { filename, blob: new Blob([JSON.stringify(body, null, 2)], { type: "application/json" }) };
     },

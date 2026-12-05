@@ -6,7 +6,9 @@
 // sends it with one click; and the call cannot be sent twice.
 import { expect, start, test } from "./helpers.ts";
 
-const OPP = "opp_50000000-0000-7000-8000-000000000001";
+// Community Health closes 2027-04-30. On the demo clock (2027-04-20) that is inside PND's four-week
+// lead, so the panel says it is too late. Housing Stability closes 2027-05-27 and is still sendable.
+const OPP = "opp_50000000-0000-7000-8000-000000000002";
 
 test("funder shares an open call in the feeds and sends it to Philanthropy News Digest once", async ({ app: page }) => {
   await start(page, `/w/riverbend/opportunities/${OPP}/edit#publish`);
@@ -34,9 +36,9 @@ test("funder shares an open call in the feeds and sends it to Philanthropy News 
     await panel.getByRole("button", { name: "Preview the email to PND" }).click();
     const preview = panel.getByRole("region", { name: "Email to Philanthropy News Digest" });
     await expect(preview).toContainText("pndrfp@candid.org");
-    await expect(preview).toContainText("Community Health Grants 2027");
+    await expect(preview).toContainText("Housing Stability Grants 2027");
     for (const label of ["Program scope", "Grantee qualifications", "Application instructions", "Deadlines", "Full RFP", "Contact"]) await expect(preview).toContainText(label);
-    await expect(preview).toContainText(/\/f\/riverbend\/o\/community-health-2027\?utm_source=pnd/);
+    await expect(preview).toContainText(/\/f\/riverbend\/o\/housing-stability-2027\?utm_source=pnd/);
     await expect(preview).toContainText("Nothing goes until you press Send to PND.");
   });
 

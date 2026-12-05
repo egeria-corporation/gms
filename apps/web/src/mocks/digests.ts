@@ -3,6 +3,7 @@
 // to start, as on the server. The preview is next Monday's email for the fixture workspaces, built
 // from the same listings and deadlines the mock Find funding and pipeline screens show. The mock
 // unsubscribe page accepts `mock_unsubscribe_<digest>` (as if from an email) and refuses anything else.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { DigestChoice, DigestKey, DigestPreview, DigestsApi, DigestSettings, DigestSettingsInput } from "../api/digests.ts";
 import type { Session } from "../auth/types.ts";
@@ -63,7 +64,7 @@ export interface MockDigestsOptions {
 
 export function createMockDigestsApi(opts: MockDigestsOptions): DigestsApi {
   const { store } = opts;
-  const now = opts.now ?? (() => new Date());
+  const now = opts.now ?? demoNow;
   async function membership(workspaceId: string) {
     if (!(await opts.session())) throw new ApiError(401, "Sign in to continue");
     const m = MOCK_MEMBERSHIPS.find((x) => x.id === workspaceId);

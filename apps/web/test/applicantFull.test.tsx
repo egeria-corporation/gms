@@ -241,15 +241,12 @@ describe("funders and notifications", () => {
 });
 
 describe("what a funder publishes", () => {
-  it("shows past awards by year and questions about applying", async () => {
+  it("hides past awards while the funder does not list them, and still answers questions about applying", async () => {
     open("/f/riverbend");
-    const past = await screen.findByRole("table", { name: "Awards made in 2026" });
-    expect(within(past).getByText("Harbor Light Shelter")).toBeInTheDocument();
-    expect(within(past).getByText("$120,000")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "2025" }));
-    expect(await screen.findByRole("table", { name: "Awards made in 2025" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Questions About Applying" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Questions About Applying" })).toBeInTheDocument();
     expect(screen.getByText("Do we need a Passport record to apply?")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Past Awards" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Grants awarded" })).not.toBeInTheDocument();
   });
 
   it("lists guideline documents on the opportunity page", async () => {

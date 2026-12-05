@@ -238,7 +238,7 @@ namespace GMS.Models {
 namespace GMS.Routes.Custom {
   @tag("Public pages")
   namespace PublicAwards {
-    /** Published data behind `/f/{handle}/awards`: the awards the funder lists. 404 while it does not list awards. No token. */
+    /** Published data behind `/f/{handle}/awards`: the awards the funder lists. An existing funder who does not list awards gets an empty list. 404 for an unknown funder. No token. */
     @summary("Grants-awarded page data")
     @get
     @route("/public/funders/{handle}/awards")

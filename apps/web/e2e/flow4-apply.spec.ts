@@ -75,7 +75,7 @@ test("applicant applies", async ({ app: page }) => {
     await page.getByLabel("Amount for Supplies").fill("9000");
     await page.getByLabel("Amount for Indirect").fill("6000");
     const attest = page.getByRole("group", { name: /^Attestation/ });
-    await attest.getByLabel("Type your full legal name").fill("Maria Santos");
+    await attest.getByLabel("Type your full legal name").fill("Dana Ortiz");
     await attest.getByText("I am authorized to sign and I attest that this information is accurate.").click();
     await expect(attest.getByRole("checkbox")).toBeChecked();
     await page.getByRole("tab", { name: /^Validation/ }).click();

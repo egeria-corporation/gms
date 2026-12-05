@@ -14,6 +14,7 @@ import type {
   WorkspaceRecord,
 } from "../api/types.ts";
 import { rowsToRules } from "../lib/rules.ts";
+import { HOUSING_STABILITY_MAX_DOLLARS, HOUSING_STABILITY_MIN_DOLLARS } from "./demoSeed.ts";
 import { FIXTURE_WORKSPACES } from "./fixtures.ts";
 import { LOI_FORM } from "./forms.ts";
 
@@ -186,7 +187,7 @@ export function seedStore(): Store {
       verification: { source: "passport", level: "L3" },
       profile: null,
       brand: { ...riverbendFixture!.brand, logoUrl: null },
-      settings: { awardSharing: { listAwards: true } },
+      settings: { awardSharing: { listAwards: false } },
       status: "active",
     },
     profile: { mission: "Funding health, housing and opportunity across the Riverbend valley since 1984.", website: "https://riverbendcf.example" },
@@ -236,7 +237,7 @@ export function seedStore(): Store {
         slug: "housing-stability-2027",
         title: "Housing Stability Grants 2027",
         description: "Eviction prevention, rapid rehousing and tenant services for households at risk of losing housing.",
-        funding: { totalAmountAvailable: usd(800_000), minAwardAmount: usd(25_000), maxAwardAmount: usd(100_000), minAwardCount: 6, maxAwardCount: 10 },
+        funding: { totalAmountAvailable: usd(800_000), minAwardAmount: usd(HOUSING_STABILITY_MIN_DOLLARS), maxAwardAmount: usd(HOUSING_STABILITY_MAX_DOLLARS), minAwardCount: 6, maxAwardCount: 10 },
         keyDates: { postDate: day("Opens", "2027-03-01"), closeDate: day("Closes", "2027-05-27") },
         acceptedApplicantTypes: ["non_profit_with_501c3", "government_special_district"],
       }),

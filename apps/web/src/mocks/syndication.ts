@@ -4,6 +4,7 @@
 // until four weeks before its deadline; a person who edits calls previews and sends, once per call.
 // Nothing leaves the browser: a send is recorded in the store.
 import { ApiError } from "../api/client.ts";
+import { demoNow } from "./clock.ts";
 import type { PndBlock, PndFieldKey, PndPreview, PndSent, Syndication, SyndicationApi } from "../api/syndication.ts";
 import type { Opportunity } from "../api/types.ts";
 import type { Session } from "../auth/types.ts";
@@ -20,7 +21,7 @@ export interface SyndicationStore {
 }
 
 export function seedSyndicationStore(): SyndicationStore {
-  return { feedsOff: new Set(), sent: new Map(), startedFrom: new Map(), mailConfigured: true, now: () => new Date() };
+  return { feedsOff: new Set(), sent: new Map(), startedFrom: new Map(), mailConfigured: true, now: demoNow };
 }
 
 export interface MockSyndicationOptions {

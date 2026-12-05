@@ -5,6 +5,7 @@
 // enough for the screens to behave the same in mock mode: stage moves follow the machine, a
 // submission needs its date and method and leaves an "as submitted" PDF with its hash, an award
 // needs an amount, consulting requests are limited per application and per day.
+import { demoNow } from "./clock.ts";
 import type { AppDocument, Answer, OpenGrantsListing, Task } from "../api/applicant.ts";
 import { ApiError } from "../api/client.ts";
 import {
@@ -140,7 +141,7 @@ const question = (id: string, position: number, prompt: string, over: Partial<Mo
   ...over,
 });
 
-export const day = (offset: number, from = new Date()) => new Date(from.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
+export const day = (offset: number, from = demoNow()) => new Date(from.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
 export { question as mockQuestion };
 
 export function seedOutsideStore(): OutsideStore {
@@ -345,8 +346,8 @@ export interface MockOutsideOptions {
 export function createMockOutsideApi(opts: MockOutsideOptions): OutsideApi & { store: OutsideStore } {
   const store = opts.store ?? seedOutsideStore();
   const A = opts.applicant;
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
-  const actor = opts.actor ?? { userId: APPLICANT_IDS.maria, name: "Maria Santos" };
+  const now = () => (opts.now ?? demoNow)().toISOString();
+  const actor = opts.actor ?? { userId: APPLICANT_IDS.maria, name: "Dana Ortiz" };
   const uuid = () => crypto.randomUUID();
 
   async function signedIn() {

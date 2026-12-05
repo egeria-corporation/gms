@@ -16,7 +16,9 @@ test("invite a cowriter into a draft", async ({ app: page }) => {
     await expect(page.getByRole("heading", { level: 1, name: "Family Navigation Expansion" })).toBeVisible();
     await expect(page).toHaveURL(/tab=questions&question=oqn_d3000000-0000-7000-8000-000000000003/);
     const q3 = page.getByRole("article", { name: /history and mission/ });
-    await expect(q3.getByRole("combobox", { name: "Who writes question 3" }).locator("option:checked")).toHaveText("Maria Santos");
+    const writers = q3.getByRole("combobox", { name: "Who writes question 3" });
+    await expect(writers.locator("option:checked")).toHaveText("Dana Ortiz");
+    await expect(writers.locator("option", { hasText: "Maria Santos" })).toHaveCount(1);
     await expect(q3.getByRole("textbox", { name: "Answer to question 3" })).toBeFocused();
   });
 

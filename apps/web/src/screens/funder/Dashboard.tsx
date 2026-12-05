@@ -13,6 +13,7 @@ import { FunderShell } from "../../components/shells.tsx";
 import { DigestPrompt } from "../../components/DigestPrompt.tsx";
 import { EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
 import { ApprovalCard } from "./Approvals.tsx";
 import { timeAgo, usePeople } from "./shared.tsx";
@@ -39,6 +40,7 @@ export default function Dashboard() {
   const approvals = useApiQuery((api) => api.listApprovals("pending"), []);
   const alerts = useApiQuery((api) => api.paymentAlerts(), []);
   const payments = useApiQuery((api) => api.paymentsReadiness(), []);
+  const portfolio = useApiQuery((api) => api.portfolio(), []);
   const activity = useApiQuery((api) => api.listLedger({ pageSize: 6 }), []);
   const { person } = usePeople();
   const done = useApiMutation((api, task: Task) => api.updateTask(task.id, { done: true }));
@@ -52,7 +54,6 @@ export default function Dashboard() {
     const compIds = new Set((competitions.data ?? []).filter((c) => oppIds.has(c.opportunityId)).map((c) => c.id));
     return { programIds, oppIds, compIds };
   })();
-  const fundPrograms = inFund ? programs.data?.filter((p) => inFund.programIds.has(p.id)) : programs.data;
   const fundOpportunities = inFund ? opportunities.data?.filter((o) => inFund.oppIds.has(o.id)) : opportunities.data;
   const fundCompetitions = inFund ? competitions.data?.filter((c) => inFund.compIds.has(c.id)) : competitions.data;
   const fundApps = inFund ? apps.data?.items.filter((a) => inFund.compIds.has(a.competitionId)) : apps.data?.items;
@@ -65,7 +66,7 @@ export default function Dashboard() {
   const firstRun = programs.status === "ready" && programs.data.length === 0;
   // Published opportunities applicants can find but cannot apply to yet.
   const notTaking = fundOpportunities && competitions.data ? fundOpportunities.filter((o) => publishedNotTaking(o, competitions.data!)) : [];
-  const today = new Date();
+  const today = appNow();
 
   return (
     <>
@@ -210,15 +211,14 @@ export default function Dashboard() {
                       </Link>
                     </div>
                     <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                      {fundPrograms?.map((p) => {
-                        const mine = fundAwards?.filter((a) => a.programId === p.id && a.status !== "cancelled") ?? [];
-                        const committed = mine.reduce((n, a) => n + (a.awardedAmountMinor ?? 0), 0);
-                        const paid = mine.reduce((n, a) => n + (a.disbursedAmountMinor ?? 0), 0);
-                        const budget = p.budgetAmountMinor ?? 0;
+                      {(portfolio.status === "ready" ? portfolio.data.programs : []).filter((p) => !inFund || (p.programId !== null && inFund.programIds.has(p.programId))).map((p) => {
+                        const committed = p.committedMinor;
+                        const paid = p.paidMinor;
+                        const budget = p.budgetMinor ?? 0;
                         const pct = (n: number) => (budget ? `${Math.min(100, (n / budget) * 100)}%` : "0%");
                         return (
-                          <div key={p.id} className="bar-h">
-                            <Link to={`${base}/programs/${p.id}`} className="b" style={{ color: "#0D2A43" }}>
+                          <div key={p.programId} className="bar-h">
+                            <Link to={`${base}/programs/${p.programId}`} className="b" style={{ color: "#0D2A43" }}>
                               {p.name}
                             </Link>
                             <div className="trk" role="img" aria-label={t("funderDashboard.committedPaidOf", { amount: formatMinor(committed), amount2: formatMinor(paid), amount3: formatMinor(budget) })}>
