@@ -2,7 +2,7 @@
 // The web app's language: one current locale for the page, the hook screens translate with, and
 // the switch. Catalogs live in packages/i18n; docs/i18n.md says how to add and use a message.
 import { Fragment, createElement, use, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_QUERY, chooseLocale, cookieValue, createTranslator, loadCatalog, localeCookie, peekCatalog, type Key, type Locale, type Namespace, type Values } from "@gms/i18n";
+import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_QUERY, chooseLocale, cookieValue, createTranslator, loadCatalog, localeCookie, type Key, type Locale, type Namespace, type Values } from "@gms/i18n";
 import { getLocale, subscribeLocale } from "./current.ts";
 
 export type { Key, Locale, Namespace, Values } from "@gms/i18n";
@@ -60,13 +60,10 @@ function bind<N extends Namespace>(locale: Locale, ns: N): T<N> {
  */
 export function useT<N extends Namespace>(ns: N): T<N> {
   const locale = useLocale();
-  // Whether this component waits for the catalog is decided once, when it first renders in this
-  // language, and kept: a component that suspended in `use` is replayed when the catalog arrives, and
-  // the replay must call `use` again, or React runs the hooks after it as updates of hooks never
-  // mounted (React error 467; see loadCatalog). The memo is carried over to the replay.
-  const wait = useMemo(() => !peekCatalog(locale, ns), [locale, ns]);
-  const catalog = wait ? use(loadCatalog(locale, ns)) : peekCatalog(locale, ns);
-  // The catalog is a dependency so the translator is rebuilt once a namespace arrives.
+  // Always call `use`. Skipping it when the catalog is already here, then calling it when the
+  // language changes, makes React treat the later hooks as ones that were never mounted (error 467).
+  // A fulfilled catalog promise returns without suspending.
+  const catalog = use(loadCatalog(locale, ns));
   return useMemo(() => bind(locale, ns), [locale, ns, catalog]);
 }
 
