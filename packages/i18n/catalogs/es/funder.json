@@ -2075,6 +2075,8 @@
   "paymentsCenter.reconciliationMatchesPaymentsYou": "La conciliación vincula los pagos que usted hizo fuera de Passport con los tramos. Lee las transacciones salientes de Mercury y nunca mueve dinero. Aun así puede registrar un pago externo a mano en el tramo.",
   "paymentsCenter.heldCannotRecord": "Este pago está en espera, así que todavía no se puede registrar.",
   "paymentsCenter.recordExternalPayment": "Registrar un pago externo",
+  "paymentsCenter.checked": "Comprobado {time}",
+  "paymentsCenter.upToDate": "Al día",
   "paymentsCenter.refresh": "Actualizar",
   "paymentsCenter.release": "Liberar",
   "paymentsCenter.released": "Liberado",

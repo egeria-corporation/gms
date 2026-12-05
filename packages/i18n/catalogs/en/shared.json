@@ -567,6 +567,8 @@
   "passportLinkPanel.unknown": "Unknown",
   "passportLinkPanel.yesAFundingSourceCan": "Yes, a funding source can be debited",
   "passportLinkPanel.noFundingSourceYetAdd": "No funding source yet; add one in Passport",
+  "passportLinkPanel.checked": "Checked {time}",
+  "passportLinkPanel.upToDate": "Up to date",
   "passportLinkPanel.checkAgain": "Check again",
   "passportLinkPanel.disconnect": "Disconnect",
   "passportLinkPanel.openYourOrganizationSClient": "Open your organization's client page in Passport.",

@@ -567,6 +567,8 @@
   "passportLinkPanel.unknown": "Desconocido",
   "passportLinkPanel.yesAFundingSourceCan": "Sí, se puede debitar una fuente de fondos",
   "passportLinkPanel.noFundingSourceYetAdd": "Todavía no hay una fuente de fondos; agregue una en Passport",
+  "passportLinkPanel.checked": "Comprobado {time}",
+  "passportLinkPanel.upToDate": "Al día",
   "passportLinkPanel.checkAgain": "Volver a comprobar",
   "passportLinkPanel.disconnect": "Desconectar",
   "passportLinkPanel.openYourOrganizationSClient": "Abra la página de clientes de su organización en Passport.",

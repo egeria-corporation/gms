@@ -2075,6 +2075,8 @@
   "paymentsCenter.reconciliationMatchesPaymentsYou": "Reconciliation matches payments you made outside Passport to tranches. It reads outbound transactions from Mercury and never moves money. You can still record an external payment by hand on the tranche.",
   "paymentsCenter.heldCannotRecord": "This payment is on hold, so it cannot be recorded yet.",
   "paymentsCenter.recordExternalPayment": "Record external payment",
+  "paymentsCenter.checked": "Checked {time}",
+  "paymentsCenter.upToDate": "Up to date",
   "paymentsCenter.refresh": "Refresh",
   "paymentsCenter.release": "Release",
   "paymentsCenter.released": "Released",

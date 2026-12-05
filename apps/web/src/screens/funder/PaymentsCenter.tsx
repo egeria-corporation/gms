@@ -20,6 +20,7 @@ import { PaymentsOffNotice, recordOutsideLabel } from "../../components/launch.t
 import { downloadCsv } from "../../lib/browser.ts";
 import { formatDate, formatMinor, openTiming } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
+import { useRefreshResult } from "../../lib/refreshResult.ts";
 import { dateTime, usePeople } from "./shared.tsx";
 import { t } from "./i18n.ts";
 
@@ -547,6 +548,10 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
   }, [ws.id]);
   const d = page.data;
   const flying = d?.rows.filter((r) => ["releasing", "initiated"].includes(r.status)) ?? [];
+  const refreshed = useRefreshResult(page.refreshing === true, flying.map((r) => `${r.id}:${r.status}`).join("|"), {
+    same: t("paymentsCenter.upToDate"),
+    changed: (time) => t("paymentsCenter.checked", { time }),
+  });
   const settled = d?.rows.filter((r) => r.status === "settled").sort((a, b) => (b.releasedAt ?? "").localeCompare(a.releasedAt ?? "")) ?? [];
   const unreachable = !!d && d.center.items.some((i) => i.banner?.cause === "passport_unavailable");
   const changed = (message: string) => {
@@ -640,10 +645,11 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                         </h2>
                         <div className="row" style={{ gap: "10px" }}>
                           <span className="small muted">{t("paymentsCenter.withPassport", { count: flying.length })}</span>
-                          <button type="button" className="btn btn-sm btn-secondary" onClick={page.reload}>
-                            <RefreshCw className="ic" aria-hidden="true" />
+                          <button type="button" className="btn btn-sm btn-secondary" aria-busy={refreshed.busy || undefined} onClick={() => { refreshed.start(); page.reload(); }}>
+                            <RefreshCw className={refreshed.busy ? "ic spin" : "ic"} aria-hidden="true" />
                             {t("paymentsCenter.refresh")}
                           </button>
+                          {refreshed.note && <span className="small muted">{refreshed.note}</span>}
                         </div>
                       </div>
                       <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("paymentsCenter.paymentsInFlightScrollable")}>
