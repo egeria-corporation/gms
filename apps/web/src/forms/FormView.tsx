@@ -13,6 +13,7 @@
 // its `lang`. Reviewers and staff can switch the questions to the form's other language. Answers
 // are never per language: a choice is stored as its source value, whatever label was read.
 import { Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { RichTextInput } from "./RichTextInput.tsx";
 import { BadgeCheck, BookOpen, Bot, EyeOff, FileText, Languages, Pencil, Plus, Trash2, TriangleExclamationPoint, Upload } from "lucide-react";
 import {
   clone,
@@ -519,7 +520,19 @@ function Control({ control, ctx }: { control: UiControl; ctx: Ctx }) {
           {source && <ProvenanceChip source={source} forApplicant={ctx.mode === "edit"} />}
         </div>
       ) : (
-        <label className="lbl" htmlFor={id}>
+        <label
+          className="lbl"
+          id={`${id}-label`}
+          htmlFor={widget === "richText" ? undefined : id}
+          onClick={
+            widget === "richText"
+              ? (e) => {
+                  if ((e.target as HTMLElement).closest("a, button")) return;
+                  document.getElementById(id)?.focus();
+                }
+              : undefined
+          }
+        >
           {labelNode}
           {required && <Required />}
           {source && <ProvenanceChip source={source} forApplicant={ctx.mode === "edit"} />}
@@ -827,13 +840,17 @@ function Input(props: InputProps & { widget: WidgetName | undefined; required: b
       );
     case "richText":
       return (
-        <textarea
-          {...base}
-          className={cls("ta", invalid)}
-          placeholder={placeholder}
+        <RichTextInput
+          id={id}
+          labelId={`${id}-label`}
           value={text}
-          onChange={(e) => ctx.set(path, e.target.value)}
-          style={{ minHeight: "160px" }}
+          disabled={disabled}
+          invalid={invalid}
+          required={required}
+          describedBy={describedBy}
+          placeholder={placeholder}
+          onChange={(next) => ctx.set(path, next)}
+          onBlur={() => ctx.touch(path)}
         />
       );
     case "address":

@@ -77,6 +77,8 @@ export function computeBudgetTotals(rows: unknown): BudgetTotals {
 const ALLOWED_TAGS = new Set(["p", "br", "strong", "b", "em", "i", "u", "ul", "ol", "li", "a", "h3", "h4", "blockquote"]);
 const VOID_TAGS = new Set(["br"]);
 const SAFE_HREF = /^(https?:\/\/|mailto:)/i;
+/** Tokens this sanitizer writes onto links. A second pass must not report them as removed. */
+const SAFE_REL = /^(?:noopener|noreferrer|nofollow|external)(?:\s+(?:noopener|noreferrer|nofollow|external))*$/i;
 
 const escapeText = (s: string) => s.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escapeAttr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -127,7 +129,10 @@ export function sanitizeRichText(input: string): SanitizeResult {
       if (tag === "a" && name === "href") {
         if (SAFE_HREF.test(value.trim())) href = value.trim();
         else removed.push("href");
-      } else removed.push(`attr:${name}`);
+      } else if (!(tag === "a" && name === "rel" && SAFE_REL.test(value.trim()))) {
+        // A safe rel is what the output below writes. Reporting it would make that output fail validation.
+        removed.push(`attr:${name}`);
+      }
     }
     out += tag === "a" && href !== null ? `<a href="${escapeAttr(href)}" rel="noopener noreferrer">` : `<${tag}>`;
   }

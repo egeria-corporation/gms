@@ -244,6 +244,22 @@
 .inp, .sel, .ta { width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--og-gray-200); border-radius: 6px; background: #fff; font: inherit; font-size: 14px; color: var(--og-gray-800); }
 .gms-applicant .inp, .gms-applicant .sel { height: 44px; font-size: 16px; padding: 0 12px; }
 .ta { height: auto; min-height: 88px; padding: 10px; resize: vertical; line-height: 1.5; }
+.rte { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
+.rte-bar { display: flex; flex-wrap: wrap; gap: 4px; }
+.rte-bar button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--border-1); border-radius: 6px; background: var(--bg-page); color: var(--fg-2); cursor: pointer; }
+.rte-bar button[aria-pressed="true"] { background: var(--og-teal-soft); color: var(--og-teal-dark); border-color: var(--og-teal); }
+.rte-bar button:disabled { cursor: not-allowed; opacity: 0.55; }
+.rte-body { min-height: 160px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rte-body:focus { outline: 2px solid var(--og-teal); outline-offset: 0; border-color: var(--og-teal); }
+.rte-body :where(ul, ol) { margin: 0.25em 0 0.25em 1.25rem; padding: 0; }
+.rte-body ul { list-style: disc; }
+.rte-body ol { list-style: decimal; }
+.rte-body p { margin: 0 0 0.5em; }
+.rte-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rte-link .inp { flex: 1 1 12rem; width: auto; min-width: 0; }
+.demo-ribbon-host { background: transparent; }
+.demo-ribbon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 100%; margin: 0; padding: 6px 16px; background: var(--og-teal-soft); color: var(--og-teal-dark); border-bottom: 1px solid var(--border-1); font-size: var(--fs-label); line-height: var(--lh-normal); }
+.demo-ribbon button { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: var(--fw-bold); text-decoration: underline; cursor: pointer; }
 .inp:focus, .sel:focus, .ta:focus { outline: 2px solid var(--og-teal); outline-offset: 0; border-color: var(--og-teal); }
 .inp.err, .sel.err, .ta.err { border-color: #C53030; }
 .inp[readonly] { background: var(--og-gray-50); color: var(--og-gray-800); }
