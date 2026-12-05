@@ -383,7 +383,7 @@ export const DIALOGS: DialogCase[] = [
   d(`${F}/payments/in-flight`, "funder-admin", "Match", "Match this bank transaction", es("Conciliar", "Conciliar esta transacción bancaria")),
   d(`${F}/grantees`, "funder-admin", "Propose a change", "Propose a change to Alder Creek Family Services", es("Proponer un cambio", "Proponer un cambio a Alder Creek Family Services")),
   d(`${F}/report-builder`, "funder-admin", "Save view", "Save view", es("Guardar la vista", "Guardar la vista")),
-  d(`${F}/communications`, "funder-admin", "Send to 4", "Send “Standard decline v3” to 4 recipients?", es("Enviar a 4", "¿Enviar «Standard decline v3» a 4 destinatarios?")),
+  d(`${F}/communications`, "funder-admin", "Send to 4", "Send “Standard decline” to 4 recipients?", es("Enviar a 4", "¿Enviar «Standard decline» a 4 destinatarios?")),
   d(`${A}/settings`, "applicant-admin", "Create token", "Create an API token", es("Crear el token", "Crear un token de API")),
   d(`${A}/settings`, "applicant-admin", "Leave workspace", "Leave Alder Creek Family Services?", es("Salir del espacio de trabajo", "¿Salir de Alder Creek Family Services?")),
   d(`${F}/settings/funds`, "funder-admin", "New fund", "New fund", es("Nuevo fondo", "Nuevo fondo")),

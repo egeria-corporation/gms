@@ -18,7 +18,7 @@ import { Dialog } from "../../components/Dialog.tsx";
 import { NotFound } from "../../components/NotFound.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
 import { StatusBadge, statusLook } from "../../components/status.tsx";
-import { DataTable, EmptyState, ErrorBanner, type Column } from "../../components/ui.tsx";
+import { DataTable, EmptyState, ErrorBanner, fillRequiredLabel, type Column } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
 import { BeforeYouSign, GrantDocuments, GrantMessages } from "./grantExtras.tsx";
 import { t, useApplicantText } from "./i18n.ts";
@@ -144,6 +144,7 @@ function SignDialog({ award, agreement, open, onClose, onSigned }: { award: Awar
           className="btn btn-primary btn-lg"
           type="button"
           disabled={!name.trim() || !attest || sign.state === "saving"}
+          title={!name.trim() || !attest ? fillRequiredLabel() : undefined}
           onClick={async () => {
             const signed = await sign.run();
             if (signed) onSigned(signed);
@@ -309,6 +310,7 @@ export default function GrantOffered() {
                               className="btn btn-primary act"
                               type="button"
                               disabled={accept.state === "saving" || (verified.length > 0 && acceptName.trim().length < 2)}
+                              title={verified.length > 0 && acceptName.trim().length < 2 ? fillRequiredLabel() : undefined}
                               onClick={async () => {
                                 const next = await accept.run(award.id);
                                 if (next) query.set({ awards: awards.map((w) => (w.id === next.id ? { ...w, status: next.status } : w)), award: next, agreement });

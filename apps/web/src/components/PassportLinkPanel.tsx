@@ -3,11 +3,12 @@
 // client in Passport's funder console and pastes its id and secret here; the secret is sent once
 // and stored encrypted by the API. The GMS never holds bank details: Passport does.
 import { useState, type FormEvent } from "react";
-import { CircleCheck, CircleDashed, CircleX, ExternalLink } from "lucide-react";
+import { CircleCheck, CircleDashed, CircleX, ExternalLink, RefreshCw } from "lucide-react";
 import { useApiMutation, useApiQuery } from "../api/hooks.ts";
 import type { PassportStatus } from "../api/types.ts";
 import { env } from "../env.ts";
 import { formatDate } from "../lib/format.ts";
+import { useRefreshResult } from "../lib/refreshResult.ts";
 import { ErrorBanner, Field, Loading } from "./ui.tsx";
 
 import { translator } from "../i18n/index.tsx";
@@ -48,6 +49,11 @@ export function PassportLinkPanel({ workspaceId, onLinked }: { workspaceId: stri
   const [orgId, setOrgId] = useState("");
   const link = useApiMutation((api) => api.linkPassport(workspaceId, { clientId: clientId.trim(), clientSecret, ...(orgId.trim() ? { passportOrgId: orgId.trim() } : {}) }));
   const unlink = useApiMutation((api) => api.unlinkPassport(workspaceId));
+  const signature = status.status === "ready" ? `${status.data.check.state}:${status.data.lastOkAt ?? ""}` : "";
+  const refreshed = useRefreshResult(status.refreshing === true, signature, {
+    same: t("passportLinkPanel.upToDate"),
+    changed: (time) => t("passportLinkPanel.checked", { time }),
+  });
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -93,9 +99,11 @@ export function PassportLinkPanel({ workspaceId, onLinked }: { workspaceId: stri
           </dl>
           {unlink.error !== null && <ErrorBanner error={unlink.error} />}
           <div className="row" style={{ gap: "8px" }}>
-            <button type="button" className="btn btn-secondary" onClick={status.reload}>
+            <button type="button" className="btn btn-secondary" aria-busy={refreshed.busy || undefined} onClick={() => { refreshed.start(); status.reload(); }}>
+              <RefreshCw className={refreshed.busy ? "ic spin" : "ic"} aria-hidden="true" />
               {t("passportLinkPanel.checkAgain")}
             </button>
+            {refreshed.note && <span className="small muted">{refreshed.note}</span>}
             <button
               type="button"
               className="btn btn-danger"

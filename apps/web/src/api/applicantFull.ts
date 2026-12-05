@@ -157,17 +157,9 @@ export interface HttpApplicantFullOptions {
   token: () => Promise<string | null>;
   workspaceId: () => string | null;
   fetch?: typeof fetch;
-  /** Also register each new funding alert with OpenGrants. Defaults to `OPENGRANTS_ALERTS`. */
-  openGrantsAlerts?: boolean;
 }
 
-/**
- * Funding alerts are kept by the GMS's own alerts service. The OpenGrants API this server uses
- * takes no alerts (it answers 501), so the web does not call it. Set true once OpenGrants takes
- * them: each new alert is then also registered there, and a failure there never loses the alert.
- */
-export const OPENGRANTS_ALERTS = false;
-
+/** A past award as the public page returns it. Alerts stay with the GMS; this client does not call OpenGrants for them. */
 interface RawAward {
   recipient: string | null;
   title: string;
@@ -250,10 +242,7 @@ export function createHttpApplicantFullApi(opts: HttpApplicantFullOptions): Appl
     alerts: async () => ((await get<RawAlert[] | null>("/gms/discover/alerts")) ?? []).map(toAlert).sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
     createAlert: async (query) => {
       const q = query.trim();
-      const alert = toAlert(await call<RawAlert>("POST", "/gms/discover/alerts", { name: q.slice(0, 120), query: q }));
-      // Only where OpenGrants takes alerts, and never at the cost of the one just saved.
-      if (opts.openGrantsAlerts ?? OPENGRANTS_ALERTS) await call("POST", "/gms/discover/opengrants/alerts", { query: q }).catch(() => undefined);
-      return alert;
+      return toAlert(await call<RawAlert>("POST", "/gms/discover/alerts", { name: q.slice(0, 120), query: q }));
     },
 
     assistStatus: async () => {

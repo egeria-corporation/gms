@@ -10,7 +10,7 @@ import type { DnsCheckResult, SsoDomain, SsoSettings } from "../../auth/sso.ts";
 import { useSsoApi } from "../../auth/ssoHooks.ts";
 import { CopyButton } from "../../components/CopyButton.tsx";
 import { FunderShell } from "../../components/shells.tsx";
-import { ErrorBanner, Field, Loading, Notice, PageHeader, errorMessage } from "../../components/ui.tsx";
+import { ErrorBanner, Field, Loading, Notice, PageHeader, errorMessage, fillRequiredLabel } from "../../components/ui.tsx";
 import { downloadBlob } from "../../lib/browser.ts";
 import { formatDate } from "../../lib/format.ts";
 import { SettingsNav } from "./SettingsPassport.tsx";
@@ -171,7 +171,7 @@ function AddDomain({ disabled, onAdded }: { disabled: boolean; onAdded: () => vo
           <input id="sso-add-domain" className="inp" value={domain} placeholder={t("settingsSecurity.exampleOrg")} disabled={disabled} onChange={(e) => setDomain(e.target.value)} />
         </Field>
       </div>
-      <button type="submit" className="btn btn-secondary" disabled={disabled || busy || !domain.trim()}>
+      <button type="submit" className="btn btn-secondary" disabled={disabled || busy || !domain.trim()} title={disabled ? t("settingsSecurity.notAvailableYet") : !domain.trim() ? fillRequiredLabel() : undefined}>
         {t("settingsSecurity.addDomain")}
       </button>
     </form>
@@ -304,7 +304,7 @@ export default function SettingsSecurity() {
                         </div>
                         <div className="small muted">{t("settingsSecurity.theyMustSignIn")}</div>
                       </div>
-                      <button type="button" className={`tog${s.requireSso ? " on" : ""}`} role="switch" aria-checked={s.requireSso} aria-labelledby="sso-require-l" disabled={toggleDisabled} onClick={() => void setRequirement(!s.requireSso)}></button>
+                      <button type="button" className={`tog${s.requireSso ? " on" : ""}`} role="switch" aria-checked={s.requireSso} aria-labelledby="sso-require-l" disabled={toggleDisabled} title={!s.requireSso && !s.canRequire.ok ? s.canRequire.reason || t("settingsSecurity.notAvailableYet") : undefined} onClick={() => void setRequirement(!s.requireSso)}></button>
                     </div>
                     <span className="row small" style={{ gap: "6px" }}>
                       {s.requireSso ? <Lock className="ic ic-sm" aria-hidden="true" /> : <KeyRound className="ic ic-sm" aria-hidden="true" />}

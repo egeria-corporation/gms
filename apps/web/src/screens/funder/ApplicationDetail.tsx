@@ -314,6 +314,7 @@ export default function ApplicationDetail() {
   const [tab, setTab] = useState<RailTab>("applicant");
   const [action, setAction] = useState<Action | null>(null);
   const [tag, setTag] = useState("");
+  const [tagTried, setTagTried] = useState(false);
   const tagIt = useApiMutation((api, input: { add?: string[]; remove?: string[] }) => api.tagApplication(appId, input));
   const assign = useApiMutation((api, userId: string | null) => api.assignApplication(appId, userId));
   const rerun = useApiMutation((api) => api.rerunEligibility(appId));
@@ -452,16 +453,23 @@ export default function ApplicationDetail() {
                 className="row"
                 onSubmit={async (e) => {
                   e.preventDefault();
-                  if (tag.trim() && (await tagIt.run({ add: [tag.trim()] }))) {
+                  if (!tag.trim()) {
+                    setTagTried(true);
+                    (e.currentTarget as HTMLFormElement).querySelector("input")?.focus();
+                    return;
+                  }
+                  setTagTried(false);
+                  if (await tagIt.run({ add: [tag.trim()] })) {
                     setTag("");
                     app.reload();
                   }
                 }}
               >
-                <input className="inp" style={{ width: "160px", height: "30px" }} aria-label={t("applicationDetail.addATag")} placeholder={t("applicationDetail.addATag")} value={tag} onChange={(e) => setTag(e.target.value)} />
-                <button type="submit" className="btn btn-sm btn-secondary" disabled={!tag.trim()}>
+                <input className="inp" style={{ width: "160px", height: "30px" }} aria-label={t("applicationDetail.addATag")} aria-describedby={tagTried && !tag.trim() ? "tag-why" : undefined} placeholder={t("applicationDetail.addATag")} value={tag} onChange={(e) => setTag(e.target.value)} />
+                <button type="submit" className="btn btn-sm btn-secondary">
                   {t("applicationDetail.addTag")}
                 </button>
+                {tagTried && !tag.trim() && <span id="tag-why" className="small muted">{t("applicationDetail.enterATag")}</span>}
               </form>
               {(tagIt.error !== null || assign.error !== null) && <span className="err-msg">{t("applicationDetail.thatChangeDidNot")}</span>}
             </div>

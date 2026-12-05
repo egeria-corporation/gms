@@ -190,7 +190,7 @@ function ApplicationCard({ app, base, progress }: { app: MyApplication; base: st
         <FunderChip name={app.funder.name} accent={accentOf(app.funder.brand)} />
         <StatusBadge kind="application" status={app.status} />
       </div>
-      <h3 style={{ fontSize: "17px" }}>{app.title}</h3>
+      <h3 className="h-card">{app.title}</h3>
       <MetaLine
         parts={[
           app.opportunity.title,
@@ -345,10 +345,14 @@ export function Messages({ threads, applications, base }: { threads: Thread[]; a
             <Avatar name={m.author} index={i + 3} />
             <div className="bub">
               <div className="hd">
-                <span className="who">{m.author}</span>
-                {appOf(thread)?.funder.name && <span>· {appOf(thread)!.funder.name}</span>}
-                <span className="shared-mark">{t("dashboard.shared")}</span>
-                <span>· {timeAgo(m.createdAt)}</span>
+                <MetaLine
+                  parts={[
+                    <span className="who" key="who">{m.author}</span>,
+                    appOf(thread)?.funder.name,
+                    <span className="shared-mark" key="shared">{t("dashboard.shared")}</span>,
+                    timeAgo(m.createdAt),
+                  ]}
+                />
               </div>
               <div className="bd">{m.body}</div>
             </div>
@@ -434,7 +438,7 @@ export function UpNextCard({ next, base }: { next: DashboardData["next"]; base: 
         </h2>
       </div>
       <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-        <h3 style={{ fontSize: "17px" }}>{item.title}</h3>
+        <h3 className="h-card">{item.title}</h3>
         {why && <p>{why}</p>}
         {lines.map((line) => (
           <p key={line}>{line}</p>

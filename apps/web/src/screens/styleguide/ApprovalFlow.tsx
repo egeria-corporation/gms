@@ -231,7 +231,7 @@ export default function ApprovalFlow() {
                 </div>
                 <dl className="kv" style={{ gridTemplateColumns: "110px minmax(0, 1fr)" }}>
                   <dt>Action</dt>
-                  <dd className="b">Decline 14 applications and send “Standard decline v3”</dd>
+                  <dd className="b">Decline 14 applications and send “Standard decline”</dd>
                   <dt>Competition</dt>
                   <dd>Community Health Grants 2027 · LOI stage</dd>
                   <dt>Inputs</dt>

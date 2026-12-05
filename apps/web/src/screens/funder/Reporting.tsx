@@ -69,7 +69,7 @@ function ReminderPlanDialog({ requirement, onClose, onSaved }: { requirement: Re
           <Field id="plan-days" label={t("funderReporting.daysRelativeToThe")} required help={t("funderReporting.commaSeparatedNegativeNumbers")}>
             <input className="inp" id="plan-days" value={text} onChange={(e) => setText(e.target.value)} />
           </Field>
-          <p className={valid ? "help" : "err-msg"} role="status">
+          <p id="plan-days-why" className={valid ? "help" : "err-msg"} role="status">
             {valid ? t("funderReporting.remindersGoOut", { planText: planText(parsed) }) : t("funderReporting.enterWholeNumbersBetween")}
           </p>
         </div>
@@ -77,7 +77,7 @@ function ReminderPlanDialog({ requirement, onClose, onSaved }: { requirement: Re
           <button type="button" className="btn btn-secondary" onClick={onClose}>
             {t("funderReporting.cancel")}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={!valid || save.state === "saving"}>
+          <button type="submit" className="btn btn-primary" disabled={!valid || save.state === "saving"} aria-describedby={!valid ? "plan-days-why" : undefined}>
             {t("funderReporting.savePlan")}
           </button>
         </div>
@@ -320,7 +320,7 @@ export default function Reporting() {
                           <div className="row wrap" style={{ gap: "8px" }}>
                             <button type="button" className="btn btn-primary btn-sm" disabled={remind.state === "saving"} onClick={remindAll}>
                               <Mail className="ic ic-sm" aria-hidden="true" />
-                              {t("funderReporting.sendReminderTo", { count: overdue.length })}
+                              {t("funderReporting.sendReminderTo", { count: overdue.length, name: nameOf(overdue[0]!) })}
                             </button>
                             {mock && (
                               <Link to="/preview/email/report-reminder" className="small b">

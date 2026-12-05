@@ -7,7 +7,7 @@ import { Plus, X } from "lucide-react";
 import type { Member } from "../../api/types.ts";
 import type { ProgramOwner } from "../../api/launch.ts";
 import { useLaunchMutation, useLaunchQuery } from "../../api/launchHooks.ts";
-import { ErrorBanner, SaveNote } from "../../components/ui.tsx";
+import { ErrorBanner, SaveNote, fillRequiredLabel } from "../../components/ui.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
 import { t } from "./i18n.ts";
 
@@ -153,7 +153,7 @@ export function BudgetCategoriesEditor({ programId }: { programId: string }) {
             {t("programExtras.newBudgetCategory")}
           </label>
           <input id={`cat-${programId}`} className="inp" style={{ maxWidth: "220px" }} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t("programExtras.eGPersonnel")} />
-          <button type="submit" className="btn btn-sm btn-secondary" disabled={!draft.trim() || save.state === "saving"}>
+          <button type="submit" className="btn btn-sm btn-secondary" disabled={!draft.trim() || save.state === "saving"} title={!draft.trim() ? fillRequiredLabel() : undefined}>
             <Plus className="ic" aria-hidden="true" />
             {t("programExtras.add")}
           </button>

@@ -13,7 +13,7 @@ import { useFullApi } from "../../api/applicantFullHooks.ts";
 import { useMoreMutation, useMoreQuery } from "../../api/applicantMoreHooks.ts";
 import type { Query } from "../../api/hooks.ts";
 import { LevelBadge } from "../../components/status.tsx";
-import { ErrorBanner, Field, SaveNote } from "../../components/ui.tsx";
+import { ErrorBanner, Field, SaveNote, fillRequiredLabel } from "../../components/ui.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { formatDate, formatMinor, parseDollars } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
@@ -520,7 +520,7 @@ export function AmendmentsCard({ data, onSaved }: { data: GrantData; onSaved: ()
         </Field>
         {send.error ? <ErrorBanner error={send.error} title={t("grant.theRequestWasNotSent")} /> : null}
         <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
-          <button className="btn btn-primary" type="submit" disabled={!reason.trim() || send.state === "saving"}>
+          <button className="btn btn-primary" type="submit" disabled={!reason.trim() || send.state === "saving"} title={!reason.trim() ? fillRequiredLabel() : undefined}>
             {funder ? t("grant.sendRequestTo", { funder }) : t("grant.sendRequestToYourFunder")}
           </button>
           <SaveNote state={send.state} savedText={t("grant.requestSent")} />

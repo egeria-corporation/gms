@@ -16,6 +16,22 @@ export interface Crumb {
   to?: string;
 }
 
+/** The label for a control that is disabled because a save is in progress. */
+export const savingLabel = (): string => tr("ui.saving");
+/** Why a button is off when a required field is still empty. */
+export const fillRequiredLabel = (): string => tr("ui.fillRequired");
+/** Why a save stays off when the form still matches what is stored. */
+export const nothingToSaveLabel = (): string => tr("ui.nothingToSave");
+
+/** A short reason a control is unavailable, named by `aria-describedby` on that control. */
+export function DisabledReason({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <p id={id} className="small muted">
+      {children}
+    </p>
+  );
+}
+
 export function PageHeader({ crumbs, title, badge, meta, actions }: { crumbs?: Crumb[]; title: string; badge?: ReactNode; meta?: ReactNode; actions?: ReactNode }) {
   return (
     <>
@@ -49,9 +65,9 @@ export interface TabItem<K extends string> {
   count?: number;
 }
 
-export function Tabs<K extends string>({ label, tabs, active, onChange, idPrefix }: { label: string; tabs: TabItem<K>[]; active: K; onChange: (key: K) => void; idPrefix: string }) {
+export function Tabs<K extends string>({ label, tabs, active, onChange, idPrefix, className }: { label: string; tabs: TabItem<K>[]; active: K; onChange: (key: K) => void; idPrefix: string; className?: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div className={className ? `tabs ${className}` : "tabs"} role="tablist" aria-label={label}>
       {tabs.map((t) => (
         <button
           key={t.key}

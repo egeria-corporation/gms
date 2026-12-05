@@ -6,7 +6,7 @@ import { Calendar, Check } from "lucide-react";
 import type { ApplicationEvent, ApplicationStatusView } from "../../api/applicant.ts";
 import { useLaunchMutation, useLaunchQuery } from "../../api/launchHooks.ts";
 import { StatusBadge } from "../../components/status.tsx";
-import { ErrorBanner } from "../../components/ui.tsx";
+import { ErrorBanner, fillRequiredLabel } from "../../components/ui.tsx";
 import { formatDate } from "../../lib/format.ts";
 import { intlLocale } from "../../i18n/index.tsx";
 import { t } from "./i18n.ts";
@@ -85,7 +85,7 @@ export function InterviewSection({ status, funder }: { status: ApplicationStatus
         {confirm.error !== null && <ErrorBanner error={confirm.error} />}
         <div className="row wrap">
           {!confirmed && proposed && proposed.slots.length > 0 && (
-            <button type="button" className="btn btn-primary" disabled={!choice || confirm.state === "saving"} onClick={submit}>
+            <button type="button" className="btn btn-primary" disabled={!choice || confirm.state === "saving"} title={!choice ? fillRequiredLabel() : undefined} onClick={submit}>
               {t("statusExtras.confirmThisTime")}
             </button>
           )}

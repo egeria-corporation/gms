@@ -45,7 +45,7 @@ describe("up next", () => {
     );
     const card = await screen.findByRole("region", { name: "Up next" });
     expect(card).toHaveTextContent("Mobile Health Navigation for Rural Families");
-    expect(card).toHaveTextContent(/exceeds the requested amount/);
+    expect(card).toHaveTextContent("Budget total $153,000 exceeds the requested amount $150,000");
     expect(card).toHaveTextContent("The attestation is missing");
     const fix = within(card).getByRole("link", { name: "Fix" });
     expect(fix.getAttribute("href")).toMatch(/\/edit\?section=/);

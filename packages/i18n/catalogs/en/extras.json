@@ -1,6 +1,6 @@
 {
   "connectedApps.title": "Connected apps",
-  "connectedApps.pageTitle": "Connected apps · {name}",
+  "connectedApps.pageTitle": "Settings · Connected apps",
   "connectedApps.settings": "Settings",
   "connectedApps.noneTitle": "No connected apps are set up on this server",
   "connectedApps.noneBody": "The server administrator turns each app on. Until then, nothing here can be connected.",

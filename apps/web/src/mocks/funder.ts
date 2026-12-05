@@ -221,9 +221,9 @@ function seed(): State {
     template("builtin:agreement", "agreement", "Standard grant agreement", null, "Grant Agreement\n\n1. Parties. {{funder.name}} and {{recipient.name}}.\n2. Purpose and amount. {{award.amount}} for {{award.title}}.\n3. Term. {{award.startDate}} to {{award.endDate}}.", true),
     // Like the real built-in reminder: it uses requirement fields, which only the built-in templates name.
     template("builtin:report_reminder", "email", "Report reminder", "{{requirement.title}} is due {{requirement.dueDate}}", "Hello {{recipient.name}},\n\n{{requirement.title}} for “{{award.title}}” is due {{requirement.dueDate}}.\n\n{{funder.name}}", true),
-    template(uid("7", 3), "email", "Standard decline v3", "Your application to {{opportunity.title}}", TEMPLATE_DECLINE, false),
+    template(uid("7", 3), "email", "Standard decline", "Your application to {{opportunity.title}}", TEMPLATE_DECLINE, false),
   ];
-  const sent = (subjectId: string, templateName: string, when: string, status: "sent" | "failed" = "sent"): SentCommunication => ({ status, subjectType: "application", subjectId, template: "builtin:decline", templateName, batch: null, actor: `user:${USERS.dana}`, at: at(when) });
+  const sent = (subjectId: string, templateName: string, when: string, status: "sent" | "failed" = "sent"): SentCommunication => ({ status, subjectType: "application", subjectId, template: templates.find((t) => t.name === templateName)?.id ?? null, templateName, batch: null, actor: `user:${USERS.dana}`, at: at(when) });
   const approvals: Approval[] = [
     {
       id: MOCK_IDS.approval,
@@ -867,7 +867,7 @@ export function createMockFunderApi(ctx: MockFunderCtx): FunderApi {
       Object.assign(a, { status: input.approve ? "executed" : "rejected", decidedBy: me, decidedAt: ctx.now(), ...(input.note ? { note: input.note } : {}) });
       if (input.approve && a.tool === "decline_application") {
         const ids = (a.input as { applicationIds?: string[] }).applicationIds ?? [];
-        for (const appId of ids) decline(s, find(s.applications, appId, "Application"), "Standard decline v3");
+        for (const appId of ids) decline(s, find(s.applications, appId, "Application"), "Standard decline");
         a.result = { declined: ids.length, lettersSent: ids.length };
       }
       return clone(a);

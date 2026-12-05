@@ -11,7 +11,7 @@ import { useMigrationRequestApi } from "../../../api/migrationRequestHooks.ts";
 import { ErrorBanner, Field, Notice, problemFor } from "../../../components/ui.tsx";
 import { NOTE_MAX, PAST_AWARD_OPTIONS, PROGRAM_OPTIONS, SYSTEM_OPTIONS, TIMING_OPTIONS, switchText } from "../../../content/switch.ts";
 
-import { intlLocale, translator } from "../../../i18n/index.tsx";
+import { translator } from "../../../i18n/index.tsx";
 
 const tr = translator("public");
 type Fields = { name: string; email: string; organization: string; system: MigrationSystem | ""; programs: MigrationPrograms | ""; pastAwards: MigrationPastAwards | ""; timing: MigrationTiming | ""; note: string };
@@ -198,7 +198,7 @@ export function MigrationRequestForm({ defaultSystem, labelledBy }: { defaultSys
         error={fieldError("note")}
         help={
           <>
-            {tr("migrationRequestForm.anythingThatHelpsUsPlan", { count: noteLeft.toLocaleString(intlLocale()) })}
+            {tr("migrationRequestForm.anythingThatHelpsUsPlan", { count: noteLeft })}
           </>
         }
       >

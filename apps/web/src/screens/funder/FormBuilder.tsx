@@ -144,7 +144,7 @@ function Properties({ model, field, readOnly, onChange }: { model: FormModel; fi
   const source = sources.find((s) => s.key === field.showWhen?.field);
   const inUse = new Set(model.sections.flatMap((s) => s.fields.map((f) => f.prefill)).filter((p): p is string => !!p));
   return (
-    <fieldset disabled={readOnly} style={{ border: 0, padding: "16px", margin: 0, display: "flex", flexDirection: "column", gap: "14px", minWidth: 0 }}>
+    <fieldset disabled={readOnly} aria-describedby={readOnly ? "palette-locked" : undefined} style={{ border: 0, padding: "16px", margin: 0, display: "flex", flexDirection: "column", gap: "14px", minWidth: 0 }}>
       <legend className="sr">{t("formBuilder.propertiesOf", { label: field.label })}</legend>
       <Field id="p-label" label={t("formBuilder.label")}>
         <input className="inp" id="p-label" value={field.label} onChange={(e) => onChange({ label: e.target.value })} />
@@ -581,6 +581,7 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
                 <button
                   type="button"
                   disabled={readOnly || model.sections.length === 0}
+                  aria-describedby={readOnly ? "palette-locked" : model.sections.length === 0 ? "palette-empty" : undefined}
                   aria-label={t("formBuilder.add", { label })}
                   style={{ display: "flex", alignItems: "center", gap: "10px", width: "100%", height: "100%", padding: "0 10px", border: 0, background: "transparent", font: "inherit", color: "inherit", cursor: readOnly ? "not-allowed" : "pointer", textAlign: "left" }}
                   onClick={() => {
@@ -600,6 +601,16 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
           <p className="help" style={{ padding: "10px 4px 0" }}>
             {t("formBuilder.aFieldIsAdded")}
           </p>
+          {readOnly && (
+            <p className="small muted" id="palette-locked">
+              {t("formBuilder.versionPublished", { version: form.version + 1 })}
+            </p>
+          )}
+          {!readOnly && model.sections.length === 0 && (
+            <p className="small muted" id="palette-empty">
+              {t("formBuilder.aFieldIsAdded")}
+            </p>
+          )}
         </aside>
 
         <section style={{ display: "flex", flexDirection: "column", gap: "14px", minWidth: "0" }} aria-label={t("formBuilder.formCanvas")}>

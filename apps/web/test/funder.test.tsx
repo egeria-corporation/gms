@@ -45,6 +45,11 @@ describe("dashboard", () => {
     expect(await screen.findByText("Harbor Light Shelter · destination change pending")).toBeInTheDocument();
     expect(await screen.findByRole("checkbox", { name: /Done: Countersign the Alder Creek agreement/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ledger" })).toHaveAttribute("href", "/w/riverbend/payments/ledger");
+    const header = screen.getByRole("heading", { level: 1, name: "Dashboard" }).closest(".ph") as HTMLElement;
+    expect(within(header).getByRole("link", { name: "New opportunity" })).toHaveClass("btn-primary");
+    expect(within(header).queryByRole("link", { name: "Programs" })).not.toBeInTheDocument();
+    expect(header.textContent).toMatch(/\d+ open competitions?/);
+    expect(header.textContent).not.toMatch(/1 open competitions/);
   });
 });
 
@@ -293,10 +298,14 @@ describe("award agreement", () => {
 describe("communications", () => {
   it("renders a template preview on the server and lists the send log", async () => {
     open("/w/riverbend/communications");
-    await userEvent.click(await screen.findByRole("button", { name: "Standard decline v3" }));
+    const workspaceCopy = (await screen.findAllByRole("row")).find((r) => within(r).queryByRole("button", { name: "Standard decline" }) && !within(r).queryByText("Built in"))!;
+    await userEvent.click(within(workspaceCopy).getByRole("button", { name: "Standard decline" }));
     await userEvent.click(screen.getByRole("button", { name: "Preview" }));
     expect(await screen.findByRole("region", { name: "Rendered preview" })).toHaveTextContent("Riverbend Community Foundation will not be advancing");
     expect(within(screen.getByRole("table", { name: "Send log" })).getByText("Award letter")).toBeInTheDocument();
+    const templates = screen.getAllByRole("row");
+    const agreement = templates.find((r) => within(r).queryByRole("button", { name: "Standard grant agreement" }));
+    expect(agreement && within(agreement).getByText("Never")).toBeTruthy();
   });
 
   it("accepts every field a built-in template uses", async () => {
@@ -318,7 +327,8 @@ describe("communications", () => {
   it("saves an edit as a new version and warns about an unknown merge field", async () => {
     const services = await riverbend();
     open("/w/riverbend/communications", services);
-    await userEvent.click(await screen.findByRole("button", { name: "Standard decline v3" }));
+    const workspaceCopy = (await screen.findAllByRole("row")).find((r) => within(r).queryByRole("button", { name: "Standard decline" }) && !within(r).queryByText("Built in"))!;
+    await userEvent.click(within(workspaceCopy).getByRole("button", { name: "Standard decline" }));
     const body = screen.getByLabelText("Body");
     fireEvent.change(body, { target: { value: "Dear {{recipient.name}}, EIN {{applicant.ein}}" } });
     expect(screen.getByText(/Unknown merge field/)).toBeInTheDocument();
