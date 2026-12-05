@@ -66,7 +66,8 @@ test("agent triage with a human gate", async ({ app: page }) => {
     await rail(page, "Communications").click();
     const log = page.getByRole("region", { name: "Send log", exact: true });
     const sent = log.getByRole("table", { name: "Send log" }).getByRole("row").filter({ hasText: "Standard decline" });
-    await expect(sent).toHaveCount(2);
+    // The March send used this same name, and the two letters just approved join it.
+    await expect(sent).toHaveCount(3);
     await expect(sent.filter({ hasText: "Pine Ridge Youth Alliance" })).toHaveCount(1);
     await expect(sent.filter({ hasText: "Meadowbrook Food Bank" })).toHaveCount(1);
     await rail(page, "Applications").click();
