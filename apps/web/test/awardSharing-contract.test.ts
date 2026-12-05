@@ -74,7 +74,7 @@ describe.each([
   });
 
   it("keeps everything off the public pages until the funder lists awards", async () => {
-    expect(await status(b.anon.funderAwards("riverbend"))).toBe(404);
+    expect((await b.anon.funderAwards("riverbend")).awards).toEqual([]);
     const panel = await b.funder.sharing(b.funderAwardId, "funder");
     expect(panel).toMatchObject({ listed: false, reason: "listing_off", listingOn: false, kit: null, canChange: true });
     expect((await b.funder.settings()).listAwards).toBe(false);

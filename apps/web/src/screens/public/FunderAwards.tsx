@@ -2,7 +2,8 @@
 // `/f/:handle/awards` (v1.9.0): the grants a funder has awarded and lists, by year and program, with
 // each recipient, the amount (unless the funder hides amounts), the program and what the grant is
 // for. Everything here comes from `GET /gms/public/funders/{handle}/awards`, which carries only the
-// awards that may be public. A funder that does not list awards has no such page (404).
+// awards that may be public. A funder that does not list awards shows an empty page with a way
+// back, not a missing page. An unknown funder is still not found.
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowRight, Award as AwardIcon, ShieldCheck } from "lucide-react";
@@ -86,6 +87,9 @@ export default function FunderAwards() {
               <AwardIcon className="ic" aria-hidden="true" />
               <h3>{t("funderAwards.noGrantsListedYet")}</h3>
               <p>{t("funderAwards.listsItsGrantsHereOnce", { name: funder.name })}</p>
+              <Link to={`/f/${funder.handle}`} className="btn btn-secondary">
+                {t("funderAwards.fundingOpportunities")}
+              </Link>
             </div>
           ) : (
             <>

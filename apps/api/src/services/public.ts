@@ -239,13 +239,14 @@ const publicAward = ({ updatedAt: _u, ...a }: ListedAward): PublicAward => a;
 
 /**
  * Data for `/f/{handle}/awards`: the grants the funder has awarded and lists, newest first, with
- * the years and programs to group them by. 404 while the funder does not list awards.
+ * the years and programs to group them by. An existing funder who does not list awards gets the
+ * same page with an empty list, so the site can explain that rather than say the page is missing.
+ * An unknown funder is still 404. One award that is not public is still 404.
  */
 export async function funderAwardsPage(ctx: PublicContext, handle: string) {
   const w = await activeFunder(ctx, handle);
   const settings = listingSettingsOf(w);
-  if (!settings.listAwards) throw notFound("Page");
-  const awards = (await listedAwardsOf(ctx, w)).map(publicAward);
+  const awards = settings.listAwards ? (await listedAwardsOf(ctx, w)).map(publicAward) : [];
   return {
     funder: publicFunder(w),
     awards,

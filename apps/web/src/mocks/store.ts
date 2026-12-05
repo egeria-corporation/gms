@@ -187,7 +187,7 @@ export function seedStore(): Store {
       verification: { source: "passport", level: "L3" },
       profile: null,
       brand: { ...riverbendFixture!.brand, logoUrl: null },
-      settings: { awardSharing: { listAwards: true } },
+      settings: { awardSharing: { listAwards: false } },
       status: "active",
     },
     profile: { mission: "Funding health, housing and opportunity across the Riverbend valley since 1984.", website: "https://riverbendcf.example" },

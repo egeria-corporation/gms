@@ -522,7 +522,7 @@ awards that pass `isPubliclyListable` (`apps/api/src/services/award-sharing.ts`)
 
 | Route | Status | Notes |
 |---|---|---|
-| `GET /gms/public/funders/{handle}/awards` | Implemented | No token. The awards the funder lists, newest first, with `years`, `programs` and `amountsShown`. 404 while the funder does not list awards. Cached like the funder page |
+| `GET /gms/public/funders/{handle}/awards` | Implemented | No token. The awards the funder lists, newest first, with `years`, `programs` and `amountsShown`. An existing funder who does not list awards gets an empty list. 404 for an unknown funder. Cached like the funder page |
 | `GET /gms/public/funders/{handle}/awards/{slug}` | Implemented | No token. One listed award, its funder and `verified` (linked to Passport). Found by the token at the end of the slug |
 | `GET /gms/public/badges/{slug}.svg` | Implemented | No token. The "Funded by" badge, `Cache-Control: public, max-age=3600`; a plain-text `404 Not found` for anything not public. The front Worker serves it at `/badge/{slug}.svg` |
 | `GET /gms/awards/{id}/sharing`, `GET /gms/my/awards/{id}/sharing` | Implemented | `awards:read`, funder side and grantee side. Listed or not and why (`reason`), the switches, `canChange`, and the share kit while public |

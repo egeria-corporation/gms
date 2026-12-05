@@ -49,7 +49,8 @@ creates an award gets it); awards already made keep their setting.
 ## Public pages
 
 - `/f/{handle}/awards`: the funder's listed grants, newest year first, grouped by program, with the
-  recipient, purpose and amount. Not found while the funder does not list awards.
+  recipient, purpose and amount. An existing funder who does not list awards gets an empty list and
+  a way back to their funding page. An unknown funder is not found.
 - `/f/{handle}/awards/{slug}`: one award. The slug is `{recipient-name}-{token}`, where the token is
   a random 12-character value (`awards.public_slug`). An award is found by its token alone, so a
   link or badge keeps working after the recipient renames itself.

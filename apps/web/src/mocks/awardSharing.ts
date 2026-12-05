@@ -5,9 +5,9 @@
 // Riverbend award to Alder Creek Family Services, under its id in the funder's screens and in the
 // grantee's; nothing here is ever posted anywhere.
 import { ApiError } from "../api/client.ts";
-import { demoNow } from "./clock.ts";
 import type { AwardFederalFunding, AwardListingSettings, AwardNotListedReason, AwardPublicPage, AwardShareKit, AwardSharing, AwardSharingApi, FunderAwardsPage, PublicAward, ShareKitProfile, ShareSide, SocialTag } from "../api/awardSharing.ts";
 import type { FunderPageData } from "../api/types.ts";
+import { demoNow } from "./clock.ts";
 import { MOCK_IDS } from "./funder.ts";
 import { IDS } from "./store.ts";
 
@@ -307,8 +307,8 @@ export function createMockAwardSharingApi(opts: MockAwardSharingOptions): AwardS
   return {
     async funderAwards(handle) {
       const funder = await opts.funder(handle);
-      if (!settingsOf(handle).listAwards) throw fail(404, "Page not found");
-      const awards = s.awards.filter((a) => a.funder === handle && reasonOf(a) === null).map(view).sort((x, y) => (x.awardDate < y.awardDate ? 1 : -1));
+      const listing = settingsOf(handle).listAwards;
+      const awards = listing ? s.awards.filter((a) => a.funder === handle && reasonOf(a) === null).map(view).sort((x, y) => (x.awardDate < y.awardDate ? 1 : -1)) : [];
       const page: FunderAwardsPage = { funder: clone(funder) as FunderAwardsPage["funder"], awards, years: [...new Set(awards.map((a) => a.year))].sort((a, b) => b - a), programs: [...new Set(awards.map((a) => a.program).filter((p): p is string => !!p))].sort(), amountsShown: settingsOf(handle).showAmounts, links: { page: `${web()}/f/${handle}/awards`, funder: `${web()}/f/${handle}` } };
       return page;
     },
