@@ -449,7 +449,7 @@ export default function ComponentsA() {
               </div>
               <div className="tip" role="tooltip" style={{ maxWidth: "360px" }}>
                 <div className="b" style={{ marginBottom: "4px" }}>
-                  Source: OpenGrants Passport · org.legalName
+                  Source: OpenGrants Passport · <code>org.legalName</code>
                 </div>
                 <div>Imported Apr 16, 2027 at 9:12 AM PT from the record consented to Riverbend on Jan 20, 2027 (scope org:read).</div>
                 <div style={{ marginTop: "8px" }}>

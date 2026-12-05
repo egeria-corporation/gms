@@ -144,7 +144,7 @@ function Properties({ model, field, readOnly, onChange }: { model: FormModel; fi
   const source = sources.find((s) => s.key === field.showWhen?.field);
   const inUse = new Set(model.sections.flatMap((s) => s.fields.map((f) => f.prefill)).filter((p): p is string => !!p));
   return (
-    <fieldset disabled={readOnly} style={{ border: 0, padding: "16px", margin: 0, display: "flex", flexDirection: "column", gap: "14px", minWidth: 0 }}>
+    <fieldset disabled={readOnly} aria-describedby={readOnly ? "palette-locked" : undefined} style={{ border: 0, padding: "16px", margin: 0, display: "flex", flexDirection: "column", gap: "14px", minWidth: 0 }}>
       <legend className="sr">{t("formBuilder.propertiesOf", { label: field.label })}</legend>
       <Field id="p-label" label={t("formBuilder.label")}>
         <input className="inp" id="p-label" value={field.label} onChange={(e) => onChange({ label: e.target.value })} />

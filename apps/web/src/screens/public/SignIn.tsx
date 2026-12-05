@@ -12,6 +12,7 @@ import { ssoPortFor } from "../../auth/ssoHooks.ts";
 import type { TotpEnrollment } from "../../auth/types.ts";
 import { usePassportFlags } from "../../api/launchHooks.ts";
 import { PassportButton } from "../../components/PassportButton.tsx";
+import { fillRequiredLabel } from "../../components/ui.tsx";
 import { announce } from "../../lib/announce.ts";
 import { passportProblem, safeNext } from "../../lib/passportSignIn.ts";
 import { isReviewOnly } from "../../lib/roles.ts";
@@ -513,7 +514,7 @@ export default function SignIn() {
                     </button>
                   </div>
                 </div>
-                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || code.length < 6}>
+                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || code.length < 6} title={code.length < 6 ? fillRequiredLabel() : undefined}>
                   {t("signIn.verifyAndContinue")}
                 </button>
               </form>
@@ -642,7 +643,7 @@ export default function SignIn() {
                   {error && <Problem>{error}</Problem>}
                   {mock && <span className="help">{t("signIn.mockModeTheCodeIs", { MOCK_CODE })}</span>}
                 </div>
-                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || !factorId || totp.replace(/\D/g, "").length < 6}>
+                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || !factorId || totp.replace(/\D/g, "").length < 6} title={!factorId || totp.replace(/\D/g, "").length < 6 ? fillRequiredLabel() : undefined}>
                   {t("signIn.verifyAndContinue")}
                 </button>
                   </>

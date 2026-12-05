@@ -51,7 +51,8 @@ for (const [pattern, cases] of Object.entries(ROUTES)) {
             if (!el || el.closest("code, pre, script, style, #gms-announcer")) continue;
             if (typeof el.checkVisibility === "function" && !el.checkVisibility()) continue;
             const value = node.textContent ?? "";
-            if (key.test(value)) text.push(`raw key: ${value.trim().slice(0, 160)}`);
+            // A merge field (`{{award.startDate}}`) is the template's own text, not a missing catalog key.
+            if (key.test(value) && !value.includes("{{")) text.push(`raw key: ${value.trim().slice(0, 160)}`);
             if (bad.test(value)) text.push(`bad value: ${value.trim().slice(0, 160)}`);
           }
           const buttons: string[] = [];
@@ -59,7 +60,8 @@ for (const [pattern, cases] of Object.entries(ROUTES)) {
             const disabled = el.matches(":disabled") || el.getAttribute("aria-disabled") === "true";
             if (!disabled) continue;
             if (typeof el.checkVisibility === "function" && !el.checkVisibility()) continue;
-            const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+            const fieldset = el.closest("fieldset[disabled]");
+            const ids = [el.getAttribute("aria-describedby") ?? "", fieldset?.getAttribute("aria-describedby") ?? ""].join(" ").split(/\s+/).filter(Boolean);
             const fromIds = ids
               .map((id) => document.getElementById(id)?.textContent?.trim() ?? "")
               .filter(Boolean)

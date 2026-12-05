@@ -14,7 +14,7 @@ import { useConnectedAppsMutation, useConnectedAppsQuery } from "../../api/conne
 import { useAppConfig } from "../../api/launchHooks.ts";
 import { useCurrentWorkspace } from "../../app/workspace.tsx";
 import { ApplicantShell, FunderShell } from "../../components/shells.tsx";
-import { ErrorBanner, Field, Loading, Notice, PageHeader } from "../../components/ui.tsx";
+import { ErrorBanner, Field, Loading, Notice, PageHeader, fillRequiredLabel } from "../../components/ui.tsx";
 import { intlLocale, translator, useExtrasMessages, useT } from "../../i18n/index.tsx";
 import { SettingsNav } from "../funder/SettingsPassport.tsx";
 
@@ -223,7 +223,7 @@ function SlackSettings({ alerts, onSaved }: { alerts: SlackAlerts; onSaved: () =
           </span>
         )}
         <div className="row wrap" style={{ gap: "10px" }}>
-          <button type="submit" className="btn btn-primary btn-sm" disabled={!channelId || save.state === "saving"}>
+          <button type="submit" className="btn btn-primary btn-sm" disabled={!channelId || save.state === "saving"} title={!channelId ? fillRequiredLabel() : undefined}>
             {t("connectedApps.slack.save")}
           </button>
           {sub && (

@@ -12,7 +12,7 @@ import { useOutsideMutation } from "../../../api/outsideHooks.ts";
 import type { VaultDocument } from "../../../api/writeKeep.ts";
 import { useWKMutation, useWKQuery } from "../../../api/writeKeepHooks.ts";
 import { StatusBadge } from "../../../components/status.tsx";
-import { ErrorBanner, Field, SaveNote } from "../../../components/ui.tsx";
+import { ErrorBanner, Field, SaveNote, fillRequiredLabel, nothingToSaveLabel } from "../../../components/ui.tsx";
 import { openBlob } from "../../../lib/browser.ts";
 import { formatDate } from "../../../lib/format.ts";
 import { docTypeForLabel, MILESTONES, milestonesFor, type RequiredDocument } from "../../../lib/writeKeep.ts";
@@ -53,7 +53,7 @@ function Deadlines({ detail, readOnly, onChanged }: { detail: OutsideDetail; rea
           {t("outsideChecklistTab.theFunderTakesApplicationsOnA")}
         </label>
         {!readOnly && (
-          <button type="submit" className="btn btn-secondary" style={{ alignSelf: "flex-start" }} disabled={!dirty || save.state === "saving"}>
+          <button type="submit" className="btn btn-secondary" style={{ alignSelf: "flex-start" }} disabled={!dirty || save.state === "saving"} title={!dirty ? nothingToSaveLabel() : undefined}>
             {save.state === "saving" ? t("outsideChecklistTab.saving") : t("outsideChecklistTab.saveDeadlines")}
           </button>
         )}
@@ -101,6 +101,7 @@ function MilestonesOffer({ detail, onChanged }: { detail: OutsideDetail; onChang
             type="button"
             className="btn btn-sm btn-primary"
             disabled={create.state === "saving" || rows.some((r) => !r.title.trim() || !r.dueOn)}
+            title={rows.some((r) => !r.title.trim() || !r.dueOn) ? fillRequiredLabel() : undefined}
             onClick={async () => {
               if (await create.run(rows.map((r) => ({ title: r.title.trim(), dueOn: r.dueOn })))) onChanged();
             }}
@@ -237,7 +238,7 @@ function RequiredDocuments({ detail, readOnly, onChanged }: { detail: OutsideDet
               </label>
               <input id="ock-req-new" className="inp" placeholder={t("outsideChecklistTab.irsDeterminationLetter")} value={label} onChange={(e) => setLabel(e.target.value)} />
             </div>
-            <button type="submit" className="btn btn-secondary" disabled={!label.trim() || save.state === "saving"}>
+            <button type="submit" className="btn btn-secondary" disabled={!label.trim() || save.state === "saving"} title={!label.trim() ? fillRequiredLabel() : undefined}>
               <Plus className="ic" aria-hidden="true" />
               {t("outsideChecklistTab.add")}
             </button>
@@ -352,6 +353,7 @@ function Attachments({ detail, readOnly, onChanged }: { detail: OutsideDetail; r
                   type="button"
                   className="btn btn-sm btn-secondary"
                   disabled={!pick || pin.state === "saving"}
+                  title={!pick ? fillRequiredLabel() : undefined}
                   onClick={async () => {
                     const d = lockerItems.find((x) => x.id === pick);
                     if (!d) return;
@@ -450,7 +452,7 @@ function Tasks({ detail, members, readOnly, onChanged }: { detail: OutsideDetail
                 ))}
               </select>
             </div>
-            <button type="submit" className="btn btn-secondary" disabled={!title.trim() || create.state === "saving"}>
+            <button type="submit" className="btn btn-secondary" disabled={!title.trim() || create.state === "saving"} title={!title.trim() ? fillRequiredLabel() : undefined}>
               <Plus className="ic" aria-hidden="true" />
               {t("outsideChecklistTab.addTask")}
             </button>
