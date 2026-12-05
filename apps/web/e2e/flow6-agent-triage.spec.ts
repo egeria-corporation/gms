@@ -65,7 +65,7 @@ test("agent triage with a human gate", async ({ app: page }) => {
   await test.step("the letters are in the send log and the applications are declined", async () => {
     await rail(page, "Communications").click();
     const log = page.getByRole("region", { name: "Send log", exact: true });
-    const sent = log.getByRole("table", { name: "Send log" }).getByRole("row").filter({ hasText: "Standard decline v3" });
+    const sent = log.getByRole("table", { name: "Send log" }).getByRole("row").filter({ hasText: "Standard decline" });
     await expect(sent).toHaveCount(2);
     await expect(sent.filter({ hasText: "Pine Ridge Youth Alliance" })).toHaveCount(1);
     await expect(sent.filter({ hasText: "Meadowbrook Food Bank" })).toHaveCount(1);

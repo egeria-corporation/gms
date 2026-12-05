@@ -738,7 +738,7 @@ export default function ComponentsB() {
                       <dt>Reason</dt>
                       <dd>Rule “501(c)(3) in good standing” failed on all 14</dd>
                       <dt>Letter</dt>
-                      <dd>Standard decline v3</dd>
+                      <dd>Standard decline</dd>
                     </dl>
                     <div className="impact">
                       <TriangleExclamationPoint className="ic" aria-hidden="true" style={{ color: "#7A4A00" }} />

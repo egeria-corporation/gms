@@ -51,7 +51,14 @@ export default function Communications() {
   /** When a template last went out, from the send log (by id, or by name for older entries). */
   const lastUsed = (tpl: Template) =>
     (log.data ?? [])
-      .filter((c) => c.status === "sent" && c.at && (c.template === tpl.id || c.templateName === tpl.name || c.templateName?.startsWith(`${tpl.name} v`)))
+      .filter((c) => {
+        if (c.status !== "sent" || !c.at) return false;
+        if (c.template === tpl.id) return true;
+        if (c.templateName !== tpl.name) return false;
+        // A built-in with a workspace copy of the same name was not the one just sent.
+        if (tpl.builtIn && all.some((other) => !other.builtIn && other.name === tpl.name)) return false;
+        return c.template == null || c.template === tpl.id;
+      })
       .map((c) => c.at!)
       .sort()
       .at(-1) ?? null;
