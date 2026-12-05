@@ -36,7 +36,7 @@ function Scores({ row, stage, rubricId }: { row: RankingRow; stage: string; rubr
           <tr>
             <th>{t("panelDetail.reviewer")}</th>
             {criteria.map((c) => (
-              <th key={c.key} className="num" title={c.label}>
+              <th key={c.key} className="num wrap" title={c.label}>
                 {c.label}
               </th>
             ))}
@@ -158,6 +158,8 @@ export interface DecisionTally {
   waitlist: number;
   approvedMinor: number;
   undecided: number;
+  committed: number;
+  committedMinor: number;
 }
 
 export function DecisionSummary({ tally, remainingMinor }: { tally: DecisionTally; remainingMinor: number | null }) {
@@ -169,6 +171,10 @@ export function DecisionSummary({ tally, remainingMinor }: { tally: DecisionTall
       </div>
       <div className="card-b">
         <dl className="kv">
+          <dt>{t("panelDetail.committed")}</dt>
+          <dd>
+            {tally.committed} · {formatMinor(tally.committedMinor)}
+          </dd>
           <dt>{t("panelDetail.approve")}</dt>
           <dd>
             {tally.approve} · {formatMinor(tally.approvedMinor)}
