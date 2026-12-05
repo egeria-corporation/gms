@@ -53,6 +53,7 @@ import {
   type WidgetOptions,
 } from "@gms/forms";
 import { getLocale, intlLocale } from "../i18n/index.tsx";
+import { formatMoney } from "../lib/format.ts";
 import { t, useApplicantText } from "../screens/applicant/i18n.ts";
 
 export type FormMode = "edit" | "reviewer" | "funder" | "print";
@@ -632,7 +633,7 @@ const ERROR_TEXT: [RegExp, (m: RegExpExecArray, label: string, type: string) => 
   [/^must be a three-letter ISO 4217 code$/, (_, label) => t("form.error.currencyCode", { label })],
   [/^must be ([A-Z]{3})$/, (m, label) => t("form.error.currency", { label, currency: m[1] })],
   [/^must be one of: (.+)$/, (m, label) => t("form.error.oneOf", { label, options: m[1] })],
-  [/^budget total (\S+) exceeds the requested amount (\S+)$/, (m, label) => t("form.error.budgetTotal", { label, total: m[1], max: m[2] })],
+  [/^budget total (\S+) exceeds the requested amount (\S+)$/, (m) => t("form.error.budgetTotal", { total: formatMoney({ amount: m[1] ?? "0", currency: "USD" }), max: formatMoney({ amount: m[2] ?? "0", currency: "USD" }) })],
 ];
 
 // ---------------------------------------------------------------------------------------------

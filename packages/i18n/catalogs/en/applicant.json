@@ -94,7 +94,7 @@
   "form.error.currencyCode": "{label} must be a three-letter ISO 4217 code",
   "form.error.currency": "{label} must be {currency}",
   "form.error.oneOf": "{label} must be one of: {options}",
-  "form.error.budgetTotal": "{label} budget total {total} exceeds the requested amount {max}",
+  "form.error.budgetTotal": "Budget total {total} exceeds the requested amount {max}",
   "dashboard.passportReadiness": "Passport readiness",
   "dashboard.readiness": "Readiness",
   "dashboard.viewOrganization": "View organization",
