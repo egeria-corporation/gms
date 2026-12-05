@@ -53,7 +53,6 @@ import {
   type WidgetOptions,
 } from "@gms/forms";
 import { getLocale, intlLocale } from "../i18n/index.tsx";
-import { formatMoney } from "../lib/format.ts";
 import { t, useApplicantText } from "../screens/applicant/i18n.ts";
 
 export type FormMode = "edit" | "reviewer" | "funder" | "print";
