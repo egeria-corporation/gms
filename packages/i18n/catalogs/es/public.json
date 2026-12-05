@@ -522,6 +522,7 @@
   "signIn.yourWorkspacesCouldNotBe": "No se pudieron cargar sus espacios de trabajo",
   "signIn.youAreSignedInBut": "Inició sesión, pero el GMS no respondió. Inténtelo de nuevo en un momento.",
   "signIn.retry": "Reintentar",
+  "signIn.enterAWorkEmail": "Escriba un correo de trabajo.",
   "signIn.enterYourEmail": "Ingrese su correo",
   "signIn.workEmail": "Correo de trabajo",
   "signIn.weLlSendAOne": "Le enviaremos un código de un solo uso. No tiene que recordar ninguna contraseña.",

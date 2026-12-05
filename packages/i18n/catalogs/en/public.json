@@ -522,6 +522,7 @@
   "signIn.yourWorkspacesCouldNotBe": "Your workspaces could not be loaded",
   "signIn.youAreSignedInBut": "You are signed in, but the GMS did not answer. Try again in a moment.",
   "signIn.retry": "Retry",
+  "signIn.enterAWorkEmail": "Enter a work email address.",
   "signIn.enterYourEmail": "Enter Your Email",
   "signIn.workEmail": "Work email",
   "signIn.weLlSendAOne": "We'll send a one-time code. No password to remember.",

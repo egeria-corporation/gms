@@ -12,6 +12,7 @@ import { ssoPortFor } from "../../auth/ssoHooks.ts";
 import type { TotpEnrollment } from "../../auth/types.ts";
 import { usePassportFlags } from "../../api/launchHooks.ts";
 import { PassportButton } from "../../components/PassportButton.tsx";
+import { announce } from "../../lib/announce.ts";
 import { passportProblem, safeNext } from "../../lib/passportSignIn.ts";
 import { isReviewOnly } from "../../lib/roles.ts";
 import { MOCK_CODE } from "../../mocks/auth.ts";
@@ -204,8 +205,16 @@ export default function SignIn() {
     }
   };
 
+  const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
   const sendCode = (e?: FormEvent) => {
     e?.preventDefault();
+    if (!emailOk(email)) {
+      const message = t("signIn.enterAWorkEmail");
+      setError(message);
+      document.getElementById("email")?.focus();
+      announce(message);
+      return;
+    }
     return run(async () => {
       await auth.sendCode(email.trim());
       setCode("");
@@ -225,6 +234,13 @@ export default function SignIn() {
   };
   const startSso = (e: FormEvent) => {
     e.preventDefault();
+    if (!emailOk(ssoEmail)) {
+      const message = t("signIn.enterAWorkEmail");
+      setError(message);
+      document.getElementById("sso-email")?.focus();
+      announce(message);
+      return;
+    }
     return run(async () => {
       rememberSsoNext(next);
       ssoStartedHere.current = true;
@@ -262,7 +278,7 @@ export default function SignIn() {
     <>
       <title>{t("signIn.signInOpengrantsGms")}</title>
       <div className="gms pub" style={{ display: "flex", flexDirection: "column", minHeight: "100vh", background: "var(--grad-hero)" }}>
-        <header style={{ background: "#FFFFFF", borderBottom: "1px solid #D6DEDE" }}>
+        <header style={{ background: "var(--og-white)", borderBottom: "1px solid var(--og-gray-200)" }}>
           <div
             className="wrap-c"
             style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", height: "64px" }}
@@ -276,14 +292,14 @@ export default function SignIn() {
                 textDecoration: "none",
                 fontFamily: "var(--font-display)",
                 fontWeight: 700,
-                color: "#0D2A43",
+                color: "var(--og-navy-dark)",
                 fontSize: "16px",
               }}
             >
               <img src="/brand/opengrants-logo-black.png" alt="OpenGrants" style={{ height: "22px", width: "auto", display: "block" }} />
-              <span style={{ color: "#145450", fontWeight: 500 }}>GMS</span>
+              <span style={{ color: "var(--og-teal-dark)", fontWeight: 500 }}>GMS</span>
             </Link>
-            <div style={{ fontSize: "14px", color: "#4A5C5A" }}>
+            <div style={{ fontSize: "14px", color: "var(--og-gray-600)" }}>
               {t.rich("signIn.newHereLearnHowOpengrants", { link: (chunks) => <Link to="/" style={{ fontWeight: 700 }}>{chunks}</Link> })}
             </div>
           </div>
@@ -294,7 +310,7 @@ export default function SignIn() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "6px", textAlign: "center", alignItems: "center" }}>
             <h1 style={{ fontSize: "32px" }}>{t("signIn.signInToOpengrantsGms")}</h1>
-            <p style={{ fontSize: "16px", color: "#4A5C5A", maxWidth: "560px" }}>
+            <p style={{ fontSize: "16px", color: "var(--og-gray-600)", maxWidth: "560px" }}>
               {passportFlags.signIn ? t("signIn.signUpOrSignInOrPassport") : t("signIn.signUpOrSignIn")}
             </p>
           </div>
@@ -334,7 +350,7 @@ export default function SignIn() {
             {step === "email" && (
               <div className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }}>
                 <h2 style={{ fontSize: "20px" }}>{t("signIn.enterYourEmail")}</h2>
-                <form style={{ display: "flex", flexDirection: "column", gap: "14px" }} onSubmit={sendCode}>
+                <form style={{ display: "flex", flexDirection: "column", gap: "14px" }} onSubmit={sendCode} noValidate>
                   <div className="fld">
                     <label className="lbl" htmlFor="email">
                       {t("signIn.workEmail")}
@@ -379,7 +395,7 @@ export default function SignIn() {
                 </button>
                 {passportFlags.signIn && (
                   <>
-                    <div style={{ display: "flex", alignItems: "center", gap: "12px", color: "#4A5C5A", fontSize: "13px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "12px", color: "var(--og-gray-600)", fontSize: "13px" }}>
                       <span className="divider" style={{ flex: 1 }}></span>{t("signIn.applyingForFunding")}
                       <span className="divider" style={{ flex: 1 }}></span>
                     </div>
@@ -393,10 +409,10 @@ export default function SignIn() {
             )}
 
             {step === "sso" && (
-              <form className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }} onSubmit={startSso}>
+              <form className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }} onSubmit={startSso} noValidate>
                 <div>
                   <h2 style={{ fontSize: "20px" }}>{t("signIn.useSingleSignOn2")}</h2>
-                  <p style={{ fontSize: "14px", color: "#4A5C5A", marginTop: "4px" }}>
+                  <p style={{ fontSize: "14px", color: "var(--og-gray-600)", marginTop: "4px" }}>
                     {t("signIn.signInThroughYourOrganization")}
                   </p>
                 </div>
@@ -433,7 +449,7 @@ export default function SignIn() {
                   <span className="help" id="sso-email-help">{t("signIn.weSendYouToYour")}</span>
                 </div>
                 {error && <Problem>{error}</Problem>}
-                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || !ssoEmail.trim()}>
+                <button className="btn btn-primary btn-lg" type="submit" disabled={busy}>
                   {t("signIn.continueWithSingleSignOn")}
                   <ArrowRight className="ic" aria-hidden="true" />
                 </button>
@@ -464,7 +480,7 @@ export default function SignIn() {
               >
                 <div>
                   <h2 style={{ fontSize: "20px" }}>{t("signIn.checkYourEmail")}</h2>
-                  <p style={{ fontSize: "14px", color: "#4A5C5A", marginTop: "4px" }}>
+                  <p style={{ fontSize: "14px", color: "var(--og-gray-600)", marginTop: "4px" }}>
                     {t.rich("signIn.weSentA6Digit", { email, b: (chunks) => <b>{chunks}</b> })}
                   </p>
                 </div>
@@ -515,8 +531,8 @@ export default function SignIn() {
                       width: "44px",
                       height: "44px",
                       borderRadius: "10px",
-                      background: "#E1F8F6",
-                      color: "#145450",
+                      background: "var(--og-teal-soft)",
+                      color: "var(--og-teal-dark)",
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -529,7 +545,7 @@ export default function SignIn() {
                     <h2 style={{ fontSize: "20px" }}>{enrollment ? t("signIn.setUpTwoStepVerification") : t("signIn.twoStepVerification")}</h2>
                     {/* Until Supabase says whether an authenticator is already set up, say neither: the
                         "open your app" wording flashed for new admins before the set-up screen loaded. */}
-                    <p style={{ fontSize: "14px", color: "#4A5C5A", marginTop: "4px" }} role="status" aria-live="polite">
+                    <p style={{ fontSize: "14px", color: "var(--og-gray-600)", marginTop: "4px" }} role="status" aria-live="polite">
                       {enrollment
                         ? t("signIn.yourRoleInThisWorkspace")
                         : factorId
@@ -547,9 +563,9 @@ export default function SignIn() {
                       gap: "16px",
                       alignItems: "center",
                       padding: "14px",
-                      border: "1px solid #D6DEDE",
+                      border: "1px solid var(--og-gray-200)",
                       borderRadius: "10px",
-                      background: "#F7FAFA",
+                      background: "var(--og-gray-50)",
                     }}
                   >
                     {enrollment.qrCode ? (
@@ -559,9 +575,9 @@ export default function SignIn() {
                         style={{
                           width: "120px",
                           height: "120px",
-                          border: "2px solid #0D2A43",
+                          border: "2px solid var(--og-navy-dark)",
                           borderRadius: "6px",
-                          background: "#FFFFFF",
+                          background: "var(--og-white)",
                           flex: "none",
                         }}
                       />
@@ -572,15 +588,15 @@ export default function SignIn() {
                         style={{
                           width: "120px",
                           height: "120px",
-                          border: "2px solid #0D2A43",
+                          border: "2px solid var(--og-navy-dark)",
                           borderRadius: "6px",
-                          background: "#FFFFFF",
+                          background: "var(--og-white)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
                           fontSize: "12px",
                           fontWeight: 700,
-                          color: "#4A5C5A",
+                          color: "var(--og-gray-600)",
                           flex: "none",
                           textAlign: "center",
                         }}
@@ -592,7 +608,7 @@ export default function SignIn() {
                       <span className="help">{t("signIn.canTScanEnterThis")}</span>
                       <span
                         className="mono"
-                        style={{ fontSize: "14px", fontWeight: 700, color: "#0D2A43", letterSpacing: ".06em", overflowWrap: "anywhere" }}
+                        style={{ fontSize: "14px", fontWeight: 700, color: "var(--og-navy-dark)", letterSpacing: ".06em", overflowWrap: "anywhere" }}
                       >
                         {enrollment.secret}
                       </span>
@@ -641,7 +657,7 @@ export default function SignIn() {
               <div className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }}>
                 <div>
                   <h2 style={{ fontSize: "20px" }}>{t("signIn.howWillYouUseOpengrants")}</h2>
-                  <p style={{ fontSize: "14px", color: "#4A5C5A", marginTop: "4px" }}>
+                  <p style={{ fontSize: "14px", color: "var(--og-gray-600)", marginTop: "4px" }}>
                     {t.rich("signIn.signedInAsYouCan", { signedInEmail, b: (chunks) => <b>{chunks}</b> })}
                   </p>
                 </div>
@@ -672,9 +688,9 @@ export default function SignIn() {
                         className="radio"
                         style={{
                           padding: "14px",
-                          border: `1px solid ${on ? "#29A79F" : "#D6DEDE"}`,
+                          border: `1px solid ${on ? "var(--og-teal)" : "var(--og-gray-200)"}`,
                           borderRadius: "10px",
-                          background: on ? "#E1F8F6" : undefined,
+                          background: on ? "var(--og-teal-soft)" : undefined,
                         }}
                       >
                         <span className={on ? "r on" : "r"} aria-hidden="true"></span>
@@ -699,7 +715,7 @@ export default function SignIn() {
                               width: "100%",
                             }}
                           >
-                            <div className="b" style={{ color: "#0D2A43" }}>
+                            <div className="b" style={{ color: "var(--og-navy-dark)" }}>
                               {title}
                             </div>
                             <div className="help">{help}</div>
@@ -741,7 +757,7 @@ export default function SignIn() {
               justifyContent: "center",
               gap: "18px",
               fontSize: "13px",
-              color: "#4A5C5A",
+              color: "var(--og-gray-600)",
               flexWrap: "wrap",
             }}
           >
