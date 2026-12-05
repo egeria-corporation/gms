@@ -14,6 +14,8 @@
   "analyticsExtras.notEnoughAwardsTo": "No hay suficientes subvenciones para el gráfico",
   "analyticsExtras.notShared": "No compartido",
   "analyticsExtras.ofSubmitted": "{submitted} de {assigned} enviadas",
+  "analyticsExtras.organizationsLeftOut": "{count, plural, one {# organización quedó fuera del gráfico} other {# organizaciones quedaron fuera del gráfico}}",
+  "analyticsExtras.otherFewerThan": "Otros (menos de {min} cada uno)",
   "analyticsExtras.reviewer": "Revisor(a)",
   "analyticsExtras.reviewerLoad": "Carga de cada revisor(a)",
   "analyticsExtras.whoAppliedComparedWith": "Quién presentó una solicitud frente a quién recibió fondos, por región. Los grupos de menos de {MIN_GROUP} organizaciones no se grafican.",
