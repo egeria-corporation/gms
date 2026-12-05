@@ -4,6 +4,7 @@
 // application's own files and the vault documents used for its checklist. The same rules as the
 // server: answers screened for bank, card and identity numbers, the internal deadline left out, a
 // preview first and exactly that email sent, five a day per application, the footer setting.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { PackageBlocked, PackageEmailInput, PackageEmailPreview, PackageFile, SendPackage, SendPackageApi } from "../api/sendPackage.ts";
 import type { VaultDocument } from "../api/writeKeep.ts";
@@ -56,7 +57,7 @@ const masked = (email: string) => `${email.slice(0, 1)}…${email.slice(email.la
 
 export function createMockSendPackageApi(opts: MockSendPackageOptions): SendPackageApi & { store: SendPackageStore } {
   const store = opts.store ?? seedSendPackageStore();
-  const now = () => (opts.now ?? (() => new Date()))();
+  const now = () => (opts.now ?? demoNow)();
   const today = () => now().toISOString().slice(0, 10);
 
   async function signedIn() {

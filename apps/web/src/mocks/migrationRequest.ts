@@ -4,6 +4,7 @@
 // numbers (the one in @gms/importers, which the API uses too), the hidden field, the few seconds before a send, and 3 sends a day per email address
 // and 20 a day in all (one browser is one network). apps/web/test/switch-contract.test.ts holds it
 // to the real API. Nothing leaves the page: "sent" emails are kept in `sent`.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { MigrationRequestApi, MigrationRequestInput, MigrationRequestPreview } from "../api/migrationRequest.ts";
 import { stripSensitiveNumbers } from "@gms/importers";
@@ -45,7 +46,7 @@ export interface MockMigrationStore {
 }
 
 export function createMockMigrationRequestApi(opts: { now?: () => number; webBaseUrl?: string; store?: MockMigrationStore } = {}): MigrationRequestApi & { store: MockMigrationStore } {
-  const now = opts.now ?? (() => Date.now());
+  const now = opts.now ?? (() => demoNow().getTime());
   const store: MockMigrationStore = opts.store ?? { sent: [], counts: new Map() };
   const webBaseUrl = opts.webBaseUrl ?? (typeof window === "undefined" ? "" : window.location.origin);
 

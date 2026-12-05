@@ -8,6 +8,7 @@ import type { FormPurpose } from "../../api/types.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
 import { formatDateAs } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { t } from "./i18n.ts";
 
 export interface Person {
@@ -79,9 +80,13 @@ export function EligibilityMark({ value }: { value: boolean | "unknown" | null |
   );
 }
 
-export function timeAgo(iso: string | null | undefined, now: Date = new Date()): string {
+export function timeAgo(iso: string | null | undefined, now: Date = appNow()): string {
   if (!iso) return "";
-  const s = Math.max(0, (now.getTime() - Date.parse(iso)) / 1000);
+  const ms = now.getTime() - Date.parse(iso);
+  if (Number.isNaN(ms)) return "";
+  // A timestamp ahead of this clock is a date, not "just now".
+  if (ms < -60_000) return formatDateAs(iso, "short");
+  const s = ms / 1000;
   if (s < 90) return t("funderShared.timeAgo.justNow");
   if (s < 3600) return t("funderShared.timeAgo.minutes", { count: Math.round(s / 60) });
   if (s < 86400) return t("funderShared.timeAgo.hours", { count: Math.round(s / 3600) });

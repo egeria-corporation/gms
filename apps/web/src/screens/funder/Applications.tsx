@@ -13,6 +13,7 @@ import { FunderShell } from "../../components/shells.tsx";
 import { STATUS, StatusBadge, VerificationBadge, WorkspaceName } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatMinor } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import ApplicationsEmpty from "./ApplicationsEmpty.tsx";
 import { approvalTargets, Avatar, EligibilityMark, usePeople } from "./shared.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
@@ -164,7 +165,7 @@ export default function Applications() {
   );
   const daysInStage = (r: InboxApplication) => {
     const since = r.submittedAt ?? r.updatedAt;
-    return since ? Math.max(0, Math.floor((Date.now() - Date.parse(since)) / 86_400_000)) : null;
+    return since ? Math.max(0, Math.floor((appNow().getTime() - Date.parse(since)) / 86_400_000)) : null;
   };
   const decide = useApiMutation((api, a: Approval, approve: boolean) => api.decideApproval(a.id, { approve }));
 

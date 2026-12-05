@@ -7,6 +7,7 @@
 // counts against its quota, the vault refuses bank-like file names, go/no-go moves the stage by the
 // machine, series stop at 60 and re-plan only future untouched instances, closeout needs every
 // obligation done or received.
+import { demoNow } from "./clock.ts";
 import type { Answer, AppDocument } from "../api/applicant.ts";
 import { ApiError } from "../api/client.ts";
 import { minorOf, type Money, type OutsideApplication } from "../api/outside.ts";
@@ -186,7 +187,7 @@ export function createMockWriteKeepApi(opts: MockWriteKeepOptions): WriteKeepApi
   const wk = opts.store ?? seedWriteKeepStore();
   const A = opts.applicant;
   const O = opts.outside;
-  const nowDate = () => (opts.now ?? (() => new Date()))();
+  const nowDate = () => (opts.now ?? demoNow)();
   const now = () => nowDate().toISOString();
   const today = () => now().slice(0, 10);
   const actor = opts.actor ?? { userId: APPLICANT_IDS.maria, name: "Maria Santos" };

@@ -7,6 +7,7 @@
 //
 // Mock mode cannot register an identity provider (the operator's step), so no domain becomes
 // active here and the requirement that the mock API enforces is the fixture's.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { SsoApi, SsoDomain, SsoSettings } from "../auth/sso.ts";
 import { emailDomain } from "../auth/sso.ts";
@@ -73,7 +74,7 @@ export interface MockSsoOptions {
 
 export function createMockSsoApi(opts: MockSsoOptions): SsoApi & { rows: MockDomainRow[] } {
   const rows = opts.rows ?? seedSsoDomains();
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
+  const now = () => (opts.now ?? demoNow)().toISOString();
   const mine = () => {
     const handle = opts.workspaceHandle();
     if (!handle) throw new ApiError(400, "Open a workspace first");

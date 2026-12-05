@@ -3,6 +3,7 @@
 // for the screens to behave the same in mock mode: starting prefills from the Passport record,
 // saves merge by field and never overwrite Passport-owned fields, submit re-validates and answers
 // 422 with the fields to fix, signing needs the typed name and the attestation.
+import { demoNow } from "./clock.ts";
 import {
   buildPrefillSource,
   computeResponseStatus,
@@ -513,7 +514,7 @@ export interface MockApplicantOptions {
 
 export function createMockApplicantApi(opts: MockApplicantOptions): ApplicantApi {
   const store = opts.store ?? seedApplicantStore();
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
+  const now = () => (opts.now ?? demoNow)().toISOString();
   const actor = opts.actor ?? { userId: I.maria, name: "Maria Santos" };
   const uuid = () => crypto.randomUUID();
   // Short ids from the design canvas still open the seeded records they stand for.

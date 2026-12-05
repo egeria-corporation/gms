@@ -14,6 +14,7 @@ import { useOutsideMutation, useOutsideQuery } from "../../api/outsideHooks.ts";
 import { useServices } from "../../app/services.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Loaded } from "../../components/applicant.tsx";
+import { appNow } from "../../lib/now.ts";
 import { RequirementsCalendar, type CalendarItem } from "../../components/RequirementsCalendar.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
@@ -91,7 +92,7 @@ export function rowsOf(base: string, pipeline: PipelineItem[], outside: OutsideL
   });
 }
 
-export function matchesDeadline(d: string | null, f: DeadlineFilter, now = new Date()): boolean {
+export function matchesDeadline(d: string | null, f: DeadlineFilter, now = appNow()): boolean {
   if (f === "any") return true;
   if (f === "none") return !d;
   const n = daysUntil(d, now);

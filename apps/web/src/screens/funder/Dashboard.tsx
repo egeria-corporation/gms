@@ -13,6 +13,7 @@ import { FunderShell } from "../../components/shells.tsx";
 import { DigestPrompt } from "../../components/DigestPrompt.tsx";
 import { EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
 import { ApprovalCard } from "./Approvals.tsx";
 import { timeAgo, usePeople } from "./shared.tsx";
@@ -65,7 +66,7 @@ export default function Dashboard() {
   const firstRun = programs.status === "ready" && programs.data.length === 0;
   // Published opportunities applicants can find but cannot apply to yet.
   const notTaking = fundOpportunities && competitions.data ? fundOpportunities.filter((o) => publishedNotTaking(o, competitions.data!)) : [];
-  const today = new Date();
+  const today = appNow();
 
   return (
     <>

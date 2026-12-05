@@ -15,6 +15,7 @@ import { FunderShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Loading, PageHeader, problemFor, ReadinessChecklist } from "../../components/ui.tsx";
 import { formatDate } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { ShareToGalleryButton } from "./ShareToGallery.tsx";
 import { formatList } from "@gms/i18n";
 import { getLocale } from "../../i18n/index.tsx";
@@ -189,7 +190,7 @@ function StagesDialog({ competition, forms, rubrics, onClose, onSaved }: { compe
 }
 
 function StageTimeline({ stages }: { stages: Stage[] }) {
-  const now = Date.now();
+  const now = appNow().getTime();
   return (
     <ol className="stp" aria-label={t("funderCompetition.stageTimeline")} style={{ flexWrap: "wrap", rowGap: "12px" }}>
       {stages.map((s, i) => {

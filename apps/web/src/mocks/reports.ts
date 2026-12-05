@@ -3,6 +3,7 @@
 // Riverbend's applications, awards, payments, reports and grantees (dates are relative to today so
 // the starter views always have something to show), saved views and schedules held in the page,
 // and CSV files written the way the server writes them.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { Cell, DataSet, DataSetKey, Definition, Recipient, ReportFile, ReportsApi, ReportView, Schedule, ViewInput } from "../api/reports.ts";
 import { CSV_MAX_ROWS, PREVIEW_ROWS, ReportProblem, csvFilename, csvText, emptyDefinition, runReport } from "../lib/reports.ts";
@@ -65,10 +66,10 @@ export const MOCK_DATA_SETS: DataSet[] = [
   },
 ];
 
-const day = (offset: number, now = new Date()) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) + offset * 86_400_000).toISOString().slice(0, 10);
+const day = (offset: number, now = demoNow()) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) + offset * 86_400_000).toISOString().slice(0, 10);
 
 /** The fixture rows, built against today so relative filters ("next 90 days", "this year") find something. */
-export function mockRows(now = new Date()): Record<DataSetKey, Rows> {
+export function mockRows(now = demoNow()): Record<DataSetKey, Rows> {
   const year = String(now.getUTCFullYear());
   const health = "Community Health 2027";
   const A = ["Mobile Health Navigation for Rural Families", "Senior Nutrition Outreach", "Telehealth Room Expansion", "Winter Shelter Capacity", "Tenant Stability Counseling"] as const;
@@ -146,7 +147,7 @@ export interface ReportsStore {
 }
 
 /** A scheduled file already sent to Dana, so the email link and "Sent to you" have something to show. */
-export function seedReportsStore(now = new Date()): ReportsStore {
+export function seedReportsStore(now = demoNow()): ReportsStore {
   const board: ReportView = { id: "0190d000-0000-7000-8000-000000000001", name: "Board pack: awards by program", description: "Sent to the board chair before each meeting.", dataSet: "awards", definition: def({ dataSet: "awards", columns: ["title", "program", "recipient", "amount", "paidElsewhere", "scheduledRemaining"], sort: [{ column: "program", dir: "asc" }] }), visibility: "workspace", starter: false, owner: { userId: USERS.marcus, name: USER_NAMES[USERS.marcus]! }, mine: false, schedule: { cadence: "monthly", weekday: null, dayOfMonth: 1, recipients: [{ userId: USERS.dana, name: USER_NAMES[USERS.dana]! }, { userId: USERS.marcus, name: USER_NAMES[USERS.marcus]! }], active: true, stoppedReason: null, lastSentAt: `${day(-14, now)}T13:00:00.000Z`, nextSendAt: `${day(17, now)}T13:00:00.000Z` }, createdAt: `${day(-90, now)}T16:00:00.000Z`, updatedAt: `${day(-90, now)}T16:00:00.000Z` };
   const rows = mockRows(now);
   const result = runReport(MOCK_DATA_SETS[1]!, board.definition, rows.awards, { now, limit: CSV_MAX_ROWS });
@@ -160,7 +161,7 @@ export function seedReportsStore(now = new Date()): ReportsStore {
 const clone = <T>(x: T): T => structuredClone(x);
 
 export function createMockReportsApi(opts: { store: ReportsStore; now?: () => Date }): ReportsApi {
-  const now = () => opts.now?.() ?? new Date();
+  const now = () => opts.now?.() ?? demoNow();
   const me = MOCK_USER.userId;
   const store = opts.store;
   const dataSet = (key: DataSetKey) => MOCK_DATA_SETS.find((x) => x.key === key)!;

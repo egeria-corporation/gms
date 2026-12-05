@@ -18,7 +18,8 @@ import type { Verification } from "../../api/types.ts";
 import { StatusBadge, VerificationBadge } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, Tabs, TabPanel } from "../../components/ui.tsx";
 import { FormView } from "../../forms/FormView.tsx";
-import { daysUntil, formatDate } from "../../lib/format.ts";
+import { daysUntil, formatDate, openTiming } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { dateTime } from "./shared.tsx";
 import { OpenDataPanel } from "./OpenDataPanel.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
@@ -198,15 +199,16 @@ export default function Reporting() {
   }, []);
   const remind = useApiMutation((api, id: string) => api.remindRequirement(id));
   const waive = useApiMutation((api, id: string, reason: string) => api.waiveRequirement(id, reason));
-  const now = new Date();
+  const now = appNow();
   const d = page.data;
+  const timing = (r: Requirement) => openTiming(r.status, r.dueAt, now);
   const owed = (d?.requirements ?? []).filter((r) => ["scheduled", "due", "overdue"].includes(r.status)).sort((a, b) => (a.dueAt ?? "9").localeCompare(b.dueAt ?? "9"));
   const received = (d?.submissions ?? []).filter((s) => s.status !== "draft");
   const waiting = received.filter((s) => ["submitted", "under_review"].includes(s.status) && !s.shared).length;
-  const overdue = owed.filter((r) => r.status === "overdue");
+  const overdue = owed.filter((r) => timing(r) === "overdue");
   const shown = day ? owed.filter((r) => r.dueAt?.slice(0, 10) === day) : owed;
   const calendarItems: CalendarItem[] = [
-    ...owed.filter((r) => r.dueAt).map((r) => ({ id: r.id, date: r.dueAt as string, label: t("funderReporting.calendarLabel", { name: nameOf(r), title: r.title }), tone: (r.status === "overdue" ? "overdue" : r.status === "due" ? "due" : "scheduled") as CalendarItem["tone"] })),
+    ...owed.filter((r) => r.dueAt).map((r) => ({ id: r.id, date: r.dueAt as string, label: t("funderReporting.calendarLabel", { name: nameOf(r), title: r.title }), tone: timing(r) as CalendarItem["tone"] })),
     ...received.filter((x) => x.submittedAt).map((x) => ({ id: x.id, date: x.submittedAt as string, label: t("funderReporting.received", { title: x.requirement?.title ?? t("funderReporting.report") }), tone: "received" as const })),
   ];
   const reportForms = (forms.data ?? []).filter((f) => f.purpose === "report");
@@ -249,9 +251,9 @@ export default function Reporting() {
             meta={
               d ? (
                 <>
-                  <span>{t("funderReporting.overdue", { count: owed.filter((r) => r.status === "overdue").length })}</span>
+                  <span>{t("funderReporting.overdue", { count: owed.filter((r) => timing(r) === "overdue").length })}</span>
                   <span>·</span>
-                  <span>{t("funderReporting.due2", { count: owed.filter((r) => r.status === "due").length })}</span>
+                  <span>{t("funderReporting.due2", { count: owed.filter((r) => timing(r) === "due").length })}</span>
                   <span>·</span>
                   <span>{t("funderReporting.waitingForReview", { waiting })}</span>
                 </>
@@ -390,10 +392,10 @@ export default function Reporting() {
                                 </td>
                                 <td>
                                   {formatDate(r.dueAt)}
-                                  <div className={`small ${r.status === "overdue" ? "var-neg b" : "muted"}`}>{dueText(r, now)}</div>
+                                  <div className={`small ${timing(r) === "overdue" ? "var-neg b" : "muted"}`}>{dueText(r, now)}</div>
                                 </td>
                                 <td>
-                                  <StatusBadge kind="requirement" status={r.status} />
+                                  <StatusBadge kind="requirement" status={timing(r)} />
                                 </td>
                                 <td>
                                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => setPlan(r)}>

@@ -2,6 +2,7 @@
 // In-browser implementation of the last part of the applicant port (api/applicantFull.ts). It
 // follows the Worker's rules: a token's secret is shown once and never carries submit or sign
 // rights, the last admin cannot leave, and bank facts are a name and four digits at most.
+import { demoNow } from "./clock.ts";
 import {
   APPLICANT_TOKEN_SCOPES,
   type AdaptedDraft,
@@ -50,7 +51,7 @@ export interface FullStore {
  */
 export function mockAssist(): AssistStatus {
   if ((globalThis as { __GMS_MOCK_ASSIST__?: unknown }).__GMS_MOCK_ASSIST__ !== true) return { enabled: false, quota: null };
-  const d = new Date();
+  const d = demoNow();
   return { enabled: true, quota: { used: 12, limit: 100, remaining: 88, resetsAt: new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString() } };
 }
 
@@ -116,7 +117,7 @@ const ALLOWED = new Set(APPLICANT_TOKEN_SCOPES.map((s) => s.scope));
 export function createMockApplicantFullApi(opts: MockApplicantFullOptions): ApplicantFullApi {
   const store = opts.store ?? seedApplicantStore();
   const full = opts.full ?? seedFullStore(store);
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
+  const now = () => (opts.now ?? demoNow)().toISOString();
   let n = 0;
   const id = (prefix: string) => `${prefix}000000-0000-7000-8000-${String(900000000000 + ++n)}`;
   const me = async () => {

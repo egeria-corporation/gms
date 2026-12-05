@@ -5,6 +5,7 @@
 // Riverbend award to Alder Creek Family Services, under its id in the funder's screens and in the
 // grantee's; nothing here is ever posted anywhere.
 import { ApiError } from "../api/client.ts";
+import { demoNow } from "./clock.ts";
 import type { AwardFederalFunding, AwardListingSettings, AwardNotListedReason, AwardPublicPage, AwardShareKit, AwardSharing, AwardSharingApi, FunderAwardsPage, PublicAward, ShareKitProfile, ShareSide, SocialTag } from "../api/awardSharing.ts";
 import type { FunderPageData } from "../api/types.ts";
 import { MOCK_IDS } from "./funder.ts";
@@ -389,7 +390,7 @@ export function createMockAwardSharingApi(opts: MockAwardSharingOptions): AwardS
       s.profiles[ws.handle] = {
         pageUrl,
         tagConsent: consent,
-        consentedAt: consent ? (before.tagConsent && !changed ? before.consentedAt : new Date().toISOString()) : null,
+        consentedAt: consent ? (before.tagConsent && !changed ? before.consentedAt : demoNow().toISOString()) : null,
         creditWording: patch.creditWording ?? before.creditWording,
         standardDescription: patch.standardDescription === undefined ? before.standardDescription : patch.standardDescription?.trim() || null,
       };

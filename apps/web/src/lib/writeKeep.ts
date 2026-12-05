@@ -6,13 +6,14 @@
 // API stays the authority on every rule; this lets the screens draw and warn without a round trip.
 import { OBLIGATION_EDGES, type ObligationKind, type ObligationStatus } from "@gms/workflow";
 import { countFor, countText, type LimitKind, type TextCounts } from "./outside.ts";
+import { appNow } from "./now.ts";
 
 // ------------------------------------------------------------------------------------ library
 
 /** A library answer last verified longer ago than this (or never) is flagged before its figures are reused. */
 export const STALE_AFTER_MONTHS = 12;
 
-export function isStale(lastVerifiedAt: string | null | undefined, now: Date = new Date()): boolean {
+export function isStale(lastVerifiedAt: string | null | undefined, now: Date = appNow()): boolean {
   if (!lastVerifiedAt) return true;
   const t = Date.parse(lastVerifiedAt.length === 10 ? `${lastVerifiedAt}T00:00:00Z` : lastVerifiedAt);
   if (Number.isNaN(t)) return true;
@@ -90,7 +91,7 @@ export const blockedFilename = (name: string) => BLOCKED_FILENAME.test(name.norm
 /** A vault document warns this many days before it expires. */
 export const EXPIRY_WARN_DAYS = 30;
 export type ExpiryState = "none" | "current" | "soon" | "expired";
-export function expiryState(expiresOn: string | null | undefined, now: Date = new Date()): { state: ExpiryState; days: number | null } {
+export function expiryState(expiresOn: string | null | undefined, now: Date = appNow()): { state: ExpiryState; days: number | null } {
   if (!expiresOn) return { state: "none", days: null };
   const t = Date.parse(`${expiresOn.slice(0, 10)}T00:00:00Z`);
   if (Number.isNaN(t)) return { state: "none", days: null };

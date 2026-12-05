@@ -10,13 +10,14 @@ import { useWKMutation, useWKQuery } from "../../../api/writeKeepHooks.ts";
 import { Dialog } from "../../../components/Dialog.tsx";
 import { ErrorBanner, Field, problemFor } from "../../../components/ui.tsx";
 import { formatDate } from "../../../lib/format.ts";
+import { appNow } from "../../../lib/now.ts";
 import { blockedFilename, DOC_TYPES, expiryState, VAULT_MAX_BYTES, type DocType } from "../../../lib/writeKeep.ts";
 import { docTypeLabel, vaultWarning } from "../labels.ts";
 import { toBase64 } from "./shared.tsx";
 import { t } from "../i18n.ts";
 
 /** "Expires in 21 days", "Expired Nov 5, 2026", "Current until …", "No expiry": always an icon and words. */
-export function ExpiryBadge({ expiresOn, now = new Date() }: { expiresOn: string | null | undefined; now?: Date }) {
+export function ExpiryBadge({ expiresOn, now = appNow() }: { expiresOn: string | null | undefined; now?: Date }) {
   const { state, days } = expiryState(expiresOn, now);
   if (state === "none") return <span className="small muted">{t("outsideKeep.noExpiryDate")}</span>;
   if (state === "expired")

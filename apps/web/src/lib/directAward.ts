@@ -3,6 +3,7 @@
 // request it becomes. Messages are plain words; each names the field it belongs to.
 import type { DirectAwardInput } from "../api/directAwards.ts";
 import { intlLocale } from "../i18n/current.ts";
+import { appNow } from "./now.ts";
 
 export const MESSAGE_MAX = 2000;
 export const TITLE_MAX = 300;
@@ -88,7 +89,7 @@ export function maskEmail(email: string): string {
 }
 
 /** Days from `now` until `iso`, rounded up; 0 when it is past. */
-export function daysLeft(iso: string, now: Date = new Date()): number {
+export function daysLeft(iso: string, now: Date = appNow()): number {
   return Math.max(0, Math.ceil((Date.parse(iso) - now.getTime()) / 86_400_000));
 }
 
