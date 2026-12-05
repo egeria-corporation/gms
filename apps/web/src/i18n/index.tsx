@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // The web app's language: one current locale for the page, the hook screens translate with, and
 // the switch. Catalogs live in packages/i18n; docs/i18n.md says how to add and use a message.
-import { Fragment, createElement, use, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_QUERY, chooseLocale, cookieValue, createTranslator, loadCatalog, localeCookie, type Key, type Locale, type Namespace, type Values } from "@gms/i18n";
+import { Fragment, createElement, useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_QUERY, chooseLocale, cookieValue, createTranslator, loadCatalog, localeCookie, peekCatalog, type Key, type Locale, type Namespace, type Values } from "@gms/i18n";
 import { getLocale, subscribeLocale } from "./current.ts";
 
 export type { Key, Locale, Namespace, Values } from "@gms/i18n";
@@ -60,11 +60,14 @@ function bind<N extends Namespace>(locale: Locale, ns: N): T<N> {
  */
 export function useT<N extends Namespace>(ns: N): T<N> {
   const locale = useLocale();
-  // Always call `use`. Skipping it when the catalog is already here, then calling it when the
-  // language changes, makes React treat the later hooks as ones that were never mounted (error 467).
-  // A fulfilled catalog promise returns without suspending.
-  const catalog = use(loadCatalog(locale, ns));
-  return useMemo(() => bind(locale, ns), [locale, ns, catalog]);
+  const catalog = peekCatalog(locale, ns);
+  // Every hook runs on every render, including the one that suspends, so a replay cannot skip a
+  // hook (React error 467). React's `use` is not that hook: in React 19 it marks the render as
+  // unfinished work even when the catalog promise is already fulfilled, and the test renderer then
+  // drops the rest of the update. A click that changes the page never arrives.
+  const translator = useMemo(() => (catalog ? bind(locale, ns) : null), [locale, ns, catalog]);
+  if (!translator) throw loadCatalog(locale, ns);
+  return translator;
 }
 
 /**
