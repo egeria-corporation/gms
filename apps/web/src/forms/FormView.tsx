@@ -1402,7 +1402,7 @@ function RepeatingGroup({ path, schema, value, ctx, disabled, label }: InputProp
             <thead>
               <tr>
                 {columns.map(([key, s]) => (
-                  <th key={key}>{s.title ?? titleCase(key)}</th>
+                  <th key={key} className={key === "name" || key === "role" ? "fit" : key === "fte" ? "num" : undefined}>{s.title ?? titleCase(key)}</th>
                 ))}
                 <th></th>
               </tr>
@@ -1411,7 +1411,7 @@ function RepeatingGroup({ path, schema, value, ctx, disabled, label }: InputProp
               {rows.map((row, i) => (
                 <tr key={i}>
                   {columns.map(([key, s]) => (
-                    <td key={key}>
+                    <td key={key} className={key === "name" || key === "role" ? "fit" : key === "fte" ? "num" : undefined}>
                       <CellInput
                         schema={s}
                         value={isPlainObject(row) ? row[key] : undefined}

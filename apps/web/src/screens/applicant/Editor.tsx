@@ -650,6 +650,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               <Tabs<PanelTab>
                 label={t("editor.applicationPanel")}
                 idPrefix="ed"
+                className="wrap"
                 active={tab}
                 onChange={setTab}
                 tabs={[

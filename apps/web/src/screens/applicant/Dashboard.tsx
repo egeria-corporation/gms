@@ -345,10 +345,14 @@ export function Messages({ threads, applications, base }: { threads: Thread[]; a
             <Avatar name={m.author} index={i + 3} />
             <div className="bub">
               <div className="hd">
-                <span className="who">{m.author}</span>
-                {appOf(thread)?.funder.name && <span>· {appOf(thread)!.funder.name}</span>}
-                <span className="shared-mark">{t("dashboard.shared")}</span>
-                <span>· {timeAgo(m.createdAt)}</span>
+                <MetaLine
+                  parts={[
+                    <span className="who" key="who">{m.author}</span>,
+                    appOf(thread)?.funder.name,
+                    <span className="shared-mark" key="shared">{t("dashboard.shared")}</span>,
+                    timeAgo(m.createdAt),
+                  ]}
+                />
               </div>
               <div className="bd">{m.body}</div>
             </div>

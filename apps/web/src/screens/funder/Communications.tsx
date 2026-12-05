@@ -161,8 +161,8 @@ export default function Communications() {
 
               <section className="card" aria-labelledby="editor-h">
                 <div className="card-h">
-                  <div className="row" style={{ gap: "10px" }}>
-                    <h3 id="editor-h">{current ? current.name : t("funderCommunications.newTemplate")}</h3>
+                  <div className="row grow" style={{ gap: "10px" }}>
+                    <h3 id="editor-h" className="truncate" title={current ? current.name : t("funderCommunications.newTemplate")}>{current ? current.name : t("funderCommunications.newTemplate")}</h3>
                     {current && <span className="tag">{current.builtIn ? t("funderCommunications.kindBuiltIn", { kind: KIND_LABEL[current.kind]() }) : t("funderCommunications.kindVersion", { kind: KIND_LABEL[current.kind](), version: current.version })}</span>}
                   </div>
                   <div className="row" style={{ gap: "8px" }}>

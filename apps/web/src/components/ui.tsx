@@ -61,9 +61,9 @@ export interface TabItem<K extends string> {
   count?: number;
 }
 
-export function Tabs<K extends string>({ label, tabs, active, onChange, idPrefix }: { label: string; tabs: TabItem<K>[]; active: K; onChange: (key: K) => void; idPrefix: string }) {
+export function Tabs<K extends string>({ label, tabs, active, onChange, idPrefix, className }: { label: string; tabs: TabItem<K>[]; active: K; onChange: (key: K) => void; idPrefix: string; className?: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div className={className ? `tabs ${className}` : "tabs"} role="tablist" aria-label={label}>
       {tabs.map((t) => (
         <button
           key={t.key}

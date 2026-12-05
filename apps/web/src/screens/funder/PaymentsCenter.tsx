@@ -660,7 +660,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                               <th>{t("paymentsCenter.tranche4")}</th>
                               <th className="num">{t("paymentsCenter.amount")}</th>
                               <th>{t("paymentsCenter.released")}</th>
-                              <th>{t("paymentsCenter.status")}</th>
+                              <th className="fit">{t("paymentsCenter.status")}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -674,7 +674,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                                 <td>{t("paymentsCenter.tranche5", { seq: r.seq })}</td>
                                 <td className="num">{formatMinor(r.amountMinor, r.currency)}</td>
                                 <td>{dateTime(r.releasedAt)}</td>
-                                <td>
+                                <td className="fit">
                                   <StatusBadge kind="tranche" status={r.status} />
                                 </td>
                               </tr>
@@ -704,7 +704,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                               <th>{t("paymentsCenter.tranche4")}</th>
                               <th className="num">{t("paymentsCenter.amount")}</th>
                               <th>{t("paymentsCenter.how")}</th>
-                              <th>{t("paymentsCenter.status")}</th>
+                              <th className="fit">{t("paymentsCenter.status")}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -718,7 +718,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                                 <td>{t("paymentsCenter.tranche5", { seq: r.seq })}</td>
                                 <td className="num">{formatMinor(r.amountMinor, r.currency)}</td>
                                 <td>{paymentHow(r.mode, facilitatedPayments)}</td>
-                                <td>{r.passportStatus === "unverified" ? <span className="pill-warn">{t("paymentsCenter.settledUnverified")}</span> : <StatusBadge kind="tranche" status={r.status} />}</td>
+                                <td className="fit">{r.passportStatus === "unverified" ? <span className="pill-warn">{t("paymentsCenter.settledUnverified")}</span> : <StatusBadge kind="tranche" status={r.status} />}</td>
                               </tr>
                             ))}
                             {!settled.length && (
