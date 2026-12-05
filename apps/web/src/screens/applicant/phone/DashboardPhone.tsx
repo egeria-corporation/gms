@@ -69,7 +69,7 @@ function ApplicationCard({ app, base, progress }: { app: MyApplication; base: st
   return (
     <Link to={`${base}/applications/${app.id}${editable ? "/edit" : ""}`} className="card" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px", textDecoration: "none", color: "inherit" }}>
       <FunderChip name={app.funder.name} accent={accentOf(app.funder.brand)} style={{ alignSelf: "flex-start" }} />
-      <div style={{ fontWeight: 700, color: "var(--og-navy-dark)", fontSize: "17px", lineHeight: 1.3 }}>{app.title}</div>
+      <div className="h-card" style={{ color: "var(--og-navy-dark)" }}>{app.title}</div>
       <div className="row wrap" style={{ gap: "8px" }}>
         <span className="small muted">{app.stage.label}</span>
         <StatusBadge kind="application" status={app.status} />
