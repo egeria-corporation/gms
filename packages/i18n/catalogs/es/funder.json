@@ -1587,7 +1587,7 @@
   "funderReporting.returnWithANote": "Devolver con una nota",
   "funderReporting.reviewNote": "Nota de revisión",
   "funderReporting.savePlan": "Guardar el plan",
-  "funderReporting.sendReminderTo": "Enviar recordatorio a {count}",
+  "funderReporting.sendReminderTo": "{count, plural, one {Enviar recordatorio a {name}} other {Enviar recordatorio a # beneficiarios}}",
   "funderReporting.sharedByGrantee": "Compartido por el beneficiario",
   "funderReporting.sharedForReference": "Compartido como referencia",
   "funderReporting.showAll": "Mostrar todo",

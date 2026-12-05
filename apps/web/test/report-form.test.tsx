@@ -15,6 +15,7 @@ describe("report forms", () => {
       </MemoryRouter>,
     );
     expect(await screen.findAllByText("Built-in progress report")).not.toHaveLength(0);
+    expect((await screen.findByRole("button", { name: /Send reminder to / })).textContent).not.toMatch(/Send reminder to \d+$/);
     await userEvent.click(await screen.findByRole("button", { name: "Start from the built-in report form" }));
     expect(await screen.findByRole("heading", { name: /Progress report/ }, { timeout: 4000 })).toBeInTheDocument();
   });

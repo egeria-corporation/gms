@@ -1587,7 +1587,7 @@
   "funderReporting.returnWithANote": "Return with a note",
   "funderReporting.reviewNote": "Review note",
   "funderReporting.savePlan": "Save plan",
-  "funderReporting.sendReminderTo": "Send reminder to {count}",
+  "funderReporting.sendReminderTo": "{count, plural, one {Send reminder to {name}} other {Send reminder to # grantees}}",
   "funderReporting.sharedByGrantee": "Shared by grantee",
   "funderReporting.sharedForReference": "Shared for reference",
   "funderReporting.showAll": "Show all",

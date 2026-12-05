@@ -320,7 +320,7 @@ export default function Reporting() {
                           <div className="row wrap" style={{ gap: "8px" }}>
                             <button type="button" className="btn btn-primary btn-sm" disabled={remind.state === "saving"} onClick={remindAll}>
                               <Mail className="ic ic-sm" aria-hidden="true" />
-                              {t("funderReporting.sendReminderTo", { count: overdue.length })}
+                              {t("funderReporting.sendReminderTo", { count: overdue.length, name: nameOf(overdue[0]!) })}
                             </button>
                             {mock && (
                               <Link to="/preview/email/report-reminder" className="small b">
