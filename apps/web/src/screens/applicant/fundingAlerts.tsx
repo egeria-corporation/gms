@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Funding alerts: topics the organization keeps watching for, kept by the GMS's own alerts service.
-// OpenGrants is told about one only where it takes alerts (see OPENGRANTS_ALERTS).
+// Alerts stay in the GMS. OpenGrants does not take them from here.
 import { useState, type FormEvent } from "react";
 import { BellRing, Check } from "lucide-react";
 import { useFullMutation, useFullQuery } from "../../api/applicantFullHooks.ts";

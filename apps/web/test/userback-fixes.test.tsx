@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import type { ApplicationStatusView } from "../src/api/applicant.ts";
-import { createHttpApplicantFullApi, OPENGRANTS_ALERTS } from "../src/api/applicantFull.ts";
+import { createHttpApplicantFullApi } from "../src/api/applicantFull.ts";
 import { ApiError } from "../src/api/client.ts";
 import { provideApplicantFullApi } from "../src/api/applicantFullHooks.ts";
 import { provideApplicantApi, provideMockApplicantStore, provideRealtime } from "../src/api/applicantHooks.ts";
@@ -282,16 +282,13 @@ describe("funding alerts over HTTP", () => {
         rows.push(row);
         return json(201, { data: row });
       }
-      if (url.pathname === "/gms/discover/opengrants/alerts") return json(501, { code: "opengrants_not_supported", message: "Funding alerts are set up on opengrants.io; they are not available from here yet" });
       return json(404, { message: "Not found" });
     };
     return { sent, fetch };
   }
-  const api = (fetch: typeof globalThis.fetch, openGrantsAlerts?: boolean) =>
-    createHttpApplicantFullApi({ baseUrl: "http://api.test", token: async () => "t", workspaceId: () => "ws-1", fetch, ...(openGrantsAlerts === undefined ? {} : { openGrantsAlerts }) });
+  const api = (fetch: typeof globalThis.fetch) => createHttpApplicantFullApi({ baseUrl: "http://api.test", token: async () => "t", workspaceId: () => "ws-1", fetch });
 
-  it("creates the alert with the GMS's own alerts service and never asks OpenGrants, which cannot take one", async () => {
-    expect(OPENGRANTS_ALERTS).toBe(false);
+  it("creates the alert with the GMS's own alerts service and never asks OpenGrants", async () => {
     const s = server();
     const alert = await api(s.fetch).createAlert("  housing stability ");
     expect(alert).toEqual({ id: "a-2", query: "housing stability", createdAt: "2027-04-20T00:00:00Z" });
@@ -315,16 +312,9 @@ describe("funding alerts over HTTP", () => {
     expect((s.sent[0]!.body as { name: string }).name).toHaveLength(120);
   });
 
-  it("where OpenGrants is said to take alerts, also tells it, and its 501 does not lose the saved alert", async () => {
-    const s = server();
-    const alert = await api(s.fetch, true).createAlert("housing stability");
-    expect(alert.query).toBe("housing stability");
-    expect(s.sent.map((x) => x.path)).toEqual(["/gms/discover/alerts", "/gms/discover/opengrants/alerts"]);
-  });
-
   it("reports a refused alert as an error and asks OpenGrants nothing", async () => {
     const s = server({ alerts: { status: 422, body: { message: "A workspace can keep up to 25 funding alerts" } } });
-    const err = await api(s.fetch, true).createAlert("one more").catch((e: unknown) => e);
+    const err = await api(s.fetch).createAlert("one more").catch((e: unknown) => e);
     expect(err).toBeInstanceOf(ApiError);
     expect(err).toMatchObject({ status: 422, message: "A workspace can keep up to 25 funding alerts" });
     expect(s.sent.map((x) => x.path)).toEqual(["/gms/discover/alerts"]);
