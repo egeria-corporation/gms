@@ -2363,7 +2363,7 @@
   "settings.digest.off": "No email",
   "settings.eventInApp": "{event}, in-app",
   "settings.eventEmail": "{event}, email",
-  "settings.pageTitle": "Settings — {workspace}",
+  "settings.pageTitle": "Settings · {workspace}",
   "settings.accountLevel": "Account-level settings (profile, authenticator, sessions, connected agents) live in <link>Account settings</link>",
   "settingsCards.forScripts": "For scripts and integrations. Agents connect through MCP instead (<link>Team & access → Agents</link>).",
   "settingsCards.created2": "“{name}” was created. Copy the secret now; it is not shown again.",

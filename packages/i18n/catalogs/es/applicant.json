@@ -2314,7 +2314,7 @@
   "settings.digest.off": "Sin correos",
   "settings.eventInApp": "{event}, en la aplicación",
   "settings.eventEmail": "{event}, correo electrónico",
-  "settings.pageTitle": "Configuración — {workspace}",
+  "settings.pageTitle": "Configuración · {workspace}",
   "settings.accountLevel": "La configuración de su cuenta (perfil, aplicación de autenticación, sesiones, agentes conectados) está en <link>Configuración de la cuenta</link>",
   "settingsCards.forScripts": "Para scripts e integraciones. Los agentes se conectan por MCP (<link>Equipo y acceso → Agentes</link>).",
   "settingsCards.created2": "Se creó «{name}». Copie el secreto ahora; no se vuelve a mostrar.",

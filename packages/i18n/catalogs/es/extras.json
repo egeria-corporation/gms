@@ -1,6 +1,6 @@
 {
   "connectedApps.title": "Aplicaciones conectadas",
-  "connectedApps.pageTitle": "Aplicaciones conectadas · {name}",
+  "connectedApps.pageTitle": "Configuración · Aplicaciones conectadas",
   "connectedApps.settings": "Configuración",
   "connectedApps.noneTitle": "No hay aplicaciones conectadas configuradas en este servidor",
   "connectedApps.noneBody": "La persona que administra el servidor activa cada conexión. Hasta entonces, no se puede conectar nada aquí.",
