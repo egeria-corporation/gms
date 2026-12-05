@@ -45,6 +45,9 @@ describe("dashboard", () => {
     expect(await screen.findByText("Harbor Light Shelter · destination change pending")).toBeInTheDocument();
     expect(await screen.findByRole("checkbox", { name: /Done: Countersign the Alder Creek agreement/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ledger" })).toHaveAttribute("href", "/w/riverbend/payments/ledger");
+    const header = screen.getByRole("heading", { level: 1, name: "Dashboard" }).closest(".ph") as HTMLElement;
+    expect(within(header).getByRole("link", { name: "New opportunity" })).toHaveClass("btn-primary");
+    expect(within(header).queryByRole("link", { name: "Programs" })).not.toBeInTheDocument();
   });
 });
 

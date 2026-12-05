@@ -91,14 +91,15 @@ export default function Dashboard() {
               </>
             }
             actions={
-              <>
-                <Link to={`${base}/opportunities/new`} className="btn btn-secondary">
+              programs.status !== "ready" ? null : firstRun ? (
+                <Link to={`${base}/programs`} className="btn btn-primary">
+                  {t("funderDashboard.createAProgram")}
+                </Link>
+              ) : (
+                <Link to={`${base}/opportunities/new`} className="btn btn-primary">
                   {t("funderDashboard.newOpportunity")}
                 </Link>
-                <Link to={`${base}/programs`} className="btn btn-primary">
-                  {t("funderDashboard.programs")}
-                </Link>
-              </>
+              )
             }
           />
           <DigestPrompt workspaceId={ws.id} digest="funder_activity" settingsTo="/notifications" />
