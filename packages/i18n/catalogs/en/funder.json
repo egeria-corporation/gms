@@ -1237,7 +1237,7 @@
   "funderDashboard.openApplicationsFor": "Open applications for {title}",
   "funderDashboard.startTakingApplications": "Start taking applications",
   "funderDashboard.startTakingApplicationsFor": "Start taking applications for {title}",
-  "funderDashboard.openCompetitions": "{count} open competitions",
+  "funderDashboard.openCompetitions": "{count, plural, one {# open competition} other {# open competitions}}",
   "funderDashboard.overdue": "Overdue · ",
   "funderDashboard.payeeAlerts": "Payee alerts",
   "funderDashboard.payments": "Payments",

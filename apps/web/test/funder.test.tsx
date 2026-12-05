@@ -48,6 +48,8 @@ describe("dashboard", () => {
     const header = screen.getByRole("heading", { level: 1, name: "Dashboard" }).closest(".ph") as HTMLElement;
     expect(within(header).getByRole("link", { name: "New opportunity" })).toHaveClass("btn-primary");
     expect(within(header).queryByRole("link", { name: "Programs" })).not.toBeInTheDocument();
+    expect(header.textContent).toMatch(/\d+ open competitions?/);
+    expect(header.textContent).not.toMatch(/1 open competitions/);
   });
 });
 

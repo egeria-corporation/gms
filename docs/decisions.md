@@ -321,3 +321,4 @@ Found by reading `egeria-corporation/passport` at the time of this build; detail
 - 2026-12-04 · A budget that is over the request reads "Budget total $153,000 exceeds the requested amount $150,000", with the same money format as the rest of the app. Why: the check was showing 153000.00 and 150000.00.
 - 2026-12-04 · Once a funder has a program, New opportunity is the only button in the dashboard header. With no program, that button is Create a program. Why: Programs and New opportunity were both in the header, and the secondary action was the one that starts the next cycle.
 - 2026-12-04 · A reminder for one overdue report names that grantee. More than one says how many grantees. Why: the button read "Send reminder to 1".
+- 2026-12-04 · Counts that name a thing use a plural rule, so one competition reads "1 open competition" and one review reads "Mean of 1 submitted review". Why: the labels stayed plural at one.

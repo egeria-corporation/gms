@@ -1237,7 +1237,7 @@
   "funderDashboard.openApplicationsFor": "Solicitudes abiertas de {title}",
   "funderDashboard.startTakingApplications": "Empezar a recibir solicitudes",
   "funderDashboard.startTakingApplicationsFor": "Empezar a recibir solicitudes de {title}",
-  "funderDashboard.openCompetitions": "Concursos abiertos: {count}",
+  "funderDashboard.openCompetitions": "{count, plural, one {# concurso abierto} other {# concursos abiertos}}",
   "funderDashboard.overdue": "Atrasada · ",
   "funderDashboard.payeeAlerts": "Alertas de beneficiarios",
   "funderDashboard.payments": "Pagos",
