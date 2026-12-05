@@ -9,7 +9,7 @@ import { CircleCheck, CircleMinus, Copy, Download, ExternalLink, Globe, Lock, Us
 import { createHttpOpenDataApi, type OpenDataApi, type OpenDataAwardRow, type OpenDataFormat, type OpenDataRange, type OpenDataReason, type OpenDataSummary } from "../../api/openData.ts";
 import { useServices, type Services } from "../../app/services.tsx";
 import { useCurrentWorkspace } from "../../app/workspace.tsx";
-import { ErrorBanner, Field, Loading, Notice } from "../../components/ui.tsx";
+import { ErrorBanner, Field, Loading, Notice, nothingToSaveLabel } from "../../components/ui.tsx";
 import { env } from "../../env.ts";
 import { copyText, downloadBlob } from "../../lib/browser.ts";
 import { formatDate, formatMoney } from "../../lib/format.ts";
@@ -389,7 +389,7 @@ export function OpenDataPanel() {
                       <input className="inp mono" id={`${uid}-prefix`} value={prefix} placeholder={PREFIX_START} onChange={(e) => setPrefix(e.target.value)} autoComplete="off" spellCheck={false} aria-invalid={prefixError ? true : undefined} />
                     </Field>
                   </div>
-                  <button type="submit" className="btn btn-secondary btn-sm" style={{ marginTop: "26px" }} disabled={busy !== null || prefix.trim() === savedPrefix}>
+                  <button type="submit" className="btn btn-secondary btn-sm" style={{ marginTop: "26px" }} disabled={busy !== null || prefix.trim() === savedPrefix} title={prefix.trim() === savedPrefix ? nothingToSaveLabel() : undefined}>
                     {t("openDataPanel.savePrefix")}
                   </button>
                 </form>

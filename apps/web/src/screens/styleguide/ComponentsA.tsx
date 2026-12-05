@@ -543,7 +543,7 @@ export default function ComponentsA() {
                 </div>
               </div>
               <div className="row" style={{ gap: "10px" }}>
-                <button className="btn btn-primary" disabled>
+                <button className="btn btn-primary" disabled title="Shown unavailable until Passport can be reached">
                   Release $38,000
                 </button>
                 <span className="small muted">Disabled: 1 line fails, 1 unknown. Unknown is never treated as pass.</span>

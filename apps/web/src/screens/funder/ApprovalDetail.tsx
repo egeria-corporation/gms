@@ -90,10 +90,10 @@ export function ApprovalDetail({ approvalId, base, title }: { approvalId: string
                     {t("approvalDetail.letterPreviewOf", { index: index + 1, count: apps.length })}
                   </span>
                   <span className="row" style={{ gap: "4px" }}>
-                    <button type="button" className="iconbtn" aria-label={t("approvalDetail.previousLetter")} disabled={index === 0} onClick={() => setLetter(index - 1)}>
+                    <button type="button" className="iconbtn" aria-label={t("approvalDetail.previousLetter")} disabled={index === 0} title={index === 0 ? t("approvalDetail.atTheFirst") : undefined} onClick={() => setLetter(index - 1)}>
                       <ChevronLeft className="ic" aria-hidden="true" />
                     </button>
-                    <button type="button" className="iconbtn" aria-label={t("approvalDetail.nextLetter")} disabled={index >= apps.length - 1} onClick={() => setLetter(index + 1)}>
+                    <button type="button" className="iconbtn" aria-label={t("approvalDetail.nextLetter")} disabled={index >= apps.length - 1} title={index >= apps.length - 1 ? t("approvalDetail.atTheLast") : undefined} onClick={() => setLetter(index + 1)}>
                       <ChevronRight className="ic" aria-hidden="true" />
                     </button>
                   </span>

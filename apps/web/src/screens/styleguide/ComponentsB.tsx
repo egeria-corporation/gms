@@ -698,7 +698,7 @@ export default function ComponentsB() {
                 </div>
                 <div className="ft">
                   <button className="btn btn-secondary">Cancel</button>
-                  <button className="btn btn-primary" disabled>
+                  <button className="btn btn-primary" disabled title="Shown unavailable until the agreement can be signed">
                     <PenLine className="ic" aria-hidden="true" />
                     Sign agreement
                   </button>

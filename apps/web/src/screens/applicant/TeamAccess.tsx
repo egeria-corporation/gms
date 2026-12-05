@@ -15,7 +15,7 @@ import { useWorkspace } from "../../app/workspace.tsx";
 import { Avatar, FunderChip, Loaded, timeAgo } from "../../components/applicant.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
-import { DataTable, EmptyState, ErrorBanner, Field, problemFor, SaveNote, TabPanel, Tabs, type Column } from "../../components/ui.tsx";
+import { DataTable, EmptyState, ErrorBanner, Field, fillRequiredLabel, problemFor, SaveNote, TabPanel, Tabs, type Column } from "../../components/ui.tsx";
 import { applicantAccess } from "../../lib/roles.ts";
 import { canRead } from "./organizationExtras.tsx";
 import { formatDate } from "../../lib/format.ts";
@@ -98,7 +98,7 @@ function InviteForm({ onInvited }: { onInvited: (email: string) => void }) {
             <input className="inp" id="inv-days" inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value.replace(/\D/g, ""))} />
           </Field>
         )}
-        <button className="btn btn-primary" type="submit" disabled={invite.state === "saving" || !email.trim()} style={{ alignSelf: "flex-start" }}>
+        <button className="btn btn-primary" type="submit" disabled={invite.state === "saving" || !email.trim()} title={!email.trim() ? fillRequiredLabel() : undefined} style={{ alignSelf: "flex-start" }}>
           <UserPlus className="ic" aria-hidden="true" />
           {t("teamAccess.sendInvitation")}
         </button>

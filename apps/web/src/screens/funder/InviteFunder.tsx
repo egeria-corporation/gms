@@ -10,7 +10,7 @@ import { useLoopsMutation, useLoopsQuery } from "../../api/loopsHooks.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { FunderShell } from "../../components/shells.tsx";
-import { DataTable, EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, problemFor } from "../../components/ui.tsx";
+import { DataTable, EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, fillRequiredLabel, problemFor } from "../../components/ui.tsx";
 import { formatDate } from "../../lib/format.ts";
 import { SettingsNav } from "./SettingsPassport.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
@@ -155,7 +155,7 @@ export default function InviteFunder() {
                       </Field>
                     </div>
                     <div className="card-f" style={{ justifyContent: "flex-end" }}>
-                      <button type="submit" className="btn btn-primary" disabled={make.state === "saving" || !email.trim() || (data !== null && !data.canInvite)}>
+                      <button type="submit" className="btn btn-primary" disabled={make.state === "saving" || !email.trim() || (data !== null && !data.canInvite)} title={!email.trim() ? fillRequiredLabel() : data && !data.canInvite ? data.reason || undefined : undefined}>
                         <Mail className="ic" aria-hidden="true" />
                         {make.state === "saving" ? t("inviteFunder.form.previewing") : t("inviteFunder.form.preview")}
                       </button>

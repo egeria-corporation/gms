@@ -7,7 +7,7 @@ import type { GrantSettings } from "../../../api/writeKeep.ts";
 import { useWKMutation, useWKQuery } from "../../../api/writeKeepHooks.ts";
 import { useCurrentWorkspace } from "../../../app/workspace.tsx";
 import { Loaded } from "../../../components/applicant.tsx";
-import { ErrorBanner, Field, SaveNote } from "../../../components/ui.tsx";
+import { ErrorBanner, Field, SaveNote, fillRequiredLabel, nothingToSaveLabel } from "../../../components/ui.tsx";
 import { GO_CRITERIA, WEIGHT_MAX, type Criterion } from "../../../lib/writeKeep.ts";
 import { criterionLabel, monthName } from "../labels.ts";
 import { t } from "../i18n.ts";
@@ -67,6 +67,7 @@ function Form({ initial, admin }: { initial: GrantSettings; admin: boolean }) {
             type="button"
             className="btn btn-primary"
             disabled={!dirty || badWeight || save.state === "saving"}
+            title={!dirty ? nothingToSaveLabel() : badWeight ? fillRequiredLabel() : undefined}
             onClick={async () => {
               const next = await save.run({ goNoGoEnabled: form.goNoGoEnabled, fiscalYearStartMonth: form.fiscalYearStartMonth, goNoGoWeights: parsed });
               if (next) {

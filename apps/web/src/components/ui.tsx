@@ -18,6 +18,10 @@ export interface Crumb {
 
 /** The label for a control that is disabled because a save is in progress. */
 export const savingLabel = (): string => tr("ui.saving");
+/** Why a button is off when a required field is still empty. */
+export const fillRequiredLabel = (): string => tr("ui.fillRequired");
+/** Why a save stays off when the form still matches what is stored. */
+export const nothingToSaveLabel = (): string => tr("ui.nothingToSave");
 
 /** A short reason a control is unavailable, named by `aria-describedby` on that control. */
 export function DisabledReason({ id, children }: { id: string; children: ReactNode }) {

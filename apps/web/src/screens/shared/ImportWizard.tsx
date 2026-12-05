@@ -663,7 +663,7 @@ export function ImportWizard() {
                 )}
               </div>
               <div className="card-f">
-                <button type="button" className="btn btn-primary" disabled={!choice} onClick={() => setStep(choice === "system" ? "system" : needsConnect ? "connect" : "pick")}>
+                <button type="button" className="btn btn-primary" disabled={!choice} title={!choice ? tr("ui.fillRequired") : undefined} onClick={() => setStep(choice === "system" ? "system" : needsConnect ? "connect" : "pick")}>
                   {tr("importWizard.continue")}
                 </button>
                 <Link to={noun.to} className="btn btn-ghost">

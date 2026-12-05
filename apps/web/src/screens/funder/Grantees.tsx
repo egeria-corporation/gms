@@ -12,7 +12,7 @@ import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { StatusBadge, VerificationBadge, WorkspaceName } from "../../components/status.tsx";
-import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, SaveNote } from "../../components/ui.tsx";
+import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, SaveNote, fillRequiredLabel } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
 import { dateTime, usePeople } from "./shared.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
@@ -276,7 +276,7 @@ function Record({ workspaceId, base, onChanged }: { workspaceId: string; base: s
               }}
             >
               <input className="inp" aria-label={t("funderGrantees.addATag")} placeholder={t("funderGrantees.addATag")} value={tagText} onChange={(e) => setTagText(e.target.value)} style={{ height: "28px", width: "140px", fontSize: "12px" }} />
-              <button type="submit" className="btn btn-sm btn-secondary" disabled={!tagText.trim()}>
+              <button type="submit" className="btn btn-sm btn-secondary" disabled={!tagText.trim()} title={!tagText.trim() ? fillRequiredLabel() : undefined}>
                 {t("funderGrantees.add")}
               </button>
             </form>
