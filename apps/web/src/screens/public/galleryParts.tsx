@@ -9,6 +9,7 @@ import type { FormDefinition } from "@gms/forms";
 import { KIND_LABEL, LICENCE, type GalleryAuthor, type GalleryForm, type GalleryKind, type GallerySnapshot, type GalleryStripped, type GallerySubmission, type GalleryTags } from "../../api/gallery.ts";
 import { useServices } from "../../app/services.tsx";
 import { FormView } from "../../forms/FormView.tsx";
+import { messagePreview } from "../../lib/messagePreview.ts";
 
 import { translator } from "../../i18n/index.tsx";
 
@@ -272,11 +273,11 @@ export function SnapshotPreview({ snapshot }: { snapshot: GallerySnapshot }) {
           <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <div>
               <span className="eyebrow">{tr("galleryParts.subject")}</span>
-              <div className="b">{m.subject}</div>
+              <div className="b">{messagePreview(m.subject, m.body).subject}</div>
             </div>
             <div>
               <span className="eyebrow">{tr("galleryParts.message")}</span>
-              <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.6 }}>{m.body}</div>
+              <div className="message-preview" dangerouslySetInnerHTML={{ __html: messagePreview(m.subject, m.body).html }} />
             </div>
             <p className="small muted">{tr("galleryParts.wordsInDoubleBracesSuch")}</p>
           </div>

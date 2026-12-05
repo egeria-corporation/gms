@@ -889,14 +889,26 @@ export function createMockApplicantApi(opts: MockApplicantOptions): ApplicantApi
       });
       return [...store.competitions.map((c): DiscoverCompetition => {
         const funder = store.funders[c.funderWorkspaceId];
-        const first = c.stages[0];
         const started = store.applications.find((a) => a.competitionId === c.id && a.status !== "withdrawn");
+        const at = Date.parse(now());
+        const atMs = (iso: string | null) => (iso ? Date.parse(iso) : Number.NaN);
+        const current = started ? c.stages.find((s) => s.key === started.stage) : undefined;
+        const open = c.stages.find((s) => {
+          const opens = atMs(s.opens);
+          const closes = atMs(s.closes);
+          return Number.isFinite(opens) && Number.isFinite(closes) && opens <= at && at <= closes;
+        });
+        const upcoming = c.stages.find((s) => {
+          const closes = atMs(s.closes);
+          return Number.isFinite(closes) && closes >= at;
+        });
+        const stage = current ?? open ?? upcoming ?? c.stages.at(-1);
         return {
           competitionId: c.id,
           opportunity: { id: `opp_${c.opportunityId}`, slug: c.slug, title: c.title, description: c.description, funding: c.funding },
           funder: { name: funder?.name ?? null, handle: funder?.handle ?? null, brand: funder?.brand ?? {} },
-          stage: first ? { key: first.key, label: first.label, closes: first.closes } : null,
-          forms: first ? Object.keys(first.forms).length : 0,
+          stage: stage ? { key: stage.key, label: stage.label, closes: stage.closes } : null,
+          forms: stage ? Object.keys(stage.forms).length : 0,
           eligibility: c.eligibility(store.organization),
           application: started ? { id: `app_${started.uuid}`, status: started.status } : null,
           url: funder ? `/f/${funder.handle}/o/${c.slug}` : null,

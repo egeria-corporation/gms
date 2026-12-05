@@ -17,9 +17,12 @@ export const DEADLINE_LABELS = {
 };
 type DeadlineKey = keyof typeof DEADLINE_LABELS;
 
-/** The soonest deadline still ahead (internal first on a tie), else the latest one passed. */
-export function nextDeadline(d: Deadlines, now: Date = appNow()): { key: DeadlineKey; date: string } | null {
-  const all = (Object.keys(DEADLINE_LABELS) as DeadlineKey[]).flatMap((key) => (d[key] ? [{ key, date: d[key]! }] : []));
+const PAST_LOI = new Set(["invited", "drafting", "submitted", "awarded", "declined"]);
+
+/** The soonest deadline still ahead. A full proposal no longer lists the letter-of-inquiry date. */
+export function nextDeadline(d: Deadlines, now: Date = appNow(), stage?: string | null): { key: DeadlineKey; date: string } | null {
+  const skipLoi = !!stage && PAST_LOI.has(stage);
+  const all = (Object.keys(DEADLINE_LABELS) as DeadlineKey[]).flatMap((key) => (d[key] && !(key === "loiDue" && skipLoi) ? [{ key, date: d[key]! }] : []));
   const ahead = all.filter((x) => (daysUntil(x.date, now) ?? -1) >= 0).sort((a, b) => a.date.localeCompare(b.date));
   return ahead[0] ?? all.sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;
 }

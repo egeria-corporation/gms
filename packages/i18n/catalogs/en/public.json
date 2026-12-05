@@ -657,7 +657,7 @@
   "galleryParts.email2": "Email",
   "galleryParts.subject": "Subject",
   "galleryParts.message": "Message",
-  "galleryParts.wordsInDoubleBracesSuch": "Words in double braces, such as '{''{'recipient.name'}''}', are filled in for each person when the email is sent.",
+  "galleryParts.wordsInDoubleBracesSuch": "Words in double braces, such as '{{recipient.name}}', are filled in for each person when the email is sent.",
   "galleryParts.primary": "Primary",
   "galleryParts.templateGallery": "Template gallery",
   "galleryParts.yourWorkspaces": "Your workspaces",

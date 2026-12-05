@@ -95,3 +95,29 @@ export const formTitleShown = (form: FormDefinition): ShownText => formTextIn(fo
 
 /** The section a field path belongs to. */
 export const sectionFor = (sections: Section[], path: string): Section | undefined => sections.find((s) => s.paths.some((p) => under(path, p)));
+
+const keyOf = (path: string) => path.replace(/^\//, "").split("/")[0] ?? "";
+
+/** A section is required when it holds a field the form requires. Locked earlier stages are not passed in. */
+function sectionIsRequired(form: FormDefinition, section: Section): boolean {
+  const required = new Set((form.jsonSchema.required ?? []) as string[]);
+  return section.paths.some((p) => required.has(keyOf(p)));
+}
+
+/**
+ * Required sections finished, over required sections, for the forms of the stage being edited.
+ * A locked form is a prior stage and is not counted.
+ */
+export function sectionProgress(forms: { lockedAt: string | null; response: JsonObject; validationErrors: ValidationError[]; definition: FormDefinition }[]): { done: number; total: number } {
+  let done = 0;
+  let total = 0;
+  for (const form of forms) {
+    if (form.lockedAt) continue;
+    for (const section of sectionsOf(form.definition)) {
+      if (!sectionIsRequired(form.definition, section)) continue;
+      total += 1;
+      if (sectionState(section, form.response, form.validationErrors).state === "done") done += 1;
+    }
+  }
+  return { done, total };
+}

@@ -657,7 +657,7 @@
   "galleryParts.email2": "Correo electrónico",
   "galleryParts.subject": "Asunto",
   "galleryParts.message": "Mensaje",
-  "galleryParts.wordsInDoubleBracesSuch": "Las palabras entre llaves dobles, como '{''{'recipient.name'}''}', se completan para cada persona cuando se envía el correo.",
+  "galleryParts.wordsInDoubleBracesSuch": "Las palabras entre llaves dobles, como '{{recipient.name}}', se completan para cada persona cuando se envía el correo.",
   "galleryParts.primary": "Principal",
   "galleryParts.templateGallery": "Galería de plantillas",
   "galleryParts.yourWorkspaces": "Sus espacios de trabajo",

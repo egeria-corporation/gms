@@ -25,7 +25,8 @@ import { ApplicantShell } from "../../components/shells.tsx";
 import { LevelBadge, SelfReportedTag, StatusBadge } from "../../components/status.tsx";
 import { ErrorBanner, errorMessage, Notice, ReadinessChecklist, TabPanel, Tabs } from "../../components/ui.tsx";
 import { FormView, type UploadedFile } from "../../forms/FormView.tsx";
-import { fieldLabel, fieldLabelShown, formTitleShown, patchFor, rebase, sectionFor, sectionsOf, sectionState, type Section } from "./editorSync.ts";
+import { fieldLabel, fieldLabelShown, formTitleShown, patchFor, rebase, sectionFor, sectionProgress, sectionsOf, sectionState, type Section } from "./editorSync.ts";
+import { MetaLine } from "../../components/MetaLine.tsx";
 import type { ShownText } from "@gms/forms";
 import { getLocale } from "../../i18n/index.tsx";
 import { EditorAssistant } from "./editorAssist.tsx";
@@ -208,8 +209,17 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   const [params] = useSearchParams();
   const landSection = params.get("section");
   useEffect(() => {
-    if (landSection) requestAnimationFrame(() => document.getElementById(slug(landSection))?.scrollIntoView?.({ block: "start" }));
+    if (landSection) setShowAll(true);
   }, [landSection]);
+  useEffect(() => {
+    if (!landSection || !showAll) return;
+    requestAnimationFrame(() => {
+      const section = document.getElementById(slug(landSection));
+      const problem = section?.querySelector<HTMLElement>("[aria-invalid='true']");
+      (problem ?? section)?.scrollIntoView?.({ block: "start" });
+      problem?.focus();
+    });
+  }, [landSection, showAll, active]);
 
   // FormView draws one card per group; give each an anchor the rail and the Fix links can reach.
   const formRef = useRef<HTMLDivElement>(null);
@@ -253,6 +263,13 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   }, [phone, stageErrors.length]);
   const eligibility = app.eligibility;
   const closes = closesPhrase(summary?.stage.closes);
+  const progress = sectionProgress(
+    editableForms.flatMap((f) => {
+      const definition = defs[f.formId];
+      const current = forms[f.formId] ?? f;
+      return definition ? [{ lockedAt: f.lockedAt, response: current.response, validationErrors: current.validationErrors, definition }] : [];
+    }),
+  );
   const checklist: Checklist = useMemo(() => {
     const unknown = eligibility?.results.filter((r) => r.outcome === "unknown").length ?? 0;
     const items: Checklist["items"] = [
@@ -338,19 +355,18 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
         <FunderChip name={summary?.funder.name} accent={accentOf(summary?.funder.brand)} />
         <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
           {phone ? <h2 style={{ fontSize: "20px" }}>{app.title}</h2> : <h1 style={{ fontSize: "20px" }}>{app.title}</h1>}
-          <div className="row small muted" style={{ gap: "10px", flexWrap: "wrap" }}>
-            {summary?.opportunity.title && <span>{summary.opportunity.title}</span>}
-            <span>·</span>
-            <StatusBadge kind="application" status={app.status} label={`${summary?.stage.label ?? app.stage} · ${app.status === "draft" ? t("editor.draft") : t("editor.revisionRequested")}`} />
-            {closes && (
-              <>
-                <span>·</span>
+          <MetaLine
+            parts={[
+              summary?.opportunity.title,
+              <StatusBadge key="status" kind="application" status={app.status} label={`${summary?.stage.label ?? app.stage} · ${app.status === "draft" ? t("editor.draft") : t("editor.revisionRequested")}`} />,
+              closes && (
                 <span className="b" style={closes.urgent ? { color: "var(--s-warn-fg)" } : undefined}>
                   {closes.text}
                 </span>
-              </>
-            )}
-          </div>
+              ),
+              progress.total > 0 ? t("dashboard.sectionsOf", { done: progress.done, total: progress.total }) : null,
+            ]}
+          />
         </div>
         <div className="row" style={{ marginLeft: "auto", gap: "14px", flexWrap: "wrap" }}>
           <span className="notice" role="status">
@@ -486,10 +502,17 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           {!consultant && <TeamNote canInvite={!!inviteList?.canInvite} onInvite={() => setInviting({ section: null })} />}
           {invited && <InviteSentNote sent={invited} onDone={() => setInvited(null)} />}
           {rejected.length > 0 && (
-            <Notice tone="info" title={data.readiness?.linked ? t("editor.someFieldsFollowYourPassportRecord") : t("editor.someFieldsFollowYourOrganizationDetails")}>
-              {data.readiness?.linked ? t("editor.onlyInPassport", { fields: rejected.map((p) => fieldLabel(def, p)).join(", ") }) : t("editor.onlyInSettings", { fields: rejected.map((p) => fieldLabel(def, p)).join(", ") })}{" "}
-              {data.readiness?.linked ? data.org?.editUrl && <a href={data.org?.editUrl}>{t("editor.editInPassport")}</a> : <Link to={`${base}/settings#organization-details`}>{t("editor.openSettings")}</Link>}
-            </Notice>
+            <p className="meta">
+              <span>{data.readiness?.linked ? t("dashboard.orgLine.verified") : t("dashboard.orgLine.notVerified")}</span>
+              {data.readiness?.level ? (
+                <>
+                  <span> · </span>
+                  <span>{data.readiness.level}</span>
+                </>
+              ) : null}
+              <span> · </span>
+              <a href={`#${slug("Organization")}`}>{t("dashboard.orgLine.view")}</a>
+            </p>
           )}
           <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
             {!readOnly && (

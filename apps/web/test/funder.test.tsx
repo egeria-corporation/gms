@@ -220,7 +220,8 @@ describe("panel", () => {
     open(`/w/riverbend/competitions/${IDS.compHealth27}/panel`);
     const table = await screen.findByRole("table", { name: "Ranking and decisions" });
     const names = within(table).getAllByRole("link").map((a) => a.textContent);
-    expect(names.slice(0, 3)).toEqual(["Alder Creek Family Services", "Harbor Light Shelter", "Northgate Housing Trust"]);
+    expect(names.slice(0, 3)).toEqual(["Alder Creek Family Services", "Northgate Housing Trust", "Copper Valley Clinic"]);
+    expect(within(rowOf("Harbor Light Shelter")).getByText("Provisional")).toBeInTheDocument();
     expect(within(rowOf("Northgate Housing Trust")).getByText("reviewers disagree")).toBeInTheDocument();
     expect(within(rowOf("Alder Creek Family Services")).getByText("Committed")).toBeInTheDocument();
   });

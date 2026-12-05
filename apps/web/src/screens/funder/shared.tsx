@@ -115,3 +115,37 @@ export function approvalTargets(input: unknown): string[] {
   if (Array.isArray(i.applicationIds)) return i.applicationIds.filter((x): x is string => typeof x === "string");
   return typeof i.applicationId === "string" ? [i.applicationId] : [];
 }
+
+export interface ApprovalSubject {
+  name: string;
+  title: string;
+  /** Mean of submitted review scores, 0–100. Null when none are in. */
+  mean: number | null;
+}
+
+/** Applicant, project, and mean score for the applications an approval names. */
+export function approvalSubjects(
+  apps: readonly { id: string; title: string; applicant: { name: string | null } }[],
+  assignments: readonly { applicationId: string; status: string; review: { overall: number | null } | null }[],
+): Map<string, ApprovalSubject> {
+  const scores = new Map<string, number[]>();
+  for (const a of assignments) {
+    if (a.status !== "submitted" || a.review?.overall == null) continue;
+    const list = scores.get(a.applicationId) ?? [];
+    list.push(a.review.overall);
+    scores.set(a.applicationId, list);
+  }
+  const out = new Map<string, ApprovalSubject>();
+  for (const app of apps) {
+    const mine = scores.get(app.id);
+    const mean = mine && mine.length ? Math.round((mine.reduce((sum, n) => sum + n, 0) / mine.length) * 10) / 10 : null;
+    out.set(app.id, { name: app.applicant.name ?? "", title: app.title, mean });
+  }
+  return out;
+}
+
+/** The first five applications, until the person asks for the rest. */
+export function shownApprovalTargets(ids: readonly string[], expanded: boolean, limit = 5): { shown: string[]; more: number } {
+  if (expanded || ids.length <= limit) return { shown: [...ids], more: 0 };
+  return { shown: ids.slice(0, limit), more: ids.length - limit };
+}

@@ -2,7 +2,7 @@
 // Funder dashboard: what needs a person today. Counts, the pipeline of each competition by stage,
 // committed money by program, open tasks, agent requests awaiting approval, and payee alerts
 // (holds, destination changes, level drops) as Passport reports them. A published opportunity that
-// is not taking applications is a task until a competition opens.
+// is not taking applications sits in Needs attention, with a way to start, not in the checklist.
 import { useAppConfig } from "../../api/launchHooks.ts";
 import { Link } from "react-router";
 import { Bot, Briefcase, CirclePause, ClipboardCheck, Eye, Gavel, Info } from "lucide-react";
@@ -16,7 +16,7 @@ import { formatDate, formatMinor } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
 import { ApprovalCard } from "./Approvals.tsx";
-import { timeAgo, usePeople } from "./shared.tsx";
+import { approvalSubjects, timeAgo, usePeople } from "./shared.tsx";
 import { publishedNotTaking } from "./applicationsStatus.tsx";
 import { useFundFilter } from "../../components/FundSwitcher.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
@@ -67,6 +67,7 @@ export default function Dashboard() {
   // Published opportunities applicants can find but cannot apply to yet.
   const notTaking = fundOpportunities && competitions.data ? fundOpportunities.filter((o) => publishedNotTaking(o, competitions.data!)) : [];
   const today = appNow();
+  const subjects = approvalSubjects(apps.data?.items ?? [], assignments.data ?? []);
 
   return (
     <>
@@ -238,24 +239,34 @@ export default function Dashboard() {
                     </div>
                   </section>
 
+                  {notTaking.length > 0 && (
+                    <section className="card" aria-labelledby="attention-h">
+                      <div className="card-h">
+                        <h3 id="attention-h">{t("funderDashboard.needsAttention")}</h3>
+                      </div>
+                      <ul>
+                        {notTaking.map((o) => (
+                          <li key={`open-${o.id}`} className="row" style={{ gap: "12px", padding: "10px 20px", borderBottom: "1px solid var(--border-1)" }}>
+                            <CirclePause className="ic" aria-hidden="true" />
+                            <span className="grow">{o.title}</span>
+                            <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="btn btn-sm btn-secondary" aria-label={t("funderDashboard.startTakingApplicationsFor", { title: o.title })}>
+                              {t("funderDashboard.startTakingApplications")}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
                   <section className="card" aria-labelledby="tasks-h">
                     <div className="card-h">
                       <h3 id="tasks-h">{t("funderDashboard.myTasks")}</h3>
-                      <span className="small muted">{t("funderDashboard.open", { count: (tasks.data?.length ?? 0) + notTaking.length })}</span>
+                      <span className="small muted">{t("funderDashboard.open", { count: tasks.data?.length ?? 0 })}</span>
                     </div>
                     {tasks.status === "error" && <ErrorBanner error={tasks.error} onRetry={tasks.reload} />}
                     {done.error !== null && <ErrorBanner error={done.error} />}
-                    {tasks.data?.length === 0 && notTaking.length === 0 && <div className="card-b muted">{t("funderDashboard.nothingWaitingOnYou")}</div>}
+                    {tasks.data?.length === 0 && <div className="card-b muted">{t("funderDashboard.nothingWaitingOnYou")}</div>}
                     <ul>
-                      {notTaking.map((o) => (
-                        <li key={`open-${o.id}`} className="row" style={{ gap: "12px", padding: "10px 20px", borderBottom: "1px solid var(--border-1)" }}>
-                          <CirclePause className="ic" aria-hidden="true" />
-                          <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="grow" style={{ color: "var(--fg-2)" }}>
-                            {t("funderDashboard.openApplicationsFor", { title: o.title })}
-                          </Link>
-                          <span className="small muted">{t("funderDashboard.publishedNotTakingApplications")}</span>
-                        </li>
-                      ))}
                       {tasks.data?.map((task) => {
                         const overdue = task.dueAt !== null && Date.parse(task.dueAt) < today.getTime();
                         return (
@@ -292,6 +303,7 @@ export default function Dashboard() {
                           key={a.id}
                           approval={a}
                           base={base}
+                          subjects={subjects}
                           onResolved={() => {
                             approvals.reload();
                             apps.reload();
