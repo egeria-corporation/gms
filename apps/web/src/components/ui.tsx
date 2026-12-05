@@ -16,6 +16,18 @@ export interface Crumb {
   to?: string;
 }
 
+/** The label for a control that is disabled because a save is in progress. */
+export const savingLabel = (): string => tr("ui.saving");
+
+/** A short reason a control is unavailable, named by `aria-describedby` on that control. */
+export function DisabledReason({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <p id={id} className="small muted">
+      {children}
+    </p>
+  );
+}
+
 export function PageHeader({ crumbs, title, badge, meta, actions }: { crumbs?: Crumb[]; title: string; badge?: ReactNode; meta?: ReactNode; actions?: ReactNode }) {
   return (
     <>

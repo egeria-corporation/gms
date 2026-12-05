@@ -581,6 +581,7 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
                 <button
                   type="button"
                   disabled={readOnly || model.sections.length === 0}
+                  aria-describedby={readOnly ? "palette-locked" : model.sections.length === 0 ? "palette-empty" : undefined}
                   aria-label={t("formBuilder.add", { label })}
                   style={{ display: "flex", alignItems: "center", gap: "10px", width: "100%", height: "100%", padding: "0 10px", border: 0, background: "transparent", font: "inherit", color: "inherit", cursor: readOnly ? "not-allowed" : "pointer", textAlign: "left" }}
                   onClick={() => {
@@ -600,6 +601,16 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
           <p className="help" style={{ padding: "10px 4px 0" }}>
             {t("formBuilder.aFieldIsAdded")}
           </p>
+          {readOnly && (
+            <p className="small muted" id="palette-locked">
+              {t("formBuilder.versionPublished", { version: form.version + 1 })}
+            </p>
+          )}
+          {!readOnly && model.sections.length === 0 && (
+            <p className="small muted" id="palette-empty">
+              {t("formBuilder.aFieldIsAdded")}
+            </p>
+          )}
         </aside>
 
         <section style={{ display: "flex", flexDirection: "column", gap: "14px", minWidth: "0" }} aria-label={t("formBuilder.formCanvas")}>

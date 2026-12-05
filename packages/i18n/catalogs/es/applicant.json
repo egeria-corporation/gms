@@ -390,6 +390,7 @@
   "applicationStatus.competitionStages": "Etapas del concurso",
   "applicationStatus.messages": "Mensajes",
   "applicationStatus.bothSidesSeeThisThread": "Ambas partes ven esta conversación",
+  "applicationStatus.writeAReply": "Escriba una respuesta antes de enviarla.",
   "applicationStatus.reply": "Respuesta",
   "applicationStatus.send": "Enviar",
   "applicationStatus.theMessageWasNotSent": "El mensaje no se envió",

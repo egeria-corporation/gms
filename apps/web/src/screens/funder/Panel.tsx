@@ -13,7 +13,7 @@ import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
-import { EmptyState, ErrorBanner, Field, Loading, PageHeader } from "../../components/ui.tsx";
+import { EmptyState, ErrorBanner, Field, Loading, PageHeader, savingLabel } from "../../components/ui.tsx";
 import { formatMinor, parseDollars } from "../../lib/format.ts";
 import { DecisionSummary, PanelDetail, type DecisionTally } from "./PanelDetail.tsx";
 import { DocketDialog } from "./ReviewParity.tsx";
@@ -167,7 +167,13 @@ export default function Panel() {
                 {t("funderPanel.programHeadroom")}
               </h2>
               <div className="row">
-                <button type="button" className="btn btn-secondary" disabled={propose.state === "saving" || inputs.decisions.length === 0 || inputs.problems.length > 0} onClick={async () => (await propose.run()) && reload()}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={propose.state === "saving" || inputs.decisions.length === 0 || inputs.problems.length > 0}
+                  aria-describedby={propose.state === "saving" || inputs.decisions.length === 0 || inputs.problems.length > 0 ? "propose-why" : undefined}
+                  onClick={async () => (await propose.run()) && reload()}
+                >
                   {t("funderPanel.saveAsProposed")}
                 </button>
                 <button
@@ -210,6 +216,11 @@ export default function Panel() {
                 </div>
               )}
             </div>
+            {(propose.state === "saving" || inputs.decisions.length === 0 || inputs.problems.length > 0) && (
+              <p className="small muted" id="propose-why">
+                {propose.state === "saving" ? savingLabel() : (inputs.problems[0] ?? t("funderPanel.problem.noDecision"))}
+              </p>
+            )}
             {blocked && (
               <p className="small muted" id="commit-why">
                 <Lock className="ic ic-sm" aria-hidden="true" /> {blocked}.

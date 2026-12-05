@@ -213,16 +213,25 @@ function DueItem({ item, row, base, onChanged }: { item: PaymentsCenterItem; row
       </div>
       <div className="card-f">
         {facilitatedPayments && (
-          <button type="button" className="btn btn-primary" disabled={blocked !== null} onClick={() => setDialog("release")}>
+          <button type="button" className="btn btn-primary" disabled={blocked !== null} aria-describedby={blocked ? `release-why-${tr.id}` : undefined} onClick={() => setDialog("release")}>
             <Send className="ic" aria-hidden="true" />
             {t("paymentsCenter.release")}
           </button>
         )}
-        <button type="button" className={facilitatedPayments ? "btn btn-secondary" : "btn btn-primary"} disabled={tr.status === "held"} onClick={() => setDialog("external")}>
+        <button type="button" className={facilitatedPayments ? "btn btn-secondary" : "btn btn-primary"} disabled={tr.status === "held"} aria-describedby={tr.status === "held" ? `record-why-${tr.id}` : undefined} onClick={() => setDialog("external")}>
           <Banknote className="ic" aria-hidden="true" />
           {facilitatedPayments ? t("paymentsCenter.recordExternalPayment") : recordOutsideLabel()}
         </button>
-        {facilitatedPayments && blocked && <span className="help">{blocked}</span>}
+        {facilitatedPayments && blocked && (
+          <span className="help" id={`release-why-${tr.id}`}>
+            {blocked}
+          </span>
+        )}
+        {tr.status === "held" && (
+          <span className="help" id={`record-why-${tr.id}`}>
+            {t("paymentsCenter.heldCannotRecord")}
+          </span>
+        )}
       </div>
       {dialog === "release" && (
         <ReleaseDialog

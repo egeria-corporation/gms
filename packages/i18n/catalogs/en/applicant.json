@@ -271,6 +271,7 @@
   "applicationStatus.competitionStages": "Competition stages",
   "applicationStatus.messages": "Messages",
   "applicationStatus.bothSidesSeeThisThread": "Both sides see this thread",
+  "applicationStatus.writeAReply": "Write a reply before sending.",
   "applicationStatus.reply": "Reply",
   "applicationStatus.send": "Send",
   "applicationStatus.theMessageWasNotSent": "The message was not sent",
