@@ -4,6 +4,7 @@
 // immutable version; a letter already delivered keeps the version it was rendered with.
 import { useEffect, useRef, useState } from "react";
 import { CircleCheck, CircleX, Eye, Mail, Plus } from "lucide-react";
+import { sanitizeRichText } from "@gms/forms";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { Rendered, Template, TemplateInput } from "../../api/funder.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
@@ -13,6 +14,7 @@ import { LetterAssistant } from "./LetterAssist.tsx";
 import { BulkSend } from "./BulkSend.tsx";
 import { actorLabel, dateTime, usePeople, timeAgo } from "./shared.tsx";
 import { ShareToGalleryButton } from "./ShareToGallery.tsx";
+import { headingsToH3, renderedMessageHtml } from "../../lib/messagePreview.ts";
 import { t, useFunderMessages } from "./i18n.ts";
 
 /** Fields every install can fill. The built-in templates name the rest (award dates, requirement and payment details), so the list shown is theirs plus these. */
@@ -225,7 +227,12 @@ export default function Communications() {
                       <section className="letter" aria-label={t("funderCommunications.renderedPreview")}>
                         <div className="small muted">{t("funderCommunications.renderedFor", { name: sample.data?.applicant.name ?? t("funderCommunications.aSampleRecipient") })}</div>
                         {preview.subject && <div className="b">{preview.subject}</div>}
-                        <div style={{ whiteSpace: "pre-wrap" }}>{preview.text}</div>
+                        <div
+                          className="message-preview"
+                          dangerouslySetInnerHTML={{
+                            __html: preview.html ? sanitizeRichText(headingsToH3(preview.html)).html : renderedMessageHtml(preview.text ?? ""),
+                          }}
+                        />
                       </section>
                     )}
                     {current && <LetterAssistant templateId={current.id} templateName={current.name} />}
