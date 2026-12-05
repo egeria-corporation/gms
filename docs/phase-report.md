@@ -55,7 +55,7 @@ Supabase stack.
 | 9 | Requirements, reminders, sharing | yes | no |
 | 10 | Org changes both ways | yes | no |
 | 11 | MCP with a real Claude client | yes | no |
-| 12 | Connectors | OpenGrants proxy and Mercury built; Composio is a stub | no |
+| 12 | Connectors | OpenGrants proxy, Mercury, and Composio connected apps (v1.12.0) | no |
 | 13 | Protocol | yes | spec check passes; live validation only in-process |
 | 14 | Ledger, export, self-host | yes | self-host guide not run on a clean account |
 | 15 | Tests and docs | yes | CI green; concept and prompt documents not in `docs/` |
@@ -63,7 +63,7 @@ Supabase stack.
 ## Known gaps
 
 **Stubbed or unverified integrations**
-- Composio (funder Google Workspace): fixture only; connect returns "not configured".
+- Composio connected apps ship in v1.12.0. When the server has no Composio setup, each app says it is not set up on this server.
 - Mercury: endpoints checked against its documentation, never run live.
 - OpenGrants MCP: tool names are guesses; the endpoint was unreachable from the build environment.
 - Anthropic, Supabase Auth, Supabase Realtime, R2, Queues, KV: never exercised live.

@@ -3,7 +3,8 @@
 // (a workspace admin connects Slack and picks a channel and the events), my Google Calendar (each
 // person their own: deadlines written as events), Google Drive (applicants: attach and save files)
 // and Salesforce (an import source, read only). Every connection goes through Composio, with the
-// narrowest permissions; an app this server is not set up for is not shown. Connecting, choosing
+// narrowest permissions. An app this server is not set up for stays on the page and says so.
+// Connecting, choosing
 // and turning alerts on or off are done here by a person, never by an agent.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
@@ -14,7 +15,7 @@ import { useAppConfig } from "../../api/launchHooks.ts";
 import { useCurrentWorkspace } from "../../app/workspace.tsx";
 import { ApplicantShell, FunderShell } from "../../components/shells.tsx";
 import { ErrorBanner, Field, Loading, Notice, PageHeader } from "../../components/ui.tsx";
-import { intlLocale, translator, useExtrasMessages } from "../../i18n/index.tsx";
+import { intlLocale, translator, useExtrasMessages, useT } from "../../i18n/index.tsx";
 import { SettingsNav } from "../funder/SettingsPassport.tsx";
 
 const t = translator("extras");
@@ -402,33 +403,46 @@ function SimpleAppCard({ app, title, sub, icon, children }: { app: WorkspaceApp;
   );
 }
 
+/** Shown when the person could connect the app, and this server has no Composio setup for it. */
+function NotSetUp({ id, icon, title, sub }: { id: string; icon: ReactNode; title: string; sub: string }) {
+  const te = useT("errors");
+  return (
+    <Card id={id} icon={icon} title={title} sub={sub} state={<State connected={false} />}>
+      <Notice tone="neu" title={te("code.connector_not_configured")} />
+    </Card>
+  );
+}
+
 export default function ConnectedApps() {
   useExtrasMessages();
   const ws = useCurrentWorkspace()!;
-  const available = useAppConfig().available;
+  const config = useAppConfig();
+  const available = config.available;
   const admin = (ws.member.role ?? "admin") === "admin";
-  const slack = available?.slack === true && admin;
+  const slackHere = admin;
+  const calendarHere = true;
+  const driveHere = admin && ws.kind === "applicant";
+  const salesforceHere = admin;
+  const slack = available?.slack === true;
   const calendar = available?.googleCalendar === true;
-  const drive = available?.googleDrive === true && admin && ws.kind === "applicant";
-  const salesforce = available?.salesforce === true && admin;
+  const drive = available?.googleDrive === true;
+  const salesforce = available?.salesforce === true;
   return (
     <Frame>
-      <title>{t("connectedApps.pageTitle", { name: ws.name })}</title>
-      {!slack && !calendar && !drive && !salesforce && (
-        <Notice tone="neu" title={t("connectedApps.noneTitle")}>
-          {t("connectedApps.noneBody")}
-        </Notice>
-      )}
-      {slack && <SlackCard />}
-      {calendar && <CalendarCard />}
-      {drive && <SimpleAppCard app="google_drive" title="Google Drive" sub={t("connectedApps.drive.sub")} icon={<HardDrive className="ic ic-md" aria-hidden="true" />} />}
-      {salesforce && (
+      <title>{t("connectedApps.pageTitle")}</title>
+      {!config.ready && <Loading label={t("connectedApps.loading")} />}
+      {config.ready && slackHere && (slack ? <SlackCard /> : <NotSetUp id="ca-slack" icon={<Hash className="ic ic-md" aria-hidden="true" />} title={t("connectedApps.slack.title")} sub={t("connectedApps.slack.sub")} />)}
+      {config.ready && calendarHere && (calendar ? <CalendarCard /> : <NotSetUp id="ca-calendar" icon={<CalendarDays className="ic ic-md" aria-hidden="true" />} title={t("connectedApps.calendar.title")} sub={ws.kind === "funder" ? t("connectedApps.calendar.subFunder") : t("connectedApps.calendar.subApplicant")} />)}
+      {config.ready && driveHere && (drive ? <SimpleAppCard app="google_drive" title="Google Drive" sub={t("connectedApps.drive.sub")} icon={<HardDrive className="ic ic-md" aria-hidden="true" />} /> : <NotSetUp id="ca-drive" icon={<HardDrive className="ic ic-md" aria-hidden="true" />} title="Google Drive" sub={t("connectedApps.drive.sub")} />)}
+      {config.ready && salesforceHere && (salesforce ? (
         <SimpleAppCard app="salesforce" title="Salesforce" sub={t("connectedApps.salesforce.sub")} icon={<Cloud className="ic ic-md" aria-hidden="true" />}>
           <p className="small" style={{ margin: 0 }}>
             <Link to={`/w/${ws.handle}/import`}>{t("connectedApps.salesforce.import")}</Link>
           </p>
         </SimpleAppCard>
-      )}
+      ) : (
+        <NotSetUp id="ca-salesforce" icon={<Cloud className="ic ic-md" aria-hidden="true" />} title="Salesforce" sub={t("connectedApps.salesforce.sub")} />
+      ))}
     </Frame>
   );
 }
