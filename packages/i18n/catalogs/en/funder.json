@@ -1034,6 +1034,8 @@
   "funderApprovals.noteOptionalKeptWith": "Note (optional), kept with the decision",
   "funderApprovals.nothingResolvedYet": "Nothing resolved yet.",
   "funderApprovals.openApplication": "Open application",
+  "funderApprovals.andMore": "{count, plural, one {and # more} other {and # more}}",
+  "funderApprovals.meanScore": "Mean score {score}",
   "funderApprovals.openNumber": "Open {n}",
   "funderApprovals.pending": "{count} pending",
   "funderApprovals.pending2": "Pending",

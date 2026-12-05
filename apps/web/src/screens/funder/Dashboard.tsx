@@ -16,7 +16,7 @@ import { formatDate, formatMinor } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
 import { ApprovalCard } from "./Approvals.tsx";
-import { timeAgo, usePeople } from "./shared.tsx";
+import { approvalSubjects, timeAgo, usePeople } from "./shared.tsx";
 import { publishedNotTaking } from "./applicationsStatus.tsx";
 import { useFundFilter } from "../../components/FundSwitcher.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
@@ -67,6 +67,7 @@ export default function Dashboard() {
   // Published opportunities applicants can find but cannot apply to yet.
   const notTaking = fundOpportunities && competitions.data ? fundOpportunities.filter((o) => publishedNotTaking(o, competitions.data!)) : [];
   const today = appNow();
+  const subjects = approvalSubjects(apps.data?.items ?? [], assignments.data ?? []);
 
   return (
     <>
@@ -292,6 +293,7 @@ export default function Dashboard() {
                           key={a.id}
                           approval={a}
                           base={base}
+                          subjects={subjects}
                           onResolved={() => {
                             approvals.reload();
                             apps.reload();
