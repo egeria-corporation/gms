@@ -62,7 +62,7 @@ test("preview a program kit: forms, the rubric's criteria and the email text", a
   const rubric = page.getByRole("table", { name: "Five-criterion rubric criteria" });
   await expect(rubric.getByRole("row")).toHaveCount(6);
   await expect(rubric).toContainText("Community impact");
-  await expect(page.getByRole("region", { name: "Email: Decline" })).toContainText("Your application to {{funder.name}}");
+  await expect(page.getByRole("region", { name: "Email: Decline" })).toContainText("Your application to Riverbend Community Foundation");
 });
 
 const templates = (page: Page) => page.getByRole("list", { name: "Templates" });

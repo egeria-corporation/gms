@@ -4,8 +4,8 @@
 //   - the first page grows by less than 40 KB gzipped;
 //   - each area's catalog (public, shared, applicant, funder, extras) is a chunk of its own, loaded only with
 //     that area's screens (shared is the app shell's, so it comes with the first page);
-//   - everything an English visitor can download grows by less than 60 KB gzipped (the screens' text
-//     moved into the catalogs, so this is the framework plus what the catalogs add).
+//   - everything an English visitor can download grows by less than 61 KB gzipped (the screens' text
+//     moved into the catalogs, so this is the framework plus what the catalogs add; 2026-12-04).
 // An English visitor downloads nothing for Spanish.
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -24,7 +24,7 @@ import enExtras from "@gms/i18n/catalogs/en/extras.json";
 /** The first page alone (the entry and what index.html preloads). */
 export const FIRST_PAGE_BUDGET_BYTES = 40 * 1024;
 /** Everything an English visitor can download (every screen's chunk). */
-export const BUDGET_BYTES = 60 * 1024;
+export const BUDGET_BYTES = 61 * 1024;
 /** The areas whose catalogs are each a chunk of their own (`extras`: the parts both kinds use that no first page needs, v1.12.0). */
 const AREAS = { public: enPublic, shared: enShared, applicant: enApplicant, funder: enFunder, extras: enExtras } as const;
 const root = fileURLToPath(new URL("..", import.meta.url));

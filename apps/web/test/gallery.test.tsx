@@ -79,7 +79,7 @@ describe("template gallery pages", () => {
     await waitFor(() => expect(where()).toBe(`/signin?next=${encodeURIComponent("/templates/decline-email?use=1")}`));
     // The preview stays readable without signing in.
     mount("/templates/decline-email", { session: null });
-    expect(await screen.findAllByText(/Your application to \{\{funder\.name\}\}/, {}, T)).not.toHaveLength(0);
+    expect(await screen.findAllByText(/Your application to Riverbend Community Foundation/, {}, T)).not.toHaveLength(0);
   }, 30_000);
 
   it("offers no copy to an applicant", async () => {
