@@ -191,12 +191,10 @@ describe("joining through an intermediary", () => {
 describe("the reusable profile", () => {
   it("tells an applicant every funder here sees their Passport record, and nothing else", async () => {
     open("/w/alder-creek");
-    const panel = await screen.findByRole("region", { name: "Your organization profile" });
-    expect(panel).toHaveTextContent("Your organization profile is reused by every funder you apply to here");
-    expect(within(panel).getByText("Verified through Passport")).toBeInTheDocument();
-    expect(within(panel).getByText("Alder Creek Family Services")).toBeInTheDocument();
-    expect(within(panel).getByRole("link", { name: "Edit in Passport" })).toBeInTheDocument();
-    expect(panel).not.toHaveTextContent(/bank|last four|representative/i);
+    const line = await screen.findByText("Verified through Passport");
+    expect(line.closest("p")?.textContent).toContain("L3");
+    expect(screen.getAllByRole("link", { name: "View organization" }).some((a) => a.getAttribute("href") === "/w/alder-creek/organization")).toBe(true);
+    expect(line.closest("p")).not.toHaveTextContent(/bank|last four|representative/i);
     await settled();
     expect(await seriousViolations()).toEqual([]);
   });

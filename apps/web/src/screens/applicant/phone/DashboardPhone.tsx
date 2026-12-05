@@ -13,10 +13,9 @@ import { usePassportFlags } from "../../../api/launchHooks.ts";
 import { LevelBadge, VerificationBadge, StatusBadge } from "../../../components/status.tsx";
 import { EmptyState } from "../../../components/ui.tsx";
 import { formatDate } from "../../../lib/format.ts";
-import { loadDashboard, Messages, Payments, ReportsDue, Tasks } from "../Dashboard.tsx";
+import { loadDashboard, Messages, OrgLine, Payments, ReportsDue, Tasks, UpNextCard } from "../Dashboard.tsx";
 import { t, useApplicantText } from "../i18n.ts";
 import { readinessWords } from "../../../lib/readinessText.ts";
-import { YourProfilePanel } from "../YourProfilePanel.tsx";
 
 const CHECK = {
   pass: { cls: "rc-pass", icon: CircleCheck, get word() { return t("dashboard.check.pass"); } },
@@ -110,10 +109,10 @@ export default function DashboardPhone() {
               {greeting()}, {firstName(ws.member.name)}
             </h2>
           </div>
-          <YourProfilePanel compact />
           <Loaded query={query} label={t("dashboardPhone.loadingYourDashboard")}>
             {(d) => (
               <>
+                <UpNextCard next={d.next} base={base} />
                 <Readiness readiness={d.readiness} base={base} />
                 <section style={{ display: "flex", flexDirection: "column", gap: "10px" }} aria-labelledby="apps-h">
                   <div className="row" style={{ justifyContent: "space-between" }}>
@@ -138,6 +137,7 @@ export default function DashboardPhone() {
                 {d.awards.length > 0 && <Payments awards={d.awards} base={base} phone />}
                 <Messages threads={d.threads} applications={d.applications} base={base} />
                 <Tasks tasks={d.tasks} applications={d.applications} base={base} />
+                <OrgLine linked={d.readiness.linked} level={d.readiness.level} to={`${base}/organization`} />
               </>
             )}
           </Loaded>

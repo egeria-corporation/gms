@@ -208,8 +208,17 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   const [params] = useSearchParams();
   const landSection = params.get("section");
   useEffect(() => {
-    if (landSection) requestAnimationFrame(() => document.getElementById(slug(landSection))?.scrollIntoView?.({ block: "start" }));
+    if (landSection) setShowAll(true);
   }, [landSection]);
+  useEffect(() => {
+    if (!landSection || !showAll) return;
+    requestAnimationFrame(() => {
+      const section = document.getElementById(slug(landSection));
+      const problem = section?.querySelector<HTMLElement>("[aria-invalid='true']");
+      (problem ?? section)?.scrollIntoView?.({ block: "start" });
+      problem?.focus();
+    });
+  }, [landSection, showAll, active]);
 
   // FormView draws one card per group; give each an anchor the rail and the Fix links can reach.
   const formRef = useRef<HTMLDivElement>(null);
@@ -486,10 +495,17 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           {!consultant && <TeamNote canInvite={!!inviteList?.canInvite} onInvite={() => setInviting({ section: null })} />}
           {invited && <InviteSentNote sent={invited} onDone={() => setInvited(null)} />}
           {rejected.length > 0 && (
-            <Notice tone="info" title={data.readiness?.linked ? t("editor.someFieldsFollowYourPassportRecord") : t("editor.someFieldsFollowYourOrganizationDetails")}>
-              {data.readiness?.linked ? t("editor.onlyInPassport", { fields: rejected.map((p) => fieldLabel(def, p)).join(", ") }) : t("editor.onlyInSettings", { fields: rejected.map((p) => fieldLabel(def, p)).join(", ") })}{" "}
-              {data.readiness?.linked ? data.org?.editUrl && <a href={data.org?.editUrl}>{t("editor.editInPassport")}</a> : <Link to={`${base}/settings#organization-details`}>{t("editor.openSettings")}</Link>}
-            </Notice>
+            <p className="meta">
+              <span>{data.readiness?.linked ? t("dashboard.orgLine.verified") : t("dashboard.orgLine.notVerified")}</span>
+              {data.readiness?.level ? (
+                <>
+                  <span> · </span>
+                  <span>{data.readiness.level}</span>
+                </>
+              ) : null}
+              <span> · </span>
+              <a href={`#${slug("Organization")}`}>{t("dashboard.orgLine.view")}</a>
+            </p>
           )}
           <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
             {!readOnly && (
