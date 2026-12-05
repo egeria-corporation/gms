@@ -302,7 +302,7 @@ export function createMockLoopsApi(opts: MockLoopsOptions): LoopsApi & { store: 
           fields: [
             { key: "legalName" as const, value: "Alder Creek Family Services" },
             { key: "ein" as const, value: "930000418" },
-            { key: "orgType" as const, value: "Nonprofits" },
+            { key: "orgType" as const, value: "Nonprofit" },
             { key: "address" as const, value: "418 Mill Road, Alder Creek, OR, 97000, US" },
             { key: "email" as const, value: "info@aldercreekfs.example" },
             { key: "website" as const, value: "https://aldercreekfs.example" },

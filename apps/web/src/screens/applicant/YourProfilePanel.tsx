@@ -15,6 +15,7 @@ import { useLoopsApi, useLoopsQuery } from "../../api/loopsHooks.ts";
 import { usePassportFlags } from "../../api/launchHooks.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { ErrorBanner } from "../../components/ui.tsx";
+import { orgTypeLabel } from "../../lib/profile.ts";
 import { t, useApplicantText } from "./i18n.ts";
 
 const FIELD_KEY = {
@@ -74,7 +75,7 @@ function Fields({ profile }: { profile: ReusableProfile }) {
       {profile.fields.map((f) => (
         <div key={f.key} style={{ display: "contents" }}>
           <dt>{t(FIELD_KEY[f.key])}</dt>
-          <dd>{f.value ?? <span className="muted">{t("yourProfile.notGiven")}</span>}</dd>
+          <dd>{(f.key === "orgType" ? orgTypeLabel(f.value) : f.value) ?? <span className="muted">{t("yourProfile.notGiven")}</span>}</dd>
         </div>
       ))}
     </dl>

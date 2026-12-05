@@ -14,7 +14,7 @@ import type { FormDefinition } from "@gms/forms";
 import { demoSession } from "../src/mocks/auth.ts";
 import { MOCK_MEMBERSHIPS } from "../src/mocks/fixtures.ts";
 import { IDS } from "../src/mocks/store.ts";
-import { cleanProfile, profileProblems } from "../src/lib/profile.ts";
+import { cleanProfile, orgTypeLabel, profileProblems } from "../src/lib/profile.ts";
 
 function Where() {
   const l = useLocation();
@@ -42,6 +42,8 @@ const passportOff = (services: Services) => {
 
 describe("profile rules", () => {
   it("needs a legal name and a contact email, and checks the optional fields it is given", () => {
+    expect(orgTypeLabel("Nonprofits")).toBe("Nonprofit");
+    expect(orgTypeLabel("nonprofit")).toBe("Nonprofit");
     expect(profileProblems({ legalName: "", contactEmail: "" }).map((p) => p.path)).toEqual(["legalName", "contactEmail"]);
     expect(profileProblems({ legalName: "Oak", contactEmail: "a@b.example", website: "http://x.example", ein: "12", address: { country: "USA" } }).map((p) => p.path)).toEqual(["website", "address.country", "ein"]);
     expect(profileProblems({ legalName: "Oak", contactEmail: "a@b.example", ein: "12-3456789", website: "https://oak.example" })).toEqual([]);
