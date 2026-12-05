@@ -985,7 +985,7 @@
   "funderApplications.letterTemplate": "Plantilla de la carta",
   "funderApplications.loadingApplications": "Cargando solicitudes",
   "funderApplications.loadingTemplates": "Cargando plantillas",
-  "funderApplications.meanOfSubmittedReviews": "Promedio de {n} revisiones enviadas",
+  "funderApplications.meanOfSubmittedReviews": "{n, plural, one {Promedio de # revisión enviada} other {Promedio de # revisiones enviadas}}",
   "funderApplications.next": "Siguiente",
   "funderApplications.noApplicationsMatch": "Ninguna solicitud coincide",
   "funderApplications.noApplicationsYet": "Todavía no hay solicitudes",

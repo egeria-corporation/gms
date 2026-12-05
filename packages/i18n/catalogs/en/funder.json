@@ -985,7 +985,7 @@
   "funderApplications.letterTemplate": "Letter template",
   "funderApplications.loadingApplications": "Loading applications",
   "funderApplications.loadingTemplates": "Loading templates",
-  "funderApplications.meanOfSubmittedReviews": "Mean of {n} submitted reviews",
+  "funderApplications.meanOfSubmittedReviews": "{n, plural, one {Mean of # submitted review} other {Mean of # submitted reviews}}",
   "funderApplications.next": "Next",
   "funderApplications.noApplicationsMatch": "No applications match",
   "funderApplications.noApplicationsYet": "No applications yet",
