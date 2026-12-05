@@ -57,6 +57,8 @@ export const APPLICANT_IDS = {
   cascade: FIXTURE_WORKSPACES[1]!.id,
   org: "30000000-0000-4000-8000-000000000011",
   maria: MOCK_USER.userId,
+  /** Maria Santos, an Alder Creek teammate. Not the signed-in person. */
+  mariaTeammate: "10000000-0000-4000-8000-000000000014",
   jamal: "10000000-0000-4000-8000-000000000012",
   lena: "10000000-0000-4000-8000-000000000013",
   appHealth: "90000000-0000-7000-8000-000000000001",
@@ -210,7 +212,8 @@ export function seedApplicantStore(): ApplicantStore {
   return {
     organization,
     members: [
-      { userId: I.maria, email: "maria.santos@aldercreek.example", name: "Maria Santos", role: "admin", scope: {}, expiresAt: null, mfaEnrolledAt: "2027-01-10T00:00:00Z", requiresMfa: true, invitedBy: null, createdAt: "2027-01-10T00:00:00Z" },
+      { userId: I.maria, email: "dana.ortiz@riverbendcf.example", name: "Dana Ortiz", role: "admin", scope: {}, expiresAt: null, mfaEnrolledAt: "2027-01-10T00:00:00Z", requiresMfa: true, invitedBy: null, createdAt: "2027-01-10T00:00:00Z" },
+      { userId: I.mariaTeammate, email: "maria.santos@aldercreek.example", name: "Maria Santos", role: "editor", scope: {}, expiresAt: null, mfaEnrolledAt: "2027-01-10T00:00:00Z", requiresMfa: true, invitedBy: I.maria, createdAt: "2027-01-12T00:00:00Z" },
       { userId: I.jamal, email: "jamal.reed@aldercreek.example", name: "Jamal Reed", role: "editor", scope: {}, expiresAt: null, mfaEnrolledAt: null, requiresMfa: false, invitedBy: null, createdAt: "2027-02-01T00:00:00Z" },
       { userId: I.lena, email: "lena@fischergrants.example", name: "Lena Fischer", role: "consultant", scope: { applicationIds: [I.appHealth] }, expiresAt: "2027-05-15T00:00:00Z", mfaEnrolledAt: null, requiresMfa: false, invitedBy: null, createdAt: "2027-02-01T00:00:00Z" },
     ],
@@ -372,7 +375,7 @@ export function seedApplicantStore(): ApplicantStore {
         funderWorkspaceId: I.riverbend,
         applicantWorkspaceId: I.workspace,
         messages: [
-          { id: "f0000000-0000-7000-8000-000000000001", author: "Maria Santos", authorUserId: I.maria, body: "We have revised the budget to bring personnel in line with the county salary survey.", createdAt: "2027-04-18T18:00:00Z" },
+          { id: "f0000000-0000-7000-8000-000000000001", author: "Maria Santos", authorUserId: I.mariaTeammate, body: "We have revised the budget to bring personnel in line with the county salary survey.", createdAt: "2027-04-18T18:00:00Z" },
           { id: "f0000000-0000-7000-8000-000000000002", author: "Dana Ortiz", authorUserId: null, body: "Thanks for the revised budget. Interview slots for the week of May 3 are open in your status page.", createdAt: "2027-04-20T14:00:00Z" },
         ],
         updatedAt: "2027-04-20T14:00:00Z",
@@ -516,7 +519,7 @@ export interface MockApplicantOptions {
 export function createMockApplicantApi(opts: MockApplicantOptions): ApplicantApi {
   const store = opts.store ?? seedApplicantStore();
   const now = () => (opts.now ?? demoNow)().toISOString();
-  const actor = opts.actor ?? { userId: I.maria, name: "Maria Santos" };
+  const actor = opts.actor ?? { userId: I.maria, name: "Dana Ortiz" };
   const uuid = () => crypto.randomUUID();
   // Short ids from the design canvas still open the seeded records they stand for.
   const ALIASES: Record<string, string> = { "01HZX4": I.appHealth, "01J2Q7": I.awardHealth };

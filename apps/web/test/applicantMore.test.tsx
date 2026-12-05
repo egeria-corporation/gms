@@ -271,7 +271,7 @@ describe("phone layouts follow the 390px artboards", () => {
     phone(A);
     expect(await screen.findByRole("heading", { level: 1, name: "Dashboard" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Menu" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: /Maria$/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /Dana$/ })).toBeInTheDocument();
     expect(await screen.findByRole("link", { name: "Manage in Passport" })).toHaveClass("btn-block");
     const tabs = screen.getByRole("navigation", { name: "Primary" });
     expect(within(tabs).getAllByRole("link").map((l) => l.textContent)).toEqual(["Home", "Apply", "Awards", "Reports", "Org"]);

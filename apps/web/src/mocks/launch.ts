@@ -72,6 +72,7 @@ export function seedLaunchStore(): LaunchStore {
     representatives: {
       state: "ok",
       items: [
+        { name: "Dana Ortiz", title: "Authorized representative", verified: true, verifiedAt: "2027-01-12T17:00:00Z" },
         { name: "Maria Santos", title: "Executive Director", verified: true, verifiedAt: "2027-01-12T17:00:00Z" },
         { name: "Jamal Reed", title: "Board Treasurer", verified: true, verifiedAt: "2027-01-12T17:00:00Z" },
         { name: "Lena Fischer", title: "Finance consultant", verified: false, verifiedAt: null },

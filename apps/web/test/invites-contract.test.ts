@@ -11,7 +11,6 @@ import { seedApplicantStore } from "../src/mocks/applicant.ts";
 import { createMockApi } from "../src/mocks/api.ts";
 import { demoSession } from "../src/mocks/auth.ts";
 import { MOCK_IDS } from "../src/mocks/funder.ts";
-import { MOCK_USER } from "../src/mocks/fixtures.ts";
 import { createMockInvitesApi, seedInvitesStore } from "../src/mocks/invites.ts";
 import { OUTSIDE_IDS, seedOutsideStore } from "../src/mocks/outside.ts";
 import { seedStore } from "../src/mocks/store.ts";
@@ -82,14 +81,16 @@ async function mockBackend(): Promise<Backend> {
   const applicant = seedApplicantStore();
   const outside = seedOutsideStore();
   const store = seedInvitesStore();
-  const api = createMockInvitesApi({ session: async () => demoSession(), applicant, outside, store });
   const questionId = outside.applications.find((a) => a.id === OUTSIDE_IDS.northwind)!.questions[2]!.id;
-  // The seeded invitation is for the demo person; this scenario sends its own.
+  // The seeded invitation is for the demo person; this scenario sends its own. The signed-in
+  // person is already on the team, so the invitation goes to someone who is not.
   store.invitations.length = 0;
+  const inviteeEmail = "priya@writers.example";
+  const inviteeUserId = "10000000-0000-4000-8000-0000000000aa";
   return {
-    admin: api,
-    invitee: api,
-    inviteeEmail: MOCK_USER.email,
+    admin: createMockInvitesApi({ session: async () => demoSession(), applicant, outside, store }),
+    invitee: createMockInvitesApi({ session: async () => demoSession("aal2", inviteeEmail), applicant, outside, store, actor: { userId: inviteeUserId } }),
+    inviteeEmail,
     draftId: OUTSIDE_IDS.northwind,
     questionId,
     tokenFor: async (email) => store.invitations.find((i) => i.email === email)!.token,

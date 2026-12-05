@@ -34,7 +34,7 @@ export const FIXTURE_WORKSPACES: Workspace[] = [
     name: "Alder Creek Family Services",
     sub: "Applicant workspace",
     brand: { accent: "#1F6F8B", onAccent: "#FFFFFF" },
-    member: { name: "Maria Santos", initials: "MS", title: "Executive Director" },
+    member: { name: "Dana Ortiz", initials: "DO", title: "Authorized representative" },
     unreadNotifications: 2,
     pendingApprovals: 0,
   },

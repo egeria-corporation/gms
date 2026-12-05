@@ -190,7 +190,7 @@ export function createMockWriteKeepApi(opts: MockWriteKeepOptions): WriteKeepApi
   const nowDate = () => (opts.now ?? demoNow)();
   const now = () => nowDate().toISOString();
   const today = () => now().slice(0, 10);
-  const actor = opts.actor ?? { userId: APPLICANT_IDS.maria, name: "Maria Santos" };
+  const actor = opts.actor ?? { userId: APPLICANT_IDS.maria, name: "Dana Ortiz" };
   const uuid = () => crypto.randomUUID();
   // Report questions are written through the outside-applications port, on the same store.
   const outsideApi = createMockOutsideApi({ session: opts.session, applicant: A, store: O, ...(opts.now ? { now: opts.now } : {}), actor });

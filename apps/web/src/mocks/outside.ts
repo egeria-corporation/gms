@@ -347,7 +347,7 @@ export function createMockOutsideApi(opts: MockOutsideOptions): OutsideApi & { s
   const store = opts.store ?? seedOutsideStore();
   const A = opts.applicant;
   const now = () => (opts.now ?? demoNow)().toISOString();
-  const actor = opts.actor ?? { userId: APPLICANT_IDS.maria, name: "Maria Santos" };
+  const actor = opts.actor ?? { userId: APPLICANT_IDS.maria, name: "Dana Ortiz" };
   const uuid = () => crypto.randomUUID();
 
   async function signedIn() {
