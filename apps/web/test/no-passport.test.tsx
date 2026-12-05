@@ -158,7 +158,9 @@ describe("funder screens", () => {
     open("/f/riverbend", services);
     expect(await screen.findByText("This funder’s organization is not verified with OpenGrants Passport")).toBeInTheDocument();
     // NP-16: a banner, not a quiet note, and the website it gives is not a link.
-    expect(screen.getByRole("note")).toHaveTextContent("Not verified with OpenGrants Passport");
+    const banner = screen.getByText("Not verified with OpenGrants Passport").closest("[role=note]");
+    expect(banner).not.toBeNull();
+    expect(banner).toHaveTextContent("Not verified with OpenGrants Passport");
     expect(screen.getByText(/evil\.example \(not checked\)/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /evil\.example/ })).not.toBeInTheDocument();
   });
