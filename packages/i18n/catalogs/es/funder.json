@@ -2069,6 +2069,7 @@
   "paymentsCenter.status": "Estado",
   "paymentsCenter.theRowSaysWhat": "La fila indica qué lo resuelve y cuándo.",
   "paymentsCenter.throughPassport": "A través de Passport",
+  "paymentsCenter.sentBeforeSwitchOff": "Enviado a través de Passport antes de que se desactivaran los pagos a través de Passport",
   "paymentsCenter.to": "hasta el {date}",
   "paymentsCenter.to2": "A {destinationLabel}",
   "paymentsCenter.totalInWindow": "Total en el período",

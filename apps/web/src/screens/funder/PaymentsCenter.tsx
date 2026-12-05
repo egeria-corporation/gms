@@ -33,6 +33,12 @@ function TrancheState({ status, dueAt }: { status: string; dueAt?: string | null
   return <StatusBadge kind="tranche" status={status} />;
 }
 
+function paymentHow(mode: string | null | undefined, facilitatedPayments: boolean): string {
+  if (mode === "resolve") return t("paymentsCenter.paidOutsidePassport");
+  if (mode === "facilitated" && !facilitatedPayments) return t("paymentsCenter.sentBeforeSwitchOff");
+  return t("paymentsCenter.throughPassport");
+}
+
 export type PaymentsView = "due" | "in-flight" | "reconcile" | "ledger";
 
 function ViewSwitch({ base, view, due, inFlight, unmatched }: { base: string; view: PaymentsView; due: number; inFlight: number; unmatched: number }) {
@@ -696,7 +702,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                                 </td>
                                 <td>{t("paymentsCenter.tranche5", { seq: r.seq })}</td>
                                 <td className="num">{formatMinor(r.amountMinor, r.currency)}</td>
-                                <td>{r.mode === "resolve" ? t("paymentsCenter.paidOutsidePassport") : t("paymentsCenter.throughPassport")}</td>
+                                <td>{paymentHow(r.mode, facilitatedPayments)}</td>
                                 <td>{r.passportStatus === "unverified" ? <span className="pill-warn">{t("paymentsCenter.settledUnverified")}</span> : <StatusBadge kind="tranche" status={r.status} />}</td>
                               </tr>
                             ))}
