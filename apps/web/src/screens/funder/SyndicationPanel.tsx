@@ -33,25 +33,25 @@ function Feeds({ s, onChange, saving }: { s: Syndication; onChange: (on: boolean
     { key: "csv", label: t("sharePanel.feeds.csv"), what: t("sharePanel.feeds.csvWhat"), url: s.feeds.urls.csv },
   ];
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-10px">
       <h4>{t("sharePanel.feeds.heading")}</h4>
       <p className="small muted">{t("sharePanel.feeds.help")}</p>
       {s.feeds.listed ? <Notice tone="ok" title={t("sharePanel.feeds.listed")} /> : !s.feeds.on ? <Notice tone="neu" title={t("sharePanel.feeds.off")} /> : <Notice tone="neu" title={t("sharePanel.feeds.notListed")} />}
       <label className="cb" htmlFor="share-feeds-on">
-        <input type="checkbox" id="share-feeds-on" checked={s.feeds.on} disabled={saving} onChange={(e) => onChange(e.target.checked)} style={{ marginTop: "3px" }} />
+        <input className="u-margin-top-3px" type="checkbox" id="share-feeds-on" checked={s.feeds.on} disabled={saving} onChange={(e) => onChange(e.target.checked)} />
         <span>
           <span className="b">{t("sharePanel.feeds.include")}</span>
-          <span className="help" style={{ display: "block" }}>
+          <span className="help u-display-block">
             {t("sharePanel.feeds.includeHelp")}
           </span>
         </span>
       </label>
       <dl className="kv">
         {formats.map((f) => (
-          <div key={f.key} style={{ display: "contents" }}>
+          <div className="u-display-contents" key={f.key}>
             <dt>{f.label}</dt>
-            <dd className="row wrap" style={{ gap: "8px", alignItems: "center" }}>
-              <code className="mono" style={{ fontSize: "12px", overflowWrap: "anywhere" }}>
+            <dd className="row wrap u-gap-sp-2 u-align-items-center">
+              <code className="mono fs-xs u-overflow-wrap-anywhere">
                 {f.url}
               </code>
               <CopyButton value={f.url} what={f.what} className="btn btn-ghost btn-sm" />
@@ -65,7 +65,7 @@ function Feeds({ s, onChange, saving }: { s: Syndication; onChange: (on: boolean
 
 function OpenGrants({ s }: { s: Syndication }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-10px">
       <h4>{t("sharePanel.openGrants.heading")}</h4>
       {s.openGrants.inFeed ? (
         <Notice tone="ok" title={t("sharePanel.openGrants.inFeed")}>
@@ -102,14 +102,14 @@ function PndStatus({ s }: { s: Syndication }) {
 
 function PndPreviewView({ preview, onSend, onCancel, sending }: { preview: PndPreview; onSend: () => void; onCancel: () => void; sending: boolean }) {
   return (
-    <section className="card" aria-labelledby="pnd-preview-title" style={{ boxShadow: "none" }}>
+    <section className="card u-box-shadow-none" aria-labelledby="pnd-preview-title">
       <div className="card-h">
         <div>
           <h4 id="pnd-preview-title">{t("sharePanel.pnd.previewTitle")}</h4>
           <p className="small muted">{t("sharePanel.pnd.previewNote")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         <dl className="kv">
           <dt>{t("sharePanel.pnd.to")}</dt>
           <dd className="mono">{preview.to}</dd>
@@ -121,13 +121,13 @@ function PndPreviewView({ preview, onSend, onCancel, sending }: { preview: PndPr
         <h5 className="lbl">{t("sharePanel.pnd.fieldsLabel")}</h5>
         <dl className="kv">
           {preview.fields.map((f) => (
-            <div key={f.key} style={{ display: "contents" }}>
+            <div className="u-display-contents" key={f.key}>
               <dt>{f.label}</dt>
-              <dd style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{f.value}</dd>
+              <dd className="u-white-space-pre-wrap u-overflow-wrap-anywhere">{f.value}</dd>
             </div>
           ))}
         </dl>
-        <div className="row wrap" style={{ gap: "8px" }}>
+        <div className="row wrap u-gap-sp-2">
           <button type="button" className="btn btn-primary" onClick={onSend} disabled={sending}>
             <Send className="ic" aria-hidden="true" />
             {sending ? t("sharePanel.pnd.sending") : t("sharePanel.pnd.send")}
@@ -147,7 +147,7 @@ function Pnd({ s, opportunityId, onSent }: { s: Syndication; opportunityId: stri
   const load = useSyndicationMutation((api) => api.previewPnd(opportunityId));
   const send = useSyndicationMutation((api, digest: string) => api.sendPnd(opportunityId, digest));
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-10px">
       <h4>{t("sharePanel.pnd.heading")}</h4>
       <p className="small muted">
         {t("sharePanel.pnd.about")}{" "}
@@ -202,17 +202,17 @@ export function SyndicationPanel({ opportunity }: { opportunity: Opportunity }) 
   const q = useSyndicationQuery((api) => api.get(opportunity.id), [opportunity.id, opportunity.updatedAt, opportunity.status, opportunity.published]);
   const feeds = useSyndicationMutation((api, on: boolean) => api.setFeeds(opportunity.id, on));
   return (
-    <section className="card" aria-labelledby="share-call-title" style={{ boxShadow: "none" }}>
+    <section className="card u-box-shadow-none" aria-labelledby="share-call-title">
       <div className="card-h">
         <div>
-          <h3 id="share-call-title" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <h3 className="u-display-flex u-align-items-center u-gap-sp-2" id="share-call-title">
             <Megaphone className="ic" aria-hidden="true" />
             {t("sharePanel.title")}
           </h3>
           <p className="small muted">{t("sharePanel.intro")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-18px">
         {q.status === "error" && <ErrorBanner error={q.error} onRetry={q.reload} title={t("sharePanel.loadFailed")} />}
         {!opportunity.published && <Notice tone="neu" title={t("sharePanel.publishFirst")}>{t("sharePanel.publishFirstBody")}</Notice>}
         {feeds.error !== null && <ErrorBanner error={feeds.error} title={t("sharePanel.feeds.saveFailed")} />}
@@ -228,7 +228,7 @@ export function SyndicationPanel({ opportunity }: { opportunity: Opportunity }) 
             />
             <OpenGrants s={q.data} />
             <Pnd s={q.data} opportunityId={opportunity.id} onSent={q.reload} />
-            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <div className="u-display-flex u-flex-direction-column u-gap-6px">
               <h4>{t("sharePanel.counts.heading")}</h4>
               <p className="small">{t("sharePanel.counts.feed", { count: q.data.startedFrom.feed })}</p>
               <p className="small">{t("sharePanel.counts.pnd", { count: q.data.startedFrom.pnd })}</p>

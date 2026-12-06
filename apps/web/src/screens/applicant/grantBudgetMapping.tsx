@@ -21,32 +21,32 @@ export function BudgetMappingForm({ awardId, categories }: { awardId: string; ca
 
   return (
     <form
-      className="card-b"
-      style={{ borderTop: "1px solid #D6DEDE", display: "flex", flexDirection: "column", gap: "10px" }}
+      className="card-b u-border-top-1px-solid-line u-display-flex u-flex-direction-column u-gap-10px"
+
       onSubmit={async (e) => {
         e.preventDefault();
         const result = await save.run(categories.map((category) => ({ category, ownCategory: draft[category] ?? "" })));
         if (result) saved.set(result);
       }}
     >
-      <div className="row" style={{ justifyContent: "space-between" }}>
+      <div className="row u-justify-content-space-between">
         <h3>{t("grantBudgetMapping.mapCategories")}</h3>
         <span className="small muted">{t("grantBudgetMapping.yourLedgerAccountBudgetCategory")}</span>
       </div>
       {saved.status === "error" && <ErrorBanner error={saved.error} onRetry={saved.reload} />}
       {save.error !== null && <ErrorBanner error={save.error} />}
-      <div className="kv" style={{ gridTemplateColumns: "minmax(0, 1fr) 24px minmax(0, 1fr)", fontSize: "14px", alignItems: "center" }}>
+      <div className="kv u-grid-template-columns-8561b00d fs-md u-align-items-center">
         {categories.map((category) => {
           const id = `map-${awardId}-${category.replace(/[^a-z0-9]+/gi, "-")}`;
           return (
-            <div key={category} style={{ display: "contents" }}>
+            <div className="u-display-contents" key={category}>
               <div>
                 <label className="sr" htmlFor={id}>
                   {t("grantBudgetMapping.ledgerFor", { category })}
                 </label>
-                <input id={id} className="inp mono" style={{ height: "36px", fontSize: "13px" }} value={draft[category] ?? ""} placeholder={t("grantBudgetMapping.eG6100SalariesWages")} readOnly={!canWrite} onChange={(e) => setDraft((d) => ({ ...d, [category]: e.target.value }))} />
+                <input id={id} className="inp mono u-height-sp-9 fs-sm" value={draft[category] ?? ""} placeholder={t("grantBudgetMapping.eG6100SalariesWages")} readOnly={!canWrite} onChange={(e) => setDraft((d) => ({ ...d, [category]: e.target.value }))} />
               </div>
-              <div className="muted" style={{ textAlign: "center" }} aria-hidden="true">
+              <div className="muted u-text-align-center" aria-hidden="true">
                 →
               </div>
               <div className="b">{category}</div>

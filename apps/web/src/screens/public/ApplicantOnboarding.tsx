@@ -191,10 +191,10 @@ export default function ApplicantOnboarding() {
             <img src="/brand/opengrants-logo-black.png" alt="OpenGrants" />
             <span className="suffix">GMS</span>
           </Link>
-          <span className="muted small" style={{ marginLeft: "8px" }}>
+          <span className="muted small u-margin-left-sp-2">
             {t("applicantOnboarding.setUpYourApplicantWorkspace2")}
           </span>
-          <div className="row" style={{ marginLeft: "auto", gap: "4px" }}>
+          <div className="row u-margin-left-auto u-gap-sp-1">
             {email && (
               <Link to="/account/agents" className="av av-t">
                 <span aria-hidden="true">{initialsOf(email)}</span>
@@ -204,7 +204,7 @@ export default function ApplicantOnboarding() {
           </div>
         </header>
 
-        <main className="main" style={{ maxWidth: "960px", width: "100%", margin: "0 auto" }}>
+        <main className="main u-max-width-960px u-width-100 u-margin-0-auto">
           <div className="ph">
             <div>
               <h1>{record?.org.displayName ? t("applicantOnboarding.welcome", { displayName: record.org.displayName }) : t("applicantOnboarding.setUpYourOrganization")}</h1>
@@ -215,10 +215,10 @@ export default function ApplicantOnboarding() {
           </div>
           {joiningThrough && <p className="notice">{t("applicantOnboarding.joiningThrough", { name: joiningThrough })}</p>}
 
-          <div className="card" style={{ padding: "16px 24px" }}>
-            <ol className="stp" aria-label={t("applicantOnboarding.onboardingSteps")} style={{ flexWrap: "wrap", rowGap: "8px" }}>
+          <div className="card u-padding-sp-4-sp-6">
+            <ol className="stp u-flex-wrap-wrap u-row-gap-sp-2" aria-label={t("applicantOnboarding.onboardingSteps")}>
               {STEPS().map((label, i) => (
-                <li key={label} style={{ display: "contents" }}>
+                <li className="u-display-contents" key={label}>
                   {i > 0 && <span className={i <= step ? "ln done" : "ln"} aria-hidden="true"></span>}
                   <div className={i < step ? "s done" : i === step ? "s on" : "s"} aria-current={i === step ? "step" : undefined}>
                     <span className="n">{i < step ? <Check className="ic ic-sm" aria-hidden="true" /> : i + 1}</span>
@@ -246,27 +246,27 @@ export default function ApplicantOnboarding() {
 
           {step === 0 && meState.status !== "loading" && !flags.ready && <Loading />}
           {step === 0 && meState.status !== "loading" && flags.ready && (
-            <div style={{ display: "grid", gridTemplateColumns: flags.linking ? "repeat(auto-fit, minmax(min(100%, 360px), 1fr))" : "minmax(0, 560px)", gap: "20px", alignItems: "start" }}>
+            <div className={["u-display-grid u-gap-sp-5 u-align-items-start", flags.linking ? "u-grid-template-columns-e003e6ae" : "u-grid-template-columns-minmax-0-560px"].filter(Boolean).join(" ")}>
               {flags.linking && (
-                <section className="card" style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "16px" }} aria-labelledby="consent-h">
-                  <div className="row" style={{ gap: "12px" }}>
-                    <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "32px", height: "32px" }} />
+                <section className="card u-padding-sp-6 u-display-flex u-flex-direction-column u-gap-sp-4" aria-labelledby="consent-h">
+                  <div className="row u-gap-sp-3">
+                    <img className="u-width-sp-8 u-height-sp-8" src="/brand/opengrants-icon-color.png" alt="" />
                     <div>
-                      <div className="b" style={{ fontSize: "15px" }}>
+                      <div className="b fs-lg">
                         OpenGrants Passport
                       </div>
                       <div className="small muted">{t("applicantOnboarding.youWillBeAskedThere")}</div>
                     </div>
-                    <span className="bdg bdg-ok" style={{ marginLeft: "auto" }}>
+                    <span className="bdg bdg-ok u-margin-left-auto">
                       <Star className="ic" aria-hidden="true" />
                       {t("applicantOnboarding.recommended")}
                     </span>
                   </div>
-                  <h2 id="consent-h" style={{ fontSize: "18px" }}>
+                  <h2 className="fs-xl" id="consent-h">
                     {t("applicantOnboarding.continueWithPassport")}
                   </h2>
                   <p className="small">{t("applicantOnboarding.verifiedFormsFillThemselvesIn")}</p>
-                  <ul style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
+                  <ul className="u-display-flex u-flex-direction-column u-gap-10px fs-lg">
                     {SCOPES().map((s) => (
                       <li className="cb" key={s}>
                         <span className="c on" aria-hidden="true">
@@ -277,7 +277,7 @@ export default function ApplicantOnboarding() {
                     ))}
                   </ul>
                   <p className="small muted">{t("applicantOnboarding.theGmsNeverSeesAccount")}</p>
-                  <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+                  <div className="row u-gap-10px u-flex-wrap-wrap">
                     <button className="btn btn-primary btn-lg" type="button" onClick={onContinue} disabled={start.state === "going"}>
                       {start.state === "going" ? t("applicantOnboarding.openingPassport") : t("applicantOnboarding.continueWithPassport")}
                     </button>
@@ -288,10 +288,10 @@ export default function ApplicantOnboarding() {
                 </section>
               )}
 
-              <section className="card" style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "16px" }} aria-labelledby="own-h">
-                <div className="row" style={{ gap: "12px" }}>
+              <section className="card u-padding-sp-6 u-display-flex u-flex-direction-column u-gap-sp-4" aria-labelledby="own-h">
+                <div className="row u-gap-sp-3">
                   <ShieldOff className="ic" aria-hidden="true" />
-                  <h2 id="own-h" style={{ fontSize: "18px" }}>
+                  <h2 className="fs-xl" id="own-h">
                     {t("applicantOnboarding.setUpWithoutPassport")}
                   </h2>
                 </div>
@@ -300,11 +300,11 @@ export default function ApplicantOnboarding() {
                   {flags.linking && ` ${t("applicantOnboarding.youCanLinkPassportLater")}`}
                 </p>
                 {workspace ? (
-                  <Link to={wanted ? `/w/${workspace.handle}/find?${wantedQuery(wanted)}` : `/w/${workspace.handle}`} className="btn btn-secondary btn-lg" style={{ alignSelf: "flex-start" }}>
+                  <Link to={wanted ? `/w/${workspace.handle}/find?${wantedQuery(wanted)}` : `/w/${workspace.handle}`} className="btn btn-secondary btn-lg u-align-self-flex-start">
                     {t("applicantOnboarding.continueWithoutPassport")}
                   </Link>
                 ) : !withoutPassport ? (
-                  <button type="button" className="btn btn-secondary btn-lg" style={{ alignSelf: "flex-start" }} onClick={() => setWithoutPassport(true)}>
+                  <button type="button" className="btn btn-secondary btn-lg u-align-self-flex-start" onClick={() => setWithoutPassport(true)}>
                     {t("applicantOnboarding.setUpWithoutPassport")}
                   </button>
                 ) : (
@@ -315,7 +315,7 @@ export default function ApplicantOnboarding() {
           )}
 
           {step >= 1 && record && (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px", alignItems: "start" }}>
+            <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-5 u-align-items-start">
               <section className="card" aria-labelledby="imp-h">
                 <div className="card-h">
                   <h3 id="imp-h">{t("applicantOnboarding.fromYourPassportRecord")}</h3>
@@ -324,7 +324,7 @@ export default function ApplicantOnboarding() {
                     {t("applicantOnboarding.fromPassport")}
                   </span>
                 </div>
-                <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
                   {imported.map((f) => (
                     <div className="fld" key={f.id}>
                       <label className="lbl" htmlFor={f.id}>
@@ -333,7 +333,7 @@ export default function ApplicantOnboarding() {
                       <input className="inp" id={f.id} value={f.value} readOnly />
                     </div>
                   ))}
-                  <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "10px" }}>
+                  <div className="row u-justify-content-space-between u-flex-wrap-wrap u-gap-10px">
                     {record.org.editUrl && (
                       <a href={record.org.editUrl} className="small b">
                         {t("applicantOnboarding.somethingWrongEditInPassport")}
@@ -369,11 +369,11 @@ export default function ApplicantOnboarding() {
                       );
                     })}
                   </ul>
-                  <p className="small muted" style={{ marginTop: "10px" }}>
+                  <p className="small muted u-margin-top-10px">
                     {t("applicantOnboarding.youCanApplyAtAny")}
                   </p>
                   {step === 2 && workspace && (
-                    <Link to={wanted ? `/w/${workspace.handle}/find?${wantedQuery(wanted)}` : `/w/${workspace.handle}`} className="btn btn-primary btn-lg" style={{ marginTop: "12px" }}>
+                    <Link to={wanted ? `/w/${workspace.handle}/find?${wantedQuery(wanted)}` : `/w/${workspace.handle}`} className="btn btn-primary btn-lg u-margin-top-sp-3">
                       {t("applicantOnboarding.goToYourWorkspace")}
                     </Link>
                   )}
@@ -382,7 +382,7 @@ export default function ApplicantOnboarding() {
             </div>
           )}
           {step === 2 && record && workspace ? (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px", alignItems: "start" }}>
+            <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-5 u-align-items-start">
               <InviteTeammates api={api} />
               <ConnectApps passportUrl={record.org.editUrl} />
             </div>

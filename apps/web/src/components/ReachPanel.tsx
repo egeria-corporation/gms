@@ -73,8 +73,8 @@ function Counts({ m }: { m: SocialPost["metrics"] }) {
 export function ReachPanel({ reach, subjectType }: { reach: SocialReach; subjectType: "opportunity" | "award" | "program" }) {
   const t = reach.totals;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-      <h4 id="reach-title" style={{ fontSize: "14px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-3">
+      <h4 className="fs-md" id="reach-title">
         {tr("reachPanel.reach")}
       </h4>
       <dl className="kv" aria-labelledby="reach-title">
@@ -93,18 +93,18 @@ export function ReachPanel({ reach, subjectType }: { reach: SocialReach; subject
           </>
         )}
       </dl>
-      <ul aria-label={tr("reachPanel.posts")} style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+      <ul className="u-list-style-none u-margin-0 u-padding-0 u-display-flex u-flex-direction-column u-gap-10px" aria-label={tr("reachPanel.posts")}>
         {reach.posts.map((p) => (
-          <li key={p.id} className="card card-b-tight" style={{ boxShadow: "none", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <div className="row wrap" style={{ gap: "8px", alignItems: "center" }}>
+          <li key={p.id} className="card card-b-tight u-box-shadow-none u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-6px">
+            <div className="row wrap u-gap-sp-2 u-align-items-center">
               <PostStatusBadge status={p.status} />
               <span className="small muted">{p.status === "scheduled" && p.scheduledFor ? p.timezone ? tr("reachPanel.forZone", { scheduledFor: when(p.scheduledFor), zone: p.timezone }) : tr("reachPanel.for", { scheduledFor: when(p.scheduledFor) }) : tr("reachPanel.sent", { when: when(p.sentAt ?? p.createdAt) })}</span>
             </div>
-            <ul aria-label={tr("reachPanel.accounts")} style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "4px" }}>
+            <ul className="u-list-style-none u-margin-0 u-padding-0 u-display-flex u-flex-direction-column u-gap-sp-1" aria-label={tr("reachPanel.accounts")}>
               {p.accounts.map((a) => {
                 const s = ACCOUNT_STATUS[a.status] ?? ACCOUNT_STATUS.sending;
                 return (
-                  <li key={a.accountId} className="small" style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
+                  <li key={a.accountId} className="small u-display-flex u-flex-wrap-wrap u-gap-6px u-align-items-center">
                     <span className="b">{a.label}</span>
                     {a.username && <span className="muted">{a.username}</span>}
                     <span className={`bdg bdg-${s.tone}`}>

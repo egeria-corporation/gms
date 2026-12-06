@@ -76,9 +76,9 @@ export function NotTakingYet() {
 }
 
 const OUTCOME = {
-  pass: { icon: CircleCheck, color: "var(--s-ok-fg)", get word() { return t("findFunding.outcome.pass"); } },
-  fail: { icon: CircleX, color: "var(--s-dng-fg)", get word() { return t("findFunding.outcome.fail"); } },
-  unknown: { icon: CircleDashed, color: "var(--og-gray-600)", get word() { return t("findFunding.outcome.unknown"); } },
+  pass: { icon: CircleCheck, tone: "text-ok", get word() { return t("findFunding.outcome.pass"); } },
+  fail: { icon: CircleX, tone: "text-dng", get word() { return t("findFunding.outcome.fail"); } },
+  unknown: { icon: CircleDashed, tone: "text-ink-500", get word() { return t("findFunding.outcome.unknown"); } },
 };
 
 function EligibilityBadge({ eligible }: { eligible: boolean | "unknown" }) {
@@ -109,19 +109,19 @@ function EligibilityBadge({ eligible }: { eligible: boolean | "unknown" }) {
 function NotOpenCard({ c, saved, onSave, saving }: { c: DiscoverItem; saved: boolean; onSave: () => void; saving: boolean }) {
   const range = formatAwardRange(c.opportunity.funding as OppFunding);
   return (
-    <article className="card" style={{ padding: "22px", display: "flex", flexDirection: "column", gap: "12px" }} aria-label={c.opportunity.title}>
-      <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "8px" }}>
+    <article className="card u-padding-22px u-display-flex u-flex-direction-column u-gap-sp-3" aria-label={c.opportunity.title}>
+      <div className="row u-justify-content-space-between u-flex-wrap-wrap u-gap-sp-2">
         <FunderChip name={c.funder.name} accent={accentOf(c.funder.brand)} />
         <NotTakingYet />
       </div>
-      <h2 style={{ fontSize: "20px" }}>{c.opportunity.title}</h2>
+      <h2 className="fs-2xl">{c.opportunity.title}</h2>
       {range && range !== "—" && (
-        <span className="b" style={{ color: "var(--og-navy-dark)", fontSize: "14px" }}>
+        <span className="b u-color-og-navy-dark fs-md">
           {range}
         </span>
       )}
       <p className="small muted">{t("findFunding.theFunderHasPublishedThisOpportunity")}</p>
-      <div className="row" style={{ gap: "14px", marginTop: "4px", flexWrap: "wrap" }}>
+      <div className="row u-gap-14px u-margin-top-sp-1 u-flex-wrap-wrap">
         <button className="btn btn-secondary" type="button" disabled={saved || saving} onClick={onSave}>
           <Bookmark className="ic" aria-hidden="true" />
           {saved ? t("findFunding.saved") : t("findFunding.save")}
@@ -141,16 +141,16 @@ function CompetitionCard({ c, base, onStart, starting, saved, saving, onSave, ca
   const unknown = c.eligibility.results.filter((r) => r.outcome === "unknown");
   const range = formatAwardRange(c.opportunity.funding as OppFunding);
   return (
-    <article className="card" style={{ padding: "22px", display: "flex", flexDirection: "column", gap: "12px" }} aria-label={c.opportunity.title}>
-      <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "8px" }}>
+    <article className="card u-padding-22px u-display-flex u-flex-direction-column u-gap-sp-3" aria-label={c.opportunity.title}>
+      <div className="row u-justify-content-space-between u-flex-wrap-wrap u-gap-sp-2">
         <FunderChip name={c.funder.name} accent={accentOf(c.funder.brand)} />
         <EligibilityBadge eligible={c.eligibility.eligible} />
       </div>
-      <h2 style={{ fontSize: "20px" }}>{c.opportunity.title}</h2>
-      <div className="row" style={{ gap: "14px", flexWrap: "wrap", fontSize: "14px", color: "var(--og-gray-600)" }}>
+      <h2 className="fs-2xl">{c.opportunity.title}</h2>
+      <div className="row u-gap-14px u-flex-wrap-wrap fs-md u-color-og-gray-600">
         {range && (
           <>
-            <span className="b" style={{ color: "var(--og-navy-dark)" }}>
+            <span className="b u-color-og-navy-dark">
               {range}
             </span>
             <span>·</span>
@@ -163,37 +163,37 @@ function CompetitionCard({ c, base, onStart, starting, saved, saving, onSave, ca
         )}
       </div>
       {c.eligibility.eligible === false && failed[0] && (
-        <div className="bnr bnr-dng" style={{ padding: "10px 12px" }}>
+        <div className="bnr bnr-dng u-padding-10px-sp-3">
           <CircleX className="ic" aria-hidden="true" />
           <div>
-            <div className="t" style={{ fontSize: "14px" }}>
+            <div className="t fs-md">
               {failed[0].label}
             </div>
-            <div className="d" style={{ fontSize: "13px" }}>
+            <div className="d fs-sm">
               {explainResult(failed[0])} {t.rich("findFunding.outOfDate", { link: (chunks) => <Link to={`${base}/organization`}>{chunks}</Link> })}
             </div>
           </div>
         </div>
       )}
       {c.eligibility.eligible === "unknown" && (
-        <div className="bnr bnr-neu" style={{ padding: "10px 12px" }}>
+        <div className="bnr bnr-neu u-padding-10px-sp-3">
           <Info className="ic" aria-hidden="true" />
           <div>
-            <div className="t" style={{ fontSize: "14px" }}>
+            <div className="t fs-md">
               {t("findFunding.rulesUnchecked", { count: unknown.length })}
             </div>
-            <div className="d" style={{ fontSize: "13px" }}>
+            <div className="d fs-sm">
               {unknown[0] ? t("findFunding.ruleExplained", { label: unknown[0].label, explain: explainResult(unknown[0]) }) : t("findFunding.aProgramOfficerReviewsThisBy")}
             </div>
           </div>
         </div>
       )}
       {c.eligibility.eligible === true && (
-        <ul style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px" }}>
+        <ul className="u-display-flex u-flex-direction-column u-gap-6px fs-md">
           {c.eligibility.results.map((r, i) => {
             const look = OUTCOME[r.outcome];
             return (
-              <li key={i} className="row" style={{ gap: "6px", color: look.color }}>
+              <li key={i} className={`row u-gap-6px ${look.tone}`}>
                 <look.icon className="ic" role="img" aria-label={look.word} />
                 {r.label}
               </li>
@@ -201,7 +201,7 @@ function CompetitionCard({ c, base, onStart, starting, saved, saving, onSave, ca
           })}
         </ul>
       )}
-      <div className="row" style={{ gap: "14px", marginTop: "4px", flexWrap: "wrap" }}>
+      <div className="row u-gap-14px u-margin-top-sp-1 u-flex-wrap-wrap">
         {c.application ? (
           <>
             <Link to={`${base}/applications/${c.application.id}${c.application.status === "draft" || c.application.status === "revision_requested" ? "/edit" : ""}`} className="btn btn-primary">
@@ -338,7 +338,7 @@ function DetailsDialog({ held, action, h, onClose }: { held: OpenGrantsListing; 
     <Dialog open onClose={onClose} labelledBy="ff-details-title">
       <div className="hd">
         <div>
-          <h3 id="ff-details-title" style={{ fontSize: "17px" }}>
+          <h3 className="fs-xl" id="ff-details-title">
             {listing.title}
           </h3>
           {listing.funder && <p className="small muted">{listing.funder}</p>}
@@ -348,7 +348,7 @@ function DetailsDialog({ held, action, h, onClose }: { held: OpenGrantsListing; 
         </button>
       </div>
       <div className="bd">
-        <dl className="kv" style={{ fontSize: "15px" }}>
+        <dl className="kv fs-lg">
           <dt>{t("findFunding.funder")}</dt>
           <dd>{listing.funder ?? t("findFunding.notNamedInTheListing")}</dd>
           <dt>{t("findFunding.amount")}</dt>
@@ -358,12 +358,12 @@ function DetailsDialog({ held, action, h, onClose }: { held: OpenGrantsListing; 
           <dt>{t("findFunding.source")}</dt>
           <dd>{listing.gms ? t("findFunding.opengrantsThisOpportunityIsOnThis") : `OpenGrants${typeof listing.source === "string" && listing.source ? ` · ${listing.source}` : ""}`}</dd>
         </dl>
-        {listing.summary && <p style={{ fontSize: "15px", whiteSpace: "pre-wrap" }}>{listing.summary}</p>}
+        {listing.summary && <p className="fs-lg u-white-space-pre-wrap">{listing.summary}</p>}
         {action.kind === "outside" && !action.existing && <p className="small muted">{t("findFunding.startingAddsItToYourApplications")}</p>}
       </div>
-      <div className="ft" style={{ flexWrap: "wrap" }}>
+      <div className="ft u-flex-wrap-wrap">
         {listing.url && (
-          <a href={listing.url} target="_blank" rel="noreferrer noopener" className="btn btn-ghost" style={{ marginRight: "auto" }}>
+          <a href={listing.url} target="_blank" rel="noreferrer noopener" className="btn btn-ghost u-margin-right-auto">
             {t("findFunding.openOriginalListing")} <ExternalLink className="ic ic-sm" aria-hidden="true" />
             <span className="sr"> {t("findFunding.opensInANewTab")}</span>
           </a>
@@ -399,15 +399,15 @@ function OpenGrantsIndex({ base, competitions, mine, h }: { base: string; compet
     <section className="card" aria-labelledby="index-h">
       <div className="card-h">
         <div>
-          <h2 id="index-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="index-h">
             {t("findFunding.opengrantsIndex")}
           </h2>
           <p className="small muted">{t("findFunding.opportunitiesFromEveryFunderOnOpengrants")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        <form onSubmit={onSubmit} className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
-          <div className="inp-icon" style={{ flex: "1 1 260px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
+        <form onSubmit={onSubmit} className="row u-gap-sp-2 u-flex-wrap-wrap">
+          <div className="inp-icon u-flex-1-1-260px">
             <Search className="ic" aria-hidden="true" />
             <input className="inp" type="search" aria-label={t("findFunding.searchTheOpengrantsIndex")} placeholder={t("findFunding.ruralHealthNavigation")} value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
@@ -438,18 +438,18 @@ function OpenGrantsIndex({ base, competitions, mine, h }: { base: string; compet
               {state.cached ? ` · ${t("findFunding.fromLast15Minutes")}` : ""}
             </span>
             {state.results.map((l) => (
-              <article key={l.id} className="card" style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: "8px" }} aria-label={l.title}>
-                <div className="row" style={{ justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
-                  <h3 style={{ fontSize: "16px" }}>{l.title}</h3>
+              <article key={l.id} className="card u-padding-sp-4-18px u-display-flex u-flex-direction-column u-gap-sp-2" aria-label={l.title}>
+                <div className="row u-justify-content-space-between u-gap-sp-2 u-flex-wrap-wrap">
+                  <h3 className="fs-lg">{l.title}</h3>
                   {l.gms && <span className="tag">{t("findFunding.onThisGms")}</span>}
                 </div>
-                <div className="row small muted" style={{ gap: "10px", flexWrap: "wrap" }}>
+                <div className="row small muted u-gap-10px u-flex-wrap-wrap">
                   {l.funder && <span>{l.funder}</span>}
                   {l.amount && <span>· {l.amount}</span>}
                   {l.deadline && <span>· {t("findFunding.closesOn", { date: formatDate(l.deadline) })}</span>}
                 </div>
-                {l.summary && <p style={{ fontSize: "14px" }}>{l.summary}</p>}
-                <div className="row" style={{ gap: "12px", flexWrap: "wrap" }}>
+                {l.summary && <p className="fs-md">{l.summary}</p>}
+                <div className="row u-gap-sp-3 u-flex-wrap-wrap">
                   <ListingActions l={l} action={actionFor(l, competitions, mine)} h={h} />
                   <button className="btn btn-sm btn-ghost" type="button" aria-haspopup="dialog" onClick={() => setDetails(l)}>
                     {t("findFunding.details")}
@@ -482,11 +482,11 @@ function SavedTab({ base, prospects, gmsSaved, competitions, h, onStartProspect,
   }
   const itemFor = (s: SavedListing) => competitions.find((c) => c.opportunity.id === s.gmsOpportunityId || c.opportunity.id === s.externalId || (!!s.url && c.url === s.url));
   return (
-    <ul className="card" style={{ display: "flex", flexDirection: "column" }} aria-label={t("findFunding.saved")}>
+    <ul className="card u-display-flex u-flex-direction-column" aria-label={t("findFunding.saved")}>
       {prospects.map((p, i) => (
-        <li key={p.id} className="row" style={{ gap: "12px", padding: "14px 20px", borderTop: i ? "1px solid var(--og-gray-100)" : 0, flexWrap: "wrap" }}>
+        <li key={p.id} className={["row u-gap-sp-3 u-padding-14px-sp-5 u-flex-wrap-wrap", i ? "u-border-top-1px-solid-og-gray-100" : "u-border-top-0"].filter(Boolean).join(" ")}>
           <Bookmark className="ic" aria-hidden="true" />
-          <div className="grow" style={{ minWidth: 0 }}>
+          <div className="grow u-min-width-0">
             <Link to={`${base}/outside/${p.id}`} className="b">
               {p.title}
             </Link>
@@ -507,9 +507,9 @@ function SavedTab({ base, prospects, gmsSaved, competitions, h, onStartProspect,
       {gmsSaved.map((s, i) => {
         const item = itemFor(s);
         return (
-          <li key={s.id} className="row" style={{ gap: "12px", padding: "14px 20px", borderTop: i || prospects.length ? "1px solid var(--og-gray-100)" : 0, flexWrap: "wrap" }}>
+          <li key={s.id} className={["row u-gap-sp-3 u-padding-14px-sp-5 u-flex-wrap-wrap", i || prospects.length ? "u-border-top-1px-solid-og-gray-100" : "u-border-top-0"].filter(Boolean).join(" ")}>
             <Bookmark className="ic" aria-hidden="true" />
-            <div className="grow" style={{ minWidth: 0 }}>
+            <div className="grow u-min-width-0">
               <div className="b">{s.title}</div>
               <div className="small muted">
                 {t("findFunding.savedOn", { date: formatDate(s.savedAt) })} · {t("findFunding.thisGms")}
@@ -664,10 +664,10 @@ export default function FindFunding() {
                         </EmptyState>
                       </div>
                     ) : (
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px" }}>
+                      <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-5">
                         {ordered.map((c) => (
-                          <div key={c.competitionId ?? c.opportunity.id} ref={c === found ? wantedCard : undefined} style={c === found ? { outline: "2px solid var(--og-teal)", outlineOffset: "2px", borderRadius: "12px" } : undefined} data-wanted={c === found ? "true" : undefined}>
-                            {c === found && <div className="small b" style={{ padding: "0 0 6px 4px" }}>{t("findFunding.theOpportunityYouChose")}</div>}
+                          <div key={c.competitionId ?? c.opportunity.id} ref={c === found ? wantedCard : undefined} className={c === found ? "u-found" : undefined} data-wanted={c === found ? "true" : undefined}>
+                            {c === found && <div className="small b u-padding-0-0-6px-sp-1">{t("findFunding.theOpportunityYouChose")}</div>}
                             {isAccepting(c) ? (
                               <CompetitionCard c={c} base={base} onStart={(x) => void onStart(x.competitionId)} starting={startingId === c.competitionId} saved={isSavedGms(c)} saving={saveGms.state === "saving"} onSave={() => h.onSaveGms(c)} canStart={h.canStart} canSave={h.canSave} />
                             ) : (

@@ -46,17 +46,17 @@ export default function AwardPublic() {
         }
         hero={
           <div className="mission">
-            <span className="eyebrow" style={{ color: "var(--on-tenant)" }}>
+            <span className="eyebrow text-on-tenant">
               {t("awardPublic.grantAwarded")}
             </span>
             <h1>{headline}</h1>
-            <p className="sub" style={{ color: "var(--on-tenant)" }}>
+            <p className="sub text-on-tenant">
               {award.purpose}
             </p>
           </div>
         }
       >
-        <div className="wrap-c" style={{ display: "flex", flexDirection: "column" }}>
+        <div className="wrap-c u-display-flex u-flex-direction-column">
           {!verified && <UnverifiedFunderBanner name={funder.name} />}
           <section aria-labelledby="award-facts">
             <h2 id="award-facts" className="sr">
@@ -64,14 +64,14 @@ export default function AwardPublic() {
             </h2>
             <div className="card">
               <div className="card-b">
-                <dl className="kv" style={{ fontSize: "15px" }}>
+                <dl className="kv fs-lg">
                   <dt>{t("awardPublic.recipient")}</dt>
                   <dd>{award.recipient.name}</dd>
                   <dt>{t("awardPublic.funder")}</dt>
                   <dd>
                     {funder.name}
                     {verified && (
-                      <span className="bdg bdg-ok" style={{ marginLeft: "8px" }}>
+                      <span className="bdg bdg-ok u-margin-left-sp-2">
                         <ShieldCheck className="ic" aria-hidden="true" />
                         {t("awardPublic.verifiedWithOpengrantsPassport")}
                       </span>
@@ -96,8 +96,8 @@ export default function AwardPublic() {
                 </dl>
               </div>
             </div>
-            <p style={{ marginTop: "16px" }}>
-              <Link to={`/f/${funder.handle}/awards`} style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 700 }}>
+            <p className="u-margin-top-sp-4">
+              <Link className="u-display-inline-flex u-align-items-center u-gap-6px u-fw-700" to={`/f/${funder.handle}/awards`}>
                 <ArrowLeft className="ic" aria-hidden="true" />
                 {t("awardPublic.allGrantsAwardedBy", { name: funder.name })}
               </Link>

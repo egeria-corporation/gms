@@ -52,14 +52,14 @@ export default function Agents() {
     <>
       <title>{t("agents.forAgentsOpengrantsGms")}</title>
       <div className="gms pub gms-frame">
-        <header style={{ borderBottom: "1px solid var(--og-gray-200)", background: "var(--og-white)" }}>
-          <div className="wrap-c" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", minHeight: "64px", flexWrap: "wrap" }}>
-            <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", fontFamily: "var(--font-display)", fontWeight: 700, color: "var(--og-navy-dark)", fontSize: "16px" }}>
-              <img src="/brand/opengrants-logo-black.png" alt="OpenGrants" style={{ height: "22px", width: "auto", display: "block" }} />
-              <span style={{ color: "var(--og-teal-dark)", fontWeight: 500 }}>GMS</span>
+        <header className="u-border-bottom-1px-solid-og-gray-200 u-background-og-white">
+          <div className="wrap-c u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-6 u-min-height-sp-16 u-flex-wrap-wrap">
+            <Link className="u-display-flex u-align-items-center u-gap-10px u-text-decoration-none u-font-family-font-display u-fw-700 u-color-og-navy-dark fs-lg" to="/">
+              <img className="u-height-22px u-width-auto u-display-block" src="/brand/opengrants-logo-black.png" alt="OpenGrants" />
+              <span className="u-color-og-teal-dark u-font-weight-500">GMS</span>
             </Link>
-            <nav aria-label={t("agents.primary")} style={{ display: "flex", alignItems: "center", gap: "24px", fontSize: "14px", fontWeight: 700, flexWrap: "wrap" }}>
-              <Link to="/" style={{ color: "var(--og-gray-800)" }}>
+            <nav className="u-display-flex u-align-items-center u-gap-sp-6 fs-md u-fw-700 u-flex-wrap-wrap" aria-label={t("agents.primary")}>
+              <Link className="u-color-og-gray-800" to="/">
                 {t("agents.home")}
               </Link>
               <Link to="/signin" className="btn btn-secondary">
@@ -69,24 +69,24 @@ export default function Agents() {
           </div>
         </header>
         <main>
-          <section style={{ background: "var(--grad-hero)", padding: "48px 0 40px", borderTop: 0 }}>
-            <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <span className="og-eyebrow" style={{ color: "var(--og-teal-dark)" }}>
+          <section className="u-bg-hero u-padding-sp-12-0-sp-10 u-border-top-0">
+            <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-4">
+              <span className="og-eyebrow u-color-og-teal-dark">
                 <Bot className="ic" aria-hidden="true" />
                 {t("agents.forAgents")}
               </span>
-              <h1 style={{ fontSize: "40px", maxWidth: "760px", color: "var(--og-navy-dark)" }}>{t("agents.agentsAreFirstClassUsers")}</h1>
-              <p style={{ fontSize: "18px", maxWidth: "720px", lineHeight: 1.6 }}>
+              <h1 className="fs-4xl u-max-width-760px u-color-og-navy-dark">{t("agents.agentsAreFirstClassUsers")}</h1>
+              <p className="fs-xl u-max-width-720px u-line-height-1-6">
                 {t("agents.everythingAPersonCanDo")}
               </p>
             </div>
           </section>
 
           <section>
-            <div className="wrap-c" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px" }}>
-              <div className="card" style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                <h2 style={{ fontSize: "20px", marginBottom: 0 }}>{t("agents.connect")}</h2>
-                <ol style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px", listStyle: "decimal", paddingLeft: "20px" }}>
+            <div className="wrap-c u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-5">
+              <div className="card u-padding-sp-6 u-display-flex u-flex-direction-column u-gap-sp-3">
+                <h2 className="fs-2xl u-margin-bottom-0">{t("agents.connect")}</h2>
+                <ol className="u-display-flex u-flex-direction-column u-gap-10px fs-lg u-list-style-decimal u-padding-left-sp-5">
                   <li>
                     {t.rich("agents.addTheMcpServerMcp", { ORIGIN, code: (chunks) => <code>{chunks}</code> })}
                   </li>
@@ -98,12 +98,12 @@ export default function Agents() {
                   {t.rich("agents.discoveryWellKnownOauthProtected", { ORIGIN, code: (chunks) => <code>{chunks}</code>, code2: (chunks) => <code>{chunks}</code>, code3: (chunks) => <code>{chunks}</code>, code4: (chunks) => <code>{chunks}</code> })}
                 </p>
               </div>
-              <div className="card" style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                <h2 style={{ fontSize: "20px", marginBottom: 0 }}>{t("agents.whatAnAgentCanDo")}</h2>
-                <ul style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "15px" }}>
+              <div className="card u-padding-sp-6 u-display-flex u-flex-direction-column u-gap-sp-3">
+                <h2 className="fs-2xl u-margin-bottom-0">{t("agents.whatAnAgentCanDo")}</h2>
+                <ul className="u-display-flex u-flex-direction-column u-gap-sp-2 fs-lg">
                   {CAN_DO().map((line) => (
-                    <li key={line} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-                      <Check className="ic" aria-hidden="true" style={{ color: "var(--og-teal-dark)", marginTop: "5px" }} />
+                    <li className="u-display-flex u-gap-10px u-align-items-flex-start" key={line}>
+                      <Check className="ic u-color-og-teal-dark u-margin-top-5px" aria-hidden="true" />
                       {line}
                     </li>
                   ))}
@@ -114,13 +114,13 @@ export default function Agents() {
           </section>
 
           <section>
-            <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-4">
               <h2>{t("agents.humanGates")}</h2>
-              <p style={{ maxWidth: "760px" }}>
+              <p className="u-max-width-760px">
                 {t.rich("agents.whenAnAgentCallsOne", { code: (chunks) => <code>{chunks}</code>, code2: (chunks) => <code>{chunks}</code> })}
               </p>
               <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("agents.toolsThatNeedAPerson")}>
-                <table className="tbl" style={{ fontSize: "15px" }}>
+                <table className="tbl fs-lg">
                   <caption className="sr">{t("agents.toolsThatNeedAPerson2")}</caption>
                   <thead>
                     <tr>
@@ -132,11 +132,11 @@ export default function Agents() {
                   <tbody>
                     {GATED().map((g) => (
                       <tr key={g.tool}>
-                        <td style={{ whiteSpace: "normal" }}>{g.what}</td>
+                        <td className="u-white-space-normal">{g.what}</td>
                         <td>
                           <code>{g.tool}</code>
                         </td>
-                        <td style={{ whiteSpace: "normal" }}>
+                        <td className="u-white-space-normal">
                           {g.humanOnly ? (
                             <span className="bdg bdg-warn">
                               <Lock className="ic" aria-hidden="true" />
@@ -159,10 +159,10 @@ export default function Agents() {
           </section>
 
           <section>
-            <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-3">
               <h2>{t("agents.toolReference")}</h2>
               {reference.status === "ready" ? (
-                <pre style={{ whiteSpace: "pre-wrap", maxHeight: "560px", overflow: "auto" }} tabIndex={0} role="region" aria-label={t("agents.toolReferenceFromLlmsTxt")}>
+                <pre className="u-white-space-pre-wrap u-max-height-560px u-overflow-auto" tabIndex={0} role="region" aria-label={t("agents.toolReferenceFromLlmsTxt")}>
                   {reference.text}
                 </pre>
               ) : (
@@ -182,13 +182,13 @@ export default function Agents() {
             </div>
           </section>
         </main>
-        <footer className="pub-foot" style={{ marginTop: "auto" }}>
+        <footer className="pub-foot u-margin-top-auto">
           <div className="wrap-c">
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "20px", height: "20px" }} />
+            <div className="u-display-flex u-align-items-center u-gap-10px">
+              <img className="u-width-sp-5 u-height-sp-5" src="/brand/opengrants-icon-color.png" alt="" />
               <span>{t("agents.opengrantsGms")}</span>
             </div>
-            <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+            <div className="u-display-flex u-gap-18px u-flex-wrap-wrap">
               <Link to="/">{t("agents.home")}</Link>
               <a href={`${ORIGIN}/openapi.json`}>{t("agents.openapi")}</a>
             </div>

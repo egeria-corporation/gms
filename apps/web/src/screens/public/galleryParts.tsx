@@ -19,7 +19,7 @@ export const KIND_ICON: Record<GalleryKind, LucideIcon> = { application_form: Fi
 export function KindBadge({ kind }: { kind: GalleryKind }) {
   const Icon = KIND_ICON[kind];
   return (
-    <span className="bdg bdg-info" style={{ alignSelf: "flex-start" }}>
+    <span className="bdg bdg-info u-align-self-flex-start">
       <Icon className="ic" aria-hidden="true" />
       {KIND_LABEL[kind]}
     </span>
@@ -30,14 +30,14 @@ export function KindBadge({ kind }: { kind: GalleryKind }) {
 export function AuthorLine({ author }: { author: GalleryAuthor }) {
   if (author.kind === "opengrants") {
     return (
-      <span className="row small" style={{ gap: "6px" }}>
+      <span className="row small u-gap-6px">
         <BookOpen className="ic ic-sm" aria-hidden="true" />
         {author.name}
       </span>
     );
   }
   return (
-    <span className="row small" style={{ gap: "8px", flexWrap: "wrap" }}>
+    <span className="row small u-gap-sp-2 u-flex-wrap-wrap">
       <span>{tr("galleryParts.sharedBy", { name: author.name })}</span>
       {author.verified ? (
         <span className="lvl lvl-3" title={tr("galleryParts.thisFunderSOrganizationIs")}>
@@ -92,7 +92,7 @@ export function TagList({ tags }: { tags: GalleryTags }) {
   const all = [...tags.fieldOfWork, ...tags.grantSize, ...tags.audience];
   if (!all.length) return null;
   return (
-    <ul aria-label={tr("galleryParts.tags")} className="row" style={{ gap: "6px", flexWrap: "wrap", listStyle: "none", padding: 0, margin: 0 }}>
+    <ul aria-label={tr("galleryParts.tags")} className="row u-gap-6px u-flex-wrap-wrap u-list-style-none u-padding-0 u-margin-0">
       {all.map((t) => (
         <li key={t} className="tag">
           {tagLabel(t)}
@@ -173,7 +173,7 @@ const FOUND: Record<string, string> = {
 export function StrippedList({ stripped, empty = tr("galleryParts.nothingNeededToBeTaken") }: { stripped: GalleryStripped[]; empty?: string }) {
   if (!stripped.length) return <p className="small muted">{empty}</p>;
   return (
-    <ul className="small" style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "4px" }}>
+    <ul className="small u-margin-0 u-padding-left-18px u-display-flex u-flex-direction-column u-gap-sp-1">
       {stripped.map((s, i) => (
         <li key={`${s.path}-${s.what}-${i}`}>
           <span className="b">{s.where}</span>: {WHAT[s.what]}
@@ -192,10 +192,10 @@ function FormPreview({ form, index }: { form: GalleryForm; index: number }) {
         <h3>{form.title}</h3>
         <span className="tag">{form.purpose === "report" ? tr("galleryParts.reportForm") : tr("galleryParts.applicationForm")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {form.description && <p>{form.description}</p>}
         {form.instructions && (
-          <div className="bnr bnr-info" style={{ display: "block" }}>
+          <div className="bnr bnr-info u-display-block">
             <span className="b">{tr("galleryParts.instructionsForApplicants")} </span>
             {form.instructions}
           </div>
@@ -218,7 +218,7 @@ interface CriterionLike {
 /** The item's content, read-only: forms in the form renderer, rubric criteria, email text. */
 export function SnapshotPreview({ snapshot }: { snapshot: GallerySnapshot }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
       {snapshot.forms.map((f, i) => (
         <FormPreview key={`f${i}`} form={f} index={i} />
       ))}
@@ -233,7 +233,7 @@ export function SnapshotPreview({ snapshot }: { snapshot: GallerySnapshot }) {
                 {tr("galleryParts.criteriaCount", { count: criteria.length })}
               </span>
             </div>
-            <div className="tbl-wrap" tabIndex={0} role="region" aria-label={tr("galleryParts.criteriaScrollable", { name: r.name })} style={{ border: 0, borderRadius: 0 }}>
+            <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={tr("galleryParts.criteriaScrollable", { name: r.name })}>
               <table className="tbl" aria-label={tr("galleryParts.criteria", { name: r.name })}>
                 <thead>
                   <tr>
@@ -246,13 +246,13 @@ export function SnapshotPreview({ snapshot }: { snapshot: GallerySnapshot }) {
                 <tbody>
                   {criteria.map((c, j) => (
                     <tr key={c.key ?? j}>
-                      <td style={{ whiteSpace: "normal" }}>
+                      <td className="u-white-space-normal">
                         <div className="b">{c.label}</div>
                         {c.description && <div className="small muted">{c.description}</div>}
                       </td>
                       <td>{c.scale?.type === "categorical" ? (c.scale.options ?? []).map((o) => o.label ?? o.value).join(" / ") : tr("galleryParts.to", { value: c.scale?.min ?? 1, value2: c.scale?.max ?? 5 })}</td>
                       <td>{total ? `${Math.round(((c.weight ?? 0) / total) * 100)}%` : "—"}</td>
-                      <td className="small" style={{ whiteSpace: "normal" }}>
+                      <td className="small u-white-space-normal">
                         {c.guidance ?? <span className="muted">—</span>}
                       </td>
                     </tr>
@@ -269,14 +269,14 @@ export function SnapshotPreview({ snapshot }: { snapshot: GallerySnapshot }) {
             <h3>{m.name}</h3>
             <span className="tag">{tr("galleryParts.email2")}</span>
           </div>
-          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
             <div>
               <span className="eyebrow">{tr("galleryParts.subject")}</span>
               <div className="b">{m.subject}</div>
             </div>
             <div>
               <span className="eyebrow">{tr("galleryParts.message")}</span>
-              <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.6 }}>{m.body}</div>
+              <div className="u-white-space-pre-wrap u-line-height-1-6">{m.body}</div>
             </div>
             <p className="small muted">{tr("galleryParts.wordsInDoubleBracesSuch")}</p>
           </div>
@@ -291,15 +291,15 @@ export function GalleryFrame({ children }: { children: ReactNode }) {
   const { sessionState } = useServices();
   const signedIn = sessionState.status === "signedIn";
   return (
-    <div className="gms pub gms-frame" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
-      <header style={{ borderBottom: "1px solid var(--og-gray-200)", background: "var(--og-white)" }}>
-        <div className="wrap-c" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", minHeight: "64px", flexWrap: "wrap" }}>
-          <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", fontFamily: "var(--font-display)", fontWeight: 700, color: "var(--og-navy-dark)", fontSize: "16px" }}>
-            <img src="/brand/opengrants-logo-black.png" alt="OpenGrants" style={{ height: "22px", width: "auto", display: "block" }} />
-            <span style={{ color: "var(--og-teal-dark)", fontWeight: 500 }}>GMS</span>
+    <div className="gms pub gms-frame u-display-flex u-flex-direction-column u-min-height-100vh">
+      <header className="u-border-bottom-1px-solid-og-gray-200 u-background-og-white">
+        <div className="wrap-c u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-6 u-min-height-sp-16 u-flex-wrap-wrap">
+          <Link className="u-display-flex u-align-items-center u-gap-10px u-text-decoration-none u-font-family-font-display u-fw-700 u-color-og-navy-dark fs-lg" to="/">
+            <img className="u-height-22px u-width-auto u-display-block" src="/brand/opengrants-logo-black.png" alt="OpenGrants" />
+            <span className="u-color-og-teal-dark u-font-weight-500">GMS</span>
           </Link>
-          <nav aria-label={tr("galleryParts.primary")} style={{ display: "flex", alignItems: "center", gap: "24px", fontSize: "14px", fontWeight: 700, flexWrap: "wrap" }}>
-            <Link to="/templates" style={{ color: "var(--og-gray-800)", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <nav className="u-display-flex u-align-items-center u-gap-sp-6 fs-md u-fw-700 u-flex-wrap-wrap" aria-label={tr("galleryParts.primary")}>
+            <Link className="u-color-og-gray-800 u-display-inline-flex u-align-items-center u-gap-6px" to="/templates">
               <LayoutTemplate className="ic" aria-hidden="true" />
               {tr("galleryParts.templateGallery")}
             </Link>
@@ -315,14 +315,14 @@ export function GalleryFrame({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main style={{ flex: 1 }}>{children}</main>
+      <main className="u-flex-1">{children}</main>
       <footer className="pub-foot">
         <div className="wrap-c">
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "20px", height: "20px" }} />
+          <div className="u-display-flex u-align-items-center u-gap-10px">
+            <img className="u-width-sp-5 u-height-sp-5" src="/brand/opengrants-icon-color.png" alt="" />
             <span>{tr("galleryParts.poweredByOpengrantsGmsFree")}</span>
           </div>
-          <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+          <div className="u-display-flex u-gap-18px u-flex-wrap-wrap">
             <a href={LICENCE.url} rel="license noreferrer" target="_blank">
               {tr("galleryParts.templates", { name: LICENCE.name })}
             </a>

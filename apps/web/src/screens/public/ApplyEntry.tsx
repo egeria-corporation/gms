@@ -17,7 +17,7 @@ export default function ApplyEntry() {
   if (meState.status === "loading") return <Busy />;
   if (meState.status === "error") {
     return (
-      <main className="gms gms-frame" style={{ padding: "32px" }}>
+      <main className="gms gms-frame u-padding-sp-8">
         <title>{t("applyEntry.applyOpengrantsGms")}</title>
         <ErrorBanner error={meState.error} onRetry={reloadMe} title={t("applyEntry.weCouldNotLoadYour")} />
       </main>

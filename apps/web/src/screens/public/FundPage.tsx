@@ -44,40 +44,40 @@ export default function FundPage() {
         }
         hero={
           <div className="mission">
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              {fund.brand.logoUrl ? <img src={fund.brand.logoUrl} alt="" style={{ height: "40px", width: "auto", borderRadius: "8px" }} /> : <FundMark fund={fund} size={40} />}
+            <div className="u-display-flex u-align-items-center u-gap-sp-3">
+              {fund.brand.logoUrl ? <img className="u-height-sp-10 u-width-auto u-r-sm" src={fund.brand.logoUrl} alt="" /> : <FundMark fund={fund} size={40} />}
               <h1>{fund.name}</h1>
             </div>
-            <p className="sub" style={{ color: "var(--on-tenant)" }}>
+            <p className="sub text-on-tenant">
               {t("fundPage.aFundOf", { name: funder.name })}
             </p>
             {fund.description && (
-              <p className="sub" style={{ color: "var(--on-tenant)" }}>
+              <p className="sub text-on-tenant">
                 {fund.description}
               </p>
             )}
           </div>
         }
       >
-        <div className="wrap-c" style={{ display: "flex", flexDirection: "column" }}>
+        <div className="wrap-c u-display-flex u-flex-direction-column">
           <section id="open">
-            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", flexWrap: "wrap", marginBottom: "16px" }}>
+            <div className="u-display-flex u-align-items-flex-end u-justify-content-space-between u-gap-sp-4 u-flex-wrap-wrap u-margin-bottom-sp-4">
               <div>
                 <span className="eyebrow">{t("fundPage.acceptingApplications")}</span>
-                <h2 style={{ marginBottom: "0", marginTop: "6px" }}>{t("fundPage.openOpportunities")}</h2>
+                <h2 className="u-margin-bottom-0 u-margin-top-6px">{t("fundPage.openOpportunities")}</h2>
               </div>
-              <span className="muted" style={{ fontSize: "14px" }}>
+              <span className="muted fs-md">
                 {t("fundPage.open", { length: open.length })}
               </span>
             </div>
             {open.length > 0 ? (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))", gap: "20px" }}>
+              <div className="u-display-grid u-grid-template-columns-507490c6 u-gap-sp-5">
                 {open.map((o) => (
                   <OpportunityCard key={o.id} handle={funder.handle} opp={o} />
                 ))}
               </div>
             ) : (
-              <div className="card empty" style={{ minHeight: "200px", justifyContent: "center" }}>
+              <div className="card empty u-min-height-200px u-justify-content-center">
                 <Calendar className="ic" aria-hidden="true" />
                 <h3>{t("fundPage.nothingIsOpenInThis")}</h3>
                 <p>
@@ -89,12 +89,12 @@ export default function FundPage() {
           {forecasted.length > 0 && (
             <section id="forecast">
               <span className="eyebrow">{t("fundPage.planned")}</span>
-              <h2 style={{ marginTop: "6px" }}>{t("fundPage.forecasted")}</h2>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <h2 className="u-margin-top-6px">{t("fundPage.forecasted")}</h2>
+              <div className="u-display-flex u-flex-direction-column u-gap-sp-3">
                 {forecasted.map((o) => (
-                  <div className="card" key={o.id} style={{ padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", flexWrap: "wrap" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                      <h3 style={{ fontSize: "18px" }}>{o.title}</h3>
+                  <div className="card u-padding-sp-5-sp-6 u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-5 u-flex-wrap-wrap" key={o.id}>
+                    <div className="u-display-flex u-align-items-center u-gap-10px u-flex-wrap-wrap">
+                      <h3 className="fs-xl">{o.title}</h3>
                       <DeadlineBadge opp={o} />
                     </div>
                     <Link to={`/f/${funder.handle}/o/${o.slug}`} className="btn btn-secondary" aria-label={t("fundPage.detailsOf", { title: o.title })}>

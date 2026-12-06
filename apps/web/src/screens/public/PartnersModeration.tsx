@@ -26,16 +26,16 @@ function QueueCard({ item, onDone }: { item: DirectoryQueueItem; onDone: (messag
   const name = item.partner?.name ?? t("partnersModeration.unknown");
   return (
     <li className="card" aria-labelledby={titleId}>
-      <div className="card-h" style={{ flexWrap: "wrap" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-          <h2 id={titleId} style={{ fontSize: "17px", margin: 0 }}>
+      <div className="card-h u-flex-wrap-wrap">
+        <div className="u-display-flex u-flex-direction-column u-gap-6px">
+          <h2 className="fs-xl u-margin-0" id={titleId}>
             {name}
           </h2>
           {item.partner && <VerificationBadge verification={item.partner.verification} />}
           <span className="small muted">{t("partnersModeration.asked", { date: formatDate(item.submittedAt) })}</span>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {(approve.error !== null || reject.error !== null) && <ErrorBanner error={approve.error ?? reject.error} />}
         <dl className="kv">
           <dt>{t("partnersModeration.region")}</dt>
@@ -62,7 +62,7 @@ function QueueCard({ item, onDone }: { item: DirectoryQueueItem; onDone: (messag
           </div>
         )}
       </div>
-      <div className="card-f" style={{ justifyContent: "flex-end" }}>
+      <div className="card-f u-justify-content-flex-end">
         {declining ? (
           <>
             <button type="button" className="btn btn-secondary" onClick={() => setDeclining(false)} disabled={busy}>
@@ -111,11 +111,11 @@ export default function PartnersModeration() {
   return (
     <LoopsFrame>
       <title>{t("partnersModeration.pageTitle")}</title>
-      <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "16px", paddingTop: "28px", paddingBottom: "48px" }}>
+      <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-4 u-padding-top-sp-7 u-padding-bottom-sp-12">
         <nav aria-label={t("partnersModeration.breadcrumb")} className="crumbs">
           <Link to="/partners">{t("partners.title")}</Link>
         </nav>
-        <h1 style={{ fontSize: "28px", color: "var(--og-navy-dark)" }} className="row">
+        <h1 className="row fs-3xl u-color-og-navy-dark">
           <ShieldCheck className="ic ic-lg" aria-hidden="true" />
           {t("partnersModeration.title")}
         </h1>
@@ -140,7 +140,7 @@ export default function PartnersModeration() {
               (queue.data.length === 0 ? (
                 <EmptyState icon={ShieldCheck} title={t("partnersModeration.nothingWaiting")} />
               ) : (
-                <ul aria-label={t("partnersModeration.waiting")} style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "16px" }}>
+                <ul className="u-list-style-none u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-4" aria-label={t("partnersModeration.waiting")}>
                   {queue.data.map((item) => (
                     <QueueCard
                       key={item.id}

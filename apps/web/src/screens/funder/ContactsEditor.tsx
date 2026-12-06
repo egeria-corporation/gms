@@ -40,7 +40,7 @@ export function ContactsEditor({ canEdit = true }: { canEdit?: boolean }) {
           if (saved) setRows(saved);
         }}
       >
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
           {!canEdit && <p className="small muted">{t("contactsEditor.adminsOnly")}</p>}
           {q.status === "loading" && <Loading label={t("contactsEditor.loadingContacts")} />}
           {(q.status === "error" || save.error !== null) && <ErrorBanner error={q.error ?? save.error} onRetry={q.reload} />}
@@ -48,36 +48,36 @@ export function ContactsEditor({ canEdit = true }: { canEdit?: boolean }) {
           {list.map((c, i) => {
             const n = i + 1;
             return (
-              <fieldset key={i} className="cmt" style={{ margin: 0 }} disabled={!canEdit}>
+              <fieldset key={i} className="cmt u-margin-0" disabled={!canEdit}>
                 <legend className="sr">{t("contactsEditor.contact", { n })}</legend>
-                <div className="row wrap" style={{ alignItems: "flex-end", gap: "12px" }}>
-                  <div className="fld" style={{ flex: "1 1 180px" }}>
+                <div className="row wrap u-align-items-flex-end u-gap-sp-3">
+                  <div className="fld u-flex-1-1-180px">
                     <label className="lbl" htmlFor={`contact-name-${i}`}>
                       {t("contactsEditor.name")}
                     </label>
                     <input id={`contact-name-${i}`} className="inp" value={c.name} onChange={(e) => patch(i, { name: e.target.value })} autoComplete="off" />
                   </div>
-                  <div className="fld" style={{ flex: "1 1 160px" }}>
+                  <div className="fld u-flex-1-1-160px">
                     <label className="lbl" htmlFor={`contact-title-${i}`}>
                       {t("contactsEditor.role")}
                     </label>
                     <input id={`contact-title-${i}`} className="inp" value={c.title ?? ""} placeholder={t("contactsEditor.programOfficer")} onChange={(e) => patch(i, { title: e.target.value || null })} autoComplete="off" />
                   </div>
-                  <div className="fld" style={{ flex: "1 1 220px" }}>
+                  <div className="fld u-flex-1-1-220px">
                     <label className="lbl" htmlFor={`contact-email-${i}`}>
                       {t("contactsEditor.email")}
                     </label>
                     <input id={`contact-email-${i}`} className="inp" type="email" value={c.email} onChange={(e) => patch(i, { email: e.target.value })} autoComplete="off" />
                   </div>
-                  <div className="fld" style={{ flex: "1 1 150px" }}>
+                  <div className="fld u-flex-1-1-150px">
                     <label className="lbl" htmlFor={`contact-phone-${i}`}>
                       {t("contactsEditor.phoneOptional")}
                     </label>
                     <input id={`contact-phone-${i}`} className="inp" type="tel" value={c.phone ?? ""} onChange={(e) => patch(i, { phone: e.target.value || null })} autoComplete="off" />
                   </div>
                 </div>
-                <div className="row wrap" style={{ justifyContent: "space-between" }}>
-                  <label className="row" style={{ gap: "8px" }}>
+                <div className="row wrap u-justify-content-space-between">
+                  <label className="row u-gap-sp-2">
                     <input type="checkbox" checked={c.public} onChange={(e) => patch(i, { public: e.target.checked })} />
                     <span>{t("contactsEditor.onPublicPage")}</span>
                   </label>
@@ -99,7 +99,7 @@ export function ContactsEditor({ canEdit = true }: { canEdit?: boolean }) {
           })}
         </div>
         {canEdit && q.status === "ready" && (
-          <div className="card-f" style={{ flexWrap: "wrap" }}>
+          <div className="card-f u-flex-wrap-wrap">
             <button
               type="button"
               className="btn btn-secondary"

@@ -3,7 +3,7 @@
 // dashboard, programs and awards show ("All funds" by default). A fund advisor sees only their own
 // funds here, because the API lists only those. The choice is remembered per workspace in this
 // browser; it narrows what is shown, never what the API allows.
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore, type CSSProperties } from "react";
 import { Landmark } from "lucide-react";
 import { useApiQuery } from "../api/hooks.ts";
 import { FUND_COLOR_TOKEN, fundInitials, fundOfProgram, type Fund } from "../api/funds.ts";
@@ -77,7 +77,7 @@ export function useFundFilter() {
 export function FundMark({ fund, size = 18 }: { fund: Pick<Fund, "name" | "brand">; size?: number }) {
   const color = fund.brand.color ? FUND_COLOR_TOKEN[fund.brand.color] : "var(--og-gray-600)";
   return (
-    <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: `${size}px`, height: `${size}px`, borderRadius: "4px", background: color, color: "var(--og-white)", fontSize: `${Math.round(size * 0.5)}px`, fontWeight: 700, flex: "0 0 auto" }}>
+    <span className="fund-mark" aria-hidden="true" style={{ "--mark": color, "--mark-size": `${size}px` } as CSSProperties}>
       {fundInitials(fund.name)}
     </span>
   );
@@ -89,7 +89,7 @@ export function FundSwitcher() {
   if (f.status !== "ready" || (!f.several && !f.scoped) || f.funds.length === 0) return null;
   if (f.funds.length === 1) {
     return (
-      <div className="rail-tenant" style={{ borderTop: "none", display: "flex", alignItems: "center", gap: "8px" }} role="group" aria-label={t("fundSwitcher.yourFund")}>
+      <div className="rail-tenant u-border-top-none u-display-flex u-align-items-center u-gap-sp-2" role="group" aria-label={t("fundSwitcher.yourFund")}>
         <FundMark fund={f.funds[0]!} />
         <div>
           <div className="sub">{t("fundSwitcher.yourFund")}</div>
@@ -99,8 +99,8 @@ export function FundSwitcher() {
     );
   }
   return (
-    <div className="rail-tenant" style={{ borderTop: "none" }}>
-      <label className="sub row" htmlFor="fund-switcher" style={{ gap: "6px", marginBottom: "4px" }}>
+    <div className="rail-tenant u-border-top-none">
+      <label className="sub row u-gap-6px u-margin-bottom-sp-1" htmlFor="fund-switcher">
         <Landmark className="ic ic-sm" aria-hidden="true" />
         {t("fundSwitcher.fund")}
       </label>

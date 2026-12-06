@@ -67,15 +67,15 @@ export default function Join() {
   return (
     <LoopsFrame>
       <title>{page ? t("join.pageTitle", { name: page.intermediary.name }) : t("join.pageTitleGeneric")}</title>
-      <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "24px", paddingTop: "32px", paddingBottom: "48px", maxWidth: "880px" }}>
+      <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-6 u-padding-top-sp-8 u-padding-bottom-sp-12 u-max-width-880px">
         {query.status === "loading" && <Loading />}
         {query.status === "error" &&
           (isNotFound(query.error) ? (
             <section className="card" aria-labelledby="join-gone">
-              <div className="card-b row" style={{ gap: "12px", alignItems: "flex-start" }}>
+              <div className="card-b row u-gap-sp-3 u-align-items-flex-start">
                 <Link2Off className="ic ic-md" aria-hidden="true" />
                 <div>
-                  <h1 id="join-gone" style={{ fontSize: "20px" }}>
+                  <h1 className="fs-2xl" id="join-gone">
                     {t("join.gone.title")}
                   </h1>
                   <p className="muted">{t("join.gone.text")}</p>
@@ -88,26 +88,26 @@ export default function Join() {
           ))}
         {page && (
           <>
-            <header className="row" style={{ gap: "20px", alignItems: "center", flexWrap: "wrap" }}>
-              {page.logo && <img src={page.logo.url} alt={page.logo.alt} style={{ maxHeight: "72px", maxWidth: "220px", width: "auto", objectFit: "contain" }} />}
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px", flex: "1 1 320px" }}>
+            <header className="row u-gap-sp-5 u-align-items-center u-flex-wrap-wrap">
+              {page.logo && <img className="u-max-height-sp-18 u-max-width-220px u-width-auto u-object-fit-contain" src={page.logo.url} alt={page.logo.alt} />}
+              <div className="u-display-flex u-flex-direction-column u-gap-sp-2 u-flex-1-1-320px">
                 <span className="eyebrow">{t("join.eyebrow")}</span>
-                <h1 style={{ fontSize: "30px", color: "var(--og-navy-dark)" }}>{t("join.title", { name: page.intermediary.name })}</h1>
+                <h1 className="fs-3xl u-color-og-navy-dark">{t("join.title", { name: page.intermediary.name })}</h1>
                 <div>
                   <VerificationBadge verification={page.intermediary.verification} />
                 </div>
               </div>
             </header>
-            <p style={{ fontSize: "17px" }}>{t("join.lede", { name: page.intermediary.name })}</p>
+            <p className="fs-xl">{t("join.lede", { name: page.intermediary.name })}</p>
             <section className="card" aria-labelledby="join-funds">
               <div className="card-h">
-                <h2 id="join-funds" style={{ fontSize: "16px" }} className="row">
+                <h2 id="join-funds" className="row fs-lg">
                   <Landmark className="ic" aria-hidden="true" />
                   {t("join.funds", { name: page.intermediary.name })}
                 </h2>
               </div>
               <div className="card-b">
-                <ul style={{ margin: 0, paddingLeft: "20px" }}>
+                <ul className="u-margin-0 u-padding-left-sp-5">
                   {page.funds.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
@@ -117,15 +117,15 @@ export default function Join() {
             {params.get("joined") === "applicant" ? (
               <JoinedAsGrantee token={token} />
             ) : (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px", alignItems: "start" }}>
+              <div className="u-display-grid u-grid-template-columns-d5d9a0d9 u-gap-sp-4 u-align-items-start">
                 <section className="card" aria-labelledby="join-grantee">
                   <div className="card-h">
-                    <h2 id="join-grantee" style={{ fontSize: "16px" }} className="row">
+                    <h2 id="join-grantee" className="row fs-lg">
                       <Building2 className="ic" aria-hidden="true" />
                       {t("join.grantee.title")}
                     </h2>
                   </div>
-                  <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                     <p>{t("join.grantee.text", { name: page.intermediary.name })}</p>
                     <div>
                       <button
@@ -144,12 +144,12 @@ export default function Join() {
                 </section>
                 <section className="card" aria-labelledby="join-funder">
                   <div className="card-h">
-                    <h2 id="join-funder" style={{ fontSize: "16px" }} className="row">
+                    <h2 id="join-funder" className="row fs-lg">
                       <Handshake className="ic" aria-hidden="true" />
                       {t("join.funder.title")}
                     </h2>
                   </div>
-                  <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                     {funderSetup ? (
                       <FunderQuickStart source="onboarding" token={token} joiningWith={page.intermediary.name} headingId="join-funder" />
                     ) : (

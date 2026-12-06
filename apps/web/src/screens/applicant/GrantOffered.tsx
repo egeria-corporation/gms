@@ -67,10 +67,10 @@ function SignDialog({ award, agreement, open, onClose, onSigned }: { award: Awar
     <Dialog open={open} onClose={onClose} labelledBy="sign-title" size="lg">
       <div className="hd">
         <div>
-          <h2 id="sign-title" style={{ fontSize: "20px" }}>
+          <h2 className="fs-2xl" id="sign-title">
             {t("grantOffered.signTheGrantAgreement")}
           </h2>
-          <p className="small muted" style={{ marginTop: "4px" }}>
+          <p className="small muted u-margin-top-sp-1">
             {award.funder.name} · {award.title} · {formatMinor(award.awardedAmountMinor, award.currency)}
           </p>
         </div>
@@ -78,11 +78,11 @@ function SignDialog({ award, agreement, open, onClose, onSigned }: { award: Awar
           <X className="ic ic-md" aria-hidden="true" />
         </button>
       </div>
-      <div className="bd" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)", gap: "20px" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <div className="bd u-display-grid u-grid-template-columns-minmax-0-1-2fr-minmax-0-1fr u-gap-sp-5">
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
           <span className="eyebrow">{t("grantOffered.document")}</span>
-          <div className="card" style={{ padding: "16px 18px", fontSize: "14px", lineHeight: 1.6, display: "flex", flexDirection: "column", gap: "8px" }}>
-            <div className="b" style={{ fontFamily: "var(--font-display)", fontSize: "16px" }}>
+          <div className="card u-padding-sp-4-18px fs-md u-line-height-1-6 u-display-flex u-flex-direction-column u-gap-sp-2">
+            <div className="b u-font-family-font-display fs-lg">
               {t("grantOffered.agreementTitle", { title: award.title })}
             </div>
             <p>
@@ -92,46 +92,46 @@ function SignDialog({ award, agreement, open, onClose, onSigned }: { award: Awar
             </p>
             <p className="small muted">{t("grantOffered.readTheFullAgreementBeforeSigning")}</p>
           </div>
-          <div className="row small muted" style={{ gap: "6px", flexWrap: "wrap" }}>
+          <div className="row small muted u-gap-6px u-flex-wrap-wrap">
             <Hash className="ic" aria-hidden="true" />
             {t("grantOffered.documentHash")} <samp className="mono">sha256 {shortHash(agreement.documentSha256)}</samp> · {t("grantOffered.versionN", { version: String(agreement.version) })}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-3">
           <div className="fld">
             <label className="lbl" htmlFor="sign-name">
               {t("grantOffered.typeYourFullLegalName")}
             </label>
-            <input className="inp" id="sign-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" style={{ fontFamily: "var(--font-emphasis)", fontStyle: "italic", fontSize: "20px", height: "48px" }} />
+            <input className="inp u-font-family-font-emphasis u-font-style-italic fs-2xl u-height-sp-12" id="sign-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
             <span className="help">{verified.length > 0 ? t("grantOffered.signingVerified", { names: verified.join(", ") }) : t("grantOffered.signingIsForAWorkspaceAdmin")}</span>
           </div>
-          <label className="cb" style={{ cursor: "pointer" }}>
-            <input type="checkbox" checked={attest} onChange={(e) => setAttest(e.target.checked)} style={{ width: "18px", height: "18px", marginTop: "2px" }} />
+          <label className="cb u-cursor-pointer">
+            <input className="u-width-18px u-height-18px u-margin-top-2px" type="checkbox" checked={attest} onChange={(e) => setAttest(e.target.checked)} />
             <span>
               {t("grantOffered.authorized", { organization: award.recipient?.name ?? ws.name })}
             </span>
           </label>
-          <div className="card" style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px" }}>
+          <div className="card u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-6px fs-md">
             <span className="eyebrow">{t("grantOffered.whatIsRecorded")}</span>
-            <span className="row" style={{ gap: "8px" }}>
+            <span className="row u-gap-sp-2">
               <User className="ic" aria-hidden="true" />
               {t("grantOffered.typedName")}
               {name.trim() ? ` · ${name.trim()}` : ""}
             </span>
-            <span className="row" style={{ gap: "8px" }}>
+            <span className="row u-gap-sp-2">
               <Clock className="ic" aria-hidden="true" />
               {t("grantOffered.timeOfSigningUtc")}
             </span>
-            <span className="row" style={{ gap: "8px" }}>
+            <span className="row u-gap-sp-2">
               <Globe className="ic" aria-hidden="true" />
               {t("grantOffered.ipAddressOfThisSession")}
             </span>
-            <span className="row" style={{ gap: "8px" }}>
+            <span className="row u-gap-sp-2">
               <Hash className="ic" aria-hidden="true" />
               {t("grantOffered.documentHash")} · <samp>sha256 {shortHash(agreement.documentSha256)}</samp>
             </span>
           </div>
-          <div className="notice" style={{ alignItems: "flex-start" }}>
+          <div className="notice u-align-items-flex-start">
             <Lock className="ic" aria-hidden="true" />
             {t("grantOffered.signingIsAHumanGateA")}
           </div>
@@ -215,10 +215,10 @@ export default function GrantOffered() {
                     r.kind === "gms" ? (
                       <StatusBadge kind="award" status={r.w.status} />
                     ) : (
-                      <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "2px" }}>
+                      <span className="u-display-flex u-flex-direction-column u-align-items-flex-start u-gap-2px">
                         <StatusBadge kind="outside" status="awarded" label={r.o.closedOutAt ? t("grantOffered.closedOut") : undefined} />
                         {r.o.nextDue && !r.o.closedOutAt && (
-                          <span className="small muted" style={{ whiteSpace: "normal", maxWidth: "220px" }}>
+                          <span className="small muted u-white-space-normal u-max-width-220px">
                             {t("grantOffered.next", { title: r.o.nextDue.title, date: formatDate(r.o.nextDue.dueOn) })}
                           </span>
                         )}
@@ -262,17 +262,17 @@ export default function GrantOffered() {
 
                   {award && (
                     <>
-                      <div className="card" style={{ padding: "18px 22px", display: "flex", flexDirection: "column", gap: "14px" }}>
-                        <div className="row" style={{ gap: "14px", flexWrap: "wrap" }}>
+                      <div className="card u-padding-18px-22px u-display-flex u-flex-direction-column u-gap-14px">
+                        <div className="row u-gap-14px u-flex-wrap-wrap">
                           <FunderChip name={award.funder.name} accent={accentOf(award.funder.brand)} />
-                          <h2 style={{ fontSize: "20px" }}>{award.title}</h2>
+                          <h2 className="fs-2xl">{award.title}</h2>
                           <StatusBadge kind="award" status={award.status} large />
-                          <span className="small muted" style={{ marginLeft: "auto" }}>
+                          <span className="small muted u-margin-left-auto">
                             {t("grantOffered.awardWord")} <span className="mono">{award.id}</span>
                             {period(award.keyDates) ? ` · ${t("grantOffered.period", { period: period(award.keyDates) })}` : ""}
                           </span>
                         </div>
-                        <div className="amounts" style={{ flexWrap: "wrap" }}>
+                        <div className="amounts u-flex-wrap-wrap">
                           <div>
                             <div className="stat-l">{t("grantOffered.awarded")}</div>
                             <div className="stat-v">{formatMinor(award.awardedAmountMinor, award.currency)}</div>
@@ -288,7 +288,7 @@ export default function GrantOffered() {
                         </div>
                         {accept.error ? <ErrorBanner error={accept.error} title={t("grantOffered.theAwardWasNotAccepted")} /> : null}
                         {award.status === "offered" && canAccept && verified.length > 0 && (
-                          <div className="fld" style={{ maxWidth: "460px" }}>
+                          <div className="fld u-max-width-460px">
                             <label className="lbl" htmlFor="accept-name">
                               {t("grantOffered.yourFullLegalName")}
                             </label>
@@ -327,7 +327,7 @@ export default function GrantOffered() {
                             )}
                           </div>
                         )}
-                        <div className="row" style={{ gap: "14px", flexWrap: "wrap" }}>
+                        <div className="row u-gap-14px u-flex-wrap-wrap">
                           <Link to={`${base}/grants/${award.id}`} className="small b">
                             {t("grantOffered.paymentsAndSchedule")}
                           </Link>
@@ -340,7 +340,7 @@ export default function GrantOffered() {
                       <section className="card" aria-labelledby="agr-h">
                         <div className="card-h">
                           <div>
-                            <h2 id="agr-h" style={{ fontSize: "18px" }}>
+                            <h2 className="fs-xl" id="agr-h">
                               {t("grantOffered.grantAgreement")}
                             </h2>
                             {agreement && (
@@ -351,14 +351,14 @@ export default function GrantOffered() {
                           </div>
                           {agreement && <StatusBadge kind="agreement" status={agreement.status} />}
                         </div>
-                        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                        <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
                           {!agreement ? (
                             <p className="muted">{t("grantOffered.noAgreement", { funder: award.funder.name })}</p>
                           ) : (
                             <>
-                              <ol className="stp" aria-label={t("grantOffered.agreementStatus")} style={{ flexWrap: "wrap", rowGap: "8px" }}>
+                              <ol className="stp u-flex-wrap-wrap u-row-gap-sp-2" aria-label={t("grantOffered.agreementStatus")}>
                                 {AGREEMENT_STEPS.map((s, i) => (
-                                  <li key={s} style={{ display: "contents" }}>
+                                  <li className="u-display-contents" key={s}>
                                     {i > 0 && <span className={i <= step ? "ln done" : "ln"} aria-hidden="true"></span>}
                                     <div className={i < step || (i === step && s === "executed") ? "s done" : i === step ? "s on" : "s"} aria-current={i === step ? "step" : undefined}>
                                       <span className="n">{i < step ? <Check className="ic ic-sm" aria-hidden="true" /> : i + 1}</span>
@@ -367,7 +367,7 @@ export default function GrantOffered() {
                                   </li>
                                 ))}
                               </ol>
-                              <div className="row small muted" style={{ gap: "6px", flexWrap: "wrap" }}>
+                              <div className="row small muted u-gap-6px u-flex-wrap-wrap">
                                 <Hash className="ic" aria-hidden="true" />
                                 {t("grantOffered.documentHash")} <samp className="mono">sha256 {shortHash(agreement.documentSha256)}</samp>
                                 {agreement.granteeSignature && <span>· {t("grantOffered.signedBy", { name: agreement.granteeSignature.name, date: formatDate(agreement.granteeSignature.at) })}</span>}
@@ -375,7 +375,7 @@ export default function GrantOffered() {
                               </div>
                               {agreement.status === "sent" && award.status === "offered" && <p className="small muted">{t("grantOffered.acceptTheAwardToSignThe")}</p>}
                               {agreement.status === "sent" && (canAccept ? (
-                                <button className="btn btn-primary btn-lg" type="button" aria-haspopup="dialog" style={{ alignSelf: "flex-start" }} onClick={() => setSigning(true)}>
+                                <button className="btn btn-primary btn-lg u-align-self-flex-start" type="button" aria-haspopup="dialog" onClick={() => setSigning(true)}>
                                   <PenLine className="ic" aria-hidden="true" />
                                   {t("grantOffered.reviewAndSign")}
                                 </button>
@@ -388,7 +388,7 @@ export default function GrantOffered() {
                         </div>
                       </section>
 
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px", alignItems: "start" }}>
+                      <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-5 u-align-items-start">
                         <BeforeYouSign award={award} />
                         <GrantDocuments award={award} base={base} />
                       </div>

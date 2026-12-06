@@ -22,7 +22,7 @@ function Head({ id, title, sub, onClose }: { id: string; title: string; sub?: st
   return (
     <div className="hd">
       <div>
-        <h3 id={id} style={{ fontSize: "16px" }}>
+        <h3 className="fs-lg" id={id}>
           {title}
         </h3>
         {sub && <p className="small muted">{sub}</p>}
@@ -69,12 +69,12 @@ export function MarkSubmittedDialog({ app, onClose, onDone }: { app: OutsideAppl
         <div className="fld">
           <span className="lbl">{t("outsideDialogs.receipt")}</span>
           {receipt ? (
-            <span className="row" style={{ gap: "6px" }}>
-              <CircleCheck className="ic" aria-hidden="true" style={{ color: "var(--s-ok-fg)" }} />
+            <span className="row u-gap-6px">
+              <CircleCheck className="ic text-ok" aria-hidden="true" />
               {receipt.name}
             </span>
           ) : (
-            <label className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start", cursor: "pointer" }}>
+            <label className="btn btn-sm btn-secondary u-align-self-flex-start u-cursor-pointer">
               {upload.state === "saving" ? t("outsideDialogs.uploading") : t("outsideDialogs.uploadTheReceiptOrConfirmationEmail")}
               <input
                 type="file"
@@ -157,11 +157,11 @@ export function DecisionDialog({ app, onClose, onDone }: { app: OutsideApplicati
     <Dialog open onClose={onClose} labelledBy="odec-title">
       <Head id="odec-title" title={t("outsideDialogs.recordTheDecision")} sub={`${app.title} · ${app.funderName}`} onClose={onClose} />
       <div className="bd">
-        <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+        <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-2">
           <legend className="lbl">{t("outsideDialogs.decision")}</legend>
           {outcomes.map((o) => (
-            <label key={o} className="row" style={{ gap: "8px", alignItems: "flex-start", fontSize: "14px" }}>
-              <input type="radio" name="odec-outcome" value={o} checked={outcome === o} onChange={() => setOutcome(o)} style={{ marginTop: "3px" }} />
+            <label key={o} className="row u-gap-sp-2 u-align-items-flex-start fs-md">
+              <input className="u-margin-top-3px" type="radio" name="odec-outcome" value={o} checked={outcome === o} onChange={() => setOutcome(o)} />
               <span>
                 <span className="b">{stageLabel(o)}</span>
                 <span className="muted"> — {OUTCOME_HELP[o]()}</span>
@@ -177,11 +177,11 @@ export function DecisionDialog({ app, onClose, onDone }: { app: OutsideApplicati
             <div className="fld">
               <span className="lbl">{t("outsideDialogs.byYearOptional")}</span>
               {years.map((y, i) => (
-                <div key={i} className="row" style={{ gap: "8px" }}>
+                <div key={i} className="row u-gap-sp-2">
                   <label className="sr" htmlFor={`odec-y-${i}`}>
                     {t("outsideDialogs.yearN", { n: i + 1 })}
                   </label>
-                  <input id={`odec-y-${i}`} className="inp" inputMode="numeric" style={{ maxWidth: "100px" }} value={y.year} onChange={(e) => setYears(years.map((x, j) => (j === i ? { ...x, year: e.target.value } : x)))} />
+                  <input id={`odec-y-${i}`} className="inp u-max-width-100px" inputMode="numeric" value={y.year} onChange={(e) => setYears(years.map((x, j) => (j === i ? { ...x, year: e.target.value } : x)))} />
                   <label className="sr" htmlFor={`odec-ya-${i}`}>
                     {t("outsideDialogs.amountForYear", { n: i + 1 })}
                   </label>
@@ -191,12 +191,12 @@ export function DecisionDialog({ app, onClose, onDone }: { app: OutsideApplicati
                   </button>
                 </div>
               ))}
-              <button type="button" className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start" }} onClick={() => setYears([...years, { year: String(new Date().getUTCFullYear() + years.length), amount: "" }])}>
+              <button type="button" className="btn btn-sm btn-secondary u-align-self-flex-start" onClick={() => setYears([...years, { year: String(new Date().getUTCFullYear() + years.length), amount: "" }])}>
                 {t("outsideDialogs.addAYear")}
               </button>
               {yearsMismatch && <span className="help">{t("outsideDialogs.yearsMismatch", { amount: moneyText({ amount: (yearsTotal / 100).toFixed(2), currency: app.currency }) })}</span>}
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
+            <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-3">
               <Field id="odec-start" label={t("outsideDialogs.grantStarts")}>
                 <input id="odec-start" type="date" className="inp" value={start} onChange={(e) => setStart(e.target.value)} />
               </Field>
@@ -207,7 +207,7 @@ export function DecisionDialog({ app, onClose, onDone }: { app: OutsideApplicati
           </>
         )}
         <Field id="odec-notes" label={outcome === "declined" ? t("outsideDialogs.whatTheFunderSaid") : t("outsideDialogs.notes")}>
-          <textarea id="odec-notes" className="ta" style={{ minHeight: "64px" }} value={notes} onChange={(e) => setNotes(e.target.value)} />
+          <textarea id="odec-notes" className="ta u-min-height-sp-16" value={notes} onChange={(e) => setNotes(e.target.value)} />
         </Field>
         {outcome === "declined" && (
           <Field id="odec-next" label={t("outsideDialogs.whenToTryAgain")} help={t("outsideDialogs.theDateTheNextCycleOpens")}>
@@ -252,15 +252,15 @@ export function SentAnswers({ answers }: { answers: { prompt: string; body: stri
         {sent.omitted ? t("outsideDialogs.sentSummaryOf", { count: sent.items.length, total: answers.length }) : t("outsideDialogs.sentSummary", { count: sent.items.length })}
         {sent.truncated ? `, ${t("outsideDialogs.cutAt", { max: CONSULTING_ANSWERS_MAX })}` : ""}
       </summary>
-      <ol style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "8px", fontSize: "13px", maxHeight: "200px", overflow: "auto", listStyle: "none", padding: 0 }}>
+      <ol className="u-display-flex u-flex-direction-column u-gap-sp-2 u-margin-top-sp-2 fs-sm u-max-height-200px u-overflow-auto u-list-style-none u-padding-0">
         {sent.items.map((a) => (
           <li key={a.n}>
             <div className="b">
               {a.n}. {a.prompt}
             </div>
-            {a.body && <div style={{ whiteSpace: "pre-wrap" }}>{a.body}</div>}
+            {a.body && <div className="u-white-space-pre-wrap">{a.body}</div>}
             {a.cut && (
-              <div className="row small" role="note" style={{ gap: "6px", marginTop: "4px", color: "var(--s-warn-fg)", fontWeight: 700 }}>
+              <div className="row small u-gap-6px u-margin-top-sp-1 text-warn u-fw-700" role="note">
                 <Scissors className="ic ic-sm" aria-hidden="true" />
                 {t("outsideDialogs.emailStops", { max: CONSULTING_ANSWERS_MAX })}
               </div>
@@ -269,7 +269,7 @@ export function SentAnswers({ answers }: { answers: { prompt: string; body: stri
         ))}
       </ol>
       {sent.omitted > 0 && (
-        <p className="small muted" style={{ marginTop: "6px" }}>
+        <p className="small muted u-margin-top-6px">
           {t("outsideDialogs.moreQuestions", { count: sent.omitted })}
         </p>
       )}
@@ -280,8 +280,8 @@ export function SentAnswers({ answers }: { answers: { prompt: string; body: stri
 function PreviewView({ p }: { p: ConsultingPreview }) {
   const dates = (Object.keys(DEADLINE_LABELS) as (keyof typeof DEADLINE_LABELS)[]).filter((k) => p.deadlines[k]);
   return (
-    <section aria-label={t("outsideDialogs.whatWillBeSent")} style={{ border: "1px solid var(--og-gray-200)", borderRadius: "8px", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "8px", background: "var(--og-gray-50)" }}>
-      <dl className="kv" style={{ fontSize: "14px", overflowWrap: "anywhere" }}>
+    <section className="u-border-1px-solid-og-gray-200 u-r-sm u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-sp-2 u-background-og-gray-50" aria-label={t("outsideDialogs.whatWillBeSent")}>
+      <dl className="kv fs-md u-overflow-wrap-anywhere">
         <dt>{t("outsideDialogs.to")}</dt>
         <dd>{p.to}</dd>
         <dt>{t("outsideDialogs.repliesGoTo")}</dt>
@@ -307,19 +307,19 @@ function PreviewView({ p }: { p: ConsultingPreview }) {
         {p.listingUrl && (
           <>
             <dt>{t("outsideDialogs.listing")}</dt>
-            <dd style={{ overflowWrap: "anywhere" }}>{p.listingUrl}</dd>
+            <dd className="u-overflow-wrap-anywhere">{p.listingUrl}</dd>
           </>
         )}
         {p.portalUrl && (
           <>
             <dt>{t("outsideDialogs.portal")}</dt>
-            <dd style={{ overflowWrap: "anywhere" }}>{p.portalUrl}</dd>
+            <dd className="u-overflow-wrap-anywhere">{p.portalUrl}</dd>
           </>
         )}
         <dt>{t("outsideDialogs.questions")}</dt>
         <dd>{p.questionCount}</dd>
         <dt>{t("outsideDialogs.message")}</dt>
-        <dd style={{ whiteSpace: "pre-wrap" }}>{p.message ?? "—"}</dd>
+        <dd className="u-white-space-pre-wrap">{p.message ?? "—"}</dd>
       </dl>
       <p className="small">{t("outsideDialogs.theEmailSaysYourOrganizationWants")}</p>
       {p.answers ? <SentAnswers answers={p.answers} /> : <p className="small muted">{t("outsideDialogs.noAnswerTextIsSent")}</p>}
@@ -361,7 +361,7 @@ export function ConsultingDialog({ app, contact, onClose, onSent }: { app: Outsi
       ) : (
         <>
           <div className="bd">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
+            <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-3">
               <Field id="ocon-name" label={t("outsideDialogs.yourName")} required error={problemFor(look.error ?? send.error, "contactName")}>
                 <input id="ocon-name" className="inp" autoComplete="name" value={name} onChange={(e) => edit(() => setName(e.target.value))} />
               </Field>
@@ -370,10 +370,10 @@ export function ConsultingDialog({ app, contact, onClose, onSent }: { app: Outsi
               </Field>
             </div>
             <Field id="ocon-msg" label={t("outsideDialogs.message")} help={t("outsideDialogs.whatWouldHelpMostAReview")}>
-              <textarea id="ocon-msg" className="ta" style={{ minHeight: "72px" }} value={message} onChange={(e) => edit(() => setMessage(e.target.value))} />
+              <textarea id="ocon-msg" className="ta u-min-height-sp-18" value={message} onChange={(e) => edit(() => setMessage(e.target.value))} />
             </Field>
-            <label className="row" style={{ gap: "8px", fontSize: "14px", alignItems: "flex-start" }}>
-              <input type="checkbox" checked={include} disabled={!hasAnswers} onChange={(e) => edit(() => setInclude(e.target.checked))} style={{ marginTop: "3px" }} />
+            <label className="row u-gap-sp-2 fs-md u-align-items-flex-start">
+              <input className="u-margin-top-3px" type="checkbox" checked={include} disabled={!hasAnswers} onChange={(e) => edit(() => setInclude(e.target.checked))} />
               <span>
                 {t("outsideDialogs.includeMyCurrentAnswers")}
                 <span className="muted"> — {hasAnswers ? t("outsideDialogs.theLatestVersionOfEachUp") : t("outsideDialogs.thereAreNoAnswersYet")}</span>

@@ -56,15 +56,15 @@ function StepCard({ title, note, children, footer }: { title: string; note?: str
   return (
     <section className="card" aria-labelledby="onboarding-step-title">
       <div className="card-h">
-        <h2 id="onboarding-step-title" style={{ fontSize: "15px" }}>
+        <h2 className="fs-lg" id="onboarding-step-title">
           {title}
         </h2>
         {note && <span className="muted small">{note}</span>}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-5">
         {children}
       </div>
-      <div className="card-f" style={{ justifyContent: "space-between" }}>
+      <div className="card-f u-justify-content-space-between">
         {footer}
       </div>
     </section>
@@ -74,44 +74,44 @@ function StepCard({ title, note, children, footer }: { title: string; note?: str
 function BrandPreview({ name, handle, accent, onAccent, logoUrl }: { name: string; handle: string; accent: string; onAccent: string; logoUrl: string }) {
   const { effective } = checkBrand(accent, onAccent);
   return (
-    <aside style={{ display: "flex", flexDirection: "column", gap: "10px" }} aria-label={t("funderOnboarding.livePreviewOfYourPublic")}>
-      <div className="row" style={{ justifyContent: "space-between" }}>
+    <aside className="u-display-flex u-flex-direction-column u-gap-10px" aria-label={t("funderOnboarding.livePreviewOfYourPublic")}>
+      <div className="row u-justify-content-space-between">
         <span className="eyebrow">{t("funderOnboarding.livePreviewPublicPage")}</span>
         <span className="notice">
           <RefreshCw className="ic ic-sm" aria-hidden="true" />
           {t("funderOnboarding.updatesAsYouType")}
         </span>
       </div>
-      <div className="pub" style={{ "--tenant": effective.accent, "--on-tenant": effective.onAccent, border: "1px solid #D6DEDE", borderRadius: "12px", overflow: "hidden", fontSize: "14px", lineHeight: 1.5 } as CSSProperties}>
+      <div className="pub u-border-1px-solid-line u-r-md u-overflow-hidden fs-md u-line-height-1-5" style={{ "--tenant": effective.accent, "--on-tenant": effective.onAccent } as CSSProperties}>
         <div className="pub-hd">
-          <div style={{ padding: "0 20px" }}>
-            <div className="bar" style={{ height: "52px" }}>
-              <div className="lg" style={{ fontSize: "15px" }}>
-                {logoUrl ? <img src={logoUrl} alt="" style={{ height: "30px", width: "auto", borderRadius: "6px" }} /> : <span className="mark" style={{ width: "30px", height: "30px", fontSize: "11px" }}>{markOf(name || t("funderOnboarding.yourOrganization"))}</span>}
+          <div className="u-padding-0-sp-5">
+            <div className="bar u-height-sp-13">
+              <div className="lg fs-lg">
+                {logoUrl ? <img className="u-height-30px u-width-auto u-r-sm" src={logoUrl} alt="" /> : <span className="mark u-width-30px u-height-30px fs-xs">{markOf(name || t("funderOnboarding.yourOrganization"))}</span>}
                 {name || t("funderOnboarding.yourOrganization")}
               </div>
             </div>
-            <div className="mission" style={{ padding: "12px 0 22px", gap: "6px" }}>
-              <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "22px", color: "var(--on-tenant)" }}>{name || t("funderOnboarding.yourOrganization")}</div>
-              <p className="sub" style={{ fontSize: "13px", color: "var(--on-tenant)" }}>
+            <div className="mission u-padding-sp-3-0-22px u-gap-6px">
+              <div className="u-font-family-font-display u-fw-700 fs-2xl text-on-tenant">{name || t("funderOnboarding.yourOrganization")}</div>
+              <p className="sub fs-sm text-on-tenant">
                 {t("funderOnboarding.yourMissionLineAppearsHere")}
               </p>
             </div>
           </div>
         </div>
-        <div style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "12px", background: "#FFFFFF" }}>
-          <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "16px", color: "var(--og-navy-dark)" }}>{t("funderOnboarding.openOpportunities")}</div>
-          <div className="oc" style={{ padding: "16px", gap: "8px" }}>
-            <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "15px", color: "var(--og-navy-dark)" }}>{t("funderOnboarding.yourFirstOpportunity")}</div>
-            <div className="amt" style={{ fontSize: "16px" }}>
+        <div className="u-padding-18px-sp-5 u-display-flex u-flex-direction-column u-gap-sp-3 u-bg-surface">
+          <div className="u-font-family-font-display u-fw-700 fs-lg u-color-og-navy-dark">{t("funderOnboarding.openOpportunities")}</div>
+          <div className="oc u-padding-sp-4 u-gap-sp-2">
+            <div className="u-font-family-font-display u-fw-700 fs-lg u-color-og-navy-dark">{t("funderOnboarding.yourFirstOpportunity")}</div>
+            <div className="amt fs-lg">
               $25,000 – $100,000
             </div>
-            <span className="btn btn-tenant btn-sm" style={{ alignSelf: "flex-start" }}>
+            <span className="btn btn-tenant btn-sm u-align-self-flex-start">
               {t("funderOnboarding.apply")}
             </span>
           </div>
         </div>
-        <div className="pub-foot" style={{ padding: "10px 20px", fontSize: "11px" }}>
+        <div className="pub-foot u-padding-10px-sp-5 fs-xs">
           <span>{t("funderOnboarding.poweredByAddress", { handle: handle || t("funderOnboarding.yourHandle") })}</span>
         </div>
       </div>
@@ -270,17 +270,17 @@ export default function FunderOnboarding() {
           <img src="/brand/opengrants-logo-black.png" alt="OpenGrants" />
           <span className="suffix">GMS</span>
         </Link>
-        <span className="muted small" style={{ marginLeft: "8px" }}>
+        <span className="muted small u-margin-left-sp-2">
           {t("funderOnboarding.setUpYourFunderWorkspace2")}
         </span>
-        <div className="row" style={{ marginLeft: "auto", gap: "4px" }}>
+        <div className="row u-margin-left-auto u-gap-sp-1">
           <Link to="/account/agents" className="av">
             <span aria-hidden="true">{initialsOf(email)}</span>
             <span className="sr">{t("funderOnboarding.account", { email })}</span>
           </Link>
         </div>
       </header>
-      <main style={{ flex: "1 1 auto", padding: "32px 40px 48px", display: "flex", flexDirection: "column", gap: "24px" }} className="main">
+      <main className="main u-flex-1-1-auto u-padding-sp-8-sp-10-sp-12 u-display-flex u-flex-direction-column u-gap-sp-6">
         <div className="ph">
           <div>
             <h1>{step === "brand" ? t("funderOnboarding.brandYourPublicPage") : step === "organization" ? t("funderOnboarding.tellUsWhoIsFunding") : step === "team" ? t("funderOnboarding.inviteYourTeam") : step === "payments" ? t("funderOnboarding.connectPayments") : t("funderOnboarding.createYourFirstProgram")}</h1>
@@ -301,9 +301,9 @@ export default function FunderOnboarding() {
           )}
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: step === "brand" ? "260px minmax(0, 1fr) 420px" : "260px minmax(0, 1fr)", gap: "24px", alignItems: "start" }}>
-          <nav className="card" style={{ padding: "20px" }} aria-label={t("funderOnboarding.setupSteps")}>
-            <div className="eyebrow" style={{ marginBottom: "14px" }}>
+        <div className={["u-display-grid u-gap-sp-6 u-align-items-start", step === "brand" ? "u-grid-template-columns-260px-minmax-0-1fr-420px" : "u-grid-template-columns-260px-minmax-0-1fr"].filter(Boolean).join(" ")}>
+          <nav className="card u-padding-sp-5" aria-label={t("funderOnboarding.setupSteps")}>
+            <div className="eyebrow u-margin-bottom-14px">
               {t("funderOnboarding.setupSteps")}
             </div>
             <ol className="stp-v">
@@ -338,12 +338,12 @@ export default function FunderOnboarding() {
                   <input className="inp" id="org-name" value={name} onChange={(e) => setName(e.target.value)} disabled={!!workspace} required autoComplete="organization" />
                 </Field>
                 <Field id="org-handle" label={t("funderOnboarding.handle")} required help={t("funderOnboarding.yourPublicPageWillBe", { value: handle || "your-handle" })} error={problemFor(create.error, "handle")}>
-                  <div className="row" style={{ gap: "0" }}>
-                    <span className="mono" style={{ height: "36px", display: "inline-flex", alignItems: "center", padding: "0 10px", background: "#EEF3F3", border: "1px solid #D6DEDE", borderRight: "0", borderRadius: "6px 0 0 6px", color: "#4A5C5A" }}>
+                  <div className="row u-gap-0">
+                    <span className="mono u-height-sp-9 u-display-inline-flex u-align-items-center u-padding-0-10px u-bg-sunk u-border-1px-solid-line u-border-right-0 u-border-radius-r-sm-0-0-r-sm text-ink-500">
                       {t("funderOnboarding.f")}
                     </span>
                     <input
-                      className={problemFor(create.error, "handle") ? "inp mono err" : "inp mono"}
+                      className={[problemFor(create.error, "handle") ? "inp mono err" : "inp mono", "u-border-radius-0-r-sm-r-sm-0 fs-md"].filter(Boolean).join(" ")}
                       id="org-handle"
                       value={handle}
                       disabled={!!workspace}
@@ -351,7 +351,7 @@ export default function FunderOnboarding() {
                         setHandleTouched(true);
                         setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""));
                       }}
-                      style={{ borderRadius: "0 6px 6px 0", fontSize: "14px" }}
+
                       required
                     />
                   </div>
@@ -379,21 +379,21 @@ export default function FunderOnboarding() {
                   {saveBrand.error !== null && (needsSecondStep(saveBrand.error) ? <SecondStepNotice next="/onboarding/funder/brand" /> : <ErrorBanner error={saveBrand.error} title={t("funderOnboarding.theBrandCouldNotBe")} />)}
                   <div className="fld-row">
                     <Field id="accent" label={t("funderOnboarding.accentColor")} help={t("funderOnboarding.aHexColorSuchAs")}>
-                      <div className="row" style={{ gap: "10px" }}>
-                        <input type="color" aria-label={t("funderOnboarding.pickTheAccentColor")} value={isHexColor(accent) && accent.length === 7 ? accent : SYSTEM_BRAND.accent} onChange={(e) => setAccent(e.target.value.toUpperCase())} style={{ width: "36px", height: "36px", padding: 0, border: "1px solid #D6DEDE", borderRadius: "6px", flex: "none" }} />
-                        <input className={isHexColor(accent) ? "inp mono" : "inp mono err"} id="accent" value={accent} onChange={(e) => setAccent(e.target.value.trim())} style={{ fontSize: "14px" }} />
+                      <div className="row u-gap-10px">
+                        <input className="u-width-sp-9 u-height-sp-9 u-padding-0 u-border-1px-solid-line u-r-sm u-flex-none" type="color" aria-label={t("funderOnboarding.pickTheAccentColor")} value={isHexColor(accent) && accent.length === 7 ? accent : SYSTEM_BRAND.accent} onChange={(e) => setAccent(e.target.value.toUpperCase())} />
+                        <input className={[isHexColor(accent) ? "inp mono" : "inp mono err", "fs-md"].filter(Boolean).join(" ")} id="accent" value={accent} onChange={(e) => setAccent(e.target.value.trim())} />
                       </div>
                     </Field>
                     <Field id="onaccent" label={t("funderOnboarding.textOnAccent")}>
-                      <div className="row" style={{ gap: "10px" }}>
-                        <input type="color" aria-label={t("funderOnboarding.pickTheTextColor")} value={isHexColor(onAccent) && onAccent.length === 7 ? onAccent : SYSTEM_BRAND.onAccent} onChange={(e) => setOnAccent(e.target.value.toUpperCase())} style={{ width: "36px", height: "36px", padding: 0, border: "1px solid #D6DEDE", borderRadius: "6px", flex: "none" }} />
-                        <input className={isHexColor(onAccent) ? "inp mono" : "inp mono err"} id="onaccent" value={onAccent} onChange={(e) => setOnAccent(e.target.value.trim())} style={{ fontSize: "14px" }} />
+                      <div className="row u-gap-10px">
+                        <input className="u-width-sp-9 u-height-sp-9 u-padding-0 u-border-1px-solid-line u-r-sm u-flex-none" type="color" aria-label={t("funderOnboarding.pickTheTextColor")} value={isHexColor(onAccent) && onAccent.length === 7 ? onAccent : SYSTEM_BRAND.onAccent} onChange={(e) => setOnAccent(e.target.value.toUpperCase())} />
+                        <input className={[isHexColor(onAccent) ? "inp mono" : "inp mono err", "fs-md"].filter(Boolean).join(" ")} id="onaccent" value={onAccent} onChange={(e) => setOnAccent(e.target.value.trim())} />
                       </div>
                     </Field>
                   </div>
                   <div id="contrast-result" role="status" aria-live="polite">
                     {brand.passes ? (
-                      <span className="help row" style={{ gap: "5px", color: "var(--s-ok-fg)", fontWeight: 700 }}>
+                      <span className="help row u-gap-5px text-ok u-fw-700">
                         <Check className="ic ic-sm" aria-hidden="true" />
                         {t("funderOnboarding.contrast1PassesWcagAa", { toFixed: brand.ratio!.toFixed(1) })}
                       </span>
@@ -443,7 +443,7 @@ export default function FunderOnboarding() {
                 </div>
               ))}
               {invite.error !== null && (needsSecondStep(invite.error) ? <SecondStepNotice next="/onboarding/funder/team" /> : <ErrorBanner error={invite.error} title={t("funderOnboarding.theInvitationCouldNotBe")} />)}
-              <form onSubmit={submitInvite} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr) auto", gap: "12px", alignItems: "end" }}>
+              <form className="u-display-grid u-grid-template-columns-c5cf3425 u-gap-sp-3 u-align-items-end" onSubmit={submitInvite}>
                 <Field id="invite-email" label={t("funderOnboarding.email")} error={problemFor(invite.error, "email")}>
                   <input className="inp" id="invite-email" type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} required />
                 </Field>
@@ -462,9 +462,9 @@ export default function FunderOnboarding() {
               </form>
               <span className="help">{t("funderOnboarding.adminsAndFinanceMustSet")}</span>
               {invited.length > 0 && (
-                <ul aria-label={t("funderOnboarding.invitationsSent")} style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <ul className="u-display-flex u-flex-direction-column u-gap-6px" aria-label={t("funderOnboarding.invitationsSent")}>
                   {invited.map((i) => (
-                    <li key={i.id} className="row" style={{ justifyContent: "space-between" }}>
+                    <li key={i.id} className="row u-justify-content-space-between">
                       <span className="b">{i.email}</span>
                       <span className="tag">{t("funderOnboarding.roleInvited", { role: FUNDER_ROLES().find((r) => r.value === i.role)?.label ?? i.role })}</span>
                     </li>

@@ -37,7 +37,7 @@ function SectionAssignments({ applicationId }: { applicationId: string }) {
       <div className="card-b">
         <dl className="kv">
           {rows.map((r) => (
-            <div key={r.key} style={{ display: "contents" }}>
+            <div className="u-display-contents" key={r.key}>
               <dt>
                 {r.section.replace(/[-_]/g, " ")} <span className="xs muted">· {r.stage}</span>
               </dt>
@@ -57,7 +57,7 @@ function RawResponse({ response }: { response: Record<string, unknown> }) {
   return (
     <dl className="kv">
       {Object.entries(response).map(([k, v]) => (
-        <div key={k} style={{ display: "contents" }}>
+        <div className="u-display-contents" key={k}>
           <dt>{k}</dt>
           <dd>{typeof v === "string" || typeof v === "number" ? String(v) : JSON.stringify(v)}</dd>
         </div>
@@ -73,7 +73,7 @@ export function ResponseCard({ r, mode = "funder", external = false }: { r: Inbo
     <section className="card" id={anchor} aria-labelledby={`${anchor}-title`}>
       <div className="card-h">
         <div>
-          <h2 id={`${anchor}-title`} style={{ fontSize: "16px" }}>
+          <h2 className="fs-lg" id={`${anchor}-title`}>
             {r.formTitle ?? t("applicationDetail.form")}
           </h2>
           <p className="small muted">
@@ -170,7 +170,7 @@ function Messages({ applicationId }: { applicationId: string }) {
         ))}
         {post.error !== null && <ErrorBanner error={post.error} />}
         <form className="composer" onSubmit={submit}>
-          <textarea className="ta" style={{ minHeight: "44px" }} aria-label={internal ? t("applicationDetail.writeAnInternalNote") : t("applicationDetail.writeAMessageTo")} placeholder={internal ? t("applicationDetail.internalNoteTheApplicant") : t("applicationDetail.messageTheApplicant")} value={body} onChange={(e) => setBody(e.target.value)} />
+          <textarea className="ta u-min-height-sp-11" aria-label={internal ? t("applicationDetail.writeAnInternalNote") : t("applicationDetail.writeAMessageTo")} placeholder={internal ? t("applicationDetail.internalNoteTheApplicant") : t("applicationDetail.messageTheApplicant")} value={body} onChange={(e) => setBody(e.target.value)} />
           <button type="submit" className="btn btn-primary" disabled={post.state === "saving" || !body.trim()}>
             <Send className="ic" aria-hidden="true" />
             {internal ? t("applicationDetail.addNote") : t("applicationDetail.send")}
@@ -201,7 +201,7 @@ function Reviews({ app, base }: { app: InboxApplication; base: string }) {
       {reviews.data.length === 0 ? (
         <div className="card-b muted small">{t("applicationDetail.noReviewsSubmittedAt")}</div>
       ) : (
-        <div className="card-b" style={{ padding: 0 }}>
+        <div className="card-b u-padding-0">
           <table className="tbl tbl-compact" aria-label={t("applicationDetail.submittedReviews")}>
             <thead>
               <tr>
@@ -215,7 +215,7 @@ function Reviews({ app, base }: { app: InboxApplication; base: string }) {
                 <tr key={r.id}>
                   <td>{person(r.reviewerUserId)?.name}</td>
                   <td className="num b">{r.overall === null ? "—" : r.overall.toFixed(1)}</td>
-                  <td style={{ whiteSpace: "normal" }}>
+                  <td className="u-white-space-normal">
                     {r.recommendation ?? "—"}
                     {r.narrative && <div className="small muted">{r.narrative}</div>}
                   </td>
@@ -265,9 +265,9 @@ function ActionDialog({ app, action, onClose, onDone }: { app: InboxApplication;
           {run.error !== null && <ErrorBanner error={run.error} />}
           {action.kind === "advance" && <p>{t("applicationDetail.theApplicantIsInvited", { label: action.label })}</p>}
           {action.kind === "revision" && (
-            <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+            <fieldset className="u-border-0 u-padding-0 u-margin-0">
               <legend className="lbl">{t("applicationDetail.fieldsToReviseOptional")}</legend>
-              <div className="col" style={{ marginTop: "6px" }}>
+              <div className="col u-margin-top-6px">
                 {(app.formResponses ?? []).flatMap((r) =>
                   Object.keys(r.response).map((k) => (
                     <label key={`${r.formId}/${k}`} className="row small">
@@ -367,11 +367,11 @@ export default function ApplicationDetail() {
             <span>›</span>
             <span>{a.applicant.name}</span>
           </div>
-          <div className="card" style={{ padding: "16px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: 0 }}>
-                <div className="row wrap" style={{ gap: "8px" }}>
-                  <span className="b" style={{ fontSize: "15px", color: "#0D2A43" }}>
+          <div className="card u-padding-sp-4-sp-5 u-display-flex u-flex-direction-column u-gap-sp-3">
+            <div className="u-display-flex u-align-items-flex-start u-justify-content-space-between u-gap-sp-4 u-flex-wrap-wrap">
+              <div className="u-display-flex u-flex-direction-column u-gap-6px u-min-width-0">
+                <div className="row wrap u-gap-sp-2">
+                  <span className="b fs-lg text-ink-900">
                     {a.applicant.name}
                   </span>
                   <VerificationBadge verification={a.applicant.verification} level={a.applicant.level ?? a.verificationLevelAtSubmit} />
@@ -383,25 +383,25 @@ export default function ApplicationDetail() {
                     </span>
                   )}
                   {a.tags.map((item) => (
-                    <button key={item} type="button" className="tag" style={{ border: 0, cursor: "pointer" }} aria-label={t("applicationDetail.removeTag", { item })} onClick={async () => (await tagIt.run({ remove: [item] })) && app.reload()}>
+                    <button key={item} type="button" className="tag u-border-0 u-cursor-pointer" aria-label={t("applicationDetail.removeTag", { item })} onClick={async () => (await tagIt.run({ remove: [item] })) && app.reload()}>
                       {item} ×
                     </button>
                   ))}
                 </div>
                 <h1>{a.title}</h1>
-                <div className="row wrap" style={{ gap: "6px 14px", fontSize: "13px", color: "#4A5C5A" }}>
+                <div className="row wrap u-gap-6px-14px fs-sm text-ink-500">
                   <span>{competition?.title ?? t("applicationDetail.competition")}</span>
                   <span>·</span>
-                  <span className="row" style={{ gap: "6px" }}>
+                  <span className="row u-gap-6px">
                     {stage?.label ?? a.stage}
                     <StatusBadge kind="application" status={a.status} />
                   </span>
                   <span>·</span>
                   <span>
-                    {t.rich("applicationDetail.requested", { amount: formatMinor(a.requestedAmountMinor, a.currency), b: (chunks) => <b style={{ color: "#0D2A43" }}>{chunks}</b> })}
+                    {t.rich("applicationDetail.requested", { amount: formatMinor(a.requestedAmountMinor, a.currency), b: (chunks) => <b className="text-ink-900">{chunks}</b> })}
                   </span>
                   <span>·</span>
-                  <span className="row" style={{ gap: "6px" }}>
+                  <span className="row u-gap-6px">
                     {t("applicationDetail.eligibility")} <EligibilityMark value={a.eligibility} />
                   </span>
                   {a.submittedAt && (
@@ -436,10 +436,10 @@ export default function ApplicationDetail() {
                 )}
               </div>
             </div>
-            <div className="row wrap" style={{ gap: "12px" }}>
+            <div className="row wrap u-gap-sp-3">
               <label className="row small">
                 {t("applicationDetail.assignee")}
-                <select className="sel" style={{ width: "auto", height: "30px" }} value={a.assignedToUserId ?? ""} onChange={async (e) => (await assign.run(e.target.value || null)) && app.reload()}>
+                <select className="sel u-width-auto u-height-30px" value={a.assignedToUserId ?? ""} onChange={async (e) => (await assign.run(e.target.value || null)) && app.reload()}>
                   <option value="">{t("applicationDetail.unassigned")}</option>
                   {people.map((p) => (
                     <option key={p.userId} value={p.userId}>
@@ -458,7 +458,7 @@ export default function ApplicationDetail() {
                   }
                 }}
               >
-                <input className="inp" style={{ width: "160px", height: "30px" }} aria-label={t("applicationDetail.addATag")} placeholder={t("applicationDetail.addATag")} value={tag} onChange={(e) => setTag(e.target.value)} />
+                <input className="inp u-width-160px u-height-30px" aria-label={t("applicationDetail.addATag")} placeholder={t("applicationDetail.addATag")} value={tag} onChange={(e) => setTag(e.target.value)} />
                 <button type="submit" className="btn btn-sm btn-secondary" disabled={!tag.trim()}>
                   {t("applicationDetail.addTag")}
                 </button>
@@ -469,15 +469,15 @@ export default function ApplicationDetail() {
 
           {a.status === "revision_requested" && <Notice tone="warn" title={t("applicationDetail.aRevisionIsWith")}>{t("applicationDetail.theirResponsesUnlockUntil")}</Notice>}
 
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 380px", gap: "20px", alignItems: "start" }}>
-            <div className="col" style={{ gap: "20px" }}>
+          <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-380px u-gap-sp-5 u-align-items-start">
+            <div className="col u-gap-sp-5">
               {(a.formResponses ?? []).length === 0 && <div className="card card-b muted">{t("applicationDetail.noResponsesAtThis")}</div>}
               {(a.formResponses ?? []).map((r) => (
                 <ResponseCard key={`${r.formId}:${r.formVersion}`} r={r} />
               ))}
             </div>
 
-            <aside className="col" style={{ gap: "16px" }}>
+            <aside className="col u-gap-sp-4">
               <InterviewCard applicationId={a.id} canOffer={open} />
               <Tabs
                 label={t("applicationDetail.applicationPanels")}
@@ -569,7 +569,7 @@ export default function ApplicationDetail() {
               </TabPanel>
               <TabPanel idPrefix="rail" tab="activity" active={tab}>
                 <SectionAssignments applicationId={a.id} />
-                <div className="card" style={{ marginTop: "12px" }}>
+                <div className="card u-margin-top-sp-3">
                   <div className="card-h">
                     <h3>{t("applicationDetail.activity")}</h3>
                   </div>
@@ -587,7 +587,7 @@ export default function ApplicationDetail() {
                                 {e.toStage ? t("applicationDetail.to", { toStage: e.toStage }) : ""}
                               </div>
                               {e.revision && e.revision.changes.length > 0 && (
-                                <div style={{ marginTop: "8px" }}>
+                                <div className="u-margin-top-sp-2">
                                   <RevisionDiff revision={e.revision} />
                                 </div>
                               )}

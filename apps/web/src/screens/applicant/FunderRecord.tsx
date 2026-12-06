@@ -35,16 +35,16 @@ function DetailsCard({ record, onSaved }: { record: Record_; onSaved: (r: Record
   return (
     <section className="card" aria-labelledby="fr-details">
       <div className="card-h">
-        <h2 id="fr-details" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="fr-details">
           {t("funderRecord.details")}
         </h2>
         <SaveNote state={save.state === "saved" && !dirty ? "saved" : "idle"} />
       </div>
-      <form className="card-b" onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <form className="card-b u-display-flex u-flex-direction-column u-gap-sp-3" onSubmit={submit}>
         <Field id="fr-name" label={t("funderRecord.name")} required>
           <input id="fr-name" className="inp" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
         </Field>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
+        <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-3">
           <Field id="fr-web" label={t("funderRecord.website")} error={bad(f.website)}>
             <input id="fr-web" className="inp" type="url" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} />
           </Field>
@@ -56,9 +56,9 @@ function DetailsCard({ record, onSaved }: { record: Record_; onSaved: (r: Record
           <input id="fr-holder" className="inp" autoComplete="off" value={f.portalLoginHolder} onChange={(e) => setF({ ...f, portalLoginHolder: e.target.value })} />
         </Field>
         <Field id="fr-notes" label={t("funderRecord.notes")}>
-          <textarea id="fr-notes" className="ta" style={{ minHeight: "100px" }} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
+          <textarea id="fr-notes" className="ta u-min-height-100px" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
         </Field>
-        <button type="submit" className="btn btn-primary" style={{ alignSelf: "flex-start" }} disabled={!dirty || !f.name.trim() || !!bad(f.website) || !!bad(f.portalUrl) || save.state === "saving"}>
+        <button type="submit" className="btn btn-primary u-align-self-flex-start" disabled={!dirty || !f.name.trim() || !!bad(f.website) || !!bad(f.portalUrl) || save.state === "saving"}>
           {save.state === "saving" ? t("funderRecord.saving") : t("funderRecord.saveDetails")}
         </button>
         {save.error ? <ErrorBanner error={save.error} title={t("funderRecord.theDetailsWereNotSaved")} /> : null}
@@ -78,17 +78,17 @@ function ContactsCard({ record, onSaved }: { record: Record_; onSaved: (r: Recor
     <section className="card" aria-labelledby="fr-contacts">
       <div className="card-h">
         <div>
-          <h2 id="fr-contacts" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="fr-contacts">
             {t("funderRecord.contacts")}
           </h2>
           <p className="small muted">{t("funderRecord.upToContacts", { max: MAX_CONTACTS })}</p>
         </div>
         <SaveNote state={save.state === "saved" && !dirty ? "saved" : "idle"} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
         {rows.length === 0 && <p className="muted">{t("funderRecord.noContactsYet")}</p>}
         {rows.map((c, i) => (
-          <fieldset key={i} style={{ border: "1px solid var(--og-gray-200)", borderRadius: "8px", padding: "10px 12px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px" }}>
+          <fieldset className="u-border-1px-solid-og-gray-200 u-r-sm u-padding-10px-sp-3 u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-2" key={i}>
             <legend className="small b">{t("funderRecord.contactN", { n: i + 1 })}</legend>
             <Field id={`frc-n-${i}`} label={t("funderRecord.name")} required>
               <input id={`frc-n-${i}`} className="inp" value={c.name} onChange={(e) => set(i, { name: e.target.value })} />
@@ -102,13 +102,13 @@ function ContactsCard({ record, onSaved }: { record: Record_; onSaved: (r: Recor
             <Field id={`frc-p-${i}`} label={t("funderRecord.phone")}>
               <input id={`frc-p-${i}`} className="inp" type="tel" value={c.phone ?? ""} onChange={(e) => set(i, { phone: e.target.value })} />
             </Field>
-            <button type="button" className="btn btn-sm btn-ghost" style={{ justifySelf: "start" }} onClick={() => setRows(rows.filter((_, j) => j !== i))}>
+            <button type="button" className="btn btn-sm btn-ghost u-justify-self-start" onClick={() => setRows(rows.filter((_, j) => j !== i))}>
               <X className="ic" aria-hidden="true" />
               {c.name ? t("funderRecord.removeName", { name: c.name }) : t("funderRecord.removeContact", { n: i + 1 })}
             </button>
           </fieldset>
         ))}
-        <div className="row" style={{ gap: "8px" }}>
+        <div className="row u-gap-sp-2">
           <button type="button" className="btn btn-sm btn-secondary" disabled={rows.length >= MAX_CONTACTS} onClick={() => setRows([...rows, { name: "" }])}>
             <Plus className="ic" aria-hidden="true" />
             {t("funderRecord.addAContact")}
@@ -157,13 +157,13 @@ function PastAsks({ record, base }: { record: Record_; base: string }) {
     <section className="card" aria-labelledby="fr-asks">
       <div className="card-h">
         <div>
-          <h2 id="fr-asks" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="fr-asks">
             {t("funderRecord.pastAsks")}
           </h2>
           <p className="small muted">{t("funderRecord.everyTracked", { name: record.name })}</p>
         </div>
       </div>
-      <DataTable label={t("funderRecord.pastAsks")} columns={columns} rows={record.applications} rowKey={(a) => `${a.kind}:${a.id}`} empty={<p className="muted" style={{ padding: "16px 20px" }}>{t("funderRecord.noApplicationsToThisFunderYet")}</p>} />
+      <DataTable label={t("funderRecord.pastAsks")} columns={columns} rows={record.applications} rowKey={(a) => `${a.kind}:${a.id}`} empty={<p className="muted u-padding-sp-4-sp-5">{t("funderRecord.noApplicationsToThisFunderYet")}</p>} />
     </section>
   );
 }
@@ -232,8 +232,8 @@ export default function FunderRecord() {
                 />
                 {confirm && <p className="small muted">{t("funderRecord.applicationsToThisFunderAreKept")}</p>}
                 {remove.error ? <ErrorBanner error={remove.error} title={t("funderRecord.theRecordWasNotDeleted")} /> : null}
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                  <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
                     <DetailsCard record={record} onSaved={(r) => query.set(r)} />
                     <ContactsCard record={record} onSaved={(r) => query.set(r)} />
                   </div>

@@ -19,12 +19,12 @@ export function PastAwards({ awards, handle }: { awards: PastAward[]; handle: st
   const rows = awards.filter((a) => a.year === year);
   return (
     <section id="past">
-      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", flexWrap: "wrap", marginBottom: "16px" }}>
+      <div className="u-display-flex u-align-items-flex-end u-justify-content-space-between u-gap-sp-4 u-flex-wrap-wrap u-margin-bottom-sp-4">
         <div>
           <span className="eyebrow">{t("publicExtras.transparency")}</span>
-          <h2 style={{ marginBottom: "0", marginTop: "6px" }}>{t("publicExtras.pastAwards")}</h2>
+          <h2 className="u-margin-bottom-0 u-margin-top-6px">{t("publicExtras.pastAwards")}</h2>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "14px", flexWrap: "wrap" }}>
+        <div className="u-display-flex u-align-items-center u-gap-sp-3 fs-md u-flex-wrap-wrap">
           <span className="seg" role="group" aria-label={t("publicExtras.year")}>
             {years.map((y) => (
               <button key={y} type="button" className={y === year ? "on" : undefined} aria-pressed={y === year} onClick={() => setYear(y)}>
@@ -43,7 +43,7 @@ export function PastAwards({ awards, handle }: { awards: PastAward[]; handle: st
         </div>
       </div>
       <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("publicExtras.pastAwardsScrollable")}>
-        <table className="tbl" style={{ fontSize: "15px" }}>
+        <table className="tbl fs-lg">
           <caption className="sr">{t("publicExtras.awardsMadeIn", { year: String(year) })}</caption>
           <thead>
             <tr>
@@ -61,7 +61,7 @@ export function PastAwards({ awards, handle }: { awards: PastAward[]; handle: st
                 <td>{a.year}</td>
                 <td className="b">{a.recipient}</td>
                 <td className="num">{a.amountMinor === null ? <><span aria-hidden="true">—</span><span className="sr">{t("publicExtras.amountNotShown")}</span></> : formatMinor(a.amountMinor, a.currency)}</td>
-                <td style={{ whiteSpace: "normal" }}>{a.page ? <a href={new URL(a.page, window.location.origin).pathname}>{a.purpose}</a> : a.purpose}</td>
+                <td className="u-white-space-normal">{a.page ? <a href={new URL(a.page, window.location.origin).pathname}>{a.purpose}</a> : a.purpose}</td>
               </tr>
             ))}
           </tbody>
@@ -76,7 +76,7 @@ export function Faq({ faq, contactEmail }: { faq: PublicExtras["faq"]; contactEm
   return (
     <section id="faq">
       <span className="eyebrow">{t("publicExtras.help")}</span>
-      <h2 style={{ marginTop: "6px" }}>{t("publicExtras.questionsAboutApplying")}</h2>
+      <h2 className="u-margin-top-6px">{t("publicExtras.questionsAboutApplying")}</h2>
       {faq.map((f) => (
         <details key={f.question}>
           <summary>{f.question}</summary>
@@ -84,7 +84,7 @@ export function Faq({ faq, contactEmail }: { faq: PublicExtras["faq"]; contactEm
         </details>
       ))}
       {contactEmail ? (
-        <p style={{ marginTop: "16px", fontSize: "15px" }}>
+        <p className="u-margin-top-sp-4 fs-lg">
           {t.rich("publicExtras.somethingElseWriteTo", { contactEmail, link: (chunks) => <a href={`mailto:${contactEmail}`}>{chunks}</a> })}
         </p>
       ) : null}
@@ -100,12 +100,12 @@ export function PublicContacts({ handle }: { handle: string; name?: string }) {
   return (
     <section id="contact" aria-labelledby="contact-h">
       <span className="eyebrow">{t("publicExtras.contact")}</span>
-      <h2 id="contact-h" style={{ marginTop: "6px" }}>
+      <h2 className="u-margin-top-6px" id="contact-h">
         {t("publicExtras.whoToAsk")}
       </h2>
       <div className="card">
         <div className="card-b">
-          <dl className="kv" style={{ fontSize: "15px" }}>
+          <dl className="kv fs-lg">
             {contacts.map((c) => (
               <Fragment key={`${c.name}|${c.email}`}>
                 <dt>{c.title ?? t("publicExtras.contact")}</dt>
@@ -135,12 +135,12 @@ export function FunderExtras({ handle }: { handle: string }) {
 }
 
 export function DocumentList({ documents }: { documents: PublicDocument[] }) {
-  if (documents.length === 0) return <p style={{ fontSize: "15px", color: "var(--og-gray-600)" }}>{t("publicExtras.noGuidelineDocumentsArePublished")}</p>;
+  if (documents.length === 0) return <p className="fs-lg u-color-og-gray-600">{t("publicExtras.noGuidelineDocumentsArePublished")}</p>;
   return (
-    <ul style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+    <ul className="u-display-flex u-flex-direction-column u-gap-sp-2">
       {documents.map((d) => (
         <li key={d.url}>
-          <a href={d.url} className="doc" style={{ textDecoration: "none", color: "inherit" }}>
+          <a href={d.url} className="doc u-text-decoration-none color-inherit">
             <span className="ft">
               <FileText className="ic" aria-hidden="true" />
             </span>

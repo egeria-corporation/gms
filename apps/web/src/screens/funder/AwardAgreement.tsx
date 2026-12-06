@@ -94,7 +94,7 @@ function AgreementPanel({ award, onChanged }: { award: AwardDetail; onChanged: (
     <section className="card" aria-labelledby="agreement-h">
       <div className="card-h">
         <div>
-          <h2 id="agreement-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="agreement-h">
             {t("awardAgreement.grantAgreement")}
           </h2>
           {g && (
@@ -105,7 +105,7 @@ function AgreementPanel({ award, onChanged }: { award: AwardDetail; onChanged: (
         </div>
         {g && <StatusBadge kind="agreement" status={g.status} />}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
         {agreement.status === "loading" && <Loading label={t("awardAgreement.loadingTheAgreement")} />}
         {agreement.status === "error" && <ErrorBanner error={agreement.error} onRetry={agreement.reload} />}
         {(create.error !== null || send.error !== null || pdf.error !== null) && <ErrorBanner error={create.error ?? send.error ?? pdf.error} />}
@@ -124,9 +124,9 @@ function AgreementPanel({ award, onChanged }: { award: AwardDetail; onChanged: (
         )}
         {g && (
           <>
-            <ol className="stp" aria-label={t("awardAgreement.agreementProgress")} style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            <ol className="stp u-list-style-none u-margin-0 u-padding-0" aria-label={t("awardAgreement.agreementProgress")}>
               {STEPS.map((key, i) => (
-                <li key={key} style={{ display: "contents" }}>
+                <li className="u-display-contents" key={key}>
                   <span className={i < at || g.status === "executed" ? "s done" : i === at ? "s on" : "s"} aria-current={i === at ? "step" : undefined}>
                     <span className="n">{i < at || g.status === "executed" ? <Check className="ic ic-sm" aria-hidden="true" /> : i + 1}</span>
                     {statusLook("agreement", key).label}
@@ -326,7 +326,7 @@ export default function AwardAgreement() {
                 <tbody>
                   {awards.data.map((a) => (
                     <tr key={a.id} className={a.id === current?.id ? "sel" : undefined}>
-                      <td style={{ padding: "6px 12px" }}>
+                      <td className="u-padding-6px-sp-3">
                         <div className="ent">
                           <Link to={`${base}/awards/${a.id}/agreement`} className="nm" aria-current={a.id === current?.id ? "true" : undefined}>
                             {a.recipient?.name ?? t("awardAgreement.recipient")}
@@ -360,11 +360,11 @@ export default function AwardAgreement() {
           {award.status === "error" && <ErrorBanner error={award.error} onRetry={award.reload} />}
           {award.data && (
             <>
-              <div className="card" style={{ padding: "16px 20px" }}>
-                <div className="row wrap" style={{ justifyContent: "space-between", gap: "12px" }}>
-                  <div className="col" style={{ gap: "4px" }}>
+              <div className="card u-padding-sp-4-sp-5">
+                <div className="row wrap u-justify-content-space-between u-gap-sp-3">
+                  <div className="col u-gap-sp-1">
                     <div className="row wrap">
-                      <span className="b" style={{ color: "#0D2A43" }}>
+                      <span className="b text-ink-900">
                         {award.data.recipient?.name}
                       </span>
                       {invitation && invitation.status !== "accepted" ? <InvitationBadge invitation={invitation} /> : <VerificationBadge verification={award.data.recipient?.verification} level={award.data.recipient?.level} />}
@@ -402,7 +402,7 @@ export default function AwardAgreement() {
                 </div>
                 <div>
                   <div className="stat-l">{t("awardAgreement.passportMirror")}</div>
-                  <div className="stat-d" style={{ marginTop: "8px" }}>
+                  <div className="stat-d u-margin-top-sp-2">
                     {{ synced: () => t("awardAgreement.mirror.synced"), pending: () => t("awardAgreement.mirror.pending"), not_applicable: () => t("awardAgreement.mirror.notApplicable"), disabled: () => t("awardAgreement.mirror.disabled") }[award.data.passport.mirror]()}
                   </div>
                 </div>

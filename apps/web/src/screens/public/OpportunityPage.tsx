@@ -96,17 +96,17 @@ function stageState(s: PublicStage, now: number): StageState {
 function Stages({ stages }: { stages: PublicStage[] }) {
   const now = Date.now();
   return (
-    <ol className="stp" aria-label={t("opportunityPage.stages")} style={{ flexWrap: "wrap", rowGap: "12px" }}>
+    <ol className="stp u-flex-wrap-wrap u-row-gap-sp-3" aria-label={t("opportunityPage.stages")}>
       {stages.map((s, i) => {
         const state = stageState(s, now);
         return (
-          <li key={s.key} style={{ display: "contents" }}>
+          <li className="u-display-contents" key={s.key}>
             {i > 0 && <span className={state === "todo" ? "ln" : "ln done"} aria-hidden="true"></span>}
             <div className={state === "done" ? "s done" : state === "on" ? "s on" : "s"} aria-current={state === "on" ? "step" : undefined}>
               <span className="n">{state === "done" ? <Check className="ic ic-sm" role="img" aria-label={t("opportunityPage.closed")} /> : i + 1}</span>
               <div>
                 <div>{s.label}</div>
-                <div className="muted" style={{ fontWeight: 400, fontSize: "12px" }}>
+                <div className="muted u-font-weight-400 fs-xs">
                   {s.opens || s.closes ? `${formatDate(s.opens)} – ${formatDate(s.closes)}` : s.requiresSubmission ? t("opportunityPage.datesToBeAnnounced") : t("opportunityPage.byInvitation")}
                 </div>
               </div>
@@ -126,11 +126,11 @@ function FormPreview({ form }: { form: CgForm }) {
     <details>
       <summary>
         <span>
-          {form.title} <span className="muted" style={{ fontWeight: 400 }}>{t("opportunityPage.version", { version: String(form.version ?? "1") })}</span>
+          {form.title} <span className="muted u-font-weight-400">{t("opportunityPage.version", { version: String(form.version ?? "1") })}</span>
         </span>
         <ChevronDown className="ic" aria-hidden="true" />
       </summary>
-      <p style={{ fontSize: "14px", color: "#4A5C5A" }}>
+      <p className="fs-md text-ink-500">
         {t("opportunityPage.questions", { count: controls.length })}
         {prefilled > 0 && (
           <>
@@ -148,7 +148,7 @@ function FormPreview({ form }: { form: CgForm }) {
         )}{" "}
         {form.description}
       </p>
-      <div style={{ marginTop: "12px" }}>
+      <div className="u-margin-top-sp-3">
         <FormView form={definition} response={{}} mode="print" />
       </div>
     </details>
@@ -197,13 +197,13 @@ export default function OpportunityPage() {
       <link rel="canonical" href={data.links.page} />
       <PublicFrame funder={funder} jsonHref={data.links.json} nav={<Link to={home}>{t("opportunityPage.allOpportunities")}</Link>}>
         <div className="sticky-cta">
-          <div className="wrap-c" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                <h1 style={{ fontSize: "24px" }}>{o.title}</h1>
+          <div className="wrap-c u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-4 u-flex-wrap-wrap">
+            <div className="u-display-flex u-flex-direction-column u-gap-2px">
+              <div className="u-display-flex u-align-items-center u-gap-10px u-flex-wrap-wrap">
+                <h1 className="fs-2xl">{o.title}</h1>
                 <DeadlineBadge opp={o} />
               </div>
-              <div className="muted" style={{ fontSize: "14px" }}>
+              <div className="muted fs-md">
                 {/* A fund other than the default is named, with its page (sent once the public data carries funds). */}
                 {o.fund && !o.fund.isDefault ? (
                   <>
@@ -215,7 +215,7 @@ export default function OpportunityPage() {
                 {o.publishedAt ? ` · ${t("opportunityPage.published", { publishedAt: formatDate(o.publishedAt) })}` : ""}
               </div>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+            <div className="u-display-flex u-align-items-center u-gap-10px u-flex-wrap-wrap">
               <a
                 href={data.links.json}
                 className="btn btn-secondary"
@@ -248,15 +248,15 @@ export default function OpportunityPage() {
           </div>
         </div>
 
-        <div className="wrap-c" style={{ display: "flex", flexDirection: "column" }}>
-          <section style={{ paddingTop: "32px" }}>
+        <div className="wrap-c u-display-flex u-flex-direction-column">
+          <section className="u-padding-top-sp-8">
             {!funderVerified && (
-              <div style={{ marginBottom: "20px" }}>
+              <div className="u-margin-bottom-sp-5">
                 <UnverifiedFunderBanner name={funder.name} />
               </div>
             )}
             {o.status === "forecasted" && (
-              <div className="bnr bnr-neu" role="status" style={{ marginBottom: "20px" }}>
+              <div className="bnr bnr-neu u-margin-bottom-sp-5" role="status">
                 <Calendar className="ic" aria-hidden="true" />
                 <div>
                   <div className="t">{t("opportunityPage.thisOpportunityIsForecasted")}</div>
@@ -265,7 +265,7 @@ export default function OpportunityPage() {
               </div>
             )}
             {o.status === "closed" && (
-              <div className="bnr bnr-neu" role="status" style={{ marginBottom: "20px" }}>
+              <div className="bnr bnr-neu u-margin-bottom-sp-5" role="status">
                 <CircleCheck className="ic" aria-hidden="true" />
                 <div>
                   <div className="t">{t("opportunityPage.thisOpportunityIsClosed")}</div>
@@ -275,35 +275,35 @@ export default function OpportunityPage() {
                 </div>
               </div>
             )}
-            <dl className="band" style={{ margin: 0 }}>
+            <dl className="band u-margin-0">
               <div>
                 <dt className="k">{t("opportunityPage.fundingRange")}</dt>
-                <dd className="v" style={{ marginLeft: 0 }}>
+                <dd className="v u-margin-left-0">
                   {formatAwardRange(o.funding)}
                 </dd>
               </div>
               <div>
                 <dt className="k">{t("opportunityPage.estimatedAwards")}</dt>
-                <dd className="v" style={{ marginLeft: 0 }}>
+                <dd className="v u-margin-left-0">
                   {awards}
                 </dd>
               </div>
               {dates.slice(0, 3).map((d) => (
                 <div key={`${d.name}-${d.date}`}>
                   <dt className="k">{d.name}</dt>
-                  <dd className="v" style={{ fontSize: "17px", marginLeft: 0 }}>
+                  <dd className="v fs-xl u-margin-left-0">
                     {formatDate(d.date)}
                   </dd>
                 </div>
               ))}
             </dl>
-            <p style={{ maxWidth: "720px", marginTop: "24px", fontSize: "17px" }}>{o.description}</p>
-            {o.funding.details && <p style={{ maxWidth: "720px", fontSize: "15px", color: "#4A5C5A" }}>{o.funding.details}</p>}
+            <p className="u-max-width-720px u-margin-top-sp-6 fs-xl">{o.description}</p>
+            {o.funding.details && <p className="u-max-width-720px fs-lg text-ink-500">{o.funding.details}</p>}
           </section>
 
           <section>
             <span className="eyebrow">{t("opportunityPage.generatedFromThisOpportunityS")}</span>
-            <h2 style={{ marginTop: "6px" }}>{t("opportunityPage.whoCanApply")}</h2>
+            <h2 className="u-margin-top-6px">{t("opportunityPage.whoCanApply")}</h2>
             <ul className="elig">
               {o.eligibility.map((label) => (
                 <li key={label}>
@@ -321,7 +321,7 @@ export default function OpportunityPage() {
                   </div>
                 </li>
               )}
-              <li style={{ background: "#F7FAFA" }}>
+              <li className="u-bg-hover">
                 <Info className="ic" aria-hidden="true" />
                 <div>{t("opportunityPage.whenYouApplyEachRule")}</div>
               </li>
@@ -333,11 +333,11 @@ export default function OpportunityPage() {
               <span className="eyebrow">
                 {t("opportunityPage.stageCount", { count: competition.stages.length })}
               </span>
-              <h2 style={{ marginTop: "6px" }}>{t("opportunityPage.howTheCompetitionRuns")}</h2>
-              <div className="card" style={{ padding: "24px 28px" }}>
+              <h2 className="u-margin-top-6px">{t("opportunityPage.howTheCompetitionRuns")}</h2>
+              <div className="card u-padding-sp-6-sp-7">
                 <Stages stages={competition.stages} />
                 {(competition.instructions ?? competition.description) && (
-                  <p style={{ marginTop: "18px", fontSize: "15px", color: "#4A5C5A" }}>{competition.instructions ?? competition.description}</p>
+                  <p className="u-margin-top-18px fs-lg text-ink-500">{competition.instructions ?? competition.description}</p>
                 )}
               </div>
             </section>
@@ -346,8 +346,8 @@ export default function OpportunityPage() {
           {forms.status === "ready" && forms.data.length > 0 && (
             <section>
               <span className="eyebrow">{t("opportunityPage.prepareAhead")}</span>
-              <h2 style={{ marginTop: "6px" }}>{t("opportunityPage.whatYouLlNeed")}</h2>
-              <p className="muted" style={{ fontSize: "15px", marginBottom: "12px" }}>
+              <h2 className="u-margin-top-6px">{t("opportunityPage.whatYouLlNeed")}</h2>
+              <p className="muted fs-lg u-margin-bottom-sp-3">
                 {t("opportunityPage.openAFormToPreview")}
               </p>
               {forms.data.map((f) => (
@@ -358,13 +358,13 @@ export default function OpportunityPage() {
 
           <section>
             <span className="eyebrow">{t("opportunityPage.guidelines")}</span>
-            <h2 style={{ marginTop: "6px" }}>{t("opportunityPage.documents")}</h2>
+            <h2 className="u-margin-top-6px">{t("opportunityPage.documents")}</h2>
             <OpportunityDocuments handle={funder.handle} slug={o.slug} />
           </section>
 
           <section>
             <span className="eyebrow">{t("opportunityPage.commonQuestions")}</span>
-            <h2 style={{ marginTop: "6px" }}>{t("opportunityPage.faq")}</h2>
+            <h2 className="u-margin-top-6px">{t("opportunityPage.faq")}</h2>
             <PublishedFaq handle={funder.handle} />
             <details open>
               <summary>

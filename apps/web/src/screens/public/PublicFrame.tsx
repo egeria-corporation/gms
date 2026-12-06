@@ -21,7 +21,7 @@ export function markOf(name: string): string {
 
 export function tenantStyle(funder: Pick<PublicFunder, "brand">): CSSProperties {
   const { effective } = checkBrand(funder.brand.accent ?? SYSTEM_BRAND.accent, funder.brand.onAccent ?? SYSTEM_BRAND.onAccent);
-  return { "--tenant": effective.accent, "--on-tenant": effective.onAccent, display: "flex", flexDirection: "column", minHeight: "100vh", background: "#FFFFFF" } as CSSProperties;
+  return { "--tenant": effective.accent, "--on-tenant": effective.onAccent, display: "flex", flexDirection: "column", minHeight: "100vh", background: "var(--surface)" } as CSSProperties;
 }
 
 /** The attribution line, in the page's language. */
@@ -37,7 +37,7 @@ export const showsPoweredBy = (funder: Pick<PublicFunder, "poweredBy">): boolean
 export function PoweredBy({ href, newTab = false }: { href?: string; newTab?: boolean }) {
   const content = (
     <>
-      <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "20px", height: "20px" }} />
+      <img className="u-width-sp-5 u-height-sp-5" src="/brand/opengrants-icon-color.png" alt="" />
       <span>{poweredByLabel()}</span>
     </>
   );
@@ -60,9 +60,9 @@ export function PublicFrame({ funder, nav, hero, jsonHref, children }: { funder:
       <header className="pub-hd">
         <div className="wrap-c">
           <div className="bar">
-            <Link to={home} className="lg" style={{ textDecoration: "none" }}>
+            <Link to={home} className="lg u-text-decoration-none">
               {funder.brand.logoUrl ? (
-                <img src={funder.brand.logoUrl} alt="" style={{ height: "36px", width: "auto", borderRadius: "8px" }} />
+                <img className="u-height-sp-9 u-width-auto u-r-sm" src={funder.brand.logoUrl} alt="" />
               ) : (
                 <span className="mark" aria-hidden="true">
                   {markOf(funder.name)}
@@ -70,9 +70,9 @@ export function PublicFrame({ funder, nav, hero, jsonHref, children }: { funder:
               )}
               {funder.name}
             </Link>
-            <nav aria-label={t("publicFrame.funderPage")} style={{ display: "flex", alignItems: "center", gap: "22px", fontSize: "14px", fontWeight: 700, flexWrap: "wrap" }}>
+            <nav className="u-display-flex u-align-items-center u-gap-22px fs-md u-fw-700 u-flex-wrap-wrap" aria-label={t("publicFrame.funderPage")}>
               {nav}
-              <Link to="/signin" className="btn btn-secondary" style={{ background: "transparent", color: "var(--on-tenant)", borderColor: "color-mix(in srgb, var(--on-tenant) 45%, transparent)" }}>
+              <Link to="/signin" className="btn btn-secondary bg-clear text-on-tenant u-border-color-0d2f54dd">
                 {t("publicFrame.signIn")}
               </Link>
             </nav>
@@ -81,11 +81,11 @@ export function PublicFrame({ funder, nav, hero, jsonHref, children }: { funder:
         </div>
       </header>
       <main>{children}</main>
-      <footer className="pub-foot" style={{ marginTop: "auto" }}>
+      <footer className="pub-foot u-margin-top-auto">
         <div className="wrap-c">
           {showsPoweredBy(funder) ? <PoweredBy /> : <span />}
           {jsonHref && (
-            <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+            <div className="u-display-flex u-gap-18px u-flex-wrap-wrap">
               <a href={jsonHref}>{t("publicFrame.commongrantsJson")}</a>
             </div>
           )}
@@ -101,7 +101,7 @@ export function PublicFrame({ funder, nav, hero, jsonHref, children }: { funder:
 /** Loading, missing and failed states share the neutral frame: the brand is not known yet. */
 export function PublicState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="gms pub" style={{ display: "flex", flexDirection: "column", minHeight: "100vh", alignItems: "center", justifyContent: "center" }}>
+    <div className="gms pub u-display-flex u-flex-direction-column u-min-height-100vh u-align-items-center u-justify-content-center">
       <div className="empty">
         <h3>{title}</h3>
         {children}

@@ -177,8 +177,8 @@ export default function OutsideApplication() {
                             </label>
                             <select
                               id="oa-move"
-                              className="sel"
-                              style={{ width: "auto", height: "36px" }}
+                              className="sel u-width-auto u-height-sp-9"
+
                               value=""
                               disabled={busy}
                               onChange={async (e) => {
@@ -234,15 +234,15 @@ export default function OutsideApplication() {
                       )
                     }
                   />
-                  <div className="row" style={{ gap: "24px", flexWrap: "wrap", fontSize: "14px" }} aria-label={t("outsideApplication.deadlines")} role="group">
+                  <div className="row u-gap-sp-6 u-flex-wrap-wrap fs-md" aria-label={t("outsideApplication.deadlines")} role="group">
                     {(Object.keys(DEADLINE_LABELS) as (keyof typeof DEADLINE_LABELS)[]).map((k) => (
-                      <div key={k} style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      <div className="u-display-flex u-flex-direction-column u-gap-2px" key={k}>
                         <span className="small muted">{DEADLINE_LABELS[k]}</span>
                         <DeadlineText date={detail[k]} />
                       </div>
                     ))}
                     {detail.rolling && (
-                      <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      <div className="u-display-flex u-flex-direction-column u-gap-2px">
                         <span className="small muted">{t("outsideApplication.timing")}</span>
                         <span>{t("outsideApplication.rolling")}</span>
                       </div>

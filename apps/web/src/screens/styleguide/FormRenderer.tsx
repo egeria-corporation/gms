@@ -28,7 +28,7 @@ export default function FormRenderer() {
     <>
       <title>{"Form renderer — styleguide"}</title>
       <div className="gms gms-applicant gms-frame">
-        <main className="main" style={{ maxWidth: "960px", width: "100%", margin: "0 auto" }}>
+        <main className="main u-max-width-960px u-width-100 u-margin-0-auto">
           <div className="ph">
             <div>
               <div className="title">
@@ -66,7 +66,7 @@ export default function FormRenderer() {
             </div>
           )}
           {mode === "reviewer" && (
-            <label className="cb" style={{ fontSize: "14px" }}>
+            <label className="cb fs-md">
               <input type="checkbox" className="sr" checked={external} onChange={(e) => setExternal(e.target.checked)} />
               <span className={external ? "c on" : "c"} aria-hidden="true"></span>
               <span>View as an external reviewer</span>

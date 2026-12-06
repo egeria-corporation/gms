@@ -97,7 +97,7 @@ function DeclineDialog({ ids, sample, onClose, onDone }: { ids: string[]; sample
           <section aria-label={t("funderApplications.letterPreview")} className="letter">
             <div className="small muted">{t("funderApplications.previewFor", { name: sample?.applicant.name ?? t("funderApplications.theFirstApplicant") })}</div>
             {preview.subject && <div className="b">{preview.subject}</div>}
-            <div style={{ whiteSpace: "pre-wrap" }}>{preview.text}</div>
+            <div className="u-white-space-pre-wrap">{preview.text}</div>
           </section>
         )}
       </div>
@@ -305,7 +305,7 @@ export default function Applications() {
           {selected.length > 0 && (
             <div className="bulkbar" role="status">
               <span>{t("funderApplications.selected", { count: selected.length })}</span>
-              <span aria-hidden="true" style={{ opacity: ".4" }}>|</span>
+              <span className="u-opacity-4" aria-hidden="true">|</span>
               <button type="button" className="btn" onClick={() => setDeclining(true)}>
                 {t("funderApplications.decline")}
               </button>
@@ -325,7 +325,7 @@ export default function Applications() {
               <table className={compact ? "tbl tbl-compact" : "tbl"} aria-label={t("funderApplications.applications3")}>
                 <thead>
                   <tr>
-                    <th style={{ width: "36px" }}>
+                    <th className="u-width-sp-9">
                       <input type="checkbox" aria-label={t("funderApplications.selectAllOnThis")} checked={allSelected} onChange={() => setSelected(allSelected ? [] : rows.map((r) => r.id))} />
                     </th>
                     <th>{t("funderApplications.applicant")}</th>
@@ -431,7 +431,7 @@ export default function Applications() {
           )}
 
           {pages > 1 && (
-            <nav className="row" aria-label={t("funderApplications.pages")} style={{ justifyContent: "flex-end" }}>
+            <nav className="row u-justify-content-flex-end" aria-label={t("funderApplications.pages")}>
               <button type="button" className="btn btn-sm btn-secondary" disabled={page <= 1} onClick={() => set({ page: String(page - 1) })}>
                 {t("funderApplications.previous")}
               </button>

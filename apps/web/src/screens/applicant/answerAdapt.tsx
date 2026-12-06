@@ -34,7 +34,7 @@ export function AdaptPanel({ answer }: { answer: Answer }) {
   return (
     <section className="assist" aria-labelledby="adapt-h">
       <div className="hd">
-        <Sparkles className="ic" aria-hidden="true" style={{ color: "var(--s-agent-fg)" }} />
+        <Sparkles className="ic u-c-agent" aria-hidden="true" />
         <h3 id="adapt-h">{t("answerAdapt.title", { title: answer.title })}</h3>
         <span className="draft-mark">{t("answerAdapt.draftReviewBeforeUse")}</span>
         {quota && quota.limit !== undefined ? (
@@ -43,20 +43,20 @@ export function AdaptPanel({ answer }: { answer: Answer }) {
           </span>
         ) : null}
       </div>
-      <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="u-padding-sp-4 u-display-flex u-flex-direction-column u-gap-sp-3">
         <Field id="adapt-question" label={t("answerAdapt.targetQuestion")} help={t("answerAdapt.pasteTheQuestionFromTheApplication")}>
-          <textarea id="adapt-question" className="ta" style={{ minHeight: "56px" }} value={question} onChange={(e) => setQuestion(e.target.value)} />
+          <textarea id="adapt-question" className="ta u-min-height-sp-14" value={question} onChange={(e) => setQuestion(e.target.value)} />
         </Field>
         <Field id="adapt-limit" label={t("answerAdapt.wordLimit")}>
-          <input id="adapt-limit" className="inp" inputMode="numeric" style={{ maxWidth: "120px" }} value={maxWords} onChange={(e) => setMaxWords(e.target.value)} />
+          <input id="adapt-limit" className="inp u-max-width-120px" inputMode="numeric" value={maxWords} onChange={(e) => setMaxWords(e.target.value)} />
         </Field>
-        <dl className="kv" style={{ fontSize: "14px" }}>
+        <dl className="kv fs-md">
           <dt>{t("answerAdapt.source")}</dt>
           <dd>
             {t("answerAdapt.sourceLine", { title: answer.title, version: String(answer.version), count: answer.words })}
           </dd>
         </dl>
-        <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+        <div className="row u-gap-10px u-flex-wrap-wrap">
           <button type="button" className="btn btn-primary" disabled={spent || !question.trim() || adapt.state === "saving"} onClick={() => void run()}>
             <Sparkles className="ic" aria-hidden="true" />
             {adapt.state === "saving" ? t("answerAdapt.adapting") : t("answerAdapt.adapt")}
@@ -66,8 +66,8 @@ export function AdaptPanel({ answer }: { answer: Answer }) {
         {spent ? <QuotaSpentNote resetsAt={quota?.resetsAt} /> : null}
         {adapt.error ? <ErrorBanner error={adapt.error} title={t("answerAdapt.theAssistantCouldNotDraftThis")} /> : null}
         {draft ? (
-          <div style={{ border: "1px dashed var(--s-agent-fg)", borderRadius: "8px", padding: "14px 16px", background: "var(--s-agent-bg)", display: "flex", flexDirection: "column", gap: "8px", fontSize: "15px" }} role="status">
-            <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
+          <div className="u-border-1px-dashed-s-agent-fg u-r-sm u-padding-14px-sp-4 u-bg-agent u-display-flex u-flex-direction-column u-gap-sp-2 fs-lg" role="status">
+            <div className="row u-justify-content-space-between u-flex-wrap-wrap">
               <span className="attrib">
                 <Bot className="ic" aria-hidden="true" />
                 {t.rich("answerAdapt.draftBy", { ag: (chunks) => <span className="ag">{chunks}</span> })}
@@ -76,8 +76,8 @@ export function AdaptPanel({ answer }: { answer: Answer }) {
                 {Number.isFinite(limit) && limit > 0 ? t("answerAdapt.wordsOfLimit", { count: words(draft.text), limit }) : t("answerAdapt.wordsCount", { count: words(draft.text) })}
               </span>
             </div>
-            <p style={{ whiteSpace: "pre-wrap" }}>{draft.text}</p>
-            <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+            <p className="u-white-space-pre-wrap">{draft.text}</p>
+            <div className="row u-gap-10px u-flex-wrap-wrap">
               <CopyButton value={draft.text} what={t("answerAdapt.theDraft")} label={t("answerAdapt.copyDraft")} className="btn btn-sm btn-primary" />
               <button type="button" className="btn btn-sm btn-secondary" onClick={() => setDraft(null)}>
                 {t("answerAdapt.discard")}

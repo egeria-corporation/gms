@@ -45,9 +45,9 @@ export function ReviewSettingsCard({ competitionId, stageKey }: { competitionId:
     if (await save.run(patch)) settings.reload();
   };
   return (
-    <section className="card" aria-labelledby="review-settings-h" style={{ padding: "16px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
-      <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
-        <h2 id="review-settings-h" style={{ fontSize: "16px" }}>
+    <section className="card u-padding-sp-4-sp-5 u-display-flex u-flex-direction-column u-gap-sp-3" aria-labelledby="review-settings-h">
+      <div className="row u-justify-content-space-between u-flex-wrap-wrap u-gap-sp-3">
+        <h2 className="fs-lg" id="review-settings-h">
           {t("reviewParity.reviewSettings", { label: stage.label })}
         </h2>
         <span className={stage.anonymized ? "bdg bdg-info" : "bdg bdg-neutral"}>
@@ -60,14 +60,14 @@ export function ReviewSettingsCard({ competitionId, stageKey }: { competitionId:
         <input type="checkbox" checked={stage.anonymized} disabled={save.state === "saving"} onChange={(e) => apply({ anonymized: e.target.checked })} />
         <span>
           <strong>{t("reviewParity.anonymizedReview")}</strong>
-          <span className="help" style={{ display: "block" }}>
+          <span className="help u-display-block">
             {t("reviewParity.reviewersInThisStage")}
           </span>
         </span>
       </label>
-      <div className="row" style={{ gap: "16px", flexWrap: "wrap", alignItems: "flex-end" }}>
+      <div className="row u-gap-sp-4 u-flex-wrap-wrap u-align-items-flex-end">
         <Field id="review-mode" label={t("reviewParity.reviewersSeeEachOthers")}>
-          <select className="sel" id="review-mode" value={stage.reviewMode} disabled={save.state === "saving"} onChange={(e) => apply({ reviewMode: e.target.value as StageReviewSettings["reviewMode"] })} style={{ width: "auto" }}>
+          <select className="sel u-width-auto" id="review-mode" value={stage.reviewMode} disabled={save.state === "saving"} onChange={(e) => apply({ reviewMode: e.target.value as StageReviewSettings["reviewMode"] })}>
             {Object.entries(MODE_TEXT()).map(([v, label]) => (
               <option key={v} value={v}>
                 {label}
@@ -75,11 +75,11 @@ export function ReviewSettingsCard({ competitionId, stageKey }: { competitionId:
             ))}
           </select>
         </Field>
-        <label className="cb" style={{ marginBottom: "8px" }}>
+        <label className="cb u-margin-bottom-sp-2">
           <input type="checkbox" checked={stage.panelOpen} disabled={save.state === "saving"} onChange={(e) => apply({ panelOpen: e.target.checked })} />
           <span>{t("reviewParity.thePanelIsOpen")}</span>
         </label>
-        <div className="row" style={{ marginLeft: "auto", marginBottom: "4px" }}>
+        <div className="row u-margin-left-auto u-margin-bottom-sp-1">
           <button type="button" className="btn btn-secondary" aria-haspopup="dialog" onClick={() => setDialog("policy")}>
             <ShieldCheck className="ic" aria-hidden="true" />
             {t("reviewParity.conflictOfInterestPolicy")}
@@ -117,7 +117,7 @@ function PolicyDialog({ competitionId, onClose }: { competitionId: string; onClo
           <h2 id="policy-title">{t("reviewParity.conflictOfInterestPolicy2")}</h2>
           {policy.data && (
             <p className="small muted">
-              <span className={required ? "bdg bdg-ok" : "bdg bdg-neutral"} style={{ marginRight: "8px" }}>
+              <span className={[required ? "bdg bdg-ok" : "bdg bdg-neutral", "u-margin-right-sp-2"].filter(Boolean).join(" ")}>
                 {required ? <ShieldCheck className="ic" aria-hidden="true" /> : <Clock className="ic" aria-hidden="true" />}
                 {required ? t("reviewParity.reviewersSignIt") : t("reviewParity.signingIsOff")}
               </span>
@@ -135,11 +135,11 @@ function PolicyDialog({ competitionId, onClose }: { competitionId: string; onClo
         {save.state === "saved" && lastSave === "text" && <Notice tone="ok" title={t("reviewParity.policySaved")}>{required ? t("reviewParity.reviewersWhoSignedAn") : t("reviewParity.reviewersAreNotAsked")}</Notice>}
         {save.state === "saved" && lastSave === "required" && <Notice tone="ok" title={required ? t("reviewParity.reviewersNowSignThe") : t("reviewParity.signingTurnedOff")}>{required ? t("reviewParity.eachReviewerSignsBefore") : t("reviewParity.reviewersInThisCompetition")}</Notice>}
         {policy.data && (
-          <label className="cb" style={{ marginBottom: "12px" }}>
+          <label className="cb u-margin-bottom-sp-3">
             <input type="checkbox" checked={required} disabled={save.state === "saving"} onChange={(e) => void run({ required: e.target.checked })} />
             <span>
               <strong>{t("reviewParity.reviewersSignThisPolicy")}</strong>
-              <span className="help" style={{ display: "block" }}>
+              <span className="help u-display-block">
                 {t("reviewParity.onForNewCompetitions")}
               </span>
             </span>
@@ -147,12 +147,12 @@ function PolicyDialog({ competitionId, onClose }: { competitionId: string; onClo
         )}
         {policy.data && (
           <Field id="policy-text" label={t("reviewParity.whatReviewersAgreeTo")} help={t("reviewParity.everyReviewerSignsIt")}>
-            <textarea className="ta" id="policy-text" style={{ minHeight: "260px" }} value={current} onChange={(e) => setText(e.target.value)} />
+            <textarea className="ta u-min-height-260px" id="policy-text" value={current} onChange={(e) => setText(e.target.value)} />
           </Field>
         )}
       </div>
       <div className="ft">
-        <button type="button" className="btn btn-secondary" style={{ marginRight: "auto" }} disabled={!policy.data || policy.data.isDefault || save.state === "saving"} onClick={() => void run({ useDefault: true })}>
+        <button type="button" className="btn btn-secondary u-margin-right-auto" disabled={!policy.data || policy.data.isDefault || save.state === "saving"} onClick={() => void run({ useDefault: true })}>
           {t("reviewParity.useTheDefault")}
         </button>
         <button type="button" className="btn btn-secondary" onClick={onClose}>
@@ -227,7 +227,7 @@ function RegisterDialog({ competitionId, onClose }: { competitionId: string; onC
                 </tbody>
               </table>
             </div>
-            <h3 style={{ fontSize: "14px", marginTop: "12px" }}>{t("reviewParity.recusals")}</h3>
+            <h3 className="fs-md u-margin-top-sp-3">{t("reviewParity.recusals")}</h3>
             {reg.data.recusals.length === 0 ? (
               <p className="small muted">{t("reviewParity.noReviewerHasRecused")}</p>
             ) : (
@@ -295,7 +295,7 @@ export function DocketDialog({ competitionId, stage, onClose }: { competitionId:
         <label className="cb">
           <input type="checkbox" checked={funderOnly} disabled={!!docket} onChange={(e) => setFunderOnly(e.target.checked)} />
           <span>
-            {t.rich("reviewParity.includeCommentsReviewersMarked", { span: (chunks) => <span className="help" style={{ display: "block" }}>{chunks}</span> })}
+            {t.rich("reviewParity.includeCommentsReviewersMarked", { span: (chunks) => <span className="help u-display-block">{chunks}</span> })}
           </span>
         </label>
         {docket && (
@@ -352,14 +352,14 @@ export function SignPolicyDialog({ competitionId, onClose, onSigned }: { competi
         {sign.error !== null && <ErrorBanner error={sign.error} title={t("reviewParity.yourSignatureWasNot")} />}
         {policy.data && (
           <>
-            <div className="card" style={{ padding: "12px 16px", whiteSpace: "pre-wrap", maxHeight: "260px", overflowY: "auto" }} tabIndex={0} role="region" aria-label={t("reviewParity.policyText")}>
+            <div className="card u-padding-sp-3-sp-4 u-white-space-pre-wrap u-max-height-260px u-overflow-y-auto" tabIndex={0} role="region" aria-label={t("reviewParity.policyText")}>
               {policy.data.text}
             </div>
-            <fieldset className="fld" style={{ border: 0, padding: 0, margin: 0 }}>
+            <fieldset className="fld u-border-0 u-padding-0 u-margin-0">
               <legend className="lbl">{t("reviewParity.organizationsYouHaveA")}</legend>
               <span className="help">{t("reviewParity.optionalYouAreNot")}</span>
               {conflicts.map((c, i) => (
-                <div key={i} className="row" style={{ gap: "8px" }}>
+                <div key={i} className="row u-gap-sp-2">
                   <input className="inp" aria-label={t("reviewParity.organizationName", { i: i + 1 })} placeholder={t("reviewParity.organizationName2")} value={c.name} onChange={(e) => setConflicts((all) => all.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
                   <input className="inp" aria-label={t("reviewParity.organizationWebsite", { i: i + 1 })} placeholder={t("reviewParity.websiteOptional")} value={c.website ?? ""} onChange={(e) => setConflicts((all) => all.map((x, j) => (j === i ? { ...x, website: e.target.value } : x)))} />
                   <button type="button" className="btn btn-ghost btn-sm" aria-label={t("reviewParity.removeOrganization", { i: i + 1 })} onClick={() => setConflicts((all) => all.filter((_, j) => j !== i))}>
@@ -367,7 +367,7 @@ export function SignPolicyDialog({ competitionId, onClose, onSigned }: { competi
                   </button>
                 </div>
               ))}
-              <button type="button" className="btn btn-secondary btn-sm" style={{ alignSelf: "flex-start" }} disabled={conflicts.length >= 50} onClick={() => setConflicts((all) => [...all, { name: "" }])}>
+              <button type="button" className="btn btn-secondary btn-sm u-align-self-flex-start" disabled={conflicts.length >= 50} onClick={() => setConflicts((all) => [...all, { name: "" }])}>
                 <Plus className="ic" aria-hidden="true" />
                 {t("reviewParity.addAnOrganization")}
               </button>

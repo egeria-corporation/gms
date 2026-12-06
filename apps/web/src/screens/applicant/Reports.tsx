@@ -27,16 +27,16 @@ function Editor({ requirement, data, onChanged }: { requirement: MyRequirement; 
   const blockers = report.showAll || report.serverErrors.length ? report.errors : [];
   return (
     <>
-      <div className="card" id="editor" tabIndex={-1} style={{ padding: "14px 20px", display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+      <div className="card u-padding-14px-sp-5 u-display-flex u-align-items-center u-gap-sp-4 u-flex-wrap-wrap" id="editor" tabIndex={-1}>
         <FunderChip name={requirement.funder?.name} accent={accentOf(requirement.funder?.brand)} />
-        <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-          <h2 style={{ fontSize: "20px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-2px u-min-width-0">
+          <h2 className="fs-2xl">
             {requirement.title} · {requirement.award?.title ?? t("reports.grant")}
           </h2>
-          <div className="row small muted" style={{ gap: "10px", flexWrap: "wrap" }}>
+          <div className="row small muted u-gap-10px u-flex-wrap-wrap">
             {l && <span>{t("reports.formVersion", { version: String(l.form.formVersion) })}</span>}
             {l && <span aria-hidden="true">·</span>}
-            <span className="b" style={due.urgent ? { color: "var(--s-warn-fg)" } : undefined}>
+            <span className={due.urgent ? "b text-warn" : "b"}>
               {due.text}
             </span>
             {requirement.releasesTrancheId && (
@@ -47,13 +47,13 @@ function Editor({ requirement, data, onChanged }: { requirement: MyRequirement; 
             )}
           </div>
         </div>
-        <div className="row" style={{ marginLeft: "auto", gap: "14px", flexWrap: "wrap" }}>
+        <div className="row u-margin-left-auto u-gap-14px u-flex-wrap-wrap">
           {l && <StatusBadge kind="submission" status={l.submission.status} />}
           <span className="notice" role="status" aria-live="polite">
             {report.save.state === "saving" && t("reports.saving")}
             {report.save.state === "saved" && (
               <>
-                <Check className="ic" aria-hidden="true" style={{ color: "var(--s-ok-fg)" }} />
+                <Check className="ic text-ok" aria-hidden="true" />
                 {report.save.at ? t("reports.savedAgo", { ago: timeAgo(report.save.at) }) : t("reports.saved")}
               </>
             )}
@@ -92,9 +92,9 @@ function Editor({ requirement, data, onChanged }: { requirement: MyRequirement; 
       )}
 
       {l && (
-        <div style={{ display: "grid", gridTemplateColumns: "248px minmax(0, 1fr) 300px", gap: "20px", alignItems: "start" }}>
-          <aside className="card" style={{ padding: "12px" }}>
-            <div className="eyebrow" style={{ padding: "4px 10px 10px" }}>
+        <div className="u-display-grid u-grid-template-columns-248px-minmax-0-1fr-300px u-gap-sp-5 u-align-items-start">
+          <aside className="card u-padding-sp-3">
+            <div className="eyebrow u-padding-sp-1-10px-10px">
               {t("reports.sectionsComplete", { done: report.sections.filter((s) => s.state === "done").length, total: report.sections.length })}
             </div>
             <nav className="sec" aria-label={t("reports.reportSections")}>
@@ -113,27 +113,27 @@ function Editor({ requirement, data, onChanged }: { requirement: MyRequirement; 
               })}
             </nav>
           </aside>
-          <section style={{ display: "flex", flexDirection: "column", gap: "20px", minWidth: "0" }} aria-label={t("reports.report")}>
+          <section className="u-display-flex u-flex-direction-column u-gap-sp-5 u-min-width-0" aria-label={t("reports.report")}>
             <ReturnedBanner submission={l.submission} funder={funder} />
             <ReportForm report={report} passportUrl={org.status === "ready" ? org.data.editUrl : null} />
             <ReportBudget awardId={requirement.awardId} base={`/w/${ws.handle}`} />
           </section>
-          <aside style={{ display: "flex", flexDirection: "column", gap: "16px" }} aria-label={t("reports.reportStatus")}>
+          <aside className="u-display-flex u-flex-direction-column u-gap-sp-4" aria-label={t("reports.reportStatus")}>
             <div className="card">
               <div className="card-h">
                 <h3>{report.editable ? t("reports.beforeYouSubmit") : t("reports.status")}</h3>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "14px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-10px fs-md">
                 {report.editable ? (
                   blockers.length ? (
                     <>
-                      <span className="eyebrow" style={{ color: "var(--s-dng-fg)" }}>
+                      <span className="eyebrow text-dng">
                         {t("reports.toFix", { count: blockers.length })}
                       </span>
-                      <ul style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                      <ul className="u-display-flex u-flex-direction-column u-gap-sp-2">
                         {blockers.map((e, i) => (
-                          <li key={`${e.field}-${i}`} className="row" style={{ gap: "8px", alignItems: "flex-start" }}>
-                            <TriangleExclamationPoint className="ic" aria-hidden="true" style={{ color: "var(--s-dng-fg)", marginTop: "3px" }} />
+                          <li key={`${e.field}-${i}`} className="row u-gap-sp-2 u-align-items-flex-start">
+                            <TriangleExclamationPoint className="ic text-dng u-margin-top-3px" aria-hidden="true" />
                             <span>{validationMessage(e)}</span>
                           </li>
                         ))}
@@ -189,7 +189,7 @@ export default function Reports() {
               {list.length > 0 && (
                 <div className="meta">
                   {summaryLine(list).map((part, i) => (
-                    <span key={part} className="row" style={{ gap: "14px" }}>
+                    <span key={part} className="row u-gap-14px">
                       {i > 0 && <span aria-hidden="true">·</span>}
                       <span>{part}</span>
                     </span>
@@ -215,7 +215,7 @@ export default function Reports() {
           {query.status === "ready" && list.length > 0 && (
             <>
               <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("reports.reportingRequirementsScrollable")}>
-                <table className="tbl" style={{ fontSize: "15px" }}>
+                <table className="tbl fs-lg">
                   <caption className="sr">{t("reports.reportingRequirements")}</caption>
                   <thead>
                     <tr>

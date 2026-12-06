@@ -45,7 +45,7 @@ export function BulkSend({ templates, onSent }: { templates: Template[]; onSent:
           <p className="small muted">{t("bulkSend.oneMessageToEveryone")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {result && (
           <Notice tone={result.sent === result.requested ? "ok" : "warn"} title={t("bulkSend.ofSent", { sent: result.sent, requested: result.requested })}>
             {result.sent < result.requested ? result.results.filter((r) => !r.sent).map((r) => r.reason ?? t("bulkSend.notSent")).join("; ") : t("bulkSend.eachSendIsIn")}
@@ -81,7 +81,7 @@ export function BulkSend({ templates, onSent }: { templates: Template[]; onSent:
             </select>
           </Field>
         </div>
-        <div className="row wrap" style={{ justifyContent: "space-between", gap: "12px" }}>
+        <div className="row wrap u-justify-content-space-between u-gap-sp-3">
           <span className="small muted" role="status">
             {recipients.status === "loading" ? t("bulkSend.countingRecipients") : count === 0 ? t("bulkSend.nobodyIsInThis") : t(count > 3 ? "bulkSend.recipientsListMore" : "bulkSend.recipientsList", { count, names: (recipients.data ?? []).slice(0, 3).map((r) => r.name).join(", "), more: count - 3 })}
           </span>
@@ -95,10 +95,10 @@ export function BulkSend({ templates, onSent }: { templates: Template[]; onSent:
         <Dialog open onClose={() => setConfirming(false)} labelledBy="bulk-confirm-title">
           <div className="hd">
             <div>
-              <h2 id="bulk-confirm-title" style={{ fontSize: "16px" }}>
+              <h2 className="fs-lg" id="bulk-confirm-title">
                 {t("bulkSend.sendToRecipients", { name: template?.name, count })}
               </h2>
-              <p className="small muted" style={{ marginTop: "4px" }}>
+              <p className="small muted u-margin-top-sp-1">
                 {t("bulkSend.eachPersonGetsTheir")}
               </p>
             </div>

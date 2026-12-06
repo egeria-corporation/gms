@@ -32,7 +32,7 @@ export function EditorAssistant({ answers, fields }: { answers: Answer[]; fields
   return (
     <section className="assist" aria-labelledby="ed-assist-h">
       <div className="hd">
-        <Sparkles className="ic" aria-hidden="true" style={{ color: "var(--s-agent-fg)" }} />
+        <Sparkles className="ic u-c-agent" aria-hidden="true" />
         <h3 id="ed-assist-h">{t("editorAssist.assistant")}</h3>
         <span className="draft-mark">{t("editorAssist.draftReviewBeforeUse")}</span>
         {quota && quota.limit !== undefined ? (
@@ -41,7 +41,7 @@ export function EditorAssistant({ answers, fields }: { answers: Answer[]; fields
           </span>
         ) : null}
       </div>
-      <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "14px" }}>
+      <div className="u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px fs-md">
         <p>{t("editorAssist.adaptALibraryAnswerToA")}</p>
         <div className="fld">
           <label className="lbl" htmlFor="ed-assist-answer">
@@ -67,15 +67,15 @@ export function EditorAssistant({ answers, fields }: { answers: Answer[]; fields
             ))}
           </select>
         </div>
-        <button type="button" className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start" }} disabled={spent || adapt.state === "saving"} onClick={() => void run()}>
+        <button type="button" className="btn btn-sm btn-secondary u-align-self-flex-start" disabled={spent || adapt.state === "saving"} onClick={() => void run()}>
           {adapt.state === "saving" ? t("editorAssist.adapting") : t("editorAssist.adaptToThisQuestion")}
         </button>
         {spent ? <QuotaSpentNote resetsAt={quota?.resetsAt} /> : null}
         {adapt.error ? <ErrorBanner error={adapt.error} title={t("editorAssist.theAssistantCouldNotDraftThis")} /> : null}
         {draft ? (
-          <div role="status" style={{ border: "1px dashed var(--s-agent-fg)", borderRadius: "8px", padding: "10px 12px", background: "var(--s-agent-bg)", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <p style={{ whiteSpace: "pre-wrap" }}>{draft.text}</p>
-            <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+          <div className="u-border-1px-dashed-s-agent-fg u-r-sm u-padding-10px-sp-3 u-bg-agent u-display-flex u-flex-direction-column u-gap-sp-2" role="status">
+            <p className="u-white-space-pre-wrap">{draft.text}</p>
+            <div className="row u-gap-sp-2 u-flex-wrap-wrap">
               <CopyButton value={draft.text} what={t("editorAssist.theDraft")} label={t("editorAssist.copyDraft")} className="btn btn-sm btn-primary" />
               <button type="button" className="btn btn-sm btn-secondary" onClick={() => setDraft(null)}>
                 {t("editorAssist.discard")}

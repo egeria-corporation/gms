@@ -150,7 +150,7 @@ function TopBar({
         <kbd className="kbd">{mac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
       <CommandPalette open={open} places={places} applications={applications} onClose={close} />
-      <div className="row" style={{ marginLeft: "auto", gap: "4px" }}>
+      <div className="row u-margin-left-auto u-gap-sp-1">
         <Link to="/notifications" className="iconbtn" aria-label={unread > 0 ? t("shells.notificationsUnread", { unread }) : t("shells.notifications")}>
           <Bell className="ic ic-md" aria-hidden="true" />
           {unread > 0 && <span className="dot"></span>}
@@ -308,7 +308,7 @@ export function ApplicantShell({ active, overlay, children }: ShellProps) {
       <div className="shell">
         <nav className="rail" aria-label={t("shells.applicantWorkspace")}>
           <div className="rail-brand">
-            <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "24px", height: "24px" }} />
+            <img className="u-width-sp-6 u-height-sp-6" src="/brand/opengrants-icon-color.png" alt="" />
             <div>
               <div className="name">{ws.name}</div>
               <div className="small muted">{ws.sub}</div>
@@ -319,7 +319,7 @@ export function ApplicantShell({ active, overlay, children }: ShellProps) {
             {ws.member.name} · {ws.member.title}
           </div>
         </nav>
-        <div style={{ flex: "1 1 560px", minWidth: 0, display: "flex", flexDirection: "column" }}>
+        <div className="u-flex-1-1-560px u-min-width-0 u-display-flex u-flex-direction-column">
           <ApplicantRoleNotice padding="28px 40px 0" />
           {children}
         </div>

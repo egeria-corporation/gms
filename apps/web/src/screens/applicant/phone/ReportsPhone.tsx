@@ -24,9 +24,9 @@ function Editor({ requirement, data, onChanged }: { requirement: MyRequirement; 
   return (
     <>
       <section className="card" id="editor" tabIndex={-1} aria-labelledby="ed-h">
-        <div className="card-h" style={{ padding: "14px 16px", flexWrap: "wrap" }}>
+        <div className="card-h u-padding-14px-sp-4 u-flex-wrap-wrap">
           <div>
-            <h3 id="ed-h" style={{ fontSize: "16px" }}>
+            <h3 className="fs-lg" id="ed-h">
               {requirement.title}
             </h3>
             <p className="small muted">
@@ -35,7 +35,7 @@ function Editor({ requirement, data, onChanged }: { requirement: MyRequirement; 
           </div>
           {l ? <StatusBadge kind="submission" status={l.submission.status} /> : <StatusBadge kind="requirement" status={requirement.status} />}
         </div>
-        <div className="card-b" style={{ padding: "14px 16px 16px", display: "flex", flexDirection: "column", gap: "16px" }}>
+        <div className="card-b u-padding-14px-sp-4-sp-4 u-display-flex u-flex-direction-column u-gap-sp-4">
           <ReportLoading report={report} />
           {report.status === "idle" && !l && (
             <>
@@ -57,7 +57,7 @@ function Editor({ requirement, data, onChanged }: { requirement: MyRequirement; 
                 {report.save.state === "error" && t("reportsPhone.yourLastChangeWasNotSaved")}
               </span>
               {blockers.length > 0 && (
-                <p className="small b" role="alert" style={{ color: "var(--s-dng-fg)" }}>
+                <p className="small b text-dng" role="alert">
                   {t("reportsPhone.notSubmittedFix", { count: blockers.length })}
                 </p>
               )}
@@ -88,7 +88,7 @@ export default function ReportsPhone() {
     <>
       <title>{t("reports.pageTitle", { workspace: ws.name })}</title>
       <PhoneShell title={t("reportsPhone.reports")} active="Reports">
-        <main className="main" style={{ flex: 1 }}>
+        <main className="main u-flex-1">
           {query.status === "loading" && <Loading label={t("reportsPhone.loadingReports")} />}
           {query.status === "error" && <ErrorBanner error={query.error} onRetry={query.reload} />}
           {query.status === "ready" && list.length === 0 && (
@@ -100,8 +100,8 @@ export default function ReportsPhone() {
           )}
           {query.status === "ready" && list.length > 0 && (
             <>
-              <section style={{ display: "flex", flexDirection: "column", gap: "10px" }} aria-labelledby="due-h">
-                <h2 id="due-h" style={{ fontSize: "20px" }}>
+              <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="due-h">
+                <h2 className="fs-2xl" id="due-h">
                   {t("reportsPhone.dueAcrossFunders")}
                 </h2>
                 {list.map((r) => {
@@ -110,14 +110,14 @@ export default function ReportsPhone() {
                   return (
                     <div
                       key={r.id}
-                      className="card"
-                      style={{ "--tenant": accentOf(r.funder?.brand) ?? "var(--og-gray-600)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "8px", ...(attention ? { borderColor: "var(--s-warn-bd)" } : {}) } as CSSProperties}
+                      className={["card u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-sp-2", attention ? "u-bc-warn" : ""].filter(Boolean).join(" ")}
+                      style={{ "--tenant": accentOf(r.funder?.brand) ?? "var(--ink-500)" } as CSSProperties}
                     >
-                      <FunderChip name={r.funder?.name} accent={accentOf(r.funder?.brand)} style={{ alignSelf: "flex-start" }} />
-                      <div className="b" style={{ fontSize: "16px", color: "var(--og-navy-dark)" }}>
+                      <FunderChip className="u-align-self-flex-start" name={r.funder?.name} accent={accentOf(r.funder?.brand)} />
+                      <div className="b fs-lg u-color-og-navy-dark">
                         {r.title} · {r.award?.title ?? t("reportsPhone.grant")}
                       </div>
-                      <div className="row" style={{ justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
+                      <div className="row u-justify-content-space-between u-gap-sp-2 u-flex-wrap-wrap">
                         <span className="small muted">
                           {duePhrase(r).text}
                           {r.releasesTrancheId ? ` · ${t("reportsPhone.releasesPayment")}` : ""}

@@ -31,7 +31,7 @@ function GoNoGoSummary({ app, members }: { app: OutsideApplication; members: App
     <section className="card" aria-labelledby="gng-h">
       <div className="card-h">
         <div>
-          <h2 id="gng-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="gng-h">
             {t("outsideDecide.goNoGo")}
           </h2>
           <p className="small muted">
@@ -43,12 +43,12 @@ function GoNoGoSummary({ app, members }: { app: OutsideApplication; members: App
           {go ? t("outsideDecide.go") : t("outsideDecide.noGo")}
         </span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2 fs-md">
         <dl className="kv">
           <dt>{t("outsideDecide.eligibility")}</dt>
           <dd>{g.eligibility === "pass" ? t("outsideDecide.passes") : t("outsideDecide.doesNotPass")}</dd>
           {GO_CRITERIA.map((c) => (
-            <div key={c} style={{ display: "contents" }}>
+            <div className="u-display-contents" key={c}>
               <dt>{criterionLabel(c).label}</dt>
               <dd>
                 {g.scores[c] ? t("outsideDecide.scoreOf5", { score: g.scores[c], word: scoreWord(g.scores[c]!) }) : "—"}
@@ -61,7 +61,7 @@ function GoNoGoSummary({ app, members }: { app: OutsideApplication; members: App
           {g.reason && (
             <>
               <dt>{t("outsideDecide.why")}</dt>
-              <dd style={{ whiteSpace: "pre-wrap" }}>{g.reason}</dd>
+              <dd className="u-white-space-pre-wrap">{g.reason}</dd>
             </>
           )}
         </dl>
@@ -89,22 +89,22 @@ export function GoNoGoCard({ detail, settings, members, readOnly, onDone }: { de
     <section className="card" aria-labelledby="gng-h">
       <div className="card-h">
         <div>
-          <h2 id="gng-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="gng-h">
             {t("outsideDecide.goOrNoGo")}
           </h2>
           <p className="small muted">{t("outsideDecide.scoreThisOpportunityBeforeYouSpend")}</p>
         </div>
-        <span className="tag row" style={{ gap: "6px", whiteSpace: "nowrap", flex: "none" }} aria-live="polite">
+        <span className="tag row u-gap-6px u-white-space-nowrap u-flex-none" aria-live="polite">
           <Gauge className="ic ic-sm" aria-hidden="true" />
           {t("outsideDecide.scoreOfMax", { score: complete ? scoreText(total) : "—", max })}
         </span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
+        <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-6px">
           <legend className="lbl">{t("outsideDecide.eligibilityDoesYourOrganizationMeetThe")}</legend>
-          <div className="row" style={{ gap: "16px", flexWrap: "wrap", fontSize: "14px" }}>
+          <div className="row u-gap-sp-4 u-flex-wrap-wrap fs-md">
             {(["pass", "fail"] as const).map((v) => (
-              <label key={v} className="row" style={{ gap: "6px" }}>
+              <label key={v} className="row u-gap-6px">
                 <input type="radio" name="gng-elig" value={v} checked={eligibility === v} onChange={() => setEligibility(v)} />
                 {v === "pass" ? t("outsideDecide.yesItPasses") : t("outsideDecide.noItDoesNot")}
               </label>
@@ -112,14 +112,14 @@ export function GoNoGoCard({ detail, settings, members, readOnly, onDone }: { de
           </div>
         </fieldset>
         {GO_CRITERIA.map((c) => (
-          <fieldset key={c} style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px" }}>
+          <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-6px" key={c}>
             <legend className="lbl">
-              {criterionLabel(c).label} <span className="muted" style={{ fontWeight: 400 }}>· {t("outsideDecide.weight", { weight: weights[c] })}</span>
+              {criterionLabel(c).label} <span className="muted u-font-weight-400">· {t("outsideDecide.weight", { weight: weights[c] })}</span>
             </legend>
             <span className="help">{criterionLabel(c).help}</span>
-            <div className="row" style={{ gap: "12px", flexWrap: "wrap", fontSize: "14px" }}>
+            <div className="row u-gap-sp-3 u-flex-wrap-wrap fs-md">
               {[1, 2, 3, 4, 5].map((n) => (
-                <label key={n} className="row" style={{ gap: "4px" }}>
+                <label key={n} className="row u-gap-sp-1">
                   <input type="radio" name={`gng-${c}`} value={n} checked={scores[c] === n} onChange={() => setScores({ ...scores, [c]: n })} aria-label={`${criterionLabel(c).label}: ${n}, ${scoreWord(n)}`} />
                   <span aria-hidden="true">
                     {n} <span className="muted">{scoreWord(n)}</span>
@@ -130,11 +130,11 @@ export function GoNoGoCard({ detail, settings, members, readOnly, onDone }: { de
           </fieldset>
         ))}
         <Field id="gng-reason" label={t("outsideDecide.whyOptional")}>
-          <textarea id="gng-reason" className="ta" style={{ minHeight: "56px" }} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <textarea id="gng-reason" className="ta u-min-height-sp-14" value={reason} onChange={(e) => setReason(e.target.value)} />
         </Field>
         {eligibility === "fail" && <Notice tone="warn" title={t("outsideDecide.itDoesNotPassEligibility")}>{t("outsideDecide.anApplicationThatFailsTheFunders")}</Notice>}
         {decide.error ? <ErrorBanner error={decide.error} title={t("outsideDecide.theDecisionWasNotRecorded")} /> : null}
-        <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+        <div className="row u-gap-sp-2 u-flex-wrap-wrap">
           <button type="button" className="btn btn-primary" disabled={!ready || eligibility === "fail" || decide.state === "saving"} onClick={() => void run("go", "drafting")}>
             {t("outsideDecide.goStartTheApplication")}
           </button>

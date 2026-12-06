@@ -35,7 +35,7 @@ function Head({ id, title, sub, onClose }: { id: string; title: string; sub?: st
   return (
     <div className="hd">
       <div>
-        <h3 id={id} style={{ fontSize: "16px" }}>
+        <h3 className="fs-lg" id={id}>
           {title}
         </h3>
         {sub && <p className="small muted">{sub}</p>}
@@ -53,15 +53,15 @@ function Head({ id, title, sub, onClose }: { id: string; title: string; sub?: st
 function SeriesFields({ repeat, setRepeat, series, setSeries, idPrefix, offerOnce = true }: { repeat: boolean; setRepeat: (v: boolean) => void; series: SeriesInput; setSeries: (s: SeriesInput) => void; idPrefix: string; offerOnce?: boolean }) {
   const dates = repeat ? seriesDates(series.startOn, series.endOn, series.everyMonths, SERIES_MAX + 1) : [];
   return (
-    <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+    <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-2">
       <legend className="lbl">{t("outsideObligations.howOften")}</legend>
       {offerOnce && (
-        <div className="row" style={{ gap: "16px", flexWrap: "wrap", fontSize: "14px" }}>
-          <label className="row" style={{ gap: "6px" }}>
+        <div className="row u-gap-sp-4 u-flex-wrap-wrap fs-md">
+          <label className="row u-gap-6px">
             <input type="radio" name={`${idPrefix}-rep`} checked={!repeat} onChange={() => setRepeat(false)} />
             {t("outsideObligations.justOnce")}
           </label>
-          <label className="row" style={{ gap: "6px" }}>
+          <label className="row u-gap-6px">
             <input type="radio" name={`${idPrefix}-rep`} checked={repeat} onChange={() => setRepeat(true)} />
             {t("outsideObligations.repeats")}
           </label>
@@ -69,7 +69,7 @@ function SeriesFields({ repeat, setRepeat, series, setSeries, idPrefix, offerOnc
       )}
       {repeat && (
         <>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "10px" }}>
+          <div className="u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-10px">
             <Field id={`${idPrefix}-every`} label={t("outsideObligations.everyMonths")}>
               <input id={`${idPrefix}-every`} className="inp" inputMode="numeric" value={series.everyMonths || ""} onChange={(e) => setSeries({ ...series, everyMonths: Number.parseInt(e.target.value, 10) || 0 })} />
             </Field>
@@ -159,13 +159,13 @@ export function ObligationDialog({ app, obligation, onClose, onDone }: { app: Ou
           </Field>
         )}
         {editing && obligation!.seriesId && (
-          <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px" }}>
+          <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-6px">
             <legend className="lbl">{t("outsideObligations.change")}</legend>
-            <label className="row small" style={{ gap: "6px" }}>
+            <label className="row small u-gap-6px">
               <input type="radio" name="obl-scope" checked={scope === "one"} onChange={() => setScope("one")} />
               {t("outsideObligations.onlyThisOne")}
             </label>
-            <label className="row small" style={{ gap: "6px" }}>
+            <label className="row small u-gap-6px">
               <input type="radio" name="obl-scope" checked={scope === "series"} onChange={() => setScope("series")} />
               {t("outsideObligations.theWholeSeriesLaterOnesNot")}
             </label>
@@ -178,7 +178,7 @@ export function ObligationDialog({ app, obligation, onClose, onDone }: { app: Ou
         )}
         {!editing && <SeriesFields repeat={repeat} setRepeat={setRepeat} series={series} setSeries={setSeries} idPrefix="obl" />}
         {changeSeries && (
-          <label className="row small" style={{ gap: "6px" }}>
+          <label className="row small u-gap-6px">
             <input type="checkbox" checked={repeat} onChange={(e) => setRepeat(e.target.checked)} />
             {t("outsideObligations.rePlanTheDatesToo")}
           </label>
@@ -186,7 +186,7 @@ export function ObligationDialog({ app, obligation, onClose, onDone }: { app: Ou
         {changeSeries && repeat && <SeriesFields repeat series={series} setSeries={setSeries} setRepeat={setRepeat} idPrefix="obl" offerOnce={false} />}
         {changeSeries && !repeat && <p className="small muted">{t("outsideObligations.theTitleNotesAndAmountChange")}</p>}
         <Field id="obl-notes" label={t("outsideObligations.notes")}>
-          <textarea id="obl-notes" className="ta" style={{ minHeight: "56px" }} value={notes} onChange={(e) => setNotes(e.target.value)} />
+          <textarea id="obl-notes" className="ta u-min-height-sp-14" value={notes} onChange={(e) => setNotes(e.target.value)} />
         </Field>
         {payment && <p className="small muted">{t("outsideObligations.amountsAndDatesOnlyBankDetails")}</p>}
         {error ? <ErrorBanner error={error} title={editing ? t("outsideObligations.theChangeWasNotSaved") : t("outsideObligations.theObligationWasNotAdded")} /> : null}
@@ -269,7 +269,7 @@ export function ReportQuestions({
   };
   const readOnly = obligation.status === "submitted" || obligation.status === "done" || !!app.archivedAt;
   return (
-    <section aria-label={t("outsideObligations.questionsFor", { title: obligation.title })} style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "4px" }}>
+    <section className="u-display-flex u-flex-direction-column u-gap-sp-3 u-padding-top-sp-1" aria-label={t("outsideObligations.questionsFor", { title: obligation.title })}>
       <Loaded query={list} label={t("outsideObligations.loadingTheReportsQuestions")}>
         {(questions) => (
           <>
@@ -282,8 +282,8 @@ export function ReportQuestions({
       </Loaded>
       {!readOnly && (
         <form
-          className="row"
-          style={{ gap: "8px", flexWrap: "wrap", alignItems: "flex-end" }}
+          className="row u-gap-sp-2 u-flex-wrap-wrap u-align-items-flex-end"
+
           onSubmit={async (e) => {
             e.preventDefault();
             if (!prompt.trim()) return;
@@ -293,7 +293,7 @@ export function ReportQuestions({
             }
           }}
         >
-          <div className="fld" style={{ flex: "1 1 260px" }}>
+          <div className="fld u-flex-1-1-260px">
             <label className="lbl" htmlFor={`rq-new-${obligation.id}`}>
               {t("outsideObligations.addAReportQuestion")}
             </label>
@@ -365,18 +365,18 @@ export function ObligationRow({
   const kept = o.kind === "report" && (o.status === "submitted" || o.status === "done");
   const money = moneyFrom(received.amount, app.currency);
   return (
-    <li className="card" aria-label={`${o.title}${o.dueOn ? `, ${formatDate(o.dueOn)}` : ""}`} style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: "8px" }}>
-      <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+    <li className="card u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-sp-2" aria-label={`${o.title}${o.dueOn ? `, ${formatDate(o.dueOn)}` : ""}`}>
+      <div className="row u-gap-10px u-flex-wrap-wrap">
         {o.kind === "report" ? <FileText className="ic" aria-hidden="true" /> : o.kind === "condition" ? <Check className="ic" aria-hidden="true" /> : <Banknote className="ic" aria-hidden="true" />}
-        <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: 0 }} className="grow">
-          <span className="b" style={{ overflowWrap: "anywhere" }}>
+        <div className="grow u-display-flex u-flex-direction-column u-gap-2px u-min-width-0">
+          <span className="b u-overflow-wrap-anywhere">
             {o.title}
           </span>
-          <span className="small muted row" style={{ gap: "6px", flexWrap: "wrap" }}>
+          <span className="small muted row u-gap-6px u-flex-wrap-wrap">
             {KIND_LABELS[o.kind]}
             {o.amount ? ` · ${moneyText(o.amount)}` : ""}
             {o.seriesId && (
-              <span className="row" style={{ gap: "3px" }}>
+              <span className="row u-gap-3px">
                 · <Repeat className="ic ic-sm" aria-hidden="true" /> {t("outsideObligations.repeats")}
               </span>
             )}
@@ -385,9 +385,9 @@ export function ObligationRow({
         <span className="small">{o.dueOn ? settled || o.status === "submitted" ? formatDate(o.dueOn) : <DeadlineText date={o.dueOn} /> : <span className="muted">{t("outsideObligations.noDate")}</span>}</span>
         <StatusBadge kind="obligation" status={o.status} />
       </div>
-      {o.notes && <p className="small muted" style={{ whiteSpace: "pre-wrap" }}>{o.notes}</p>}
+      {o.notes && <p className="small muted u-white-space-pre-wrap">{o.notes}</p>}
       {o.status === "submitted" || (o.kind === "report" && o.submittedAt) ? (
-        <div className="small" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+        <div className="small u-display-flex u-flex-direction-column u-gap-6px">
           <span>
             {t("outsideObligations.submittedOn", { date: formatDate(o.submittedAt) })}
             {o.confirmationRef ? (
@@ -399,17 +399,17 @@ export function ObligationRow({
           </span>
           {doc && <DocumentRow doc={doc} applicationId={app.id} note={t("outsideObligations.asSubmitted")} />}
           {o.snapshotSha256 && (
-            <span className="small muted row" style={{ gap: "6px", alignItems: "flex-start" }}>
+            <span className="small muted row u-gap-6px u-align-items-flex-start">
               <Hash className="ic ic-sm" aria-hidden="true" />
               <span>
-                {t("outsideObligations.fingerprintSha256")} <span className="mono" style={{ overflowWrap: "anywhere" }}>{o.snapshotSha256}</span>
+                {t("outsideObligations.fingerprintSha256")} <span className="mono u-overflow-wrap-anywhere">{o.snapshotSha256}</span>
               </span>
             </span>
           )}
         </div>
       ) : null}
       {!readOnly && (
-        <div className="row" style={{ gap: "6px", flexWrap: "wrap" }}>
+        <div className="row u-gap-6px u-flex-wrap-wrap">
           {o.kind === "report" && (
             <button type="button" className="btn btn-sm btn-secondary" aria-expanded={open} onClick={onToggle}>
               <Pencil className="ic" aria-hidden="true" />
@@ -470,8 +470,8 @@ export function ObligationRow({
       )}
       {receiving && (
         <form
-          className="row"
-          style={{ gap: "8px", flexWrap: "wrap", alignItems: "flex-end" }}
+          className="row u-gap-sp-2 u-flex-wrap-wrap u-align-items-flex-end"
+
           onSubmit={async (e) => {
             e.preventDefault();
             if (money && (await patch.run({ to: "received", completedOn: received.date, amount: money }))) {
@@ -480,13 +480,13 @@ export function ObligationRow({
             }
           }}
         >
-          <div className="fld" style={{ flex: "1 1 140px" }}>
+          <div className="fld u-flex-1-1-140px">
             <label className="lbl" htmlFor={`rcv-d-${o.id}`}>
               {t("outsideObligations.dateItArrived")}
             </label>
             <input id={`rcv-d-${o.id}`} type="date" className="inp" max={today()} value={received.date} onChange={(e) => setReceived({ ...received, date: e.target.value })} />
           </div>
-          <div className="fld" style={{ flex: "1 1 140px" }}>
+          <div className="fld u-flex-1-1-140px">
             <label className="lbl" htmlFor={`rcv-a-${o.id}`}>
               {t("outsideObligations.amountIn", { currency: app.currency })}
             </label>

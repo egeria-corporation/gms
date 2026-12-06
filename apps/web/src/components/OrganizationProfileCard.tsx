@@ -33,7 +33,7 @@ export function OrganizationProfileCard({ workspaceId, connectTo }: { workspaceI
     if (fromPassport) {
       body = (
         <>
-          <p className="row" style={{ gap: "8px" }}>
+          <p className="row u-gap-sp-2">
             <span className="prov prov-passport">
               <BadgeCheck className="ic" aria-hidden="true" />
               {t("organizationProfileCard.fromPassport")}
@@ -89,14 +89,14 @@ export function OrganizationProfileCard({ workspaceId, connectTo }: { workspaceI
   return (
     <section className="card" id="organization-details" aria-labelledby="org-details-h">
       <div className="card-h">
-        <div className="row" style={{ gap: "8px" }}>
+        <div className="row u-gap-sp-2">
           {record.status === "ready" && record.data.profileSource !== "passport" && <ShieldOff className="ic" aria-hidden="true" />}
-          <h2 id="org-details-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="org-details-h">
             {t("organizationProfileCard.organizationDetails")}
           </h2>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
         {body}
       </div>
     </section>

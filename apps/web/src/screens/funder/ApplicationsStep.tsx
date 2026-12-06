@@ -74,7 +74,7 @@ export function ApplicationsStep({ opportunity, competition, base, publicPath, o
             <div className="d">{t("applicationsStep.isOpenApplicantsCan", { title: competition.title })}</div>
           </div>
         </div>
-        <div className="row wrap" style={{ gap: "8px" }}>
+        <div className="row wrap u-gap-sp-2">
           {publicPath && opportunity.published && (
             <Link to={publicPath} className="btn btn-secondary">
               <Eye className="ic" aria-hidden="true" />
@@ -105,7 +105,7 @@ export function ApplicationsStep({ opportunity, competition, base, publicPath, o
           </div>
         </div>
       )}
-      <p className="small muted" style={{ margin: 0 }}>
+      <p className="small muted u-margin-0">
         {t("applicationsStep.quickSetupMakesA")}
       </p>
 
@@ -114,8 +114,8 @@ export function ApplicationsStep({ opportunity, competition, base, publicPath, o
       {result && <Notice tone="ok" title={madeSummary(result).title}>{madeSummary(result).detail}</Notice>}
 
       {draft && (
-        <section aria-labelledby="apps-launch-title" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <h3 id="apps-launch-title" style={{ fontSize: "14px" }}>
+        <section className="u-display-flex u-flex-direction-column u-gap-sp-2" aria-labelledby="apps-launch-title">
+          <h3 className="fs-md" id="apps-launch-title">
             {t("applicationsStep.launchChecklist")}
           </h3>
           {check.status === "loading" && <Loading label={t("applicationsStep.checkingWhatIsReady")} />}
@@ -124,7 +124,7 @@ export function ApplicationsStep({ opportunity, competition, base, publicPath, o
         </section>
       )}
 
-      <div className="row wrap" style={{ gap: "8px" }}>
+      <div className="row wrap u-gap-sp-2">
         <button type="button" className={draft ? "btn btn-secondary" : "btn btn-primary"} disabled={setup.state === "saving"} onClick={runSetup}>
           <Wand className="ic" aria-hidden="true" />
           {t("applicationsStep.quickSetup")}

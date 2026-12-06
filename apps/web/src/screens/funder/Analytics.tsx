@@ -55,7 +55,7 @@ function Counts({ title, counts, name = words }: { title: string; counts: Record
       <div className="card-h">
         <h3>{title}</h3>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
         {rows.map(([k, n]) => (
           <div className="bar-h" key={k}>
             <span>{name(k)}</span>
@@ -74,8 +74,8 @@ function Counts({ title, counts, name = words }: { title: string; counts: Record
 function PortfolioPanel({ data }: { data: Portfolio }) {
   const scale = Math.max(1, ...data.programs.map((p) => Math.max(p.budgetMinor ?? 0, p.committedMinor)));
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "16px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
+      <div className="u-display-grid u-grid-template-columns-repeat-4-minmax-0-1fr u-gap-sp-4">
         <div className="stat">
           <span className="stat-l">{t("funderAnalytics.budget")}</span>
           <span className="stat-v">{formatMinor(data.totals.budgetMinor)}</span>
@@ -97,11 +97,11 @@ function PortfolioPanel({ data }: { data: Portfolio }) {
       </div>
       <section className="card" aria-labelledby="by-program-h">
         <div className="card-h">
-          <h2 id="by-program-h" style={{ fontSize: "16px" }}>
+          <h2 className="fs-lg" id="by-program-h">
             {t("funderAnalytics.committedVsPaidBy")}
           </h2>
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
           {data.programs.map((p) => {
             const over = p.overBudgetMinor > 0;
             return (
@@ -110,7 +110,7 @@ function PortfolioPanel({ data }: { data: Portfolio }) {
                   {over && <TriangleExclamationPoint className="ic" aria-hidden="true" />}
                   {p.name}
                 </span>
-                <div className="trk" role="img" aria-label={p.budgetMinor !== null ? t("funderAnalytics.paidCommittedOfBudget", { name: p.name, paid: formatMinor(p.paidMinor), committed: formatMinor(p.committedNotPaidMinor), budget: formatMinor(p.budgetMinor) }) : t("funderAnalytics.paidCommitted", { name: p.name, paid: formatMinor(p.paidMinor), committed: formatMinor(p.committedNotPaidMinor) })} style={over ? { outline: "2px solid #C53030", outlineOffset: "1px" } : undefined}>
+                <div className="trk" role="img" aria-label={p.budgetMinor !== null ? t("funderAnalytics.paidCommittedOfBudget", { name: p.name, paid: formatMinor(p.paidMinor), committed: formatMinor(p.committedNotPaidMinor), budget: formatMinor(p.budgetMinor) }) : t("funderAnalytics.paidCommitted", { name: p.name, paid: formatMinor(p.paidMinor), committed: formatMinor(p.committedNotPaidMinor) })} style={over ? { outline: "2px solid var(--s-err)", outlineOffset: "1px" } : undefined}>
                   <div className="f1" style={{ width: pct(p.paidMinor, scale) }} />
                   <div className="f2" style={{ width: pct(p.committedNotPaidMinor, scale) }} />
                 </div>
@@ -119,17 +119,17 @@ function PortfolioPanel({ data }: { data: Portfolio }) {
             );
           })}
           {!data.programs.length && <span className="muted">{t("funderAnalytics.noProgramsYet")}</span>}
-          <div className="row small muted" style={{ gap: "16px" }}>
+          <div className="row small muted u-gap-sp-4">
             <span className="row">
-              <span style={{ width: "10px", height: "10px", background: "var(--og-teal-dark)", display: "inline-block" }} aria-hidden="true" /> {t("funderAnalytics.paid")}
+              <span className="u-width-10px u-height-10px u-background-og-teal-dark u-display-inline-block" aria-hidden="true" /> {t("funderAnalytics.paid")}
             </span>
             <span className="row">
-              <span style={{ width: "10px", height: "10px", background: "var(--og-teal-light)", display: "inline-block" }} aria-hidden="true" /> {t("funderAnalytics.committedNotYetPaid")}
+              <span className="u-width-10px u-height-10px u-background-og-teal-light u-display-inline-block" aria-hidden="true" /> {t("funderAnalytics.committedNotYetPaid")}
             </span>
           </div>
         </div>
       </section>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px" }}>
+      <div className="u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-sp-4">
         <Counts title={t("funderAnalytics.applications")} counts={data.applications} name={applicationCount} />
         <Counts title={t("funderAnalytics.reporting")} counts={data.reporting} name={reportCount} />
         <Counts title={t("funderAnalytics.payments")} counts={data.payments} name={paymentCount} />
@@ -144,8 +144,8 @@ function CyclePanel({ competitionId }: { competitionId: string }) {
   if (report.status === "error") return <ErrorBanner error={report.error} onRetry={report.reload} />;
   const c: CycleReport = report.data;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "16px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
+      <div className="u-display-grid u-grid-template-columns-repeat-4-minmax-0-1fr u-gap-sp-4">
         <div className="stat">
           <span className="stat-l">{t("funderAnalytics.started")}</span>
           <span className="stat-v">{c.started}</span>
@@ -157,7 +157,7 @@ function CyclePanel({ competitionId }: { competitionId: string }) {
         </div>
         <div className="stat">
           <span className="stat-l">{t("funderAnalytics.requestedAwarded")}</span>
-          <span className="stat-v" style={{ fontSize: "20px" }}>
+          <span className="stat-v fs-2xl">
             {formatMinor(c.requestedMinor)} / {formatMinor(c.awardedMinor)}
           </span>
         </div>
@@ -166,7 +166,7 @@ function CyclePanel({ competitionId }: { competitionId: string }) {
           <span className="stat-v">{c.medianDaysToDecision ?? "—"}</span>
         </div>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px" }}>
+      <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-4">
         <Counts title={t("funderAnalytics.byStage")} counts={Object.fromEntries(c.stages.map((s) => [s.label, s.applications]))} name={asWritten} />
         <Counts title={t("funderAnalytics.byStatus")} counts={c.byStatus} name={applicationCount} />
         <Counts title={t("funderAnalytics.eligibilityResult")} counts={{ true: c.eligibility.true ?? 0, false: c.eligibility.false ?? 0, unknown: c.eligibility.unknown ?? 0 }} name={(k) => ELIGIBILITY_COUNT[k]!()} />
@@ -198,15 +198,15 @@ function ImportPanel() {
           <p className="small muted">{t("funderAnalytics.forBringingHistoryFrom")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {run.error !== null && <ErrorBanner error={run.error} />}
         <Field id="import-file" label={t("funderAnalytics.csvFile")} help={t("funderAnalytics.theFirstRowMust")}>
           <input
-            className="inp"
+            className="inp u-height-auto u-padding-sp-2-10px"
             id="import-file"
             type="file"
             accept=".csv,text/csv"
-            style={{ height: "auto", padding: "8px 10px" }}
+
             onChange={async (e) => {
               const file = e.target.files?.[0];
               setResult(null);
@@ -245,7 +245,7 @@ function ImportPanel() {
                     </td>
                     <td>
                       <select
-                        className="sel"
+                        className="sel u-height-30px u-max-width-280px"
                         id={`map-${targetRow.key}`}
                         value={mapping[targetRow.key] ?? ""}
                         onChange={(e) =>
@@ -256,7 +256,7 @@ function ImportPanel() {
                             return next;
                           })
                         }
-                        style={{ height: "30px", maxWidth: "280px" }}
+
                       >
                         <option value="">{t("funderAnalytics.notMapped")}</option>
                         {columns.map((c) => (
@@ -303,7 +303,7 @@ function ExportsPanel() {
   });
   const bundle = useApiMutation((api) => api.exportBundle());
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
       <section className="card" aria-labelledby="pf-h">
         <div className="card-h">
           <div>
@@ -314,7 +314,7 @@ function ExportsPanel() {
             <label className="lbl" htmlFor="pf-year">
               {t("funderAnalytics.year")}
             </label>
-            <input className="inp" id="pf-year" inputMode="numeric" value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, "").slice(0, 4))} style={{ width: "88px" }} />
+            <input className="inp u-width-88px" id="pf-year" inputMode="numeric" value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, "").slice(0, 4))} />
             <button type="button" className="btn btn-secondary" disabled={year.length !== 4 || csv.state === "saving"} onClick={() => csv.run()}>
               <Download className="ic" aria-hidden="true" />
               {t("funderAnalytics.downloadCsv")}
@@ -342,7 +342,7 @@ function ExportsPanel() {
           </div>
         ) : null}
         {list.data && (
-          <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("funderAnalytics.n990PfGrantList")}>
+          <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("funderAnalytics.n990PfGrantList")}>
             <table className="tbl" aria-label={t("funderAnalytics.n990PfGrantList2")}>
               <thead>
                 <tr>
@@ -356,7 +356,7 @@ function ExportsPanel() {
                 {list.data.items.map((i) => (
                   <tr key={i.awardId}>
                     <td>
-                      <div className="row wrap" style={{ gap: "6px" }}>
+                      <div className="row wrap u-gap-6px">
                         <span className="b">{i.recipientName}</span>
                         <VerificationBadge verification={i.recipientVerification} />
                       </div>
@@ -462,12 +462,12 @@ export default function Analytics() {
                     </EmptyState>
                   </div>
                 ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                  <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
                     <div className="row">
                       <label className="lbl" htmlFor="cycle-pick">
                         {t("funderAnalytics.competition")}
                       </label>
-                      <select className="sel" id="cycle-pick" value={current} onChange={(e) => setCompetitionId(e.target.value)} style={{ maxWidth: "360px" }}>
+                      <select className="sel u-max-width-360px" id="cycle-pick" value={current} onChange={(e) => setCompetitionId(e.target.value)}>
                         {competitions.map((c) => (
                           <option key={c.id} value={c.id}>
                             {c.title}

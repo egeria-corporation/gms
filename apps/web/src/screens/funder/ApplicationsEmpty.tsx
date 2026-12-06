@@ -27,61 +27,61 @@ export default function ApplicationsEmpty() {
               </div>
             </div>
           </div>
-          <div className="card empty" style={{ minHeight: "360px", justifyContent: "center", padding: "64px 24px" }}>
+          <div className="card empty u-min-height-360px u-justify-content-center u-padding-sp-16-sp-6">
             <Inbox className="ic" aria-hidden="true" />
-            <h3 style={{ fontSize: "20px" }}>{t("applicationsEmpty.noApplicationsYet")}</h3>
-            <p style={{ fontSize: "15px" }}>
+            <h3 className="fs-2xl">{t("applicationsEmpty.noApplicationsYet")}</h3>
+            <p className="fs-lg">
               {t("applicationsEmpty.publishAnOpportunityTo")}
             </p>
-            <div className="acts" style={{ marginTop: "10px" }}>
+            <div className="acts u-margin-top-10px">
               <Link to={`${base}/programs`} className="btn btn-primary btn-lg">
                 {t("applicationsEmpty.createAProgram")}
               </Link>
-              <Link to={`${base}/import`} className="b" style={{ fontSize: "14px" }}>
+              <Link to={`${base}/import`} className="b fs-md">
                 {t("applicationsEmpty.importApplicationsFromCsv")}
               </Link>
             </div>
           </div>
-          <div className="card" style={{ padding: "18px 20px", background: "#F7FAFA" }}>
-            <div className="eyebrow" style={{ marginBottom: "12px" }}>
+          <div className="card u-padding-18px-sp-5 u-bg-hover">
+            <div className="eyebrow u-margin-bottom-sp-3">
               {t("applicationsEmpty.whatHappensNext")}
             </div>
             <div className="stp" role="group" aria-label={t("applicationsEmpty.setupSteps")}>
-              <Link to={`${base}/programs`} className="s" style={{ textDecoration: "none" }}>
+              <Link to={`${base}/programs`} className="s u-text-decoration-none">
                 <span className="n">1</span>
-                <div style={{ minWidth: 0 }}>
+                <div className="u-min-width-0">
                   <div>{t("applicationsEmpty.program")}</div>
-                  <div className="small muted" style={{ fontWeight: 400, whiteSpace: "normal" }}>
+                  <div className="small muted u-font-weight-400 u-white-space-normal">
                     {t("applicationsEmpty.budgetDefaultsOwner")}
                   </div>
                 </div>
               </Link>
               <div className="ln"></div>
-              <Link to={`${base}/opportunities/new`} className="s" style={{ textDecoration: "none" }}>
+              <Link to={`${base}/opportunities/new`} className="s u-text-decoration-none">
                 <span className="n">2</span>
-                <div style={{ minWidth: 0 }}>
+                <div className="u-min-width-0">
                   <div>{t("applicationsEmpty.opportunity")}</div>
-                  <div className="small muted" style={{ fontWeight: 400, whiteSpace: "normal" }}>
+                  <div className="small muted u-font-weight-400 u-white-space-normal">
                     {t("applicationsEmpty.fundingDatesWhoCan")}
                   </div>
                 </div>
               </Link>
               <div className="ln"></div>
-              <Link to={`${base}/forms`} className="s" style={{ textDecoration: "none" }}>
+              <Link to={`${base}/forms`} className="s u-text-decoration-none">
                 <span className="n">3</span>
-                <div style={{ minWidth: 0 }}>
+                <div className="u-min-width-0">
                   <div>{t("applicationsEmpty.form")}</div>
-                  <div className="small muted" style={{ fontWeight: 400, whiteSpace: "normal" }}>
+                  <div className="small muted u-font-weight-400 u-white-space-normal">
                     {t("applicationsEmpty.fieldsPassportPrefillsBudget")}
                   </div>
                 </div>
               </Link>
               <div className="ln"></div>
-              <Link to={`${base}/opportunities`} className="s" style={{ textDecoration: "none" }}>
+              <Link to={`${base}/opportunities`} className="s u-text-decoration-none">
                 <span className="n">4</span>
-                <div style={{ minWidth: 0 }}>
+                <div className="u-min-width-0">
                   <div>{t("applicationsEmpty.launch")}</div>
-                  <div className="small muted" style={{ fontWeight: 400, whiteSpace: "normal" }}>
+                  <div className="small muted u-font-weight-400 u-white-space-normal">
                     {t("applicationsEmpty.stagesReviewersChecklistPublic")}
                   </div>
                 </div>

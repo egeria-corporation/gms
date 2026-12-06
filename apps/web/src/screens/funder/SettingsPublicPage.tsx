@@ -97,9 +97,9 @@ export default function SettingsPublicPage() {
       <title>{t("settingsPublicPage.publicPageSettings", { name: ws.name })}</title>
       <main className="main">
         <PageHeader crumbs={[{ label: ws.name, to: base }, { label: t("settingsPublicPage.settings") }, { label: t("settingsPublicPage.publicPage") }]} title={t("settingsPublicPage.settings")} meta={<span>{ws.name}</span>} />
-        <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+        <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
           <SettingsNav base={base} active="public-page" />
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
             <PoweredByCard />
             <AwardListingCard />
           </div>

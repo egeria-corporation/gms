@@ -32,15 +32,15 @@ function KeepCurrent({ answer, onChanged }: { answer: LibraryAnswer; onChanged: 
     <section className="card" aria-labelledby={`keep-${answer.id}`}>
       <div className="card-h">
         <div>
-          <h2 id={`keep-${answer.id}`} style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id={`keep-${answer.id}`}>
             {t("answerLibrary.keepItCurrent")}
           </h2>
           <p className="small muted">{t("answerLibrary.staleNote", { months: STALE_AFTER_MONTHS })}</p>
         </div>
         <SaveNote state={save.state === "saved" && !dirty ? "saved" : verify.state === "saved" ? "saved" : "idle"} savedText={verify.state === "saved" && save.state !== "saved" ? t("answerLibrary.markedAsVerified") : t("answerLibrary.saved")} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
+        <div className="row u-gap-10px u-flex-wrap-wrap">
           <StaleBadge lastVerifiedAt={answer.lastVerifiedAt} />
           <button
             type="button"
@@ -59,12 +59,12 @@ function KeepCurrent({ answer, onChanged }: { answer: LibraryAnswer; onChanged: 
           </span>
         </div>
         {verify.error ? <ErrorBanner error={verify.error} title={t("answerLibrary.itWasNotMarkedAsVerified")} /> : null}
-        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-10px">
           <span className="eyebrow">{t("answerLibrary.shorterAndLongerVersions")}</span>
-          <p className="small muted" style={{ margin: 0 }}>{t("answerLibrary.whenAQuestionHasALimit")}</p>
+          <p className="small muted u-margin-0">{t("answerLibrary.whenAQuestionHasALimit")}</p>
           {VARIANT_KEYS.map((k: VariantKey) => (
             <Field key={k} id={`var-${k}-${answer.id}`} label={t("answerLibrary.variantField", { name: variantLabel(k), words: VARIANT_WORDS[k] })} help={t("answerLibrary.wordsCount", { count: countText(variants[k] ?? "").words })}>
-              <textarea id={`var-${k}-${answer.id}`} className="ta" style={{ minHeight: k === "short" ? "56px" : "88px" }} value={variants[k] ?? ""} onChange={(e) => setVariants({ ...variants, [k]: e.target.value })} />
+              <textarea id={`var-${k}-${answer.id}`} className={["ta", k === "short" ? "u-min-height-sp-14" : "u-min-height-88px"].filter(Boolean).join(" ")} value={variants[k] ?? ""} onChange={(e) => setVariants({ ...variants, [k]: e.target.value })} />
             </Field>
           ))}
         </div>
@@ -116,7 +116,7 @@ function AnswerEditor({ answer, onSaved, onCancel }: { answer: Answer | null; on
     >
       <div className="card-h">
         <div>
-          <h2 style={{ fontSize: "18px" }}>{answer ? answer.title : t("answerLibrary.newAnswer")}</h2>
+          <h2 className="fs-xl">{answer ? answer.title : t("answerLibrary.newAnswer")}</h2>
           {answer && (
             <p className="small muted">
               {t("answerLibrary.versionUpdated", { version: String(answer.version), ago: timeAgo(answer.updatedAt) })}
@@ -125,24 +125,24 @@ function AnswerEditor({ answer, onSaved, onCancel }: { answer: Answer | null; on
         </div>
         <SaveNote state={save.state} savedText={answer ? t("answerLibrary.savedAsANewVersion") : t("answerLibrary.saved")} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
         {save.error && !problemFor(save.error, "title") ? <ErrorBanner error={save.error} /> : null}
         <Field id="ans-title" label={t("answerLibrary.title")} required error={problemFor(save.error, "title")}>
           <input className="inp" id="ans-title" value={title} onChange={(e) => setTitle(e.target.value)} required />
         </Field>
         <Field id="ans-body" label={t("answerLibrary.answer")} help={t("answerLibrary.plainTextAdjustItToEach")}>
-          <textarea className="ta" id="ans-body" style={{ minHeight: "220px" }} value={body} onChange={(e) => setBody(e.target.value)} />
+          <textarea className="ta u-min-height-220px" id="ans-body" value={body} onChange={(e) => setBody(e.target.value)} />
         </Field>
         <div className="counter">{t("answerLibrary.wordsCount", { count: countWords(body) })}</div>
         {answer && (
           <div>
-            <div className="eyebrow" style={{ marginBottom: "6px" }}>
+            <div className="eyebrow u-margin-bottom-6px">
               {t("answerLibrary.usedIn")}
             </div>
             {used.length === 0 ? (
               <p className="small muted">{t("answerLibrary.notUsedInAnApplicationYet")}</p>
             ) : (
-              <ul style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "14px" }}>
+              <ul className="u-display-flex u-flex-direction-column u-gap-sp-1 fs-md">
                 {used.map((u, i) => (
                   <li key={i}>{u.title ?? u.applicationId}</li>
                 ))}
@@ -220,29 +220,29 @@ export default function AnswerLibrary() {
                   </EmptyState>
                 </div>
               ) : (
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.6fr)", gap: "20px", alignItems: "start" }}>
-                  <ul className="card" aria-label={t("answerLibrary.answers")} style={{ display: "flex", flexDirection: "column", padding: "8px" }}>
+                <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1-6fr u-gap-sp-5 u-align-items-start">
+                  <ul className="card u-display-flex u-flex-direction-column u-padding-sp-2" aria-label={t("answerLibrary.answers")}>
                     {answers.map((a) => {
                       const on = selected !== "new" && current?.id === a.id;
                       return (
                         <li key={a.id}>
                           <button
                             type="button"
-                            className="btn btn-ghost btn-block"
+                            className={["btn btn-ghost btn-block u-height-auto u-padding-10px-sp-3 u-justify-content-flex-start u-text-align-left", on ? "u-background-og-teal-soft" : ""].filter(Boolean).join(" ")}
                             aria-pressed={on}
                             onClick={() => setSelected(a.id)}
-                            style={{ height: "auto", padding: "10px 12px", justifyContent: "flex-start", textAlign: "left", background: on ? "var(--og-teal-soft)" : undefined }}
+
                           >
-                            <span style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: 0 }}>
+                            <span className="u-display-flex u-flex-direction-column u-gap-3px u-min-width-0">
                               <span className="b">{a.title}</span>
-                              <span className="small muted" style={{ fontWeight: 400 }}>
+                              <span className="small muted u-font-weight-400">
                                 {t("answerLibrary.listMeta", { version: String(a.version), words: a.words, used: (a.usedIn ?? []).length })}
                               </span>
-                              <span style={{ fontWeight: 400 }}>
+                              <span className="u-font-weight-400">
                                 <StaleBadge lastVerifiedAt={a.lastVerifiedAt} compact />
                               </span>
                               {(a.tags ?? []).length > 0 && (
-                                <span className="row" style={{ gap: "4px", flexWrap: "wrap", fontWeight: 400 }}>
+                                <span className="row u-gap-sp-1 u-flex-wrap-wrap u-font-weight-400">
                                   {(a.tags ?? []).map((t) => (
                                     <span key={t} className="tag">
                                       {t}
@@ -256,7 +256,7 @@ export default function AnswerLibrary() {
                       );
                     })}
                   </ul>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                  <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
                     {editing && canEdit && (
                       <AnswerEditor
                         answer={current}

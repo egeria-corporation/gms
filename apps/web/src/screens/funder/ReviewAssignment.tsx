@@ -43,7 +43,7 @@ function AutoAssignDialog({ competitionId, stage, onClose, onDone }: { competiti
         {run.error !== null && <ErrorBanner error={run.error} />}
         <Field id="auto-per" label={t("reviewAssignment.reviewersPerApplication")} help={t("reviewAssignment.fillsTheGapsOnly")}>
           <input
-            className="inp"
+            className="inp u-width-100px"
             id="auto-per"
             inputMode="numeric"
             value={per}
@@ -51,7 +51,7 @@ function AutoAssignDialog({ competitionId, stage, onClose, onDone }: { competiti
               setPer(e.target.value);
               setPlan(null);
             }}
-            style={{ width: "100px" }}
+
           />
         </Field>
         {plan && (
@@ -171,7 +171,7 @@ export default function ReviewAssignment() {
                   <span>·</span>
                   <label className="row">
                     {t("reviewAssignment.stage")}
-                    <select className="sel" style={{ width: "auto", height: "28px" }} value={stage.key} onChange={(e) => setParams({ competition: competition.id, stage: e.target.value })}>
+                    <select className="sel u-width-auto u-height-sp-7" value={stage.key} onChange={(e) => setParams({ competition: competition.id, stage: e.target.value })}>
                       {competition.stages.map((s) => (
                         <option key={s.key} value={s.key}>
                           {s.label}
@@ -210,7 +210,7 @@ export default function ReviewAssignment() {
               <div className="card-h">
                 <h2 id="panels-h">{t("funderPanel.panelAndDecisions")}</h2>
               </div>
-              <ul className="card-b" style={{ margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+              <ul className="card-b u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-2">
                 {ready.map((c) => (
                   <li key={c.id}>
                     <Link to={`${base}/competitions/${c.id}/panel`}>{c.title}</Link>
@@ -247,10 +247,10 @@ export default function ReviewAssignment() {
                     <th>{t("reviewAssignment.reviewer")}</th>
                     {rows.map((a) => (
                       <th key={a.id}>
-                        <div className="col" style={{ gap: "2px", alignItems: "center" }}>
+                        <div className="col u-gap-2px u-align-items-center">
                           <Link to={`${base}/applications/${a.id}`}>{a.applicant.name ?? a.title}</Link>
                           <VerificationBadge verification={a.applicant.verification} level={a.applicant.level} />
-                          <span className="xs muted" style={{ textTransform: "none", letterSpacing: 0 }}>
+                          <span className="xs muted u-text-transform-none u-letter-spacing-0">
                             {t("reviewAssignment.assigned", { active: active(a.id) })}
                           </span>
                         </div>
@@ -262,7 +262,7 @@ export default function ReviewAssignment() {
                 <tbody>
                   {reviewers.map((r) => (
                     <tr key={r.userId}>
-                      <td style={{ padding: "6px 12px" }}>
+                      <td className="u-padding-6px-sp-3">
                         <div className="ent">
                           <span className="nm">{r.name}</span>
                           <span className="small muted">{r.role.replace(/_/g, " ") || t("reviewAssignment.reviewer2")}</span>

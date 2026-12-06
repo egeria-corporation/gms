@@ -23,7 +23,7 @@ export function PageHeader({ crumbs, title, badge, meta, actions }: { crumbs?: C
       {crumbs && crumbs.length > 0 && (
         <nav className="crumbs" aria-label={tr("ui.breadcrumb")}>
           {crumbs.map((c, i) => (
-            <span key={`${c.label}-${i}`} className="row" style={{ gap: "6px" }}>
+            <span key={`${c.label}-${i}`} className="row u-gap-6px">
               {i > 0 && <span aria-hidden="true">›</span>}
               {c.to ? <Link to={c.to}>{c.label}</Link> : <span aria-current={i === crumbs.length - 1 ? "page" : undefined}>{c.label}</span>}
             </span>
@@ -83,7 +83,7 @@ export function Tabs<K extends string>({ label, tabs, active, onChange, idPrefix
 export function TabPanel({ idPrefix, tab, active, children }: { idPrefix: string; tab: string; active: string; children: ReactNode }) {
   if (tab !== active) return null;
   return (
-    <div role="tabpanel" id={`${idPrefix}-panel-${tab}`} aria-labelledby={`${idPrefix}-tab-${tab}`} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-5" role="tabpanel" id={`${idPrefix}-panel-${tab}`} aria-labelledby={`${idPrefix}-tab-${tab}`}>
       {children}
     </div>
   );
@@ -264,7 +264,7 @@ export function ErrorBanner({ error, onRetry, title = tr("ui.thatDidNotWork") }:
         <div className="t">{title}</div>
         <div className="d">{errorMessage(error)}</div>
         {problems.length > 0 && (
-          <ul className="d" style={{ listStyle: "disc", paddingLeft: "18px" }}>
+          <ul className="d u-list-style-disc u-padding-left-18px">
             {problems.map((p, i) => (
               <li key={i}>
                 {(p.path ?? p.field) ? <span className="mono">{p.path ?? p.field}</span> : null} {p.message}

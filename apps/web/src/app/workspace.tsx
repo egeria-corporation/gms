@@ -57,7 +57,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   if (load.status === "missing") return <NotFound />;
   if (load.status === "error") {
     return (
-      <div className="gms gms-frame" style={{ alignItems: "center", justifyContent: "center" }}>
+      <div className="gms gms-frame u-align-items-center u-justify-content-center">
         <div className="empty" role="alert">
           <TriangleExclamationPoint className="ic" aria-hidden="true" />
           <h3>{t("workspace.thisWorkspaceCouldNotBe")}</h3>

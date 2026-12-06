@@ -32,7 +32,7 @@ export function SessionsCard({ email, onSignOut }: { email: string | null; onSig
   return (
     <section className="card" id="sessions" aria-labelledby="sessions-h">
       <div className="card-h">
-        <h2 id="sessions-h" style={{ fontSize: "15px" }}>
+        <h2 className="fs-lg" id="sessions-h">
           {t("accountSessions.sessions")}
         </h2>
         <div className="row wrap">
@@ -69,7 +69,7 @@ export function SessionsCard({ email, onSignOut }: { email: string | null; onSig
         </div>
       )}
       {sessions.status === "ready" && sessions.data.length > 0 && (
-        <div className="tbl-wrap" style={{ border: 0, borderRadius: "0 0 12px 12px" }} tabIndex={0} role="region" aria-label={t("accountSessions.sessionsScrollable")}>
+        <div className="tbl-wrap u-border-0 u-border-radius-0-0-r-md-r-md" tabIndex={0} role="region" aria-label={t("accountSessions.sessionsScrollable")}>
           <table className="tbl" aria-label={t("accountSessions.sessions")}>
             <thead>
               <tr>
@@ -78,7 +78,7 @@ export function SessionsCard({ email, onSignOut }: { email: string | null; onSig
                 <th scope="col">{t("accountSessions.lastActive")}</th>
                 <th scope="col">{t("accountSessions.signedIn")}</th>
                 <th scope="col">{t("accountSessions.secondFactor")}</th>
-                <th scope="col" style={{ width: "100px" }}>
+                <th className="u-width-100px" scope="col">
                   <span className="sr">{t("accountSessions.actions")}</span>
                 </th>
               </tr>
@@ -89,11 +89,11 @@ export function SessionsCard({ email, onSignOut }: { email: string | null; onSig
                 return (
                   <tr key={s.id}>
                     <td>
-                      <span className="row" style={{ gap: "8px" }}>
+                      <span className="row u-gap-sp-2">
                         <Icon className="ic" aria-hidden="true" />
                         {s.device ?? t("accountSessions.unknownDevice")}
                         {s.current && (
-                          <span className="bdg bdg-ok" style={{ marginLeft: "4px" }}>
+                          <span className="bdg bdg-ok u-margin-left-sp-1">
                             <Check className="ic" aria-hidden="true" />
                             {t("accountSessions.thisDevice")}
                           </span>

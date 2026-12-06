@@ -78,7 +78,7 @@ export function SignatureRecords({ awardId, agreement, recipientName, funderName
         <h3 id="signatures-h">{t("awardSections.signatureRecords")}</h3>
         <span className="small muted">{t("awardSections.typedNameTimeIp")}</span>
       </div>
-      <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("awardSections.signatureRecordsScrollable")}>
+      <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("awardSections.signatureRecordsScrollable")}>
         <table className="tbl" aria-label={t("awardSections.signatureRecords")}>
           <thead>
             <tr>
@@ -119,7 +119,7 @@ export function AwardDocuments({ award }: { award: AwardDetail }) {
         <h3 id="award-docs-h">{t("awardSections.documents")}</h3>
         <span className="small muted">{t("awardSections.generatedByTheGms")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
         {(letter.error !== null || pdf.error !== null) && <ErrorBanner error={letter.error ?? pdf.error} />}
         <div className="doc">
           <span className="ft ft-pdf">PDF</span>
@@ -251,7 +251,7 @@ export function AwardCloseout({ award, onChanged }: { award: AwardDetail; onChan
         <h3 id="closeout-h">{t("awardSections.closeout")}</h3>
         <span className="small muted">{award.status === "completed" ? t("awardSections.thisAwardIsComplete") : blocking ? t("awardSections.ofNotMet", { blocking, count: checks.length }) : t("awardSections.readyToComplete")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {done && <Notice tone="ok" title={done} />}
         {(complete.error !== null || resume.error !== null || stop.error !== null) && <ErrorBanner error={complete.error ?? resume.error ?? stop.error} />}
         <ul className="rc" aria-label={t("awardSections.closeoutChecklist")}>
@@ -272,7 +272,7 @@ export function AwardCloseout({ award, onChanged }: { award: AwardDetail; onChan
             );
           })}
         </ul>
-        <div className="row wrap" style={{ gap: "8px" }}>
+        <div className="row wrap u-gap-sp-2">
           {award.status === "active" && (
             <>
               <button
