@@ -45,15 +45,15 @@ function CopyDialog({ item, workspaces, onClose }: { item: Item; workspaces: MeW
       <div className="hd">
         <h2 id="gallery-copy-title">{done ? t("galleryItem.copiedToYourWorkspace") : t("galleryItem.useThisTemplate")}</h2>
       </div>
-      <div className="bd" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="bd u-display-flex u-flex-direction-column u-gap-sp-3">
         {copy.error !== null && <ErrorBanner error={copy.error} title={t("galleryItem.theTemplateCouldNotBe")} />}
         {done ? (
           <>
-            <p className="row" style={{ gap: "8px" }}>
+            <p className="row u-gap-sp-2">
               <CircleCheck className="ic" aria-hidden="true" />
               {t("galleryItem.nowYours", { count: done.result.created.length, workspace: done.ws.name })}
             </p>
-            <ul aria-label={t("galleryItem.whatWasCopied")} style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <ul className="u-margin-0 u-padding-left-18px u-display-flex u-flex-direction-column u-gap-6px" aria-label={t("galleryItem.whatWasCopied")}>
               {done.result.created.map((c) => {
                 const link = hrefOf(done.ws.handle, c);
                 return (
@@ -174,12 +174,12 @@ export default function GalleryItem() {
   return (
     <GalleryFrame>
       {item.status === "loading" && (
-        <div className="wrap-c" style={{ paddingTop: "32px", paddingBottom: "32px" }}>
+        <div className="wrap-c u-padding-top-sp-8 u-padding-bottom-sp-8">
           <Loading label={t("galleryItem.loadingTheTemplate")} />
         </div>
       )}
       {item.status === "error" && (
-        <div className="wrap-c" style={{ paddingTop: "32px", paddingBottom: "32px" }}>
+        <div className="wrap-c u-padding-top-sp-8 u-padding-bottom-sp-8">
           <ErrorBanner error={item.error} onRetry={item.reload} title={t("galleryItem.theTemplateCouldNotBe2")} />
         </div>
       )}
@@ -199,31 +199,31 @@ function ItemPage({ item }: { item: Item }) {
     <>
       <title>{t("galleryItem.templateGalleryOpengrantsGms", { title: item.title })}</title>
       <meta name="description" content={item.summary} />
-      <section style={{ background: "var(--grad-hero)", paddingTop: "28px", paddingBottom: "24px" }}>
-        <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <section className="u-bg-hero u-padding-top-sp-7 u-padding-bottom-sp-6">
+        <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-3">
           <nav aria-label={t("galleryItem.breadcrumb")} className="crumbs">
-            <Link to="/templates" className="row" style={{ gap: "4px" }}>
+            <Link to="/templates" className="row u-gap-sp-1">
               <ArrowLeft className="ic ic-sm" aria-hidden="true" />
               {t("galleryItem.templateGallery")}
             </Link>
           </nav>
           <KindBadge kind={item.kind} />
-          <h1 style={{ fontSize: "32px", maxWidth: "780px", color: "var(--og-navy-dark)" }}>{item.title}</h1>
-          <p style={{ fontSize: "17px", maxWidth: "720px", lineHeight: 1.6 }}>{item.summary}</p>
+          <h1 className="fs-4xl u-max-width-780px u-color-og-navy-dark">{item.title}</h1>
+          <p className="fs-xl u-max-width-720px u-line-height-1-6">{item.summary}</p>
           <AuthorLine author={item.author} />
         </div>
       </section>
       {/* wrap-reverse: on a narrow screen the panel with "Use this template" comes first. */}
-      <div className="wrap-c" style={{ display: "flex", flexWrap: "wrap-reverse", gap: "24px", alignItems: "start", paddingTop: "24px", paddingBottom: "48px" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px", minWidth: 0, flex: "1 1 520px" }}>
-          <h2 style={{ fontSize: "18px" }}>{t("galleryItem.preview")}</h2>
+      <div className="wrap-c u-display-flex u-flex-wrap-wrap-reverse u-gap-sp-6 u-align-items-start u-padding-top-sp-6 u-padding-bottom-sp-12">
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-3 u-min-width-0 u-flex-1-1-520px">
+          <h2 className="fs-xl">{t("galleryItem.preview")}</h2>
           <p className="small muted">{t("galleryItem.thisIsExactlyWhatYou")}</p>
           <SnapshotPreview snapshot={item.snapshot} />
         </div>
-        <aside className="card" aria-label={t("galleryItem.aboutThisTemplate")} style={{ flex: "1 1 260px", maxWidth: "360px" }}>
-          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <aside className="card u-flex-1-1-260px u-max-width-360px" aria-label={t("galleryItem.aboutThisTemplate")}>
+          <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
             <UsePanel item={item} />
-            <dl className="kv small" style={{ margin: 0, gridTemplateColumns: "88px minmax(0, 1fr)" }}>
+            <dl className="kv small u-margin-0 u-grid-template-columns-88px-minmax-0-1fr">
               <dt>{t("galleryItem.kind")}</dt>
               <dd>{KIND_LABEL[item.kind]}</dd>
               <dt>{t("galleryItem.includes")}</dt>
@@ -237,7 +237,7 @@ function ItemPage({ item }: { item: Item }) {
             </dl>
             <TagList tags={item.tags} />
             <LicenceNote author={item.author} />
-            <p className="small muted row" style={{ gap: "6px" }}>
+            <p className="small muted row u-gap-6px">
               <LayoutTemplate className="ic ic-sm" aria-hidden="true" />{t("galleryItem.aCopyIsYoursLater")}
             </p>
           </div>

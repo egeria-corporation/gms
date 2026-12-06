@@ -24,19 +24,19 @@ export function LoopsFrame({ children }: { children: ReactNode }) {
   const { sessionState } = useServices();
   const signedIn = sessionState.status === "signedIn";
   return (
-    <div className="gms pub gms-frame" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
-      <header style={{ borderBottom: "1px solid var(--og-gray-200)", background: "var(--og-white)" }}>
-        <div className="wrap-c" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", minHeight: "64px", flexWrap: "wrap" }}>
-          <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", fontFamily: "var(--font-display)", fontWeight: 700, color: "var(--og-navy-dark)", fontSize: "16px" }}>
-            <img src="/brand/opengrants-logo-black.png" alt="OpenGrants" style={{ height: "22px", width: "auto", display: "block" }} />
-            <span style={{ color: "var(--og-teal-dark)", fontWeight: 500 }}>GMS</span>
+    <div className="gms pub gms-frame u-display-flex u-flex-direction-column u-min-height-100vh">
+      <header className="u-border-bottom-1px-solid-og-gray-200 u-background-og-white">
+        <div className="wrap-c u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-6 u-min-height-sp-16 u-flex-wrap-wrap">
+          <Link className="u-display-flex u-align-items-center u-gap-10px u-text-decoration-none u-font-family-font-display u-fw-700 u-color-og-navy-dark fs-lg" to="/">
+            <img className="u-height-22px u-width-auto u-display-block" src="/brand/opengrants-logo-black.png" alt="OpenGrants" />
+            <span className="u-color-og-teal-dark u-font-weight-500">GMS</span>
           </Link>
-          <nav aria-label={t("loops.nav.primary")} style={{ display: "flex", alignItems: "center", gap: "24px", fontSize: "14px", fontWeight: 700, flexWrap: "wrap" }}>
-            <Link to="/for-funders" style={{ color: "var(--og-gray-800)", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <nav className="u-display-flex u-align-items-center u-gap-sp-6 fs-md u-fw-700 u-flex-wrap-wrap" aria-label={t("loops.nav.primary")}>
+            <Link className="u-color-og-gray-800 u-display-inline-flex u-align-items-center u-gap-6px" to="/for-funders">
               <Sparkles className="ic" aria-hidden="true" />
               {t("loops.nav.forFunders")}
             </Link>
-            <Link to="/partners" style={{ color: "var(--og-gray-800)", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <Link className="u-color-og-gray-800 u-display-inline-flex u-align-items-center u-gap-6px" to="/partners">
               <Handshake className="ic" aria-hidden="true" />
               {t("loops.nav.partners")}
             </Link>
@@ -52,14 +52,14 @@ export function LoopsFrame({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main style={{ flex: 1 }}>{children}</main>
+      <main className="u-flex-1">{children}</main>
       <footer className="pub-foot">
         <div className="wrap-c">
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "20px", height: "20px" }} />
+          <div className="u-display-flex u-align-items-center u-gap-10px">
+            <img className="u-width-sp-5 u-height-sp-5" src="/brand/opengrants-icon-color.png" alt="" />
             <span>{t("loops.footer.free")}</span>
           </div>
-          <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+          <div className="u-display-flex u-gap-18px u-flex-wrap-wrap">
             <Link to="/">{t("loops.footer.about")}</Link>
           </div>
         </div>
@@ -92,7 +92,7 @@ export function FunderQuickStart({ source, token, joiningWith, headingId }: { so
   if (sessionState.status !== "signedIn") {
     const back = `${location.pathname}${location.search ? `${location.search}&` : "?"}setup=1`;
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="u-display-flex u-flex-direction-column u-gap-10px">
         <p className="muted">{t("loops.quickStart.signInFirst")}</p>
         <div>
           <button
@@ -135,7 +135,7 @@ export function FunderQuickStart({ source, token, joiningWith, headingId }: { so
   }
 
   return (
-    <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "12px" }} aria-labelledby={headingId}>
+    <form className="u-display-flex u-flex-direction-column u-gap-sp-3" onSubmit={submit} aria-labelledby={headingId}>
       {joiningWith && <p className="small muted">{t("loops.quickStart.joiningWith", { name: joiningWith })}</p>}
       <Field id={`${headingId}-name`} label={t("loops.quickStart.organizationName")} required help={t("loops.quickStart.organizationNameHelp")} error={problemFor(error, "displayName")}>
         <input id={`${headingId}-name`} className="inp" value={name} onChange={(e) => setName(e.target.value)} autoComplete="organization" />

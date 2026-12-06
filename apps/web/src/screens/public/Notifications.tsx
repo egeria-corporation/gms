@@ -91,14 +91,14 @@ function Group({ ws, filter, onCount }: { ws: MeWorkspace; filter: Filter; onCou
   return (
     <section className="card" aria-labelledby={headingId}>
       <div className="card-h">
-        <div className="row" style={{ gap: "10px" }}>
-          <span style={{ width: "4px", height: "20px", background: ws.kind === "funder" ? "var(--og-navy-dark)" : "var(--og-blue)", borderRadius: "2px" }} aria-hidden="true"></span>
-          <h2 id={headingId} style={{ fontSize: "15px" }}>
+        <div className="row u-gap-10px">
+          <span className={["u-width-sp-1 u-height-sp-5 u-r-xs", ws.kind === "funder" ? "u-background-og-navy-dark" : "u-bg-blue"].filter(Boolean).join(" ")} aria-hidden="true"></span>
+          <h2 className="fs-lg" id={headingId}>
             {ws.name}
           </h2>
           <span className="role">{ws.kind === "funder" ? t("notifications.funder") : t("notifications.applicant")}</span>
         </div>
-        <div className="row" style={{ gap: "10px" }}>
+        <div className="row u-gap-10px">
           {list && <span className="muted small">{list.unread > 0 ? t("notifications.new", { unread: list.unread }) : t("notifications.allRead")}</span>}
           {list && list.unread > 0 && (
             <button className="btn btn-sm btn-secondary" type="button" aria-label={t("notifications.markAllReadIn", { name: ws.name })} onClick={() => void markAll(list)}>
@@ -108,42 +108,42 @@ function Group({ ws, filter, onCount }: { ws: MeWorkspace; filter: Filter; onCou
         </div>
       </div>
       {query.status === "loading" && (
-        <div style={{ padding: "0 20px" }}>
+        <div className="u-padding-0-sp-5">
           <Loading label={t("notifications.loadingNotifications")} />
         </div>
       )}
       {query.status === "error" && (
-        <div style={{ padding: "16px 20px" }}>
+        <div className="u-padding-sp-4-sp-5">
           <ErrorBanner error={query.error} onRetry={query.reload} />
         </div>
       )}
       {markError !== null && (
-        <div style={{ padding: "16px 20px 0" }}>
+        <div className="u-padding-sp-4-sp-5-0">
           <ErrorBanner error={markError} title={t("notifications.couldNotMarkAsRead")} />
         </div>
       )}
-      {list && items.length === 0 && <p className="small muted" style={{ padding: "16px 20px" }}>{filter === "unread" ? t("notifications.nothingUnreadHere") : t("notifications.nothingHasHappenedHereYet")}</p>}
+      {list && items.length === 0 && <p className="small muted u-padding-sp-4-sp-5">{filter === "unread" ? t("notifications.nothingUnreadHere") : t("notifications.nothingHasHappenedHereYet")}</p>}
       {list && items.length > 0 && (
         <ul>
           {items.map((n) => {
             const look = ICON[n.category] ?? ICON.application;
             const Icon = look.icon;
             return (
-              <li key={n.id} style={{ display: "grid", gridTemplateColumns: "36px minmax(0, 1fr) auto", gap: "14px", alignItems: "center", padding: "14px 20px", borderBottom: "1px solid var(--og-gray-100)", background: n.read ? undefined : "var(--og-gray-50)" }}>
+              <li className={["u-display-grid u-grid-template-columns-36px-minmax-0-1fr-auto u-gap-14px u-align-items-center u-padding-14px-sp-5 u-border-bottom-1px-solid-og-gray-100", n.read ? "" : "u-background-og-gray-50"].filter(Boolean).join(" ")} key={n.id}>
                 <span className={`av ${look.cls}`} aria-hidden="true">
                   <Icon className="ic" aria-hidden="true" />
                 </span>
-                <div style={{ minWidth: "0" }}>
+                <div className="u-min-width-0">
                   <div>
                     <Link to={hrefFor(n, ws)} className="b" onClick={() => !n.read && void markOne(list, n.id)}>
                       {n.titleLocalized ?? n.title}
                     </Link>
                     {n.message ? <span> {n.message}</span> : null}
                   </div>
-                  <div className="small muted row" style={{ gap: "8px", marginTop: "2px", flexWrap: "wrap" }}>
+                  <div className="small muted row u-gap-sp-2 u-margin-top-2px u-flex-wrap-wrap">
                     <span>{timeAgo(n.at)}</span>
                     <span aria-hidden="true">·</span>
-                    <span style={{ textTransform: "capitalize" }}>{n.category}</span>
+                    <span className="u-text-transform-capitalize">{n.category}</span>
                     {!n.read && <span className="tag">{t("notifications.unread")}</span>}
                   </div>
                 </div>
@@ -209,8 +209,8 @@ export default function Notifications() {
           </div>
         )}
         {meState.status === "ready" && (
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.8fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div className="u-display-grid u-grid-template-columns-minmax-0-1-8fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+            <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
               {meState.me.workspaces.map((ws) => (
                 <Group key={ws.id} ws={ws} filter={filter} onCount={onCount} />
               ))}

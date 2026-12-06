@@ -42,7 +42,14 @@ export default defineConfig({
     screenshot: "only-on-failure",
     ...devices["Desktop Chrome"],
     viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 1,
   },
+  projects: [
+    { name: "chromium", testIgnore: /visual-baselines\.spec\.ts/ },
+    { name: "visual-1440", testMatch: /visual-baselines\.spec\.ts/, use: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 } },
+    { name: "visual-390", testMatch: /visual-baselines\.spec\.ts/, use: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 } },
+    { name: "visual-reduced-motion", testMatch: /visual-baselines\.spec\.ts/, use: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" } },
+  ],
   // A built app, not the dev server. The dev server reloads the page the first time it has to
   // optimize a dependency it had not seen; a reload mid-flow wipes typed input and the in-page mock
   // state, which is how "applicant applies" used to fail on a cold run. A build cannot do that.

@@ -39,41 +39,41 @@ function Agents({ ws }: { ws: MeWorkspace }) {
     }
   };
   return (
-    <div style={{ borderTop: "1px solid var(--og-gray-200)" }}>
-      <div className="row" style={{ gap: "10px", padding: "12px 20px 4px", flexWrap: "wrap" }}>
-        <h3 style={{ fontSize: "14px" }}>{ws.name}</h3>
+    <div className="u-border-top-1px-solid-og-gray-200">
+      <div className="row u-gap-10px u-padding-sp-3-sp-5-sp-1 u-flex-wrap-wrap">
+        <h3 className="fs-md">{ws.name}</h3>
         <span className="role">{ws.kind === "funder" ? t("accountSettings.funder") : t("accountSettings.applicant")}</span>
         <span className="small muted">{roleTitle(ws.role)}</span>
       </div>
       {query.status === "loading" && (
-        <div style={{ padding: "0 20px" }}>
+        <div className="u-padding-0-sp-5">
           <Loading label={t("accountSettings.loadingConnectedAgents")} />
         </div>
       )}
       {query.status === "error" && (
-        <div style={{ padding: "12px 20px" }}>
+        <div className="u-padding-sp-3-sp-5">
           <ErrorBanner error={query.error} onRetry={query.reload} />
         </div>
       )}
-      {query.status === "ready" && query.data.length === 0 && <p className="small muted" style={{ padding: "4px 20px 16px" }}>{t("accountSettings.noAgentIsConnectedTo")}</p>}
+      {query.status === "ready" && query.data.length === 0 && <p className="small muted u-padding-sp-1-sp-5-sp-4">{t("accountSettings.noAgentIsConnectedTo")}</p>}
       {query.status === "ready" && query.data.length > 0 && (
         <ul>
           {query.data.map((c) => (
-            <li key={c.id} style={{ display: "grid", gridTemplateColumns: "36px minmax(0, 1fr) auto", gap: "14px", alignItems: "center", padding: "12px 20px", borderTop: "1px solid var(--og-gray-100)" }}>
+            <li className="u-display-grid u-grid-template-columns-36px-minmax-0-1fr-auto u-gap-14px u-align-items-center u-padding-sp-3-sp-5 u-border-top-1px-solid-og-gray-100" key={c.id}>
               <span className="av av-a" aria-hidden="true">
                 <Bot className="ic" aria-hidden="true" />
               </span>
-              <div style={{ minWidth: 0 }}>
+              <div className="u-min-width-0">
                 <div className="b">
                   {c.clientName ?? c.clientId}
-                  {!c.mine && <span className="tag" style={{ marginLeft: "8px" }}>{t("accountSettings.connectedByATeammate")}</span>}
+                  {!c.mine && <span className="tag u-margin-left-sp-2">{t("accountSettings.connectedByATeammate")}</span>}
                 </div>
                 <div className="small muted">
                   {c.lastUsedAt
                     ? t.rich("accountSettings.clientLine", { client: c.clientUri ?? c.clientId, connected: formatDate(c.createdAt), lastUsed: timeAgo(c.lastUsedAt), mono: (chunks) => <span className="mono">{chunks}</span> })
                     : t.rich("accountSettings.clientLineNeverUsed", { client: c.clientUri ?? c.clientId, connected: formatDate(c.createdAt), mono: (chunks) => <span className="mono">{chunks}</span> })}
                 </div>
-                <div className="row wrap" style={{ gap: "4px", marginTop: "6px" }}>
+                <div className="row wrap u-gap-sp-1 u-margin-top-6px">
                   {c.scopes.map((s) => (
                     <span key={s} className="tag">
                       {s}
@@ -90,7 +90,7 @@ function Agents({ ws }: { ws: MeWorkspace }) {
       )}
       <Dialog open={!!confirm} onClose={() => setConfirm(null)} labelledBy={`revoke-${ws.handle}`}>
         <div className="hd">
-          <h2 id={`revoke-${ws.handle}`} style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id={`revoke-${ws.handle}`}>
             {t("accountSettings.revokeConfirm", { name: confirm?.clientName ?? confirm?.clientId ?? "" })}
           </h2>
         </div>
@@ -142,8 +142,8 @@ export default function AccountSettings() {
             </div>
           </div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "24px", alignItems: "start" }}>
-          <nav className="card snav" aria-label={t("accountSettings.accountSections")} style={{ padding: "8px", display: "flex", flexDirection: "column", gap: "2px" }}>
+        <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-6 u-align-items-start">
+          <nav className="card snav u-padding-sp-2 u-display-flex u-flex-direction-column u-gap-2px" aria-label={t("accountSettings.accountSections")}>
             <a href="#profile">
               <span className="row">
                 <User className="ic" aria-hidden="true" />
@@ -175,15 +175,15 @@ export default function AccountSettings() {
               </span>
             </Link>
           </nav>
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px", minWidth: 0 }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-5 u-min-width-0">
             <section className="card" id="profile" aria-labelledby="profile-h">
               <div className="card-h">
-                <h2 id="profile-h" style={{ fontSize: "15px" }}>
+                <h2 className="fs-lg" id="profile-h">
                   {t("accountSettings.profile")}
                 </h2>
               </div>
               <div className="card-b">
-                <dl className="kv" style={{ fontSize: "14px" }}>
+                <dl className="kv fs-md">
                   {meState.status === "ready" && meState.me.displayName ? (
                     <>
                       <dt>{t("accountSettings.name")}</dt>
@@ -195,7 +195,7 @@ export default function AccountSettings() {
                   <dt>{t("accountSettings.signIn")}</dt>
                   <dd>{meState.status === "ready" && meState.me.signInMethod === "passport" ? "OpenGrants Passport" : t("accountSettings.oneTimeCodeSentTo")}</dd>
                 </dl>
-                <p className="help" style={{ marginTop: "10px" }}>
+                <p className="help u-margin-top-10px">
                   {t("accountSettings.yourOrganizationSDetailsAre")}
                 </p>
               </div>
@@ -203,7 +203,7 @@ export default function AccountSettings() {
 
             <section className="card" id="security" aria-labelledby="security-h">
               <div className="card-h">
-                <h2 id="security-h" style={{ fontSize: "15px" }}>
+                <h2 className="fs-lg" id="security-h">
                   {t("accountSettings.multiFactorAuthentication")}
                 </h2>
                 {factors === null ? null : factors.length > 0 ? (
@@ -218,14 +218,14 @@ export default function AccountSettings() {
                   </span>
                 )}
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                 <p>
                   {factors && factors.length > 0
                     ? t(session?.aal === "aal2" ? "accountSettings.authenticatorVerified" : "accountSettings.authenticatorNotYetVerified")
                     : t("accountSettings.funderAdminsAndFinanceAnd")}
                 </p>
                 {(!factors || factors.length === 0 || session?.aal !== "aal2") && (
-                  <Link to={signInPath("/account/agents", "mfa")} className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+                  <Link to={signInPath("/account/agents", "mfa")} className="btn btn-secondary u-align-self-flex-start">
                     {factors && factors.length > 0 ? t("accountSettings.verifyThisSession") : t("accountSettings.setUpAnAuthenticator")}
                   </Link>
                 )}
@@ -243,7 +243,7 @@ export default function AccountSettings() {
             <section className="card" id="agents" aria-labelledby="agents-h">
               <div className="card-h">
                 <div>
-                  <h2 id="agents-h" style={{ fontSize: "15px" }}>
+                  <h2 className="fs-lg" id="agents-h">
                     {t("accountSettings.connectedAgents")}
                   </h2>
                   <p className="small muted">{t("accountSettings.agentsActWithYourPermissions")}</p>
@@ -253,16 +253,16 @@ export default function AccountSettings() {
                 </Link>
               </div>
               {meState.status === "loading" && (
-                <div style={{ padding: "0 20px" }}>
+                <div className="u-padding-0-sp-5">
                   <Loading label={t("accountSettings.loadingYourWorkspaces")} />
                 </div>
               )}
               {meState.status === "error" && (
-                <div style={{ padding: "16px 20px" }}>
+                <div className="u-padding-sp-4-sp-5">
                   <ErrorBanner error={meState.error} onRetry={reloadMe} />
                 </div>
               )}
-              {meState.status === "ready" && meState.me.workspaces.length === 0 && <p className="small muted" style={{ padding: "16px 20px" }}>{t("accountSettings.youDoNotBelongTo")}</p>}
+              {meState.status === "ready" && meState.me.workspaces.length === 0 && <p className="small muted u-padding-sp-4-sp-5">{t("accountSettings.youDoNotBelongTo")}</p>}
               {meState.status === "ready" && meState.me.workspaces.map((ws) => <Agents key={ws.id} ws={ws} />)}
             </section>
           </div>

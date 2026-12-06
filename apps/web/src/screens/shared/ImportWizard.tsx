@@ -65,9 +65,9 @@ const KIND_LABEL: Record<string, string> = {
 function Steps({ steps, at }: { steps: Step[]; at: Step }) {
   const i = steps.indexOf(at);
   return (
-    <ol className="stp" aria-label={tr("importWizard.importSteps")} style={{ flexWrap: "wrap", rowGap: "8px", marginBottom: "18px" }}>
+    <ol className="stp u-flex-wrap-wrap u-row-gap-sp-2 u-margin-bottom-18px" aria-label={tr("importWizard.importSteps")}>
       {steps.map((s, n) => (
-        <li key={s} style={{ display: "contents" }}>
+        <li className="u-display-contents" key={s}>
           {n > 0 && <span className={n <= i ? "ln done" : "ln"} aria-hidden="true"></span>}
           <div className={n < i || (s === "done" && at === "done") ? "s done" : n === i ? "s on" : "s"} aria-current={n === i ? "step" : undefined}>
             <span className="n">{n < i || (s === "done" && at === "done") ? <Check className="ic ic-sm" aria-hidden="true" /> : n + 1}</span>
@@ -107,10 +107,10 @@ function Dropped({ dropped }: { dropped: ImportRead["dropped"] }) {
   if (!dropped.length) return null;
   return (
     <Notice tone="warn" title={tr("importWizard.columnsLeftOutCount", { count: dropped.length })}>
-      <p className="small" style={{ margin: "0 0 6px" }}>
+      <p className="small u-margin-0-0-6px">
         {tr("importWizard.theseColumnsLookLikeBank")}
       </p>
-      <ul aria-label={tr("importWizard.columnsLeftOut2")} style={{ margin: 0, paddingLeft: "18px" }}>
+      <ul className="u-margin-0 u-padding-left-18px" aria-label={tr("importWizard.columnsLeftOut2")}>
         {dropped.map((d) => (
           <li key={d.column} className="small">
             <b>{d.column}</b>: {d.why}
@@ -173,7 +173,7 @@ function RowsTable({ rows, subtitle }: { rows: ImportPreviewRow[]; subtitle: str
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("all");
   const shown = rows.filter((r) => filter === "all" || r.outcome === filter);
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-10px">
       <div className="seg" role="group" aria-label={tr("importWizard.showRows")}>
         {FILTERS.map((k) => (
           <button key={k} type="button" className={filter === k ? "on" : undefined} aria-pressed={filter === k} onClick={() => setFilter(k)}>
@@ -181,7 +181,7 @@ function RowsTable({ rows, subtitle }: { rows: ImportPreviewRow[]; subtitle: str
           </button>
         ))}
       </div>
-      <div className="tbl-wrap" tabIndex={0} role="region" aria-label={tr("importWizard.rowsCheckedScrollable")} style={{ maxHeight: "360px", overflow: "auto" }}>
+      <div className="tbl-wrap u-max-height-360px u-overflow-auto" tabIndex={0} role="region" aria-label={tr("importWizard.rowsCheckedScrollable")}>
         <table className="tbl tbl-compact" aria-label={tr("importWizard.rowsChecked")}>
           <thead>
             <tr>
@@ -201,7 +201,7 @@ function RowsTable({ rows, subtitle }: { rows: ImportPreviewRow[]; subtitle: str
                 <td>
                   <OutcomeBadge outcome={r.outcome} />
                 </td>
-                <td style={{ whiteSpace: "normal" }} className="small">
+                <td className="small u-white-space-normal">
                   {r.reason ?? (r.problems.map((p) => p.message).join("; ") || "")}
                 </td>
               </tr>
@@ -216,10 +216,10 @@ function RowsTable({ rows, subtitle }: { rows: ImportPreviewRow[]; subtitle: str
 
 function SourceOption({ value, chosen, onChoose, icon, title, children, status }: { value: Choice; chosen: Choice | null; onChoose: (c: Choice) => void; icon: ReactNode; title: string; children: ReactNode; status?: ReactNode }) {
   return (
-    <label className="card" style={{ display: "flex", gap: "12px", padding: "14px 16px", cursor: "pointer", alignItems: "flex-start", borderColor: chosen === value ? "var(--og-teal-dark)" : undefined }}>
-      <input type="radio" name="import-source" value={value} checked={chosen === value} onChange={() => onChoose(value)} style={{ marginTop: "3px" }} />
-      <span style={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
-        <span className="row" style={{ gap: "8px", fontWeight: 700 }}>
+    <label className={["card u-display-flex u-gap-sp-3 u-padding-14px-sp-4 u-cursor-pointer u-align-items-flex-start", chosen === value ? "u-border-color-og-teal-dark" : ""].filter(Boolean).join(" ")}>
+      <input className="u-margin-top-3px" type="radio" name="import-source" value={value} checked={chosen === value} onChange={() => onChoose(value)} />
+      <span className="u-display-flex u-flex-direction-column u-gap-sp-1 u-flex-1">
+        <span className="row u-gap-sp-2 u-fw-700">
           {icon}
           {title}
         </span>
@@ -304,13 +304,13 @@ function ZipFiles({ runId, adapter, history = false }: { runId: string; adapter:
         <h3 id="imp-files">{tr("importWizard.addThePdfsAndFiles")}</h3>
         <span className="small muted">{tr("importWizard.optional")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        <p className="small" style={{ margin: 0 }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+        <p className="small u-margin-0">
           {history ? tr("importWizard.target.zip.onlyYourTeam", { attachments: adapter.attachments }) : tr("importWizard.onlyYourTeamSeesThem", { attachments: adapter.attachments })}
         </p>
         {error ? <ErrorBanner error={error} /> : null}
-        <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
-          <label className="btn btn-secondary" style={{ cursor: "pointer" }}>
+        <div className="row u-gap-10px u-flex-wrap-wrap">
+          <label className="btn btn-secondary u-cursor-pointer">
             <FileArchive className="ic" aria-hidden="true" />
             {zip ? tr("importWizard.chooseAnotherZip") : tr("importWizard.chooseTheZip")}
             <input type="file" accept=".zip,application/zip" className="sr" aria-label={tr("importWizard.chooseTheZip")} disabled={!!busy} onChange={(e) => void choose(e.target.files?.[0] ?? null)} />
@@ -321,7 +321,7 @@ function ZipFiles({ runId, adapter, history = false }: { runId: string; adapter:
         {zip && zip.extra > 0 && <p className="small muted">{tr("importWizard.theZipHoldsMoreThan", { count: MAX_ZIP_PATHS.toLocaleString(intlLocale()) })}</p>}
         {match && (
           <>
-            <div className="row" style={{ gap: "8px", flexWrap: "wrap" }} role="group" aria-label={tr("importWizard.filesMatched")}>
+            <div className="row u-gap-sp-2 u-flex-wrap-wrap" role="group" aria-label={tr("importWizard.filesMatched")}>
               <span className="bdg bdg-ok">
                 <CircleCheck className="ic" aria-hidden="true" />
                 {history ? tr("importWizard.target.zip.filesMatch", { count: match.matched.length }) : tr("importWizard.filesMatch", { count: match.matched.length })}
@@ -334,7 +334,7 @@ function ZipFiles({ runId, adapter, history = false }: { runId: string; adapter:
               )}
             </div>
             {match.matched.length > 0 && (
-              <div className="tbl-wrap" tabIndex={0} role="region" aria-label={tr("importWizard.filesToAttachScrollable")} style={{ maxHeight: "260px", overflow: "auto" }}>
+              <div className="tbl-wrap u-max-height-260px u-overflow-auto" tabIndex={0} role="region" aria-label={tr("importWizard.filesToAttachScrollable")}>
                 <table className="tbl tbl-compact" aria-label={tr("importWizard.filesToAttach")}>
                   <thead>
                     <tr>
@@ -356,7 +356,7 @@ function ZipFiles({ runId, adapter, history = false }: { runId: string; adapter:
               </div>
             )}
             {match.unmatched.length > 0 && (
-              <ul aria-label={tr("importWizard.filesLeftOut")} style={{ margin: 0, paddingLeft: "18px" }}>
+              <ul className="u-margin-0 u-padding-left-18px" aria-label={tr("importWizard.filesLeftOut")}>
                 {match.unmatched.slice(0, 50).map((u) => (
                   <li key={u.path} className="small">
                     <b>{u.name}</b>: {u.why}
@@ -587,12 +587,12 @@ export function ImportWizard() {
               <div className="card-h">
                 <h3 id="imp-source">{tr("importWizard.whereAreYour", { kind: noun.one })}</h3>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                 {sources.status === "loading" && <Loading label={tr("importWizard.loadingSources")} />}
                 {sources.status === "error" && <ErrorBanner error={sources.error} onRetry={sources.reload} />}
                 {funder && <ImportTargetPicker target={funderTarget} onChange={(next) => { setFunderTarget(next); setChoice(null); setSystem(null); }} />}
                 {sources.status === "ready" && (
-                  <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-10px">
                     <legend className="sr">{tr("importWizard.source")}</legend>
                     <SourceOption value="file" chosen={choice} onChoose={setChoice} icon={<FileSpreadsheet className="ic" aria-hidden="true" />} title={tr("importWizard.aFileFromYourComputer")}>
                       {tr("importWizard.aCsvFileOrAn", { count: sources.data.maxRows })}
@@ -678,31 +678,31 @@ export function ImportWizard() {
               <div className="card-h">
                 <h3 id="imp-system">{tr("importWizard.whichSystemIsTheExport")}</h3>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "8px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
+                <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-grid u-grid-template-columns-d0085c2e u-gap-sp-2">
                   <legend className="sr">{tr("importWizard.system")}</legend>
                   {adapters
                     .filter((a) => a.via === "file")
                     .map((a) => (
-                      <label key={a.key} className="card" style={{ display: "flex", gap: "10px", padding: "10px 12px", cursor: "pointer", alignItems: "center", borderColor: system === a.key ? "var(--og-teal-dark)" : undefined }}>
+                      <label key={a.key} className={["card u-display-flex u-gap-10px u-padding-10px-sp-3 u-cursor-pointer u-align-items-center", system === a.key ? "u-border-color-og-teal-dark" : ""].filter(Boolean).join(" ")}>
                         <input type="radio" name="import-system" value={a.key} checked={system === a.key} onChange={() => setSystem(a.key)} />
-                        <span style={{ fontWeight: 600 }}>{a.system}</span>
+                        <span className="u-font-weight-600">{a.system}</span>
                       </label>
                     ))}
                 </fieldset>
                 {adapterOf(system) && (
                   <div aria-label={tr("importWizard.howToExportFrom", { system: adapterOf(system)!.system })} role="group">
-                    <p className="lbl" style={{ margin: "6px 0" }}>
+                    <p className="lbl u-margin-6px-0">
                       {tr("importWizard.howToExportFrom", { system: adapterOf(system)!.system })}
                     </p>
-                    <ol style={{ margin: 0, paddingLeft: "20px" }}>
+                    <ol className="u-margin-0 u-padding-left-sp-5">
                       {adapterOf(system)!.steps.map((x) => (
                         <li key={x} className="small">
                           {x}
                         </li>
                       ))}
                     </ol>
-                    <p className="small muted" style={{ margin: "8px 0 0" }}>
+                    <p className="small muted u-margin-sp-2-0-0">
                       {tr("importWizard.files", { join: adapterOf(system)!.accepts.map((x) => x.toUpperCase()).join(", ") })}{adapterOf(system)!.attachments ? ` ${tr("importWizard.afterTheImportYouCan")}` : ""}
                       {adapterOf(system)!.headersConfirmed ? "" : ` ${tr("importWizard.columnNamesDifferBetweenAccounts")}`}
                     </p>
@@ -726,21 +726,21 @@ export function ImportWizard() {
               <div className="card-h">
                 <h3 id="imp-connect">{tr("importWizard.connect", { value: APP_LABEL[choice] })}</h3>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <ol style={{ margin: 0, paddingLeft: "20px" }} aria-label={tr("importWizard.howToConnect", { value: APP_LABEL[choice] })}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+                <ol className="u-margin-0 u-padding-left-sp-5" aria-label={tr("importWizard.howToConnect", { value: APP_LABEL[choice] })}>
                   {(adapterOf(choice)?.steps ?? []).map((x) => (
                     <li key={x} className="small">
                       {x}
                     </li>
                   ))}
                 </ol>
-                <p className="row" style={{ gap: "8px", margin: 0 }}>
+                <p className="row u-gap-sp-2 u-margin-0">
                   <ShieldCheck className="ic" aria-hidden="true" />
                   <span className="small">{tr("importWizard.theGmsChecksThemWith")}</span>
                 </p>
                 {option(choice)?.canConnect ? (
                   choice === "fluxx" ? (
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: "10px" }}>
+                    <div className="u-display-grid u-grid-template-columns-b34336d6 u-gap-10px">
                       <Field id="imp-fluxx-url" label={tr("importWizard.fluxxAddress")} help={tr("importWizard.itLooksLikeHttpsYourfoundation")}>
                         <input id="imp-fluxx-url" className="inp" value={creds.instanceUrl} onChange={(e) => setCreds((c) => ({ ...c, instanceUrl: e.target.value }))} />
                       </Field>
@@ -779,8 +779,8 @@ export function ImportWizard() {
               <div className="card-h">
                 <h3 id="imp-connect">{tr("importWizard.connect", { value: APP_LABEL[choice] })}</h3>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <p className="row" style={{ gap: "8px", margin: 0 }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+                <p className="row u-gap-sp-2 u-margin-0">
                   <ShieldCheck className="ic" aria-hidden="true" />
                   <span>
                     {choice === "google_sheets"
@@ -811,7 +811,7 @@ export function ImportWizard() {
               <div className="card-h">
                 <h3 id="imp-pick">{choice === "file" ? tr("importWizard.chooseTheFile") : choice === "system" ? tr("importWizard.chooseTheExport", { value: adapterOf(system)?.system ?? "" }) : choice === "fluxx" ? tr("importWizard.readFromFluxx") : choice === "zengine" ? tr("importWizard.whichZengineForm") : choice === "google_sheets" ? tr("importWizard.whichSpreadsheet") : choice === "salesforce" ? trx("salesforcePick.heading") : tr("importWizard.whichAirtableBase")}</h3>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
                 {returned === choice && (
                   <Notice tone="ok" title={tr("importWizard.isConnected", { value: APP_LABEL[choice as ConnectedApp] })}>
                     {choice === "salesforce" ? trx("salesforcePick.chooseWhatToRead") : tr("importWizard.pasteTheLinkToRead")}
@@ -819,7 +819,7 @@ export function ImportWizard() {
                 )}
                 {isPuller(choice) ? (
                   <>
-                    <p className="row" style={{ gap: "8px", margin: 0 }}>
+                    <p className="row u-gap-sp-2 u-margin-0">
                       <Link2 className="ic" aria-hidden="true" />
                       <span className="small">
                         {tr("importWizard.isConnected2", { value: APP_LABEL[choice] })}{" "}
@@ -844,8 +844,8 @@ export function ImportWizard() {
                   </>
                 ) : choice === "file" || choice === "system" ? (
                   <>
-                    <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
-                      <label className="btn btn-secondary" style={{ cursor: "pointer" }}>
+                    <div className="row u-gap-10px u-flex-wrap-wrap">
+                      <label className="btn btn-secondary u-cursor-pointer">
                         <Upload className="ic" aria-hidden="true" />
                         {tr("importWizard.chooseAFile")}
                         <input type="file" accept={choice === "system" && adapterOf(system)?.accepts.includes("json") ? ".csv,.xlsx,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : ".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"} className="sr" aria-label={tr("importWizard.chooseAFile")} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
@@ -853,7 +853,7 @@ export function ImportWizard() {
                       {file && <span className="small">{file.name}</span>}
                     </div>
                     <Field id="imp-paste" label={tr("importWizard.orPasteCsvText")} help={tr("importWizard.aHeaderRowFirstThen")}>
-                      <textarea id="imp-paste" className="ta mono" style={{ minHeight: "110px", fontSize: "12px" }} value={pasted} onChange={(e) => setPasted(e.target.value)} />
+                      <textarea id="imp-paste" className="ta mono u-min-height-110px fs-xs" value={pasted} onChange={(e) => setPasted(e.target.value)} />
                     </Field>
                   </>
                 ) : choice === "salesforce" ? (
@@ -890,7 +890,7 @@ export function ImportWizard() {
                   {tr("importWizard.sourceRows", { label: read.source.label, count: read.rows })}
                 </span>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
                 <Dropped dropped={read.dropped} />
                 {read.adapter && (
                   <Notice tone="ok" title={tr("importWizard.matchedAsAExport", { system: read.adapter.system })}>
@@ -906,7 +906,7 @@ export function ImportWizard() {
                   </Notice>
                 )}
                 {typeof read.source.nextPage === "number" && (
-                  <p className="small muted" style={{ margin: 0 }}>
+                  <p className="small muted u-margin-0">
                     {tr("importWizard.holdsMoreRecordsThanOne", { value: APP_LABEL[read.source.kind as ImportPuller] ?? tr("importWizard.theSource") })}
                   </p>
                 )}
@@ -933,13 +933,13 @@ export function ImportWizard() {
                   </Field>
                 )}
                 {read.savedMapping && (
-                  <p className="small muted" style={{ margin: 0 }}>
+                  <p className="small muted u-margin-0">
                     {read.savedMapping === "this_source" ? tr("importWizard.matchedAsYouSavedIt") : tr("importWizard.matchedAsYouSavedIt2")}
                   </p>
                 )}
-                <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+                <fieldset className="u-border-0 u-padding-0 u-margin-0">
                   <legend className="lbl">{tr("importWizard.whichColumnFillsEachField")}</legend>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "10px", marginTop: "6px" }}>
+                  <div className="u-display-grid u-grid-template-columns-1b66a956 u-gap-10px u-margin-top-6px">
                     {read.fields.map((f) => {
                       const col = columns.find((c) => c.name === mapping[f.key]);
                       return (
@@ -981,8 +981,8 @@ export function ImportWizard() {
                 <h3 id="imp-check">{tr("importWizard.checkBeforeImporting")}</h3>
                 <span className="small muted">{tr("importWizard.nothingHasBeenImportedYet")}</span>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "12px" }} role="group" aria-label={tr("importWizard.whatWillHappen")}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
+                <div className="u-display-grid u-grid-template-columns-9fc174a7 u-gap-sp-3" role="group" aria-label={tr("importWizard.whatWillHappen")}>
                   <div className="stat">
                     <span className="stat-l">{tr("importWizard.toImport")}</span>
                     <span className="stat-v">{reconciliation.create}</span>
@@ -1062,7 +1062,7 @@ export function ImportWizard() {
               <div className="card-h">
                 <h3 id="imp-done">{tr("importWizard.importFinished")}</h3>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
                 {(() => {
                   const p = detail?.run.progress ?? progress?.run.progress;
                   return (
@@ -1072,7 +1072,7 @@ export function ImportWizard() {
                   );
                 })()}
                 {!funder && created.length > 0 && (
-                  <ul aria-label={tr("importWizard.importedApplications")} style={{ margin: 0, paddingLeft: "18px" }}>
+                  <ul className="u-margin-0 u-padding-left-18px" aria-label={tr("importWizard.importedApplications")}>
                     {created.slice(0, 20).map((r) => (
                       <li key={r.line}>
                         <Link to={`${base}/outside/${r.entity!.id}`}>{r.title}</Link>

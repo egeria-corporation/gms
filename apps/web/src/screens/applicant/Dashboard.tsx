@@ -66,7 +66,7 @@ function ReadinessCard({ readiness, base }: { readiness: ApplicantReadiness; bas
   return (
     <section className="card" aria-labelledby="ready-h">
       <div className="card-h">
-        <div className="row" style={{ gap: "10px" }}>
+        <div className="row u-gap-10px">
           <h2 id="ready-h" className="fs-xl">
             {readiness.linked ? t("dashboard.passportReadiness") : t("dashboard.readiness")}
           </h2>
@@ -76,11 +76,11 @@ function ReadinessCard({ readiness, base }: { readiness: ApplicantReadiness; bas
           {t("dashboard.viewOrganization")}
         </Link>
       </div>
-      <div className="card-b" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "14px" }}>
+      <div className="card-b u-display-grid u-grid-template-columns-fb474563 u-gap-14px">
         {readiness.checks.map((c) => {
           const look = CHECK[c.state];
           return (
-            <div key={c.key} className={`rc-row ${look.cls}`} style={{ display: "flex", gap: "10px", border: "0", padding: "0" }}>
+            <div key={c.key} className={`rc-row ${look.cls} u-display-flex u-gap-10px u-border-0 u-padding-0`}>
               <look.icon className="ic" role="img" aria-label={look.word} />
               <div>
                 <div className="l">{readinessWords(c).label}</div>
@@ -126,7 +126,7 @@ function ReadinessCard({ readiness, base }: { readiness: ApplicantReadiness; bas
         </div>
       )}
       {readiness.summary.unknown > 0 && readiness.linked && (
-        <div className="card-b" style={{ paddingTop: 0 }}>
+        <div className="card-b u-padding-top-0">
           <div className="bnr bnr-neu">
             <Info className="ic" aria-hidden="true" />
             <div>
@@ -146,15 +146,15 @@ function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
   return (
     <Link
       to={`${base}/applications/${app.id}${editable ? "/edit" : ""}`}
-      className="card link-card"
-      style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: "8px" }}
+      className="card link-card u-padding-sp-4-18px u-display-flex u-flex-direction-column u-gap-sp-2"
+
     >
-      <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "8px" }}>
+      <div className="row u-justify-content-space-between u-flex-wrap-wrap u-gap-sp-2">
         <FunderChip name={app.funder.name} accent={accentOf(app.funder.brand)} />
         <StatusBadge kind="application" status={app.status} />
       </div>
       <h3 className="fs-xl">{app.title}</h3>
-      <div className="row fs-md text-ink-500" style={{ gap: "14px", flexWrap: "wrap" }}>
+      <div className="row fs-md text-ink-500 u-gap-14px u-flex-wrap-wrap">
         {app.opportunity.title && <span>{app.opportunity.title}</span>}
         <span>·</span>
         <span>{t("dashboard.stage", { stage: app.stage.label })}</span>
@@ -173,7 +173,7 @@ function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
           </>
         )}
         {editable && (
-          <span style={{ marginLeft: "auto" }}>
+          <span className="u-margin-left-auto">
             {t("dashboard.formsComplete", { complete: app.forms.complete, total: app.forms.total })}
           </span>
         )}
@@ -205,16 +205,16 @@ export function Payments({ awards, base, phone, heading }: { awards: AwardDetail
         </Link>
       </div>
       {phone ? (
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
           {rows.map(({ w, tr }) => (
-            <Link key={tr.id} to={`${base}/grants/${w.id}`} className="link-card" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-              <div className="row" style={{ justifyContent: "space-between", gap: "8px" }}>
+            <Link key={tr.id} to={`${base}/grants/${w.id}`} className="link-card u-display-flex u-flex-direction-column u-gap-6px">
+              <div className="row u-justify-content-space-between u-gap-sp-2">
                 <span className="b fs-lg">
                   {w.funder.name} · {t("dashboard.trancheOf", { seq: tr.seq, total: w.tranches.length })}
                 </span>
                 <span className="b num">{formatMinor(tr.amountMinor, tr.currency)}</span>
               </div>
-              <div className="row wrap" style={{ gap: "8px" }}>
+              <div className="row wrap u-gap-sp-2">
                 <StatusBadge kind="tranche" status={tr.status} />
                 <span className="small muted">{conditionLabel(tr.condition.type)}</span>
               </div>
@@ -271,12 +271,12 @@ export function ReportsDue({ awards, base }: { awards: AwardDetail[]; base: stri
           {t("dashboard.allReports")}
         </Link>
       </div>
-      <ul className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "16px 20px" }}>
+      <ul className="card-b u-display-flex u-flex-direction-column u-gap-sp-3 u-padding-sp-4-sp-5">
         {rows.map(({ w, r }) => {
           const tranche = w.tranches.find((tr) => tr.id === r.releasesTrancheId);
           return (
-            <li key={r.id} className="row" style={{ gap: "12px", alignItems: "flex-start" }}>
-              <span style={{ flex: "none" }}>
+            <li key={r.id} className="row u-gap-sp-3 u-align-items-flex-start">
+              <span className="u-flex-none">
                 <StatusBadge kind="requirement" status={r.status} />
               </span>
               <div>
@@ -284,7 +284,7 @@ export function ReportsDue({ awards, base }: { awards: AwardDetail[]; base: stri
                   {r.title} · {w.title}
                 </Link>
                 <div className="small muted">
-                  <FunderChip name={w.funder.name} accent={accentOf(w.funder.brand)} short style={{ height: "20px" }} /> · {t("dashboard.dueOn", { date: formatDate(r.dueAt) })}
+                  <FunderChip className="u-height-sp-5" name={w.funder.name} accent={accentOf(w.funder.brand)} short /> · {t("dashboard.dueOn", { date: formatDate(r.dueAt) })}
                   {tranche ? ` · ${t("dashboard.releasesTranche", { seq: tranche.seq })}` : ""}
                 </div>
               </div>
@@ -313,7 +313,7 @@ export function Messages({ threads, applications, base }: { threads: Thread[]; a
           {t("dashboard.openThread")}
         </Link>
       </div>
-      <div className="card-b th" style={{ padding: "16px 20px" }}>
+      <div className="card-b th u-padding-sp-4-sp-5">
         {latest.map(({ thread, m }, i) => (
           <div className="msg" key={m.id}>
             <Avatar name={m.author} index={i + 3} />
@@ -343,7 +343,7 @@ export function Tasks({ tasks, applications, base }: { tasks: Task[]; applicatio
         </h2>
         <span className="small muted">{t("dashboard.openCount", { count: tasks.length })}</span>
       </div>
-      <ul className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "16px 20px" }}>
+      <ul className="card-b u-display-flex u-flex-direction-column u-gap-10px u-padding-sp-4-sp-5">
         {tasks.map((task) => {
           const app = applications.find((a) => a.id === `app_${task.subjectId}`);
           return (

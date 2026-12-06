@@ -43,7 +43,7 @@ export function InterviewSection({ status, funder }: { status: ApplicationStatus
   return (
     <section className="card" aria-labelledby="int-h">
       <div className="card-h">
-        <h2 id="int-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="int-h">
           {t("statusExtras.interviewScheduling")}
         </h2>
         {confirmed ? (
@@ -55,23 +55,23 @@ export function InterviewSection({ status, funder }: { status: ApplicationStatus
           <StatusBadge kind="application" status="interview" />
         ) : null}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
         {interview.status === "error" && <ErrorBanner error={interview.error} onRetry={interview.reload} />}
         {proposed?.note ? <p>{proposed.note}</p> : last?.message ? <p>{last.message}</p> : <p>{t("statusExtras.invited", { funder })}</p>}
         {confirmed ? (
-          <div className="card row" style={{ padding: "10px 12px", gap: "8px" }} role="status">
+          <div className="card row u-padding-10px-sp-3 u-gap-sp-2" role="status">
             <Calendar className="ic" aria-hidden="true" />
             <span className="b">{slotText(confirmed)}</span>
             <span className="small muted">· {state?.confirmed?.at ? t("statusExtras.confirmedOn", { date: formatDate(state.confirmed.at) }) : t("statusExtras.confirmed")}</span>
           </div>
         ) : proposed && proposed.slots.length > 0 ? (
-          <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
-            <legend className="lbl" style={{ marginBottom: "6px" }}>
+          <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-2">
+            <legend className="lbl u-margin-bottom-6px">
               {t("statusExtras.chooseTime", { funder })}
             </legend>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px" }}>
+            <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-2">
               {proposed.slots.map((slot) => (
-                <label key={slot} className="card row" style={{ padding: "10px 12px", gap: "8px", minHeight: "44px", cursor: "pointer", borderColor: choice === slot ? "var(--og-teal)" : undefined }}>
+                <label key={slot} className={["card row u-padding-10px-sp-3 u-gap-sp-2 u-min-height-sp-11 u-cursor-pointer", choice === slot ? "u-border-color-og-teal" : ""].filter(Boolean).join(" ")}>
                   <input type="radio" name="interview-slot" value={slot} checked={choice === slot} onChange={() => setChoice(slot)} />
                   <span className="b">{slotText(slot)}</span>
                 </label>
@@ -105,23 +105,23 @@ export function DecisionSection({ status, funder, base, awardId }: { status: App
   return (
     <section className="card" aria-labelledby="dec-h">
       <div className="card-h">
-        <h2 id="dec-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="dec-h">
           {t("statusExtras.decision")}
         </h2>
         {decided ? <StatusBadge kind="application" status={status.status} /> : null}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
         {!decided ? (
           <p className="muted">{t("statusExtras.noDecisionYet", { funder })}</p>
         ) : (
           <>
-            <p style={{ fontSize: "15px" }}>
+            <p className="fs-lg">
               {event ? t("statusExtras.decidedOn", { funder, date: formatDate(event.at) }) : t("statusExtras.decided", { funder })}{" "}
               {status.status === "accepted" ? t("statusExtras.theAwardAndItsAgreementAre") : status.status === "waitlisted" ? t("statusExtras.yourApplicationIsOnTheWaitlist") : t("statusExtras.theLetterWasSentToYour")}
             </p>
             {event?.message ? <p>{event.message}</p> : null}
             {status.status === "accepted" ? (
-              <Link to={awardId ? `${base}/grants/${awardId}/offer` : `${base}/grants`} className="btn btn-primary" style={{ alignSelf: "flex-start" }}>
+              <Link to={awardId ? `${base}/grants/${awardId}/offer` : `${base}/grants`} className="btn btn-primary u-align-self-flex-start">
                 {t("statusExtras.openTheAward")}
               </Link>
             ) : (

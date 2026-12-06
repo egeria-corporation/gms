@@ -36,16 +36,16 @@ export default function DigestUnsubscribe() {
   return (
     <>
       <title>{t("digestUnsubscribe.unsubscribeOpengrantsGms")}</title>
-      <main className="main" style={{ maxWidth: "560px", margin: "48px auto", padding: "0 16px" }}>
+      <main className="main u-max-width-560px u-margin-sp-12-auto u-padding-0-sp-4">
         <div className="card">
-          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
             {state.status === "working" ? (
               <p role="status">
                 <LoaderCircle className="ic" aria-hidden="true" /> {t("digestUnsubscribe.turningThisEmailOff")}
               </p>
             ) : state.status === "done" ? (
               <>
-                <h1 style={{ fontSize: "22px" }}>
+                <h1 className="fs-2xl">
                   <CircleCheck className="ic ic-lg" aria-hidden="true" /> {t("digestUnsubscribe.youWonTGetThis")}
                 </h1>
                 <p>
@@ -57,7 +57,7 @@ export default function DigestUnsubscribe() {
               </>
             ) : (
               <>
-                <h1 style={{ fontSize: "22px" }}>
+                <h1 className="fs-2xl">
                   <CircleX className="ic ic-lg" aria-hidden="true" /> {state.expired ? t("digestUnsubscribe.thisLinkHasExpired") : t("digestUnsubscribe.thisLinkDidNotWork")}
                 </h1>
                 <p>{state.message}</p>

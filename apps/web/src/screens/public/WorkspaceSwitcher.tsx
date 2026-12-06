@@ -17,12 +17,12 @@ function Card({ ws }: { ws: MeWorkspace }) {
   const Icon = funder ? Landmark : Building;
   return (
     <li>
-      <Link to={`/w/${ws.handle}`} className="card" style={{ display: "grid", gridTemplateColumns: "44px minmax(0, 1fr) auto", gap: "14px", alignItems: "center", padding: "16px 20px", textDecoration: "none", color: "inherit" }}>
-        <span aria-hidden="true" style={{ width: "44px", height: "44px", borderRadius: "10px", background: funder ? "var(--og-navy-dark)" : "var(--og-blue-light)", color: funder ? "var(--og-white)" : "var(--s-info-fg)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+      <Link to={`/w/${ws.handle}`} className="card u-display-grid u-grid-template-columns-44px-minmax-0-1fr-auto u-gap-14px u-align-items-center u-padding-sp-4-sp-5 u-text-decoration-none color-inherit">
+        <span className={["u-width-sp-11 u-height-sp-11 u-r-md u-display-inline-flex u-align-items-center u-justify-content-center", funder ? "u-background-og-navy-dark" : "u-bg-blue-light", funder ? "u-color-og-white" : "u-c-info"].filter(Boolean).join(" ")} aria-hidden="true">
           <Icon className="ic ic-md" aria-hidden="true" />
         </span>
-        <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: 0 }}>
-          <span className="b" style={{ color: "var(--og-navy-dark)", fontSize: "16px" }}>
+        <span className="u-display-flex u-flex-direction-column u-gap-2px u-min-width-0">
+          <span className="b u-color-og-navy-dark fs-lg">
             {ws.name}
           </span>
           <span className="small muted">
@@ -30,7 +30,7 @@ function Card({ ws }: { ws: MeWorkspace }) {
             {ws.requiresMfa ? ` · ${t("workspaceSwitcher.authenticatorRequired")}` : ""}
           </span>
         </span>
-        <span className="row" style={{ gap: "10px" }}>
+        <span className="row u-gap-10px">
           <span className="role">{funder ? t("workspaceSwitcher.funder") : t("workspaceSwitcher.applicant")}</span>
           <ArrowRight className="ic" aria-hidden="true" />
         </span>
@@ -80,7 +80,7 @@ export default function WorkspaceSwitcher() {
         {!signedOut && (meState.status === "loading" || sessionState.status === "loading") && <Loading label={t("workspaceSwitcher.loadingYourWorkspaces")} />}
         {!signedOut && meState.status === "error" && <ErrorBanner error={meState.error} onRetry={reloadMe} />}
         {!signedOut && meState.status === "ready" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "760px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-5 u-max-width-760px">
             {meState.me.workspaces.length === 0 ? (
               <div className="card">
                 <EmptyState icon={Building} title={t("workspaceSwitcher.youAreNotInA")}>
@@ -88,13 +88,13 @@ export default function WorkspaceSwitcher() {
                 </EmptyState>
               </div>
             ) : (
-              <ul style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <ul className="u-display-flex u-flex-direction-column u-gap-sp-3">
                 {meState.me.workspaces.map((ws) => (
                   <Card key={ws.id} ws={ws} />
                 ))}
               </ul>
             )}
-            <div className="row" style={{ gap: "12px", flexWrap: "wrap" }}>
+            <div className="row u-gap-sp-3 u-flex-wrap-wrap">
               <Link to="/onboarding/funder" className="btn btn-secondary">
                 <Plus className="ic" aria-hidden="true" />
                 {t("workspaceSwitcher.createAFunderWorkspace")}

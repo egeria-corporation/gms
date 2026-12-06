@@ -72,14 +72,14 @@ export function OpportunityCard({ handle, opp }: { handle: string; opp: PublicOp
         )}
       </div>
       <p className="fs-lg text-ink-500">{opp.description}</p>
-      <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+      <div className="u-display-flex u-gap-6px u-flex-wrap-wrap">
         {opp.acceptedApplicantTypes.map((t) => (
           <span className="tag" key={t}>
             {applicantTypeLabel(t)}
           </span>
         ))}
       </div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginTop: "6px" }}>
+      <div className="u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-3 u-margin-top-6px">
         {opp.acceptingApplications === true ? (
           <Link to={to} className="btn btn-tenant" aria-label={tr("funderPage.applyTo", { title: opp.title })}>
             {tr("funderPage.apply")} <ArrowRight className="ic" aria-hidden="true" />
@@ -145,27 +145,27 @@ export default function FunderPage() {
                 {funder.mission}
               </p>
             )}
-            <div className="fs-md" style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap", marginTop: "4px" }}>
+            <div className="fs-md u-display-flex u-align-items-center u-gap-18px u-flex-wrap-wrap u-margin-top-sp-1">
               {funder.website &&
                 (fromPassport ? (
-                  <a href={funder.website} rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <a className="u-display-inline-flex u-align-items-center u-gap-6px" href={funder.website} rel="noopener">
                     <Globe className="ic" aria-hidden="true" />
                     {site}
                   </a>
                 ) : (
                   // An unverified funder's website is shown, not linked: it may not be the funder's.
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <span className="u-display-inline-flex u-align-items-center u-gap-6px">
                     <Globe className="ic" aria-hidden="true" />
                     {tr("funderPage.notChecked", { site })}
                   </span>
                 ))}
               {fromPassport ? (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", opacity: ".9" }}>
+                <span className="u-display-inline-flex u-align-items-center u-gap-6px u-opacity-9">
                   <ShieldCheck className="ic" aria-hidden="true" />
                   {tr("funderPage.claimedInOpengrantsPassport")}
                 </span>
               ) : (
-                <span className="fs-sm" style={{ display: "inline-flex", alignItems: "center", gap: "6px", opacity: ".9" }}>
+                <span className="fs-sm u-display-inline-flex u-align-items-center u-gap-6px u-opacity-9">
                   <ShieldOff className="ic" aria-hidden="true" />
                   {tr("funderPage.thisFunderSOrganizationIs")}
                 </span>
@@ -174,25 +174,25 @@ export default function FunderPage() {
           </div>
         }
       >
-        <div className="wrap-c" style={{ display: "flex", flexDirection: "column" }}>
+        <div className="wrap-c u-display-flex u-flex-direction-column">
           {!fromPassport && <UnverifiedFunderBanner name={funder.name} />}
           <section id="open">
-            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", flexWrap: "wrap", marginBottom: "16px" }}>
+            <div className="u-display-flex u-align-items-flex-end u-justify-content-space-between u-gap-sp-4 u-flex-wrap-wrap u-margin-bottom-sp-4">
               <div>
                 <span className="eyebrow">{tr("funderPage.acceptingApplications")}</span>
-                <h2 style={{ marginBottom: "0", marginTop: "6px" }}>{tr("funderPage.openOpportunities2")}</h2>
+                <h2 className="u-margin-bottom-0 u-margin-top-6px">{tr("funderPage.openOpportunities2")}</h2>
               </div>
               <span className="muted fs-md">
                 {tr("funderPage.open", { length: open.length })}
               </span>
             </div>
             {open.length > 0 && byFund ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
+              <div className="u-display-flex u-flex-direction-column u-gap-sp-7">
                 {[...fundSections.map((f) => ({ key: `f-${f.slug}`, title: f.name, slug: f.slug, description: f.description, open: f.open })), { key: "other-opportunities", title: tr("funderPage.otherOpportunities"), slug: "", description: null, open: others }]
                   .filter((f) => f.open.length > 0)
                   .map((f) => (
                     <section key={f.key} aria-labelledby={`fund-${f.key}`}>
-                      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", marginBottom: "12px" }}>
+                      <div className="u-display-flex u-align-items-baseline u-justify-content-space-between u-gap-sp-3 u-flex-wrap-wrap u-margin-bottom-sp-3">
                         <h3 id={`fund-${f.key}`} className="fs-2xl">
                           {f.title}
                         </h3>
@@ -202,8 +202,8 @@ export default function FunderPage() {
                           </Link>
                         )}
                       </div>
-                      {f.description && <p className="fs-lg text-ink-500" style={{ marginBottom: "12px" }}>{f.description}</p>}
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))", gap: "20px" }}>
+                      {f.description && <p className="fs-lg text-ink-500 u-margin-bottom-sp-3">{f.description}</p>}
+                      <div className="u-display-grid u-grid-template-columns-507490c6 u-gap-sp-5">
                         {f.open.map((o) => (
                           <OpportunityCard key={o.id} handle={funder.handle} opp={o} />
                         ))}
@@ -212,13 +212,13 @@ export default function FunderPage() {
                   ))}
               </div>
             ) : open.length > 0 ? (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))", gap: "20px" }}>
+              <div className="u-display-grid u-grid-template-columns-507490c6 u-gap-sp-5">
                 {open.map((o) => (
                   <OpportunityCard key={o.id} handle={funder.handle} opp={o} />
                 ))}
               </div>
             ) : (
-              <div className="card empty" style={{ minHeight: "200px", justifyContent: "center" }}>
+              <div className="card empty u-min-height-200px u-justify-content-center">
                 <Calendar className="ic" aria-hidden="true" />
                 <h3>{tr("funderPage.noOpportunitiesAreOpenRight")}</h3>
                 <p>
@@ -242,12 +242,12 @@ export default function FunderPage() {
           {forecasted.length > 0 && (
             <section id="forecast">
               <span className="eyebrow">{tr("funderPage.planned")}</span>
-              <h2 style={{ marginTop: "6px" }}>{tr("funderPage.forecasted")}</h2>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <h2 className="u-margin-top-6px">{tr("funderPage.forecasted")}</h2>
+              <div className="u-display-flex u-flex-direction-column u-gap-sp-3">
                 {forecasted.map((o) => (
-                  <div className="card" key={o.id} style={{ padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", flexWrap: "wrap" }}>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "4px", maxWidth: "720px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                  <div className="card u-padding-sp-5-sp-6 u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-5 u-flex-wrap-wrap" key={o.id}>
+                    <div className="u-display-flex u-flex-direction-column u-gap-sp-1 u-max-width-720px">
+                      <div className="u-display-flex u-align-items-center u-gap-10px u-flex-wrap-wrap">
                         <h3 className="fs-xl">{o.title}</h3>
                         <DeadlineBadge opp={o} />
                       </div>

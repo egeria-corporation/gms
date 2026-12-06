@@ -31,9 +31,9 @@ function Frame({ children }: { children: ReactNode }) {
       <FunderShell active="Settings">
         <main className="main">
           {header}
-          <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+          <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
             <SettingsNav base={base} active="social" />
-            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>{children}</div>
+            <div className="u-display-flex u-flex-direction-column u-gap-sp-5">{children}</div>
           </div>
         </main>
       </FunderShell>
@@ -43,7 +43,7 @@ function Frame({ children }: { children: ReactNode }) {
     <ApplicantShell active="Settings">
       <main className="main">
         {header}
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "860px" }}>{children}</div>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-5 u-max-width-860px">{children}</div>
       </main>
     </ApplicantShell>
   );
@@ -94,7 +94,7 @@ export default function SettingsSocial() {
             </p>
           </div>
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
           {connected && (
             <Notice tone="ok" title={t("settingsSocial.accountConnected", { label: connected.label })}>
               {connected.username ? t("settingsSocial.canNowBeChosenWhen", { username: connected.username }) : t("settingsSocial.itCanNowBeChosen")}
@@ -119,14 +119,14 @@ export default function SettingsSocial() {
           {config.ready && config.available?.social !== false && q.status === "ready" && q.data && (
             <>
               <div>
-                <h3 style={{ fontSize: "14px", marginBottom: "8px" }}>{t("settingsSocial.connected")}</h3>
+                <h3 className="fs-md u-margin-bottom-sp-2">{t("settingsSocial.connected")}</h3>
                 {q.data.accounts.length === 0 ? (
                   <p className="small muted">{t("settingsSocial.noAccountsConnectedYet")}</p>
                 ) : (
-                  <ul aria-label={t("settingsSocial.connectedAccounts")} style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <ul className="u-list-style-none u-margin-0 u-padding-0 u-display-flex u-flex-direction-column u-gap-sp-2" aria-label={t("settingsSocial.connectedAccounts")}>
                     {q.data.accounts.map((a) => (
-                      <li key={a.id} className="row wrap" style={{ gap: "10px", alignItems: "center", justifyContent: "space-between" }}>
-                        <span className="row wrap" style={{ gap: "8px", alignItems: "center" }}>
+                      <li key={a.id} className="row wrap u-gap-10px u-align-items-center u-justify-content-space-between">
+                        <span className="row wrap u-gap-sp-2 u-align-items-center">
                           <span className="bdg bdg-ok">
                             <CircleCheck className="ic" aria-hidden="true" />
                             {t("settingsSocial.connected")}
@@ -158,9 +158,9 @@ export default function SettingsSocial() {
                 )}
               </div>
               <div>
-                <h3 style={{ fontSize: "14px", marginBottom: "8px" }}>{t("settingsSocial.connectAnAccount")}</h3>
+                <h3 className="fs-md u-margin-bottom-sp-2">{t("settingsSocial.connectAnAccount")}</h3>
                 {q.data.canConnect ? (
-                  <div className="row wrap" style={{ gap: "8px" }}>
+                  <div className="row wrap u-gap-sp-2">
                     {q.data.platforms.map((p) => (
                       <button key={p.platform} type="button" className="btn btn-secondary" disabled={connect.state === "saving"} onClick={() => startConnect(p.platform)}>
                         <Plug className="ic" aria-hidden="true" />
@@ -171,7 +171,7 @@ export default function SettingsSocial() {
                 ) : (
                   <p className="small muted">{q.data.canPost ? t("settingsSocial.adminsConnect") : t("settingsSocial.adminsConnectIfEditor")}</p>
                 )}
-                <p className="small muted" style={{ marginTop: "8px" }}>
+                <p className="small muted u-margin-top-sp-2">
                   {t("settingsSocial.aFacebookPageOrA")}
                 </p>
               </div>

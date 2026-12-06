@@ -8,61 +8,38 @@ export default function PdfAgreement() {
   return (
     <>
       <title>{t("pdfAgreement.pdfExecutedGrantAgreement")}</title>
-      <div className="gms print" style={{ width: "816px", minHeight: "100vh", padding: "56px 72px 48px", gap: "14px" }}>
+      <div className="gms print u-width-816px u-min-height-100vh u-padding-sp-14-sp-18-sp-12 u-gap-14px">
         <div
-          className="row"
-          style={{
-            justifyContent: "space-between",
-            fontSize: "10.5px",
-            color: "#4A5C5A",
-            letterSpacing: ".04em",
-            textTransform: "uppercase",
-            fontWeight: 700,
-            borderBottom: "1px solid #D6DEDE",
-            paddingBottom: "8px",
-          }}
+          className="row u-justify-content-space-between fs-xs text-ink-500 u-letter-spacing-04em u-text-transform-uppercase u-fw-700 u-border-bottom-1px-solid-line u-padding-bottom-sp-2"
+
         >
           <span>{t("pdfAgreement.riverbendCommunityFoundationCommunityHealth")}</span>
           <span>{t("pdfAgreement.grantAgreementExecuted")}</span>
         </div>
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", marginTop: "8px" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <h1 style={{ fontSize: "22px" }}>{t("pdfAgreement.grantAgreement")}</h1>
-            <div style={{ fontSize: "13px", color: "#4A5C5A" }}>
+        <div className="u-display-flex u-align-items-flex-start u-justify-content-space-between u-gap-sp-4 u-margin-top-sp-2">
+          <div className="u-display-flex u-flex-direction-column u-gap-6px">
+            <h1 className="fs-2xl">{t("pdfAgreement.grantAgreement")}</h1>
+            <div className="fs-sm text-ink-500">
               {t("pdfAgreement.standardGrantAgreementV4Award")}
             </div>
           </div>
-          <div
-            style={{
-              border: "2px solid #0B5E47",
-              color: "#0B5E47",
-              borderRadius: "6px",
-              padding: "8px 12px",
-              fontFamily: "var(--font-display)",
-              fontWeight: 700,
-              fontSize: "12px",
-              letterSpacing: ".06em",
-              textTransform: "uppercase",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-            }}
+          <div className="u-border-2px-solid-s-ok-fg text-ok u-r-sm u-padding-sp-2-sp-3 u-font-family-font-display u-fw-700 fs-xs u-letter-spacing-06em u-text-transform-uppercase u-display-flex u-align-items-center u-gap-6px"
           >
             <ShieldCheck className="ic" aria-hidden="true" />
             {t("pdfAgreement.executedMay242027")}
           </div>
         </div>
         <div className="sec-h">{t("pdfAgreement.parties")}</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px", fontSize: "12.5px" }}>
+        <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-4 fs-sm">
           <div>
-            <div className="b" style={{ color: "#0D2A43" }}>
+            <div className="b text-ink-900">
               {t("pdfAgreement.funder")}
             </div>
             <div>{t("pdfAgreement.riverbendCommunityFoundation")}</div>
             <div className="muted">{t("pdfAgreement.n120RiverStreetRiverbendOr")}</div>
           </div>
           <div>
-            <div className="b" style={{ color: "#0D2A43" }}>
+            <div className="b text-ink-900">
               {t("pdfAgreement.grantee")}
             </div>
             <div>{t("pdfAgreement.alderCreekFamilyServices501")}</div>
@@ -70,22 +47,22 @@ export default function PdfAgreement() {
           </div>
         </div>
         <div className="sec-h">{t("pdfAgreement.award")}</div>
-        <dl style={{ display: "grid", gridTemplateColumns: "180px minmax(0, 1fr)", gap: "4px 16px", fontSize: "12.5px", margin: "0" }}>
+        <dl className="u-display-grid u-grid-template-columns-180px-minmax-0-1fr u-gap-sp-1-sp-4 fs-sm u-margin-0">
           <dt className="muted">{t("pdfAgreement.amount")}</dt>
-          <dd style={{ margin: "0" }} className="b">
+          <dd className="b u-margin-0">
             {t("pdfAgreement.n150000OneHundredFifty")}
           </dd>
           <dt className="muted">{t("pdfAgreement.purpose")}</dt>
-          <dd style={{ margin: "0" }}>
+          <dd className="u-margin-0">
             {t("pdfAgreement.mobileHealthNavigationForRural")}
           </dd>
           <dt className="muted">{t("pdfAgreement.grantPeriod")}</dt>
-          <dd style={{ margin: "0" }}>{t("pdfAgreement.july12027June30")}</dd>
+          <dd className="u-margin-0">{t("pdfAgreement.july12027June30")}</dd>
           <dt className="muted">{t("pdfAgreement.program")}</dt>
-          <dd style={{ margin: "0" }}>{t("pdfAgreement.communityHealth2027CommunityHealth")}</dd>
+          <dd className="u-margin-0">{t("pdfAgreement.communityHealth2027CommunityHealth")}</dd>
         </dl>
         <div className="sec-h">{t("pdfAgreement.paymentSchedule")}</div>
-        <table className="tbl" style={{ fontSize: "12px" }}>
+        <table className="tbl fs-xs">
           <thead>
             <tr>
               <th>#</th>
@@ -115,11 +92,11 @@ export default function PdfAgreement() {
             </tr>
           </tbody>
         </table>
-        <p style={{ fontSize: "12px", color: "#4A5C5A" }}>
+        <p className="fs-xs text-ink-500">
           {t("pdfAgreement.paymentsAreMadeThroughOpengrants")}
         </p>
         <div className="sec-h">{t("pdfAgreement.reporting")}</div>
-        <p style={{ fontSize: "12.5px" }}>
+        <p className="fs-sm">
           {t.rich("pdfAgreement.interimProgressAndFinancialReport", { span: (chunks) => <span className="b">{chunks}</span>, span2: (chunks) => <span className="b">{chunks}</span> })}
         </p>
         <div className="sec-h">{t("pdfAgreement.terms")}</div>
@@ -143,38 +120,31 @@ export default function PdfAgreement() {
         </div>
         <div className="sec-h">{t("pdfAgreement.signatures")}</div>
         <div className="sig">
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-1">
             <span className="sg">{t("pdfAgreement.mariaSantos")}</span>
             <span className="b">{t("pdfAgreement.mariaSantosExecutiveDirector")}</span>
             <span>{t("pdfAgreement.alderCreekFamilyServices")}</span>
             <span className="muted">{t("pdfAgreement.signedMay21202710")}</span>
-            <span className="mono" style={{ fontSize: "10.5px" }}>
+            <span className="mono fs-xs">
               {t("pdfAgreement.docSha2564d7a02E93c")}
             </span>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-1">
             <span className="sg">{t("pdfAgreement.danaOrtiz")}</span>
             <span className="b">{t("pdfAgreement.danaOrtizProgramOfficer")}</span>
             <span>{t("pdfAgreement.riverbendCommunityFoundation")}</span>
             <span className="muted">{t("pdfAgreement.countersignedMay24202709")}</span>
-            <span className="mono" style={{ fontSize: "10.5px" }}>
+            <span className="mono fs-xs">
               {t("pdfAgreement.docSha2564d7a02E93c")}
             </span>
           </div>
         </div>
-        <p style={{ fontSize: "11.5px", color: "#4A5C5A" }}>
+        <p className="fs-xs text-ink-500">
           {t("pdfAgreement.eachSignatureWasCapturedBy")}
         </p>
         <div
-          className="row"
-          style={{
-            justifyContent: "space-between",
-            marginTop: "auto",
-            paddingTop: "12px",
-            borderTop: "1px solid #D6DEDE",
-            fontSize: "10.5px",
-            color: "#4A5C5A",
-          }}
+          className="row u-justify-content-space-between u-margin-top-auto u-padding-top-sp-3 u-border-top-1px-solid-line fs-xs text-ink-500"
+
         >
           <span>{t("pdfAgreement.generatedByOpengrantsGmsExecuted")}</span>
           <span>{t("pdfAgreement.page1Of1")}</span>

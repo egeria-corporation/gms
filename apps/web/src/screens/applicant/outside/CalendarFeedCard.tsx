@@ -23,14 +23,14 @@ export function CalendarFeedCard() {
   return (
     <section className="card" aria-labelledby="calfeed-h">
       <div className="card-h">
-        <div className="row" style={{ gap: "8px" }}>
+        <div className="row u-gap-sp-2">
           <CalendarDays className="ic ic-md" aria-hidden="true" />
-          <h2 id="calfeed-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="calfeed-h">
             {t("outsideCalendarFeedCard.calendarFeed")}
           </h2>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3 fs-md">
         <p>{t("outsideCalendarFeedCard.aPrivateLinkYourCalendarApp")}</p>
         <p className="muted">{t("outsideCalendarFeedCard.eachEventShowsOnlyTheApplications")}</p>
         {url ? (
@@ -41,8 +41,8 @@ export function CalendarFeedCard() {
             <label className="lbl" htmlFor="calfeed-url">
               {t("outsideCalendarFeedCard.yourCalendarLink")}
             </label>
-            <div className="row" style={{ gap: "8px" }}>
-              <input id="calfeed-url" className="inp mono" readOnly value={url} onFocus={(e) => e.currentTarget.select()} style={{ fontSize: "12px" }} />
+            <div className="row u-gap-sp-2">
+              <input id="calfeed-url" className="inp mono fs-xs" readOnly value={url} onFocus={(e) => e.currentTarget.select()} />
               <CopyButton value={url} what={t("outsideCalendarFeedCard.theCalendarLink")} className="btn btn-sm btn-secondary" />
             </div>
           </>
@@ -55,7 +55,7 @@ export function CalendarFeedCard() {
         )}
         {!canChange && <p className="small muted">{t("access.cannotChangeCalendar")}</p>}
         {canChange && (
-        <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+        <div className="row u-gap-sp-2 u-flex-wrap-wrap">
           <button
             type="button"
             className={url ? "btn btn-sm btn-secondary" : "btn btn-sm btn-primary"}

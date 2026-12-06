@@ -128,7 +128,7 @@ export default function ApplicationStatus() {
                         <span>·</span>
                         <span className="mono">{status.id}</span>
                       </div>
-                      {now && <p className="small" style={{ margin: "8px 0 0" }}>{now}</p>}
+                      {now && <p className="small u-margin-sp-2-0-0">{now}</p>}
                     </div>
                     <div className="actions">
                       {editable && (
@@ -152,18 +152,18 @@ export default function ApplicationStatus() {
 
                   <div className="card">
                     <div className="card-h">
-                      <h2 style={{ fontSize: "18px" }}>{t("applicationStatus.stages")}</h2>
+                      <h2 className="fs-xl">{t("applicationStatus.stages")}</h2>
                     </div>
                     <div className="card-b">
                       <JourneyTimeline stages={toJourney(status.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))} />
                     </div>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.3fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+                  <div className="u-display-grid u-grid-template-columns-minmax-0-1-3fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
                     <section className="card" aria-labelledby="msg-h">
                       <div className="card-h">
-                        <div className="row" style={{ gap: "8px" }}>
-                          <h2 id="msg-h" style={{ fontSize: "18px" }}>
+                        <div className="row u-gap-sp-2">
+                          <h2 className="fs-xl" id="msg-h">
                             {t("applicationStatus.messages")}
                           </h2>
                           <span className="shared-mark">{t("applicationStatus.sharedWith", { funder })}</span>
@@ -189,8 +189,8 @@ export default function ApplicationStatus() {
                           <label className="sr" htmlFor="reply">
                             {t("applicationStatus.reply")}
                           </label>
-                          <textarea className="ta" id="reply" style={{ minHeight: "56px", flex: 1 }} placeholder={t("applicationStatus.replyTo", { funder })} value={reply} onChange={(e) => setReply(e.target.value)} />
-                          <button className="btn btn-primary" type="submit" style={{ height: "44px" }} disabled={send.state === "saving" || !reply.trim()}>
+                          <textarea className="ta u-min-height-sp-14 u-flex-1" id="reply" placeholder={t("applicationStatus.replyTo", { funder })} value={reply} onChange={(e) => setReply(e.target.value)} />
+                          <button className="btn btn-primary u-height-sp-11" type="submit" disabled={send.state === "saving" || !reply.trim()}>
                             <Send className="ic" aria-hidden="true" />
                             {t("applicationStatus.send")}
                           </button>
@@ -203,16 +203,16 @@ export default function ApplicationStatus() {
                       </div>
                     </section>
 
-                    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                    <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
                       {revisions.length > 0 && (
                         <section className="card" aria-labelledby="rev-h">
                           <div className="card-h">
-                            <h2 id="rev-h" style={{ fontSize: "18px" }}>
+                            <h2 className="fs-xl" id="rev-h">
                               {t("applicationStatus.revisionRequests")}
                             </h2>
                             {status.status === "revision_requested" ? <StatusBadge kind="application" status="revision_requested" /> : null}
                           </div>
-                          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                          <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
                             {revisions.map((e) => (
                               <div key={e.id}>
                                 <div className="b">{e.message ?? t("applicationStatus.theFunderAskedForChanges")}</div>
@@ -220,14 +220,14 @@ export default function ApplicationStatus() {
                               </div>
                             ))}
                             {status.status === "revision_requested" && (
-                              <Link to={`${base}/applications/${status.id}/edit`} className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+                              <Link to={`${base}/applications/${status.id}/edit`} className="btn btn-secondary u-align-self-flex-start">
                                 {t("applicationStatus.respond")}
                               </Link>
                             )}
                             {status.timeline
                               .filter((e) => e.type === "submit" && e.revision)
                               .map((e) => (
-                                <div key={e.id} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                                <div className="u-display-flex u-flex-direction-column u-gap-sp-2" key={e.id}>
                                   <div className="b">{t("applicationStatus.yourResponseOn", { date: formatDate(e.at) })}</div>
                                   <RevisionDiff revision={e.revision!} />
                                 </div>
@@ -241,7 +241,7 @@ export default function ApplicationStatus() {
 
                       <section className="card" aria-labelledby="tl-h">
                         <div className="card-h">
-                          <h2 id="tl-h" style={{ fontSize: "18px" }}>
+                          <h2 className="fs-xl" id="tl-h">
                             {t("applicationStatus.timeline")}
                           </h2>
                         </div>
@@ -273,7 +273,7 @@ export default function ApplicationStatus() {
 
                   <Dialog open={confirm} onClose={() => setConfirm(false)} labelledBy="wd-title">
                     <div className="hd">
-                      <h3 id="wd-title" style={{ fontSize: "16px" }}>
+                      <h3 className="fs-lg" id="wd-title">
                         {t("applicationStatus.withdrawThisApplication")}
                       </h3>
                     </div>

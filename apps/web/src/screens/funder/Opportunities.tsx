@@ -23,7 +23,7 @@ export default function Opportunities() {
   const programName = (o: Opportunity) => (data.status === "ready" ? (data.data.programs.find((p) => p.id === o.programId)?.name ?? "—") : "—");
 
   const columns: Column<Opportunity>[] = [
-    { key: "title", header: t("funderOpportunities.opportunity"), cell: (o) => <Link to={`${base}/opportunities/${o.id}/edit`} className="b" style={{ color: "#0D2A43" }}>{o.title}</Link>, sort: (o) => o.title },
+    { key: "title", header: t("funderOpportunities.opportunity"), cell: (o) => <Link to={`${base}/opportunities/${o.id}/edit`} className="b text-ink-900">{o.title}</Link>, sort: (o) => o.title },
     { key: "status", header: t("funderOpportunities.status"), cell: (o) => <OpportunityStatusBadge opportunity={o} competitions={data.status === "ready" ? data.data.competitions : undefined} />, sort: (o) => o.status },
     { key: "program", header: t("funderOpportunities.program"), cell: programName, sort: programName },
     { key: "range", header: t("funderOpportunities.awardRange"), cell: (o) => formatAwardRange(o.funding) },
@@ -35,7 +35,7 @@ export default function Opportunities() {
       cell: (o) => {
         const comp = data.status === "ready" ? competitionOf(o.id, data.data.competitions) : undefined;
         return (
-        <span className="row" style={{ justifyContent: "flex-end", gap: "6px" }}>
+        <span className="row u-justify-content-flex-end u-gap-6px">
           {data.status === "ready" && publishedNotTaking(o, data.data.competitions) && (
             <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="btn btn-sm btn-primary" aria-label={t("funderOpportunities.setUpApplicationsFor", { title: o.title })}>
               {t("funderOpportunities.setUpApplications")}

@@ -32,8 +32,11 @@ html, .phone-scroll, .gms-frame > .shell { overflow-anchor: none; }
   .gms-applicant.gms-frame > .shell { flex: 1 1 0; min-height: 0; overflow-y: auto; position: relative; }
   .gms-phone-only { display: flex; flex: none; }
   .gms .main, .gms-applicant .main { padding: 16px; gap: 16px; }
-  /* Multi-column page grids stack; wide tables scroll inside their wrapper. */
+  /* Multi-column page grids stack; wide tables scroll inside their wrapper.
+     The attribute rule catches a grid still written inline. The class rule catches the
+     generated utilities, which replaced those inline values. */
   .gms .main [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .gms .main [class*="u-grid-template-columns-"] { grid-template-columns: minmax(0, 1fr); }
   .fld-row, .elig, .band, .diff .cols, .grid-2, .grid-3, .grid-4, .grid-main-side, .editor-grid { grid-template-columns: minmax(0, 1fr); }
   .rail { flex-basis: 100%; }
   .mdl, .mdl-lg { width: calc(100% - 24px); }
@@ -158,6 +161,7 @@ button.tab { font-family: inherit; }
   .gms-funder .rail ul { flex-direction: row; overflow-x: auto; max-width: 100%; }
   .shell { max-width: 100%; }
   .pub [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .pub [class*="u-grid-template-columns-"] { grid-template-columns: minmax(0, 1fr); }
   .pub .card { min-width: 0; }
   .gms-funder .rail a { white-space: nowrap; }
   .gms-funder .rail-foot { display: none; }

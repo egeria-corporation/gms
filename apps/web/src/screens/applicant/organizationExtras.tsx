@@ -40,7 +40,7 @@ export function RepresentativesCard({ editUrl }: { editUrl: string | null }) {
   return (
     <section className="card" aria-labelledby="reps-h">
       <div className="card-h">
-        <h2 id="reps-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="reps-h">
           {t("organizationExtras.representatives")}
         </h2>
         {manage ? (
@@ -55,8 +55,8 @@ export function RepresentativesCard({ editUrl }: { editUrl: string | null }) {
         </div>
       )}
       {data && data.state === "ok" && data.items.length > 0 && (
-        <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("organizationExtras.representativesScrollable")}>
-          <table className="tbl" style={{ fontSize: "14px" }} aria-label={t("organizationExtras.representatives")}>
+        <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("organizationExtras.representativesScrollable")}>
+          <table className="tbl fs-md" aria-label={t("organizationExtras.representatives")}>
             <thead>
               <tr>
                 <th scope="col">{t("organizationExtras.person")}</th>
@@ -68,7 +68,7 @@ export function RepresentativesCard({ editUrl }: { editUrl: string | null }) {
               {data.items.map((r) => (
                 <tr key={r.name}>
                   <td>
-                    <span className="row" style={{ gap: "8px" }}>
+                    <span className="row u-gap-sp-2">
                       <span className="av av-sm av-t" aria-hidden="true">
                         {initials(r.name)}
                       </span>
@@ -78,12 +78,12 @@ export function RepresentativesCard({ editUrl }: { editUrl: string | null }) {
                   <td>{r.title ?? <span className="muted">—</span>}</td>
                   <td>
                     {r.verified ? (
-                      <span className="row" style={{ gap: "5px", color: "#0B5E47", fontWeight: 700 }}>
+                      <span className="row u-gap-5px text-ok u-fw-700">
                         <BadgeCheck className="ic" aria-hidden="true" />
                         {r.verifiedAt ? t("organizationExtras.verifiedOn", { date: formatDate(r.verifiedAt) }) : t("organizationExtras.verified")}
                       </span>
                     ) : (
-                      <span className="row muted" style={{ gap: "5px" }}>
+                      <span className="row muted u-gap-5px">
                         <CircleDashed className="ic" aria-hidden="true" />
                         {t("organizationExtras.notVerifiedYet")}
                       </span>
@@ -96,11 +96,11 @@ export function RepresentativesCard({ editUrl }: { editUrl: string | null }) {
         </div>
       )}
       {(!data || data.state !== "ok" || data.items.length === 0) && reps.status !== "error" && (
-        <div className="card-b row" style={{ gap: "12px", alignItems: "flex-start" }}>
-          <UserCheck className="ic ic-md" aria-hidden="true" style={{ color: "var(--og-teal-dark)", marginTop: "2px" }} />
+        <div className="card-b row u-gap-sp-3 u-align-items-flex-start">
+          <UserCheck className="ic ic-md u-color-og-teal-dark u-margin-top-2px" aria-hidden="true" />
           <div>
             <p>{t("organizationExtras.thePeopleWhoCanSignAnd")}</p>
-            <p className="help" style={{ marginTop: "4px" }}>
+            <p className="help u-margin-top-sp-1">
               {!data
                 ? t("organizationExtras.loadingTheListFromPassport")
                 : data.state === "unknown"
@@ -123,7 +123,7 @@ export function LockerCard({ editUrl }: { editUrl: string | null }) {
   return (
     <section className="card" aria-labelledby="locker-h">
       <div className="card-h">
-        <h2 id="locker-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="locker-h">
           {t("organizationExtras.documentsLocker")}
         </h2>
         {editUrl ? (
@@ -132,7 +132,7 @@ export function LockerCard({ editUrl }: { editUrl: string | null }) {
           </a>
         ) : null}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
         <Loaded query={query} label={t("organizationExtras.readingYourPassportLocker")}>
           {(locker) =>
             locker.state === "unavailable" ? (
@@ -201,7 +201,7 @@ export function ConnectedAppsCard({ sources, editUrl }: { sources: Record<string
   return (
     <section className="card" aria-labelledby="apps-h">
       <div className="card-h">
-        <h2 id="apps-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="apps-h">
           {t("organizationExtras.connectedApps")}
         </h2>
         {editUrl ? (
@@ -210,14 +210,14 @@ export function ConnectedAppsCard({ sources, editUrl }: { sources: Record<string
           </a>
         ) : null}
       </div>
-      <ul className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <ul className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {used.length === 0 && <li className="muted">{t("organizationExtras.noConnectedAppFeedsYourRecord")}</li>}
         {used.map((s) => {
           const app = APP_OF[s] ?? { name: sourceLabel(s), detail: t("organizationExtras.app.feeds"), icon: Cloud };
           const Icon = app.icon;
           return (
-            <li className="row" style={{ gap: "12px" }} key={s}>
-              <span style={{ width: "36px", height: "36px", borderRadius: "8px", background: "var(--og-blue-light)", color: "var(--s-info-fg)", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+            <li className="row u-gap-sp-3" key={s}>
+              <span className="u-width-sp-9 u-height-sp-9 u-r-sm u-bg-blue-light u-c-info u-display-inline-flex u-align-items-center u-justify-content-center u-flex-none">
                 <Icon className="ic" aria-hidden="true" />
               </span>
               <div className="grow">
@@ -251,7 +251,7 @@ export function AccessCard({ consents, base, onChanged }: { consents: Consent[];
   return (
     <section className="card" aria-labelledby="access-h">
       <div className="card-h">
-        <h2 id="access-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="access-h">
           {t("organizationExtras.whoHasAccess")}
         </h2>
         <Link to={`${base}/team`} className="small b">
@@ -263,8 +263,8 @@ export function AccessCard({ consents, base, onChanged }: { consents: Consent[];
           <p className="muted">{t("organizationExtras.noFunderCanReadYourRecord")}</p>
         </div>
       ) : (
-        <div className="tbl-wrap" style={{ border: "0", borderRadius: "0" }} tabIndex={0} role="region" aria-label={t("organizationExtras.fundersWithAccessScrollable")}>
-          <table className="tbl" style={{ fontSize: "14px" }}>
+        <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("organizationExtras.fundersWithAccessScrollable")}>
+          <table className="tbl fs-md">
             <caption className="sr">{t("organizationExtras.fundersThatCanReadYourPassport")}</caption>
             <thead>
               <tr>
@@ -282,8 +282,8 @@ export function AccessCard({ consents, base, onChanged }: { consents: Consent[];
                   <td>
                     <FunderChip name={c.funder.name} />
                   </td>
-                  <td style={{ whiteSpace: "normal" }}>{canRead(c)}</td>
-                  <td style={{ whiteSpace: "normal" }}>{grantedVia(c)}</td>
+                  <td className="u-white-space-normal">{canRead(c)}</td>
+                  <td className="u-white-space-normal">{grantedVia(c)}</td>
                   <td>
                     <button
                         type="button"
@@ -303,7 +303,7 @@ export function AccessCard({ consents, base, onChanged }: { consents: Consent[];
         </div>
       )}
       {revoke.error ? (
-        <div style={{ padding: "0 20px 12px" }}>
+        <div className="u-padding-0-sp-5-sp-3">
           <ErrorBanner error={revoke.error} title={t("organizationExtras.accessWasNotRevoked")} />
         </div>
       ) : null}

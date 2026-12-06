@@ -61,7 +61,7 @@ const PURPOSES = (Object.keys(PURPOSE_LABEL) as FormPurpose[]).map((value) => ({
 
 function Toggle({ id, label, checked, onChange, help }: { id: string; label: string; checked: boolean; onChange: (v: boolean) => void; help?: string }) {
   return (
-    <div className="row" style={{ justifyContent: "space-between" }}>
+    <div className="row u-justify-content-space-between">
       <div>
         <span className="lbl" id={`${id}-label`}>
           {label}
@@ -84,8 +84,8 @@ export function PrefillPicker({ value, inUse, onChange }: { value: string | null
       <span className="lbl" id="p-prefill-label">
         {t("formBuilder.prefillFromPassport")}
       </span>
-      <div className="row" style={{ gap: "6px" }}>
-        <button type="button" className="inp" style={{ textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer" }} aria-expanded={open} aria-controls="p-prefill-list" id="p-prefill-button" aria-labelledby="p-prefill-label p-prefill-button" onClick={() => setOpen((o) => !o)}>
+      <div className="row u-gap-6px">
+        <button type="button" className="inp u-text-align-left u-display-flex u-align-items-center u-justify-content-space-between u-cursor-pointer" aria-expanded={open} aria-controls="p-prefill-list" id="p-prefill-button" aria-labelledby="p-prefill-label p-prefill-button" onClick={() => setOpen((o) => !o)}>
           {current ? <span>{prefillLabel(current)}</span> : <span className="muted">{t("formBuilder.chooseAPassportField")}</span>}
         </button>
         {value && (
@@ -95,25 +95,25 @@ export function PrefillPicker({ value, inUse, onChange }: { value: string | null
         )}
       </div>
       {open && (
-        <div id="p-prefill-list" style={{ border: "1px solid #D6DEDE", borderRadius: "8px", background: "#fff", overflow: "hidden" }}>
-          <div className="inp-icon" style={{ padding: "8px", borderBottom: "1px solid #EEF3F3" }}>
-            <Search className="ic" aria-hidden="true" style={{ left: "18px" }} />
-            <input className="inp" style={{ height: "32px", fontSize: "13px" }} aria-label={t("formBuilder.filterPassportFields")} placeholder={t("formBuilder.filterFields")} value={filter} onChange={(e) => setFilter(e.target.value)} />
+        <div className="u-border-1px-solid-line u-r-sm u-bg-surface u-overflow-hidden" id="p-prefill-list">
+          <div className="inp-icon u-padding-sp-2 u-border-bottom-1px-solid-surface-sunk">
+            <Search className="ic u-left-18px" aria-hidden="true" />
+            <input className="inp u-height-sp-8 fs-sm" aria-label={t("formBuilder.filterPassportFields")} placeholder={t("formBuilder.filterFields")} value={filter} onChange={(e) => setFilter(e.target.value)} />
           </div>
-          <ul style={{ display: "flex", flexDirection: "column", maxHeight: "260px", overflowY: "auto", fontSize: "13px" }} aria-label={t("formBuilder.passportFields")}>
+          <ul className="u-display-flex u-flex-direction-column u-max-height-260px u-overflow-y-auto fs-sm" aria-label={t("formBuilder.passportFields")}>
             {shown.map((p) => (
-              <li key={p.path} style={{ borderBottom: "1px solid #EEF3F3" }}>
-                <button
+              <li className="u-border-bottom-1px-solid-surface-sunk" key={p.path}>
+                <button className={["u-display-grid u-grid-template-columns-minmax-0-1fr-auto u-gap-10px u-padding-sp-2-sp-3 u-width-100 u-border-0 u-text-align-left u-cursor-pointer u-font-inherit", p.path === value ? "u-bg-teal-100" : "u-bg-surface"].filter(Boolean).join(" ")}
                   type="button"
                   aria-pressed={p.path === value}
                   onClick={() => {
                     onChange(p.path);
                     setOpen(false);
                   }}
-                  style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: "10px", padding: "8px 12px", width: "100%", border: 0, background: p.path === value ? "#E1F8F6" : "#fff", textAlign: "left", cursor: "pointer", font: "inherit" }}
+
                 >
                   <span>
-                    <span className="b" style={{ color: "#0D2A43", display: "block" }}>
+                    <span className="b text-ink-900 u-display-block">
                       {prefillLabel(p)}
                     </span>
                     <span className="mono muted">{p.path}</span>
@@ -122,7 +122,7 @@ export function PrefillPicker({ value, inUse, onChange }: { value: string | null
                 </button>
               </li>
             ))}
-            {shown.length === 0 && <li className="muted" style={{ padding: "10px 12px" }}>{t("formBuilder.noPassportFieldMatches")}</li>}
+            {shown.length === 0 && <li className="muted u-padding-10px-sp-3">{t("formBuilder.noPassportFieldMatches")}</li>}
           </ul>
         </div>
       )}
@@ -134,7 +134,7 @@ export function PrefillPicker({ value, inUse, onChange }: { value: string | null
 function ListEditor({ id, label, values, onChange }: { id: string; label: string; values: string[]; onChange: (v: string[]) => void }) {
   return (
     <Field id={id} label={label} help={t("formBuilder.onePerLine")}>
-      <textarea className="ta" id={id} style={{ minHeight: "72px" }} value={values.join("\n")} onChange={(e) => onChange(e.target.value.split("\n"))} />
+      <textarea className="ta u-min-height-sp-18" id={id} value={values.join("\n")} onChange={(e) => onChange(e.target.value.split("\n"))} />
     </Field>
   );
 }
@@ -144,13 +144,13 @@ function Properties({ model, field, readOnly, onChange }: { model: FormModel; fi
   const source = sources.find((s) => s.key === field.showWhen?.field);
   const inUse = new Set(model.sections.flatMap((s) => s.fields.map((f) => f.prefill)).filter((p): p is string => !!p));
   return (
-    <fieldset disabled={readOnly} style={{ border: 0, padding: "16px", margin: 0, display: "flex", flexDirection: "column", gap: "14px", minWidth: 0 }}>
+    <fieldset className="u-border-0 u-padding-sp-4 u-margin-0 u-display-flex u-flex-direction-column u-gap-14px u-min-width-0" disabled={readOnly}>
       <legend className="sr">{t("formBuilder.propertiesOf", { label: field.label })}</legend>
       <Field id="p-label" label={t("formBuilder.label")}>
         <input className="inp" id="p-label" value={field.label} onChange={(e) => onChange({ label: e.target.value })} />
       </Field>
       <Field id="p-help" label={t("formBuilder.helpText")}>
-        <textarea className="ta" id="p-help" style={{ minHeight: "56px" }} value={field.help} onChange={(e) => onChange({ help: e.target.value })} />
+        <textarea className="ta u-min-height-sp-14" id="p-help" value={field.help} onChange={(e) => onChange({ help: e.target.value })} />
       </Field>
       <Toggle id="p-req" label={t("formBuilder.required")} checked={field.required} onChange={(required) => onChange({ required })} />
       {field.kind === "longText" && (
@@ -233,8 +233,8 @@ function FieldCard({ model, field, selected, problem, readOnly, onSelect, onMove
   return (
     <li className={selected ? "fld-c sel" : "fld-c"} aria-current={selected ? "true" : undefined}>
       <div className="grow">
-        <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
-          <button type="button" className="b" onClick={onSelect} aria-pressed={selected} style={{ color: "#0D2A43", border: 0, background: "transparent", padding: 0, font: "inherit", fontWeight: 700, cursor: "pointer", textAlign: "left" }}>
+        <div className="row u-gap-sp-2 u-flex-wrap-wrap">
+          <button type="button" className="b text-ink-900 u-border-0 bg-clear u-padding-0 u-font-inherit u-fw-700 u-cursor-pointer u-text-align-left" onClick={onSelect} aria-pressed={selected}>
             {field.label || t("formBuilder.untitledField")}
           </button>
           {field.required && (
@@ -249,7 +249,7 @@ function FieldCard({ model, field, selected, problem, readOnly, onSelect, onMove
             </span>
           )}
           {field.mapsTo && (
-            <span className="tag" style={{ background: "var(--og-blue-light)", color: "var(--s-info-fg)" }}>
+            <span className="tag u-bg-blue-light u-c-info">
               {t("formBuilder.mapsToCommongrants2", { mapsTo: field.mapsTo })}
             </span>
           )}
@@ -259,32 +259,32 @@ function FieldCard({ model, field, selected, problem, readOnly, onSelect, onMove
           {field.identifying && <span className="tag">{t("formBuilder.saysWhoApplied")}</span>}
         </div>
         {field.help && (
-          <div className="small muted" style={{ marginTop: "2px" }}>
+          <div className="small muted u-margin-top-2px">
             {field.help}
           </div>
         )}
         {field.showWhen && (
-          <div className="row small" style={{ gap: "6px", marginTop: "6px", color: "#4A5C5A" }}>
+          <div className="row small u-gap-6px u-margin-top-6px text-ink-500">
             <Eye className="ic ic-sm" aria-hidden="true" />
             {t.rich("formBuilder.shownWhen", { condition: conditionText(model, field.showWhen), span: (chunks) => <span className="b">{chunks}</span> })}
           </div>
         )}
         {problem && (
-          <span className="err-msg" role="alert" style={{ marginTop: "6px" }}>
+          <span className="err-msg u-margin-top-6px" role="alert">
             {problem}
           </span>
         )}
       </div>
       <span className="tag">{fieldKindLabel(field.kind)}</span>
       {!readOnly && (
-        <span className="row" style={{ gap: "2px" }}>
-          <button type="button" className="iconbtn" style={{ width: "28px", height: "28px" }} aria-label={t("formBuilder.moveUp", { label: field.label })} disabled={!canMove(model, field.key, -1)} onClick={() => onMove(-1)}>
+        <span className="row u-gap-2px">
+          <button type="button" className="iconbtn u-width-sp-7 u-height-sp-7" aria-label={t("formBuilder.moveUp", { label: field.label })} disabled={!canMove(model, field.key, -1)} onClick={() => onMove(-1)}>
             <ArrowUp className="ic" aria-hidden="true" />
           </button>
-          <button type="button" className="iconbtn" style={{ width: "28px", height: "28px" }} aria-label={t("formBuilder.moveDown", { label: field.label })} disabled={!canMove(model, field.key, 1)} onClick={() => onMove(1)}>
+          <button type="button" className="iconbtn u-width-sp-7 u-height-sp-7" aria-label={t("formBuilder.moveDown", { label: field.label })} disabled={!canMove(model, field.key, 1)} onClick={() => onMove(1)}>
             <ArrowDown className="ic" aria-hidden="true" />
           </button>
-          <button type="button" className="iconbtn" style={{ width: "28px", height: "28px" }} aria-label={t("formBuilder.remove", { label: field.label })} onClick={onRemove}>
+          <button type="button" className="iconbtn u-width-sp-7 u-height-sp-7" aria-label={t("formBuilder.remove", { label: field.label })} onClick={onRemove}>
             <Trash2 className="ic" aria-hidden="true" />
           </button>
         </span>
@@ -298,7 +298,7 @@ function VersionsDialog({ form, onClose }: { form: FormRecord; onClose: () => vo
   return (
     <Dialog open onClose={onClose} labelledBy="versions-title">
       <div className="hd">
-        <h2 id="versions-title" style={{ fontSize: "16px" }}>
+        <h2 className="fs-lg" id="versions-title">
           {t("formBuilder.versionHistory")}
         </h2>
       </div>
@@ -306,11 +306,11 @@ function VersionsDialog({ form, onClose }: { form: FormRecord; onClose: () => vo
         {versions.status === "loading" && <Loading label={t("formBuilder.loadingVersions")} />}
         {versions.status === "error" && <ErrorBanner error={versions.error} onRetry={versions.reload} />}
         {versions.status === "ready" && (
-          <ul style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          <ul className="u-display-flex u-flex-direction-column u-gap-sp-2">
             {versions.data.map((v) => (
-              <li key={v.version} className="row" style={{ justifyContent: "space-between" }}>
+              <li key={v.version} className="row u-justify-content-space-between">
                 <span className="b">{t("formBuilder.version", { version: v.version })}</span>
-                <span className="row" style={{ gap: "8px" }}>
+                <span className="row u-gap-sp-2">
                   <span className="muted small">{v.publishedAt ? t("formBuilder.published", { date: formatDate(v.publishedAt) }) : t("formBuilder.edited", { date: formatDate(v.updatedAt) })}</span>
                   <StatusBadge kind="form" status={v.status} />
                 </span>
@@ -333,12 +333,12 @@ function TranslateView({ model, tm, title, language, readOnly, onChange, assist 
   const rows = translationRows(model, tm, title, language);
   return (
     <section className="card" aria-labelledby="translate-title">
-      <div className="card-h" style={{ padding: "12px 16px" }}>
-        <h3 id="translate-title" style={{ fontSize: "14px" }}>
+      <div className="card-h u-padding-sp-3-sp-4">
+        <h3 className="fs-md" id="translate-title">
           {t("formBuilder.translate.heading", { language })}
         </h3>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "14px 16px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3 u-padding-14px-sp-4">
         <p className="small muted">{t("formBuilder.translate.intro", { language })}</p>
         <p className="small muted">{t("formBuilder.translate.versions")}</p>
         {assist}
@@ -347,7 +347,7 @@ function TranslateView({ model, tm, title, language, readOnly, onChange, assist 
         ) : (
           <>
             <RowsHead source={tm.source} language={language} />
-            <ul style={{ display: "flex", flexDirection: "column" }} aria-label={t("formBuilder.translate.heading", { language })}>
+            <ul className="u-display-flex u-flex-direction-column" aria-label={t("formBuilder.translate.heading", { language })}>
               {rows.items.map((item) => (
                 <TranslationRow
                   key={item.id}
@@ -484,7 +484,7 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
   const draftsToReview = progress?.drafts ?? 0;
 
   return (
-    <main className="main" style={{ gap: "16px" }}>
+    <main className="main u-gap-sp-4">
       <PageHeader
         crumbs={[{ label: ws.name, to: base }, { label: t("formBuilder.forms"), to: `${base}/forms` }, { label: t("formBuilder.v", { title: title || t("formBuilder.untitledForm"), version: form.version }) }]}
         title={t("formBuilder.v2", { title: title || t("formBuilder.untitledForm"), version: form.version })}
@@ -570,19 +570,19 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
         )
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr) 360px", gap: "20px", alignItems: "start" }}>
-        <aside className="card" style={{ padding: "14px 12px" }} aria-labelledby="palette-title">
-          <div className="eyebrow" id="palette-title" style={{ padding: "0 4px 10px" }}>
+      <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr-360px u-gap-sp-5 u-align-items-start">
+        <aside className="card u-padding-14px-sp-3" aria-labelledby="palette-title">
+          <div className="eyebrow u-padding-0-sp-1-10px" id="palette-title">
             {t("formBuilder.fieldPalette")}
           </div>
-          <ul className="pal" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <ul className="pal u-display-flex u-flex-direction-column u-gap-6px">
             {FIELD_KINDS.map(({ kind }) => ({ kind, label: fieldKindLabel(kind) })).map(({ kind, label }) => (
-              <li key={kind} style={{ padding: 0, cursor: "default", ...(kind === "passportField" ? { borderColor: "var(--og-teal-light)", background: "var(--og-teal-soft)", color: "var(--og-teal-dark)" } : {}) }}>
-                <button
+              <li className={kind === "passportField" ? "u-padding-0 u-cursor-default u-bc-teal-200 u-bg-teal-100 u-c-teal" : "u-padding-0 u-cursor-default"} key={kind}>
+                <button className={["u-display-flex u-align-items-center u-gap-10px u-width-100 u-height-100 u-padding-0-10px u-border-0 bg-clear u-font-inherit color-inherit u-text-align-left", readOnly ? "u-cursor-not-allowed" : "u-cursor-pointer"].filter(Boolean).join(" ")}
                   type="button"
                   disabled={readOnly || model.sections.length === 0}
                   aria-label={t("formBuilder.add", { label })}
-                  style={{ display: "flex", alignItems: "center", gap: "10px", width: "100%", height: "100%", padding: "0 10px", border: 0, background: "transparent", font: "inherit", color: "inherit", cursor: readOnly ? "not-allowed" : "pointer", textAlign: "left" }}
+
                   onClick={() => {
                     const section = model.sections.find((s) => s.fields.some((f) => f.key === selected)) ?? model.sections[model.sections.length - 1]!;
                     const f = newField(model, kind);
@@ -597,13 +597,13 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
               </li>
             ))}
           </ul>
-          <p className="help" style={{ padding: "10px 4px 0" }}>
+          <p className="help u-padding-10px-sp-1-0">
             {t("formBuilder.aFieldIsAdded")}
           </p>
         </aside>
 
-        <section style={{ display: "flex", flexDirection: "column", gap: "14px", minWidth: "0" }} aria-label={t("formBuilder.formCanvas")}>
-          <div className="card" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="u-display-flex u-flex-direction-column u-gap-14px u-min-width-0" aria-label={t("formBuilder.formCanvas")}>
+          <div className="card u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-sp-3">
             <div className="fld-row">
               <Field id="form-title" label={t("formBuilder.formTitle")}>
                 <input
@@ -652,7 +652,7 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
                 if (view === "translate") setView("build");
               }}
             />
-            <div className="seg" role="group" aria-label={t("formBuilder.canvasView")} style={{ alignSelf: "flex-start" }}>
+            <div className="seg u-align-self-flex-start" role="group" aria-label={t("formBuilder.canvasView")}>
               <button type="button" className={view === "build" ? "on" : ""} aria-pressed={view === "build"} onClick={() => setView("build")}>
                 {t("formBuilder.build")}
               </button>
@@ -669,9 +669,9 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
           </div>
 
           {view === "preview" && (
-            <div className="card gms-applicant" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "14px" }} role="region" aria-label={t("formBuilder.applicantPreview")}>
+            <div className="card gms-applicant u-padding-sp-5 u-display-flex u-flex-direction-column u-gap-14px" role="region" aria-label={t("formBuilder.applicantPreview")}>
               {added && (
-                <div className="row" style={{ gap: "8px" }}>
+                <div className="row u-gap-sp-2">
                   <span className="small muted" id="preview-language-label">
                     {t("formBuilder.previewIn")}
                   </span>
@@ -717,15 +717,15 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
             <>
               {model.sections.map((s, i) => (
                 <div className="card" key={s.id}>
-                  <div className="card-h" style={{ padding: "12px 16px" }}>
-                    <div className="row grow" style={{ gap: "10px" }}>
+                  <div className="card-h u-padding-sp-3-sp-4">
+                    <div className="row grow u-gap-10px">
                       <label className="sr" htmlFor={`section-${s.id}`}>
                         {t("formBuilder.sectionName", { i: i + 1 })}
                       </label>
                       <span className="b muted small">{t("formBuilder.section", { i: i + 1 })}</span>
-                      <input className="inp" id={`section-${s.id}`} style={{ height: "32px", fontWeight: 700, maxWidth: "320px" }} value={s.label} disabled={readOnly} onChange={(e) => edit(renameSection(model, s.id, e.target.value))} />
+                      <input className="inp u-height-sp-8 u-fw-700 u-max-width-320px" id={`section-${s.id}`} value={s.label} disabled={readOnly} onChange={(e) => edit(renameSection(model, s.id, e.target.value))} />
                     </div>
-                    <span className="row" style={{ gap: "8px" }}>
+                    <span className="row u-gap-sp-2">
                       <span className="small muted">
                         {t("formBuilder.fieldCount", { count: s.fields.length })}
                       </span>
@@ -736,7 +736,7 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
                       )}
                     </span>
                   </div>
-                  <ul className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "14px 16px" }} aria-label={t("formBuilder.fieldsIn", { label: s.label })}>
+                  <ul className="card-b u-display-flex u-flex-direction-column u-gap-sp-2 u-padding-14px-sp-4" aria-label={t("formBuilder.fieldsIn", { label: s.label })}>
                     {s.fields.map((f) => (
                       <FieldCard
                         key={f.key}
@@ -760,8 +760,8 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
               {!readOnly && (
                 <button
                   type="button"
-                  className="btn btn-secondary"
-                  style={{ alignSelf: "flex-start" }}
+                  className="btn btn-secondary u-align-self-flex-start"
+
                   onClick={() => {
                     edit(addSection(model, `new${seq}`));
                     setSeq((n) => n + 1);
@@ -775,9 +775,9 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
           )}
         </section>
 
-        <aside className="card" style={{ minWidth: "0" }} aria-labelledby="props-title">
-          <div className="card-h" style={{ padding: "12px 16px" }}>
-            <h3 id="props-title" style={{ fontSize: "14px" }}>
+        <aside className="card u-min-width-0" aria-labelledby="props-title">
+          <div className="card-h u-padding-sp-3-sp-4">
+            <h3 className="fs-md" id="props-title">
               {field ? t("formBuilder.fieldProperties", { label: field.label || t("formBuilder.untitledField") }) : t("formBuilder.fieldProperties2")}
             </h3>
             {field && <span className="tag">{fieldKindLabel(field.kind)}</span>}
@@ -785,7 +785,7 @@ function Builder({ initial, onSaved }: { initial: FormRecord; onSaved: (f: FormR
           {field ? (
             <Properties key={field.key} model={model} field={field} readOnly={readOnly} onChange={(change) => edit(updateField(model, field.key, change))} />
           ) : (
-            <p className="muted" style={{ padding: "16px" }}>
+            <p className="muted u-padding-sp-4">
               {t("formBuilder.selectAFieldOn")}
             </p>
           )}

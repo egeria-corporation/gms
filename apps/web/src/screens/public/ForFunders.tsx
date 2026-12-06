@@ -45,15 +45,15 @@ export default function ForFunders() {
   return (
     <LoopsFrame>
       <title>{t("forFunders.pageTitle")}</title>
-      <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "24px", paddingTop: "32px", paddingBottom: "48px", maxWidth: "880px" }}>
+      <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-6 u-padding-top-sp-8 u-padding-bottom-sp-12 u-max-width-880px">
         {query.status === "loading" && <Loading />}
         {query.status === "error" && <ErrorBanner error={query.error} onRetry={query.reload} />}
         {page?.invitation && (
           <section className="card" aria-labelledby="ff-invited">
-            <div className="card-b row" style={{ gap: "12px", alignItems: "flex-start" }}>
+            <div className="card-b row u-gap-sp-3 u-align-items-flex-start">
               <UserPlus className="ic ic-md" aria-hidden="true" />
               <div>
-                <h2 id="ff-invited" style={{ fontSize: "16px" }}>
+                <h2 className="fs-lg" id="ff-invited">
                   {page.invitation.inviter ? t("forFunders.invitedBy", { inviter: page.invitation.inviter, funder: page.invitation.funder.name }) : t("forFunders.invitedByFunder", { funder: page.invitation.funder.name })}
                 </h2>
                 <p className="small muted">{t("forFunders.invitedNote")}</p>
@@ -61,17 +61,17 @@ export default function ForFunders() {
             </div>
           </section>
         )}
-        <header style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <header className="u-display-flex u-flex-direction-column u-gap-sp-3">
           <span className="eyebrow">{t("forFunders.eyebrow")}</span>
-          <h1 style={{ fontSize: "34px", color: "var(--og-navy-dark)" }}>{t("forFunders.title")}</h1>
-          <p style={{ fontSize: "17px" }}>{t("forFunders.lede")}</p>
+          <h1 className="fs-4xl u-color-og-navy-dark">{t("forFunders.title")}</h1>
+          <p className="fs-xl">{t("forFunders.lede")}</p>
         </header>
         {page?.ref?.region && (
           <section className="card" aria-labelledby="ff-region">
-            <div className="card-b row" style={{ gap: "12px", alignItems: "flex-start" }}>
+            <div className="card-b row u-gap-sp-3 u-align-items-flex-start">
               <MapPin className="ic ic-md" aria-hidden="true" />
               <div>
-                <h2 id="ff-region" style={{ fontSize: "16px" }}>
+                <h2 className="fs-lg" id="ff-region">
                   {t("forFunders.fromRegion", { region: page.ref.region.name })}
                 </h2>
                 <p>{page.ref.organizations !== null ? t("forFunders.regionCount", { count: page.ref.organizations, region: page.ref.region.name }) : t("forFunders.regionNoCount", { region: page.ref.region.name })}</p>
@@ -79,12 +79,12 @@ export default function ForFunders() {
             </div>
           </section>
         )}
-        <ul aria-label={t("forFunders.whatYouGet")} style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" }}>
+        <ul className="u-list-style-none u-padding-0 u-margin-0 u-display-grid u-grid-template-columns-60548870 u-gap-sp-4" aria-label={t("forFunders.whatYouGet")}>
           {BENEFITS().map((b) => (
             <li key={b.title} className="card">
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
                 <b.icon className="ic ic-md" aria-hidden="true" />
-                <h3 style={{ fontSize: "15px" }}>{b.title}</h3>
+                <h3 className="fs-lg">{b.title}</h3>
                 <p className="small">{b.text}</p>
               </div>
             </li>
@@ -92,7 +92,7 @@ export default function ForFunders() {
         </ul>
         <section ref={start} className="card" aria-labelledby="ff-start" id="start">
           <div className="card-h">
-            <h2 id="ff-start" style={{ fontSize: "18px" }}>
+            <h2 className="fs-xl" id="ff-start">
               {t("forFunders.cta")}
             </h2>
           </div>
@@ -100,7 +100,7 @@ export default function ForFunders() {
             {setup ? (
               <FunderQuickStart source={source ?? "package"} token={source ? token : null} headingId="ff-start" />
             ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div className="u-display-flex u-flex-direction-column u-gap-10px">
                 <p className="muted">{t("forFunders.ctaNote")}</p>
                 <div>
                   <button type="button" className="btn btn-primary" onClick={() => setSetup(true)}>

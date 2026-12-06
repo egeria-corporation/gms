@@ -38,20 +38,13 @@ export default function StatusVocabulary() {
     <>
       <title>{"Status vocabulary"}</title>
       <main
-        className="gms"
-        style={{
-          minHeight: "100vh",
-          background: "#FFFFFF",
-          padding: "40px 48px 56px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "28px",
-        }}
+        className="gms u-min-height-100vh u-bg-surface u-padding-sp-10-sp-12-sp-14 u-display-flex u-flex-direction-column u-gap-sp-7"
+
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "900px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-2 u-max-width-900px">
           <span className="eyebrow">OpenGrants GMS · Component additions</span>
-          <h1 style={{ fontSize: "28px" }}>Status Vocabulary</h1>
-          <p style={{ fontSize: "15px", color: "#4A5C5A" }}>
+          <h1 className="fs-3xl">Status Vocabulary</h1>
+          <p className="fs-lg text-ink-500">
             Every lifecycle state in the product, one badge each. A badge is always an icon plus a label, so state is never carried by color
             alone. Tones:{" "}
             <span className="bdg bdg-neutral">
@@ -88,13 +81,13 @@ export default function StatusVocabulary() {
             </span>
           </p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <h3>Application</h3>
               <span className="muted small">11 states · moves between stages of a competition</span>
             </div>
-            <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable" style={{ border: "0", borderRadius: "0" }}>
+            <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable">
               <table className="tbl voc">
                 <thead>
                   <tr>
@@ -218,13 +211,13 @@ export default function StatusVocabulary() {
               </table>
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-6">
             <div className="card">
               <div className="card-h">
                 <h3>Award</h3>
                 <span className="muted small">6 states · mirrored to Passport</span>
               </div>
-              <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable" style={{ border: "0", borderRadius: "0" }}>
+              <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable">
                 <table className="tbl voc">
                   <thead>
                     <tr>
@@ -303,7 +296,7 @@ export default function StatusVocabulary() {
                 <h3>Agreement</h3>
                 <span className="muted small">6 states · click-to-sign records name, time, IP, hash</span>
               </div>
-              <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable" style={{ border: "0", borderRadius: "0" }}>
+              <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable">
                 <table className="tbl voc">
                   <thead>
                     <tr>
@@ -379,13 +372,13 @@ export default function StatusVocabulary() {
             </div>
           </div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <h3>Tranche (payment)</h3>
               <span className="muted small">10 states · readiness gates Ready → Releasing</span>
             </div>
-            <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable" style={{ border: "0", borderRadius: "0" }}>
+            <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable">
               <table className="tbl voc">
                 <thead>
                   <tr>
@@ -502,13 +495,13 @@ export default function StatusVocabulary() {
               </table>
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-6">
             <div className="card">
               <div className="card-h">
                 <h3>Requirement (report)</h3>
                 <span className="muted small">8 states · may release a tranche when Accepted</span>
               </div>
-              <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable" style={{ border: "0", borderRadius: "0" }}>
+              <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label="Status vocabulary table, scrollable">
                 <table className="tbl voc">
                   <thead>
                     <tr>
@@ -607,8 +600,8 @@ export default function StatusVocabulary() {
                 <h3>Identity, money and provenance marks</h3>
                 <span className="muted small">Chips used beside names and fields</span>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px", fontSize: "13px" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "180px minmax(0, 1fr)", gap: "8px 16px", alignItems: "center" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-14px fs-sm">
+                <div className="u-display-grid u-grid-template-columns-180px-minmax-0-1fr u-gap-sp-2-sp-4 u-align-items-center">
                   <span className="muted b">Passport level</span>
                   <div className="row wrap">
                     <span className="lvl lvl-0">L0</span>
@@ -673,15 +666,15 @@ export default function StatusVocabulary() {
                   </div>
                   <span className="muted b">Eligibility</span>
                   <div className="row wrap">
-                    <span className="row" style={{ gap: "5px", color: "#0B5E47", fontWeight: 700 }}>
+                    <span className="row u-gap-5px text-ok u-fw-700">
                       <CircleCheck className="ic" aria-hidden="true" />
                       Pass
                     </span>
-                    <span className="row" style={{ gap: "5px", color: "#9B1C1C", fontWeight: 700 }}>
+                    <span className="row u-gap-5px text-dng u-fw-700">
                       <CircleX className="ic" aria-hidden="true" />
                       Fail
                     </span>
-                    <span className="row" style={{ gap: "5px", color: "#4A5C5A", fontWeight: 700 }}>
+                    <span className="row u-gap-5px text-ink-500 u-fw-700">
                       <CircleDashed className="ic" aria-hidden="true" />
                       Unknown
                     </span>

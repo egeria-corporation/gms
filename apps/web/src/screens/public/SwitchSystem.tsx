@@ -14,10 +14,10 @@ import { getLocale, translator } from "../../i18n/index.tsx";
 const tr = translator("public");
 function Checks({ items }: { items: string[] }) {
   return (
-    <ul style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "15px" }}>
+    <ul className="u-display-flex u-flex-direction-column u-gap-sp-2 fs-lg">
       {items.map((line) => (
-        <li key={line} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-          <Check className="ic" aria-hidden="true" style={{ color: "var(--og-teal-dark)", marginTop: "4px", flex: "none" }} />
+        <li className="u-display-flex u-gap-10px u-align-items-flex-start" key={line}>
+          <Check className="ic u-color-og-teal-dark u-margin-top-sp-1 u-flex-none" aria-hidden="true" />
           <span>{line}</span>
         </li>
       ))}
@@ -39,7 +39,7 @@ function Page({ entry }: { entry: SwitchEntry }) {
           <h1 id="switch-h1">{heading}</h1>
           <p className="landing-lede">{entry.summary}</p>
           {entry.news.length > 0 && (
-            <ul aria-label={tr("switchSystem.whoOwnsIt")} style={{ display: "flex", flexDirection: "column", gap: "4px", maxWidth: "680px" }}>
+            <ul className="u-display-flex u-flex-direction-column u-gap-sp-1 u-max-width-680px" aria-label={tr("switchSystem.whoOwnsIt")}>
               {entry.news.map((n) => (
                 <li key={n.text} data-claim="ownership">
                   {n.text} <span className="muted">{tr("switchSystem.source")}</span> <SourceLink {...n.source} />
@@ -70,10 +70,10 @@ function Page({ entry }: { entry: SwitchEntry }) {
               <Checks items={entry.exports} />
               {entry.sources.length > 0 && (
                 <div>
-                  <p className="muted" style={{ fontSize: "14px" }}>
+                  <p className="muted fs-md">
                     {tr("switchSystem.sourcesAsOf", { count: entry.sources.length, date: text.factsAsOf })}
                   </p>
-                  <ul className="landing-links-row" aria-label={tr("switchSystem.sources")} style={{ marginTop: "4px" }}>
+                  <ul className="landing-links-row u-margin-top-sp-1" aria-label={tr("switchSystem.sources")}>
                     {entry.sources.map((s) => (
                       <li key={s.url}>
                         <SourceLink {...s} />
@@ -88,7 +88,7 @@ function Page({ entry }: { entry: SwitchEntry }) {
                 <FileInput className="ic" aria-hidden="true" /> {tr("switchSystem.whatComesOver")}
               </h3>
               <Checks items={entry.movesOver} />
-              <p className="muted" style={{ fontSize: "14px" }}>
+              <p className="muted fs-md">
                 {tr("switchSystem.pastPaymentsAreRecordedAs")}
               </p>
             </div>
@@ -99,7 +99,7 @@ function Page({ entry }: { entry: SwitchEntry }) {
       <section className="landing-sec" aria-labelledby="behind-h">
         <div className="wrap-c">
           <div className="card landing-adds">
-            <h2 id="behind-h" style={{ marginBottom: 0 }}>
+            <h2 className="u-margin-bottom-0" id="behind-h">
               {tr("switchSystem.whatStaysBehind")}
             </h2>
             <ul>
@@ -108,7 +108,7 @@ function Page({ entry }: { entry: SwitchEntry }) {
                 <span>{text.staysBehind.what}</span>
               </li>
             </ul>
-            <p className="landing-sub" style={{ marginBottom: 0 }}>
+            <p className="landing-sub u-margin-bottom-0">
               {text.staysBehind.why}
             </p>
           </div>
@@ -121,7 +121,7 @@ function Page({ entry }: { entry: SwitchEntry }) {
           <p className="landing-sub">
             {tr.rich("switchSystem.theImportWizardIsUnder", { IMPORT_WIZARD_SEGMENT, code: (chunks) => <code>{chunks}</code> })}
           </p>
-          <ol className="landing-steps" style={{ maxWidth: "720px" }}>
+          <ol className="landing-steps u-max-width-720px">
             {text.steps(entry).map(([t, d]) => (
               <li key={t}>
                 <span>
@@ -137,18 +137,18 @@ function Page({ entry }: { entry: SwitchEntry }) {
       <section className="landing-sec" aria-labelledby="differ-h">
         <div className="wrap-c">
           <h2 id="differ-h">{tr("switchSystem.howTheGmsDiffers")}</h2>
-          <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "16px" }}>
+          <ul className="u-display-grid u-grid-template-columns-e7343ee9 u-gap-sp-4">
             {text.differences.map(([t, d]) => (
               <li key={t} className="card landing-card">
                 <h3>
-                  <Check className="ic" aria-hidden="true" style={{ color: "var(--og-teal-dark)" }} /> {t}
+                  <Check className="ic u-color-og-teal-dark" aria-hidden="true" /> {t}
                 </h3>
                 <p>{d}</p>
               </li>
             ))}
           </ul>
           {entry.price && (
-            <div className="tbl-wrap" tabIndex={0} role="region" aria-label={tr("switchSystem.priceScrollable")} style={{ marginTop: "24px", maxWidth: "760px" }}>
+            <div className="tbl-wrap u-margin-top-sp-6 u-max-width-760px" tabIndex={0} role="region" aria-label={tr("switchSystem.priceScrollable")}>
               <table className="tbl landing-tbl">
                 <caption className="sr">{tr("switchSystem.price")}</caption>
                 <thead>
@@ -187,7 +187,7 @@ function Page({ entry }: { entry: SwitchEntry }) {
       </section>
 
       <section className="landing-sec" aria-labelledby="faq-h">
-        <div className="wrap-c landing-faq" style={{ maxWidth: "820px" }}>
+        <div className="wrap-c landing-faq u-max-width-820px">
           <h2 id="faq-h">{tr("switchSystem.questionsPeopleAsk")}</h2>
           <FaqList items={[...entry.faq, ...text.commonFaq]} />
         </div>
@@ -197,7 +197,7 @@ function Page({ entry }: { entry: SwitchEntry }) {
         <div className="wrap-c landing-stack">
           <div>
             <h2 id="request-h">{tr("switchSystem.requestAFreeMigration")}</h2>
-            <p className="landing-sub" style={{ marginBottom: 0 }}>
+            <p className="landing-sub u-margin-bottom-0">
               {tr("switchSystem.aPersonAtOpengrantsPlans")}
             </p>
           </div>

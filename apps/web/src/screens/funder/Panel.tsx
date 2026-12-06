@@ -125,7 +125,7 @@ export default function Panel() {
                     <span>·</span>
                     <label className="row">
                       {t("funderPanel.stage")}
-                      <select className="sel" style={{ width: "auto", height: "28px" }} value={ranking.data.stage} onChange={(e) => setParams({ stage: e.target.value })}>
+                      <select className="sel u-width-auto u-height-sp-7" value={ranking.data.stage} onChange={(e) => setParams({ stage: e.target.value })}>
                         {competition.data.stages.map((s) => (
                           <option key={s.key} value={s.key}>
                             {s.label}
@@ -154,9 +154,9 @@ export default function Panel() {
             }
           />
 
-          <section className="card stick-head" aria-labelledby="alloc-h" style={{ padding: "16px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
-            <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
-              <h2 id="alloc-h" style={{ fontSize: "16px" }}>
+          <section className="card stick-head u-padding-sp-4-sp-5 u-display-flex u-flex-direction-column u-gap-sp-3" aria-labelledby="alloc-h">
+            <div className="row u-justify-content-space-between u-flex-wrap-wrap u-gap-sp-3">
+              <h2 className="fs-lg" id="alloc-h">
                 {t("funderPanel.programHeadroom")}
               </h2>
               <div className="row">
@@ -231,7 +231,7 @@ export default function Panel() {
                     {result.results
                       .filter((r) => r.awardId)
                       .map((r) => (
-                        <Link key={r.decisionId} to={`${base}/awards/${r.awardId}/agreement`} style={{ marginRight: "12px" }}>
+                        <Link className="u-margin-right-sp-3" key={r.decisionId} to={`${base}/awards/${r.awardId}/agreement`}>
                           {t("funderPanel.openAwardFor", { name: who(r.applicationId) })}
                         </Link>
                       ))}
@@ -262,7 +262,7 @@ export default function Panel() {
               <table className="tbl" aria-label={t("funderPanel.rankingAndDecisions")}>
                 <thead>
                   <tr>
-                    <th style={{ width: "44px" }}>#</th>
+                    <th className="u-width-sp-11">#</th>
                     <th>{t("funderPanel.applicant")}</th>
                     <th className="num">{t("funderPanel.requested")}</th>
                     <th className="num">{t("funderPanel.mean")}</th>
@@ -281,7 +281,7 @@ export default function Panel() {
                     return (
                       <tr key={r.applicationId}>
                         <td>{r.rank === null ? <span className="muted">—</span> : <span className="rk">{r.rank}</span>}</td>
-                        <td style={{ padding: "6px 12px" }}>
+                        <td className="u-padding-6px-sp-3">
                           <div className="ent">
                             <Link to={`${base}/applications/${r.applicationId}`} className="nm">
                               {name}
@@ -300,7 +300,7 @@ export default function Panel() {
                         <td className="num">{fmt(r.median)}</td>
                         <td className="num">
                           {r.spreadFlag ? (
-                            <span className="row" style={{ gap: "4px", justifyContent: "flex-end", color: "#7A4A00", fontWeight: 700 }}>
+                            <span className="row u-gap-sp-1 u-justify-content-flex-end text-warn u-fw-700">
                               <TriangleExclamationPoint className="ic ic-sm" aria-hidden="true" />
                               {fmt(r.stdev)} <span className="sr">{t("funderPanel.reviewersDisagree")}</span>
                             </span>
@@ -318,7 +318,7 @@ export default function Panel() {
                         </td>
                         <td>
                           {locked ? (
-                            <span className="row" style={{ gap: "6px" }}>
+                            <span className="row u-gap-6px">
                               <StatusBadge kind="application" status={r.status} />
                               <span className="small muted">{t("funderPanel.committed2")}</span>
                             </span>
@@ -340,7 +340,7 @@ export default function Panel() {
             </div>
           )}
           {focused && ranking.data && (
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2.2fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+            <div className="u-display-grid u-grid-template-columns-minmax-0-2-2fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
               <PanelDetail
                 row={focused}
                 stage={ranking.data.stage}
@@ -356,15 +356,15 @@ export default function Panel() {
             <Dialog open onClose={() => setConfirming(false)} labelledBy="commit-title">
               <div className="hd">
                 <div>
-                  <h2 id="commit-title" style={{ fontSize: "16px" }}>
+                  <h2 className="fs-lg" id="commit-title">
                     {t("funderPanel.commitCount", { count: inputs.decisions.length })}
                   </h2>
-                  <p className="small muted" style={{ marginTop: "4px" }}>
+                  <p className="small muted u-margin-top-sp-1">
                     {t("funderPanel.decisionsAreFinalOnce")}
                   </p>
                 </div>
               </div>
-              <div className="bd" style={{ fontSize: "13px", gap: "8px" }}>
+              <div className="bd fs-sm u-gap-sp-2">
                 {(
                   [
                     ["approve", (count: number) => t("funderPanel.effect.approve", { count })],
@@ -374,25 +374,25 @@ export default function Panel() {
                 ).map(([outcome, effect]) => {
                   const n = inputs.decisions.filter((d) => d.outcome === outcome).length;
                   return n ? (
-                    <div key={outcome} className="row" style={{ gap: "8px" }}>
-                      <Check className="ic" aria-hidden="true" style={{ color: "var(--s-ok-fg)" }} />
+                    <div key={outcome} className="row u-gap-sp-2">
+                      <Check className="ic text-ok" aria-hidden="true" />
                       {effect(n)}
                     </div>
                   ) : null;
                 })}
                 {pendingMinor > 0 && (
-                  <div className="row" style={{ gap: "8px" }}>
-                    <Check className="ic" aria-hidden="true" style={{ color: "var(--s-ok-fg)" }} />
+                  <div className="row u-gap-sp-2">
+                    <Check className="ic text-ok" aria-hidden="true" />
                     {t("funderPanel.committedFromTheProgram", { amount: formatMinor(pendingMinor) })}
                   </div>
                 )}
                 {over && override.trim() && (
-                  <div className="row" style={{ gap: "8px" }}>
-                    <TriangleExclamationPoint className="ic" aria-hidden="true" style={{ color: "var(--s-warn-fg)" }} />
+                  <div className="row u-gap-sp-2">
+                    <TriangleExclamationPoint className="ic text-warn" aria-hidden="true" />
                     {t("funderPanel.overBudgetOverrideRecorded", { override: override.trim() })}
                   </div>
                 )}
-                <div className="row muted" style={{ gap: "8px" }}>
+                <div className="row muted u-gap-sp-2">
                   <Lock className="ic" aria-hidden="true" />
                   {t("funderPanel.loggedInTheAudit")}
                 </div>

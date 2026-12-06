@@ -60,7 +60,7 @@ export function HumanGates() {
         </div>
         <SaveNote state={save.state} />
       </div>
-      <div className="card-b" style={{ paddingTop: "8px" }}>
+      <div className="card-b u-padding-top-sp-2">
         {record.status === "loading" && <Loading label={t("humanGates.loadingGates")} />}
         {record.status === "error" && <ErrorBanner error={record.error} onRetry={record.reload} />}
         {save.error !== null && <ErrorBanner error={save.error} title={failedLabel ? t("humanGates.didNotChangeThe", { failedLabel }) : undefined} />}

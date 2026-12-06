@@ -37,9 +37,9 @@ function Frame({ children }: { children: ReactNode }) {
       <FunderShell active="Settings">
         <main className="main">
           {header}
-          <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+          <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
             <SettingsNav base={base} active="apps" />
-            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>{children}</div>
+            <div className="u-display-flex u-flex-direction-column u-gap-sp-5">{children}</div>
           </div>
         </main>
       </FunderShell>
@@ -49,7 +49,7 @@ function Frame({ children }: { children: ReactNode }) {
     <ApplicantShell active="Settings">
       <main className="main">
         {header}
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "860px" }}>{children}</div>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-5 u-max-width-860px">{children}</div>
       </main>
     </ApplicantShell>
   );
@@ -83,10 +83,10 @@ function Card({ id, icon, title, sub, state, children }: { id: string; icon: Rea
   return (
     <section className="card" aria-labelledby={`${id}-h`}>
       <div className="card-h">
-        <div className="row" style={{ gap: "10px", alignItems: "flex-start" }}>
+        <div className="row u-gap-10px u-align-items-flex-start">
           {icon}
           <div>
-            <h2 id={`${id}-h`} style={{ fontSize: "18px" }}>
+            <h2 className="fs-xl" id={`${id}-h`}>
               {title}
             </h2>
             <p className="small muted">{sub}</p>
@@ -94,7 +94,7 @@ function Card({ id, icon, title, sub, state, children }: { id: string; icon: Rea
         </div>
         {state}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {children}
       </div>
     </section>
@@ -136,7 +136,7 @@ function useWorkspaceApp(app: WorkspaceApp) {
 
 function ConnectRow({ app, c, start, stop, busy, label }: { app: WorkspaceApp; c: AppConnection; start: () => void; stop: () => void; busy: boolean; label: string }) {
   return c.connected ? (
-    <div className="row wrap" style={{ gap: "10px" }}>
+    <div className="row wrap u-gap-10px">
       <span className="small muted">{t("connectedApps.permissions", { scopes: c.scopes.join(", ") })}</span>
       <button type="button" className="btn btn-sm btn-danger" disabled={busy} onClick={stop}>
         <Unplug className="ic" aria-hidden="true" />
@@ -144,7 +144,7 @@ function ConnectRow({ app, c, start, stop, busy, label }: { app: WorkspaceApp; c
       </button>
     </div>
   ) : (
-    <div className="row wrap" style={{ gap: "10px" }}>
+    <div className="row wrap u-gap-10px">
       <button type="button" className="btn btn-sm btn-secondary" disabled={busy} onClick={start} data-app={app}>
         <Plug className="ic" aria-hidden="true" />
         {c.status === "pending" ? t("connectedApps.continueSignIn", { app: label }) : t("connectedApps.connect", { app: label })}
@@ -171,8 +171,8 @@ function SlackSettings({ alerts, onSaved }: { alerts: SlackAlerts; onSaved: () =
       {channels.status === "loading" && <Loading label={t("connectedApps.slack.loadingChannels")} />}
       {channels.status === "error" && <ErrorBanner error={channels.error} onRetry={channels.reload} />}
       <form
-        className="col"
-        style={{ gap: "12px" }}
+        className="col u-gap-sp-3"
+
         onSubmit={async (e) => {
           e.preventDefault();
           setSaved(null);
@@ -184,7 +184,7 @@ function SlackSettings({ alerts, onSaved }: { alerts: SlackAlerts; onSaved: () =
         }}
       >
         <Field id="slack-channel" label={t("connectedApps.slack.channel")} help={t("connectedApps.slack.channelHelp")}>
-          <select id="slack-channel" className="sel" value={channelId} onChange={(e) => setChannelId(e.target.value)} style={{ maxWidth: "320px" }}>
+          <select id="slack-channel" className="sel u-max-width-320px" value={channelId} onChange={(e) => setChannelId(e.target.value)}>
             <option value="">{t("connectedApps.slack.chooseChannel")}</option>
             {list.map((c) => (
               <option key={c.id} value={c.id}>
@@ -198,20 +198,20 @@ function SlackSettings({ alerts, onSaved }: { alerts: SlackAlerts; onSaved: () =
             {t("connectedApps.slack.inviteBody")}
           </Notice>
         )}
-        <fieldset className="col" style={{ gap: "6px", border: 0, padding: 0, margin: 0 }}>
+        <fieldset className="col u-gap-6px u-border-0 u-padding-0 u-margin-0">
           <legend className="b">{t("connectedApps.slack.events")}</legend>
           {alerts.events.map((e) => (
-            <label key={e} className="row" style={{ gap: "8px" }}>
+            <label key={e} className="row u-gap-sp-2">
               <input type="checkbox" checked={events.includes(e)} onChange={(x) => setEvents(x.target.checked ? [...events, e] : events.filter((y) => y !== e))} />
               <span>{EVENT_LABEL[e]()}</span>
             </label>
           ))}
         </fieldset>
-        <label className="row" style={{ gap: "8px" }}>
+        <label className="row u-gap-sp-2">
           <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />
           <span className="b">{t("connectedApps.slack.alertsOn")}</span>
         </label>
-        <p className="small muted" style={{ margin: 0 }}>
+        <p className="small muted u-margin-0">
           {t("connectedApps.slack.whatIsSent")}
         </p>
         {(save.error !== null || remove.error !== null) && <ErrorBanner error={save.error ?? remove.error} />}
@@ -221,7 +221,7 @@ function SlackSettings({ alerts, onSaved }: { alerts: SlackAlerts; onSaved: () =
             {enabled ? t("connectedApps.slack.savedOn") : t("connectedApps.slack.savedOff")}
           </span>
         )}
-        <div className="row wrap" style={{ gap: "10px" }}>
+        <div className="row wrap u-gap-10px">
           <button type="submit" className="btn btn-primary btn-sm" disabled={!channelId || save.state === "saving"}>
             {t("connectedApps.slack.save")}
           </button>
@@ -287,7 +287,7 @@ function CalendarCard() {
       {link.status === "error" && <ErrorBanner error={link.error} onRetry={link.reload} />}
       {error !== null && <ErrorBanner error={error} />}
       {l && !l.connected && (
-        <div className="row wrap" style={{ gap: "10px" }}>
+        <div className="row wrap u-gap-10px">
           <button
             type="button"
             className="btn btn-sm btn-secondary"
@@ -308,8 +308,8 @@ function CalendarCard() {
       {l?.connected && (
         <>
           <Field id="cal-choose" label={t("connectedApps.calendar.which")} help={t("connectedApps.calendar.whichHelp")}>
-            <div className="row wrap" style={{ gap: "10px" }}>
-              <select id="cal-choose" className="sel" value={pick || l.calendar?.id || ""} onChange={(e) => setPick(e.target.value)} style={{ maxWidth: "320px" }}>
+            <div className="row wrap u-gap-10px">
+              <select id="cal-choose" className="sel u-max-width-320px" value={pick || l.calendar?.id || ""} onChange={(e) => setPick(e.target.value)}>
                 <option value="">{t("connectedApps.calendar.chooseCalendar")}</option>
                 {(calendars.status === "ready" ? calendars.data : []).map((c) => (
                   <option key={c.id} value={c.id}>
@@ -333,7 +333,7 @@ function CalendarCard() {
             </div>
           </Field>
           {l.calendar && (
-            <div className="row wrap" style={{ gap: "10px" }}>
+            <div className="row wrap u-gap-10px">
               <span className="small">
                 {t("connectedApps.calendar.status", { count: l.events, calendar: l.calendar.name })}
                 {l.lastSyncAt ? ` · ${t("connectedApps.calendar.lastSync", { when: when(l.lastSyncAt) })}` : ""}
@@ -360,7 +360,7 @@ function CalendarCard() {
               {result}
             </span>
           )}
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted u-margin-0">
             {t("connectedApps.calendar.what")}
           </p>
           <div>
@@ -424,7 +424,7 @@ export default function ConnectedApps() {
       {drive && <SimpleAppCard app="google_drive" title="Google Drive" sub={t("connectedApps.drive.sub")} icon={<HardDrive className="ic ic-md" aria-hidden="true" />} />}
       {salesforce && (
         <SimpleAppCard app="salesforce" title="Salesforce" sub={t("connectedApps.salesforce.sub")} icon={<Cloud className="ic ic-md" aria-hidden="true" />}>
-          <p className="small" style={{ margin: 0 }}>
+          <p className="small u-margin-0">
             <Link to={`/w/${ws.handle}/import`}>{t("connectedApps.salesforce.import")}</Link>
           </p>
         </SimpleAppCard>

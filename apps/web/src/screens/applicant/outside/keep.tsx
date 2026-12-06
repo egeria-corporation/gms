@@ -61,7 +61,7 @@ export function VaultUploadDialog({ onClose, onDone }: { onClose: () => void; on
     <Dialog open onClose={onClose} labelledBy="vup-title">
       <div className="hd">
         <div>
-          <h3 id="vup-title" style={{ fontSize: "16px" }}>
+          <h3 className="fs-lg" id="vup-title">
             {t("outsideKeep.addADocumentToTheVault")}
           </h3>
           <p className="small muted">{t("outsideKeep.keepTheDocumentsFundersAskFor")}</p>
@@ -80,7 +80,7 @@ export function VaultUploadDialog({ onClose, onDone }: { onClose: () => void; on
         </div>
         <div className="fld">
           <span className="lbl">{t("outsideKeep.file")}</span>
-          <label className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start", cursor: "pointer" }}>
+          <label className="btn btn-sm btn-secondary u-align-self-flex-start u-cursor-pointer">
             <Upload className="ic" aria-hidden="true" />
             {file ? t("outsideKeep.chooseAnotherFile") : t("outsideKeep.chooseAFile")}
             <input
@@ -148,14 +148,14 @@ export function VaultCard({ base }: { base: string }) {
     <section className="card" aria-labelledby="vault-h">
       <div className="card-h">
         <div>
-          <h2 id="vault-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="vault-h">
             {t("outsideKeep.documentVault")}
           </h2>
           <p className="small muted">{t("outsideKeep.theDocumentsFundersAskForReady")}</p>
         </div>
         <FolderLock className="ic ic-md" aria-hidden="true" />
       </div>
-      <div className="card-b row" style={{ gap: "10px", flexWrap: "wrap" }}>
+      <div className="card-b row u-gap-10px u-flex-wrap-wrap">
         <span>{vault.status === "ready" ? t("outsideKeep.documentCount", { count: docs.length }) : "…"}</span>
         {soon > 0 && (
           <span className="bdg bdg-warn">
@@ -163,7 +163,7 @@ export function VaultCard({ base }: { base: string }) {
             {t("outsideKeep.expiringSoon", { count: soon })}
           </span>
         )}
-        <Link to={`${base}/organization/documents`} className="btn btn-sm btn-secondary" style={{ marginLeft: "auto" }}>
+        <Link to={`${base}/organization/documents`} className="btn btn-sm btn-secondary u-margin-left-auto">
           {t("outsideKeep.openDocuments")}
         </Link>
       </div>

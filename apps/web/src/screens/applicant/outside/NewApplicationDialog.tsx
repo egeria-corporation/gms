@@ -29,10 +29,10 @@ export async function createLinked(api: OutsideApi, input: OutsideCreateInput, r
 
 function Choice({ icon: Icon, title, detail, onClick }: { icon: typeof Search; title: string; detail: string; onClick: () => void }) {
   return (
-    <button type="button" className="card" onClick={onClick} style={{ padding: "14px 16px", display: "flex", gap: "12px", alignItems: "flex-start", textAlign: "left", cursor: "pointer", font: "inherit", width: "100%" }}>
-      <Icon className="ic ic-md" aria-hidden="true" style={{ color: "var(--og-teal-dark)", flex: "none", marginTop: "2px" }} />
-      <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-        <span className="b" style={{ color: "var(--og-navy-dark)" }}>
+    <button type="button" className="card u-padding-14px-sp-4 u-display-flex u-gap-sp-3 u-align-items-flex-start u-text-align-left u-cursor-pointer u-font-inherit u-width-100" onClick={onClick}>
+      <Icon className="ic ic-md u-color-og-teal-dark u-flex-none u-margin-top-2px" aria-hidden="true" />
+      <span className="u-display-flex u-flex-direction-column u-gap-2px">
+        <span className="b u-color-og-navy-dark">
           {title}
         </span>
         <span className="small muted">{detail}</span>
@@ -128,7 +128,7 @@ export function NewApplicationDialog({ base, records, openGrants, onClose }: { b
       <form onSubmit={submit}>
         <div className="hd">
           <div>
-            <h3 id="na-title" style={{ fontSize: "16px" }}>
+            <h3 className="fs-lg" id="na-title">
               {t("outsideNewApplicationDialog.newApplication")}
             </h3>
             <p className="small muted">{mode === "choose" ? t("outsideNewApplicationDialog.trackAnApplicationToAnyFunder") : mode === "link" ? t("outsideNewApplicationDialog.pasteTheFundersPageForThe") : t("outsideNewApplicationDialog.enterWhatYouKnowNowYou")}</p>
@@ -139,7 +139,7 @@ export function NewApplicationDialog({ base, records, openGrants, onClose }: { b
         </div>
         <div className="bd">
           {mode === "choose" && (
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="u-display-flex u-flex-direction-column u-gap-10px">
               {openGrants && <Choice icon={Search} title={t("outsideNewApplicationDialog.fromAnOpengrantsListing")} detail={t("outsideNewApplicationDialog.fromListingDetail")} onClick={() => navigate(`${base}/find?tab=index`)} />}
               <Choice icon={Link2} title={t("outsideNewApplicationDialog.pasteALink")} detail={t("outsideNewApplicationDialog.pasteLinkDetail")} onClick={() => setMode("link")} />
               <Choice icon={FileText} title={t("outsideNewApplicationDialog.enterTheDetails")} detail={t("outsideNewApplicationDialog.detailsDetail")} onClick={() => setMode("details")} />
@@ -168,7 +168,7 @@ export function NewApplicationDialog({ base, records, openGrants, onClose }: { b
           )}
           {mode === "details" && (
             <>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
+              <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-3">
                 <Field id="na-t" label={t("outsideNewApplicationDialog.title")} required error={need(title, t("outsideNewApplicationDialog.needTitle")) ?? problemFor(error, "title")}>
                   <input id="na-t" className="inp" autoFocus value={title} onChange={(e) => setTitle(e.target.value)} />
                 </Field>
@@ -192,17 +192,17 @@ export function NewApplicationDialog({ base, records, openGrants, onClose }: { b
                   <input id="na-portal" className="inp" type="url" value={portal} onChange={(e) => setPortal(e.target.value)} />
                 </Field>
               </div>
-              <label className="row" style={{ gap: "8px", fontSize: "14px" }}>
+              <label className="row u-gap-sp-2 fs-md">
                 <input type="checkbox" checked={rolling} onChange={(e) => setRolling(e.target.checked)} />
                 {t("outsideNewApplicationDialog.theFunderTakesApplicationsOnA")}
               </label>
-              <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: "16px", flexWrap: "wrap" }}>
+              <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-gap-sp-4 u-flex-wrap-wrap">
                 <legend className="lbl">{t("outsideNewApplicationDialog.whereYouAre")}</legend>
-                <label className="row" style={{ gap: "6px", fontSize: "14px" }}>
+                <label className="row u-gap-6px fs-md">
                   <input type="radio" name="na-stage" checked={stage === "drafting"} onChange={() => setStage("drafting")} />
                   {t("outsideNewApplicationDialog.writingItNow")}
                 </label>
-                <label className="row" style={{ gap: "6px", fontSize: "14px" }}>
+                <label className="row u-gap-6px fs-md">
                   <input type="radio" name="na-stage" checked={stage === "prospect"} onChange={() => setStage("prospect")} />
                   {t("outsideNewApplicationDialog.justAProspectForNow")}
                 </label>

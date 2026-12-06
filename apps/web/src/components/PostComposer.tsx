@@ -86,10 +86,10 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
     <Dialog open={open} onClose={onClose} labelledBy="composer-title" size="lg">
       <div className="hd">
         <div>
-          <h2 id="composer-title" style={{ fontSize: "16px" }}>
+          <h2 className="fs-lg" id="composer-title">
             {stage === "edit" ? t("postComposer.writeAPost") : stage === "preview" ? t("postComposer.checkThePost") : posted?.status === "scheduled" ? t("postComposer.postScheduled") : t("postComposer.posted")}
           </h2>
-          <p className="small muted" style={{ marginTop: "4px" }}>
+          <p className="small muted u-margin-top-sp-1">
             {t("postComposer.aboutItGoesToYour", { title: draft.subject.title })}
           </p>
         </div>
@@ -98,8 +98,8 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
       {stage === "edit" && (
         <div className="bd">
           {draft.suggestions.length > 1 && (
-            <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: "16px", flexWrap: "wrap" }}>
-              <legend className="lbl" style={{ marginBottom: "6px" }}>
+            <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-gap-sp-4 u-flex-wrap-wrap">
+              <legend className="lbl u-margin-bottom-6px">
                 {t("postComposer.startFrom")}
               </legend>
               {draft.suggestions.map((s, i) => (
@@ -120,8 +120,8 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
             </fieldset>
           )}
           {grantees.length > 0 && (
-            <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px" }}>
-              <legend className="lbl" style={{ marginBottom: "6px" }}>
+            <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-6px">
+              <legend className="lbl u-margin-bottom-6px">
                 {t("postComposer.granteesToIntroduce")}
               </legend>
               {grantees.map((g) => (
@@ -133,7 +133,7 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
                   </span>
                 </label>
               ))}
-              <p className="small muted" style={{ margin: 0 }}>
+              <p className="small muted u-margin-0">
                 {t("postComposer.onlyListedGrantees")}
               </p>
             </fieldset>
@@ -143,7 +143,7 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
               {t("postComposer.postText")}
             </label>
             <textarea id="post-text" className="ta" rows={7} value={text} onChange={(e) => setText(e.target.value)} />
-            <div aria-label={t("postComposer.lengthOnEachPlatform")} role="group" style={{ display: "flex", gap: "12px", justifyContent: "flex-end", flexWrap: "wrap", marginTop: "4px" }}>
+            <div className="u-display-flex u-gap-sp-3 u-justify-content-flex-end u-flex-wrap-wrap u-margin-top-sp-1" aria-label={t("postComposer.lengthOnEachPlatform")} role="group">
               {lengths.map((l) => (
                 <span key={l.platform} className={l.over ? "counter over" : "counter"}>
                   {l.label} {l.length.toLocaleString(intlLocale())} / {l.limit.toLocaleString(intlLocale())}
@@ -152,13 +152,13 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
               ))}
             </div>
           </div>
-          <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
-            <legend className="lbl" style={{ marginBottom: "6px" }}>
+          <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-2">
+            <legend className="lbl u-margin-bottom-6px">
               {t("postComposer.accounts")}
             </legend>
             {accounts.map((a) => (
               <label key={a.id} className="cb" htmlFor={`acct-${a.id}`}>
-                <input type="checkbox" id={`acct-${a.id}`} checked={chosen.includes(a.id)} onChange={(e) => setChosen((c) => (e.target.checked ? [...c, a.id] : c.filter((x) => x !== a.id)))} style={{ marginTop: "3px" }} />
+                <input className="u-margin-top-3px" type="checkbox" id={`acct-${a.id}`} checked={chosen.includes(a.id)} onChange={(e) => setChosen((c) => (e.target.checked ? [...c, a.id] : c.filter((x) => x !== a.id)))} />
                 <span>
                   <span className="b">{a.label}</span> {a.username && <span className="muted">{a.username}</span>}
                 </span>
@@ -167,10 +167,10 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
           </fieldset>
           {draft.imageUrl && (
             <label className="cb" htmlFor="post-image">
-              <input type="checkbox" id="post-image" checked={includeImage} onChange={(e) => setIncludeImage(e.target.checked)} style={{ marginTop: "3px" }} />
+              <input className="u-margin-top-3px" type="checkbox" id="post-image" checked={includeImage} onChange={(e) => setIncludeImage(e.target.checked)} />
               <span>
                 <span className="b">{t("postComposer.attachTheShareCard")}</span>
-                <span className="help" style={{ display: "block" }}>
+                <span className="help u-display-block">
                   <a href={draft.imageUrl} target="_blank" rel="noopener noreferrer">
                     {t("postComposer.viewTheShareCard")}
                     <ExternalLink className="ic" aria-hidden="true" />
@@ -179,8 +179,8 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
               </span>
             </label>
           )}
-          <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
-            <legend className="lbl" style={{ marginBottom: "6px" }}>
+          <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-2">
+            <legend className="lbl u-margin-bottom-6px">
               {t("postComposer.when")}
             </legend>
             <label className="cb" htmlFor="when-now">
@@ -192,7 +192,7 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
               <span>{t("postComposer.schedule")}</span>
             </label>
             {mode === "later" && (
-              <div className="row wrap" style={{ gap: "12px" }}>
+              <div className="row wrap u-gap-sp-3">
                 <div>
                   <label className="lbl" htmlFor="when-at">
                     {t("postComposer.dateAndTime")}
@@ -221,7 +221,7 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
       {stage === "preview" && preview && (
         <div className="bd">
           <p className="small b">{t("postComposer.thisIsExactlyWhatWill")}</p>
-          <div className="card card-b" style={{ boxShadow: "none", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }} aria-label={t("postComposer.postTextAsItWill")} role="region">
+          <div className="card card-b u-box-shadow-none u-white-space-pre-wrap u-overflow-wrap-anywhere" aria-label={t("postComposer.postTextAsItWill")} role="region">
             {preview.content}
           </div>
           <dl className="kv">
@@ -240,7 +240,7 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
             <dt>{t("postComposer.when")}</dt>
             <dd>{preview.publishNow ? t("postComposer.nowWhenYouPressPost") : `${whenText(preview.schedule?.at, preview.schedule?.timezone ?? "UTC")} (${preview.schedule?.timezone ?? ""})`}</dd>
             {preview.lengths.map((l) => (
-              <div key={l.platform} style={{ display: "contents" }}>
+              <div className="u-display-contents" key={l.platform}>
                 <dt>{l.label}</dt>
                 <dd>
                   {t("postComposer.ofCharacters", { count: l.length.toLocaleString(intlLocale()), total: l.limit.toLocaleString(intlLocale()) })}{l.over ? ` ${t("postComposer.tooLong2")}` : ""}
@@ -250,7 +250,7 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
           </dl>
           {preview.problems.length > 0 && (
             <Notice tone="warn" title={t("postComposer.fixTheseBeforePosting")}>
-              <ul style={{ margin: 0, paddingLeft: "18px" }}>
+              <ul className="u-margin-0 u-padding-left-18px">
                 {preview.problems.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
@@ -270,7 +270,7 @@ export function PostComposer({ open, onClose, draft, settings, onPosted }: { ope
               <div className="d">{t("postComposer.itShowsUnderReachWith")}</div>
             </div>
           </div>
-          <ul aria-label={t("postComposer.whereItWent")} style={{ margin: 0, paddingLeft: "18px" }}>
+          <ul className="u-margin-0 u-padding-left-18px" aria-label={t("postComposer.whereItWent")}>
             {posted.accounts.map((a) => (
               <li key={a.accountId} className="small">
                 {a.label} {a.username ? `(${a.username})` : ""}{" "}

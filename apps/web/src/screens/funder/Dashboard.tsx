@@ -179,7 +179,7 @@ export default function Dashboard() {
                         {t("funderDashboard.allApplications")}
                       </Link>
                     </div>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-18px">
                       {(competitions.status === "loading" || apps.status === "loading") && <Loading label={t("funderDashboard.loadingThePipeline")} />}
                       {apps.status === "error" && <ErrorBanner error={apps.error} onRetry={apps.reload} />}
                       {fundCompetitions?.length === 0 && <p className="muted">{fund.current ? t("funderDashboard.noCompetitionsInYet", { name: fund.current.name }) : t("funderDashboard.noCompetitionsYetOpen")}</p>}
@@ -207,7 +207,7 @@ export default function Dashboard() {
                                 {t("funderDashboard.decided2", { decided })}
                               </Link>
                             </div>
-                            <div className="row small muted" style={{ gap: "14px", flexWrap: "wrap" }}>
+                            <div className="row small muted u-gap-14px u-flex-wrap-wrap">
                               {c.stages.map((s) => (
                                 <span key={s.key}>
                                   {t("funderDashboard.closes", { label: s.label, date: formatDate(s.closes) })}
@@ -262,7 +262,7 @@ export default function Dashboard() {
                         {t("funderDashboard.analytics")}
                       </Link>
                     </div>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
                       {fundPrograms?.map((p) => {
                         const mine = fundAwards?.filter((a) => a.programId === p.id && a.status !== "cancelled") ?? [];
                         const committed = mine.reduce((n, a) => n + (a.awardedAmountMinor ?? 0), 0);
@@ -284,7 +284,7 @@ export default function Dashboard() {
                           </div>
                         );
                       })}
-                      <div className="row small muted" style={{ gap: "14px" }}>
+                      <div className="row small muted u-gap-14px">
                         <span>{t("funderDashboard.darkPaidFromPassport")}</span>
                         <span>{t("funderDashboard.lightCommittedNotYet")}</span>
                       </div>
@@ -301,7 +301,7 @@ export default function Dashboard() {
                     {tasks.data?.length === 0 && notTaking.length === 0 && <div className="card-b muted">{t("funderDashboard.nothingWaitingOnYou")}</div>}
                     <ul>
                       {notTaking.map((o) => (
-                        <li key={`open-${o.id}`} className="row" style={{ gap: "12px", padding: "10px 20px", borderBottom: "1px solid var(--border-1)" }}>
+                        <li key={`open-${o.id}`} className="row u-gap-sp-3 u-padding-10px-sp-5 u-border-bottom-1px-solid-border-1">
                           <CirclePause className="ic" aria-hidden="true" />
                           <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="grow text-ink-500">
                             {t("funderDashboard.openApplicationsFor", { title: o.title })}
@@ -312,7 +312,7 @@ export default function Dashboard() {
                       {tasks.data?.map((task) => {
                         const overdue = task.dueAt !== null && Date.parse(task.dueAt) < today.getTime();
                         return (
-                          <li key={task.id} className="row hairline pad-row" style={{ gap: "12px" }}>
+                          <li key={task.id} className="row hairline pad-row u-gap-sp-3">
                             <input type="checkbox" aria-label={t("funderDashboard.done", { title: task.title })} checked={false} onChange={async () => (await done.run(task)) && tasks.reload()} />
                             {task.subjectType === "application" && task.subjectId ? (
                               <Link to={`${base}/applications/${task.subjectId}`} className="grow text-ink-700">
@@ -337,7 +337,7 @@ export default function Dashboard() {
                         {t("funderDashboard.allApprovals")}
                       </Link>
                     </div>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
                       {approvals.status === "error" && <ErrorBanner error={approvals.error} onRetry={approvals.reload} />}
                       {approvals.data?.length === 0 && <p className="muted small">{t("funderDashboard.noAgentRequestsAre")}</p>}
                       {approvals.data?.slice(0, 2).map((a) => (
@@ -361,7 +361,7 @@ export default function Dashboard() {
                         {t("funderDashboard.payments")}
                       </Link>
                     </div>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                       {alerts.status === "error" && <ErrorBanner error={alerts.error} onRetry={alerts.reload} />}
                       {alerts.data?.slice(0, 4).map((al, i) => (
                         <div key={`${al.kind}-${i}`} className={`bnr ${al.tone === "danger" ? "bnr-dng" : al.tone === "warn" ? "bnr-warn" : "bnr-neu"}`} role="status">

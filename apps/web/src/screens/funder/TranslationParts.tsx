@@ -25,7 +25,7 @@ export interface Progress {
 export function LanguageProgress({ language, progress }: { language: FormLanguage; progress: Progress }) {
   useFunderMessages();
   return (
-    <span className="row wrap" style={{ gap: "6px" }} data-testid="translation-progress">
+    <span className="row wrap u-gap-6px" data-testid="translation-progress">
       {progress.complete ? (
         <span className="bdg bdg-ok">
           <CircleCheck className="ic" aria-hidden="true" />
@@ -61,7 +61,7 @@ export function LanguagePicker({ idPrefix, source, added, progress, readOnly, on
   useFunderMessages();
   const other = OTHER_LANGUAGE[source];
   return (
-    <div className="row wrap" style={{ gap: "12px", alignItems: "flex-end" }}>
+    <div className="row wrap u-gap-sp-3 u-align-items-flex-end">
       <Field id={`${idPrefix}-language`} label={t("translation.language.writtenIn")} help={added ? t("translation.language.lockedHelp", { language: added }) : undefined}>
         <select className="sel" id={`${idPrefix}-language`} value={source} disabled={readOnly || !!added} onChange={(e) => onSource(e.target.value as FormLanguage)}>
           {(["en", "es"] as const).map((l) => (
@@ -72,7 +72,7 @@ export function LanguagePicker({ idPrefix, source, added, progress, readOnly, on
         </select>
       </Field>
       {added && progress ? (
-        <div className="row wrap" style={{ gap: "8px", paddingBottom: "6px" }}>
+        <div className="row wrap u-gap-sp-2 u-padding-bottom-6px">
           <LanguageProgress language={added} progress={progress} />
           {!readOnly && (
             <button type="button" className="btn btn-sm btn-ghost" onClick={() => onRemove(added)}>
@@ -82,7 +82,7 @@ export function LanguagePicker({ idPrefix, source, added, progress, readOnly, on
         </div>
       ) : (
         !readOnly && (
-          <button type="button" className="btn btn-secondary" onClick={() => onAdd(other)} style={{ marginBottom: "2px" }}>
+          <button type="button" className="btn btn-secondary u-margin-bottom-2px" onClick={() => onAdd(other)}>
             <Languages className="ic" aria-hidden="true" />
             {t("translation.language.add", { language: other })}
           </button>
@@ -113,20 +113,20 @@ export function TranslationRow({ kind, source, sourceLanguage, language, text, s
   const id = useId();
   const input = { id, lang: language, value: text, disabled: readOnly, "aria-labelledby": `${id}-k ${id}-s`, "aria-describedby": `${id}-st`, onChange: (e: { target: { value: string } }) => onText(e.target.value) };
   return (
-    <li style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "12px", padding: "10px 0", borderBottom: "1px solid var(--og-gray-100)" }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 }}>
-        <span className="tag" id={`${id}-k`} style={{ alignSelf: "flex-start" }}>
+    <li className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1fr u-gap-sp-3 u-padding-10px-0 u-border-bottom-1px-solid-og-gray-100">
+      <div className="u-display-flex u-flex-direction-column u-gap-sp-1 u-min-width-0">
+        <span className="tag u-align-self-flex-start" id={`${id}-k`}>
           {t(KIND_KEY[kind])}
         </span>
-        <span id={`${id}-s`} lang={sourceLanguage} style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+        <span className="u-white-space-pre-wrap u-overflow-wrap-anywhere" id={`${id}-s`} lang={sourceLanguage}>
           {source}
         </span>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: 0 }}>
-        {multiline ? <textarea className="ta" style={{ minHeight: "64px" }} {...input} /> : <input className="inp" {...input} />}
-        <span id={`${id}-st`} className="row wrap small" style={{ gap: "8px" }}>
+      <div className="u-display-flex u-flex-direction-column u-gap-6px u-min-width-0">
+        {multiline ? <textarea className="ta u-min-height-sp-16" {...input} /> : <input className="inp" {...input} />}
+        <span id={`${id}-st`} className="row wrap small u-gap-sp-2">
           {state === "missing" && (
-            <span className="row muted" style={{ gap: "4px" }}>
+            <span className="row muted u-gap-sp-1">
               <CircleDashed className="ic ic-sm" aria-hidden="true" />
               {t("translation.row.missing")}
             </span>
@@ -151,14 +151,14 @@ export function TranslationRow({ kind, source, sourceLanguage, language, text, s
             </span>
           )}
           {state === "done" && (
-            <span className="row" style={{ gap: "4px", color: "var(--s-ok-fg)" }}>
+            <span className="row u-gap-sp-1 text-ok">
               <CircleCheck className="ic ic-sm" aria-hidden="true" />
               {t("translation.row.done")}
             </span>
           )}
         </span>
         {!readOnly && (state === "stale" || state === "draft") && (
-          <button type="button" className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start" }} onClick={onConfirm} aria-describedby={`${id}-k ${id}-s`}>
+          <button type="button" className="btn btn-sm btn-secondary u-align-self-flex-start" onClick={onConfirm} aria-describedby={`${id}-k ${id}-s`}>
             {state === "stale" ? t("translation.row.stillCorrect") : t("translation.row.markReviewed")}
           </button>
         )}
@@ -171,7 +171,7 @@ export function TranslationRow({ kind, source, sourceLanguage, language, text, s
 export function RowsHead({ source, language }: { source: FormLanguage; language: FormLanguage }) {
   useFunderMessages();
   return (
-    <div aria-hidden="true" className="eyebrow" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "12px" }}>
+    <div aria-hidden="true" className="eyebrow u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1fr u-gap-sp-3">
       <span>{t("translation.columns.source", { language: source })}</span>
       <span>{t("translation.language.name", { language })}</span>
     </div>
@@ -184,14 +184,14 @@ export function TranslateAssist({ id, help, quota, busy, disabled, result, error
   return (
     <section className="assist" aria-labelledby={`${id}-h`}>
       <div className="hd">
-        <Sparkles className="ic" aria-hidden="true" style={{ color: "var(--s-agent-fg)" }} />
+        <Sparkles className="ic u-c-agent" aria-hidden="true" />
         <h4 id={`${id}-h`}>{t("translation.assist.title")}</h4>
         <span className="draft-mark">{t("translation.assist.draftMark")}</span>
         {quota && <span className="quota">{t("translation.assist.quota", { used: quota.used, limit: quota.limit })}</span>}
       </div>
-      <div style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px" }}>
+      <div className="u-padding-sp-3-sp-4 u-display-flex u-flex-direction-column u-gap-10px fs-sm">
         <p className="muted small">{help}</p>
-        <div className="row wrap" style={{ gap: "10px" }}>
+        <div className="row wrap u-gap-10px">
           <button type="button" className="btn btn-sm btn-secondary" onClick={onDraft} disabled={busy || disabled}>
             <Sparkles className="ic" aria-hidden="true" />
             {busy ? t("translation.assist.busy") : t("translation.assist.button")}

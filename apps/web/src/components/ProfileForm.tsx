@@ -69,7 +69,7 @@ export function ProfileForm({
   }
 
   return (
-    <form onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <form className="u-display-flex u-flex-direction-column u-gap-sp-4" onSubmit={submit} noValidate>
       {error !== null && error !== undefined && <ErrorBanner error={error} title={tr("profileForm.yourDetailsWereNotSaved")} />}
       <Field id={id("legal-name")} label={tr("profileForm.legalName")} required error={err("legalName")}>
         <input className={err("legalName") ? "inp err" : "inp"} id={id("legal-name")} value={v.legalName} onChange={set("legalName")} autoComplete="organization" />
@@ -78,10 +78,10 @@ export function ProfileForm({
         <input className={err("contactEmail") ? "inp err" : "inp"} id={id("contact-email")} type="email" value={v.contactEmail} onChange={set("contactEmail")} autoComplete="email" />
       </Field>
       <details open={problems.some((p) => p.path !== "legalName" && p.path !== "contactEmail") || undefined}>
-        <summary className="small b" style={{ cursor: "pointer" }}>
+        <summary className="small b u-cursor-pointer">
           {tr("profileForm.moreAboutYourOrganizationOptional")}
         </summary>
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "12px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-4 u-margin-top-sp-3">
           <div className="fld-row">
             <Field id={id("display-name")} label={tr("profileForm.nameToShow")} error={err("displayName")}>
               <input className="inp" id={id("display-name")} value={v.displayName} onChange={set("displayName")} />
@@ -129,7 +129,7 @@ export function ProfileForm({
           </div>
         </div>
       </details>
-      <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+      <div className="row u-gap-10px u-flex-wrap-wrap">
         <button className="btn btn-primary" type="submit" disabled={busy}>
           {busy ? tr("profileForm.saving") : submitLabel}
         </button>

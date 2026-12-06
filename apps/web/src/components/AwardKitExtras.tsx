@@ -85,7 +85,7 @@ export function FederalFundingSection({ awardId, federal, onSaved }: { awardId: 
   const summary = federal.funded && federal.amount && federal.percent !== null ? t("awardKit.federal.summary", { amount: formatMoney({ amount: federal.amount, currency: "USD" }), percent: percentText(federal.percent) }) : null;
   if (!federal.canChange) {
     return federal.funded ? (
-      <p className="small" style={{ display: "flex", alignItems: "center", gap: "6px", margin: 0 }}>
+      <p className="small u-display-flex u-align-items-center u-gap-6px u-margin-0">
         <Landmark className="ic" aria-hidden="true" />
         <span>{summary ?? t("awardKit.federal.markedNoNumbers")}</span>
       </p>
@@ -100,33 +100,33 @@ export function FederalFundingSection({ awardId, federal, onSaved }: { awardId: 
   }
 
   return (
-    <form onSubmit={(e) => void submit(e)} aria-labelledby={`${id}-h`} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-      <div className="row wrap" style={{ justifyContent: "space-between", gap: "8px" }}>
-        <h3 id={`${id}-h`} style={{ fontSize: "14px", display: "flex", alignItems: "center", gap: "8px", margin: 0 }}>
+    <form className="u-display-flex u-flex-direction-column u-gap-10px" onSubmit={(e) => void submit(e)} aria-labelledby={`${id}-h`}>
+      <div className="row wrap u-justify-content-space-between u-gap-sp-2">
+        <h3 className="fs-md u-display-flex u-align-items-center u-gap-sp-2 u-margin-0" id={`${id}-h`}>
           <Landmark className="ic" aria-hidden="true" />
           {t("awardKit.federal.title")}
         </h3>
         <SaveNote state={write.state} />
       </div>
       <label className="cb" htmlFor={`${id}-funded`}>
-        <input type="checkbox" id={`${id}-funded`} checked={funded} onChange={(e) => setFunded(e.target.checked)} style={{ marginTop: "3px" }} />
+        <input className="u-margin-top-3px" type="checkbox" id={`${id}-funded`} checked={funded} onChange={(e) => setFunded(e.target.checked)} />
         <span>{t("awardKit.federal.paidWithFederalMoney")}</span>
       </label>
       {funded && (
-        <div className="row wrap" style={{ gap: "12px", alignItems: "flex-start" }}>
-          <div className="fld" style={{ flex: "1 1 160px" }}>
+        <div className="row wrap u-gap-sp-3 u-align-items-flex-start">
+          <div className="fld u-flex-1-1-160px">
             <label className="lbl" htmlFor={`${id}-amount`}>
               {t("awardKit.federal.amount")}
             </label>
             <input id={`${id}-amount`} className="inp" inputMode="decimal" autoComplete="off" value={amount} onChange={(e) => setAmount(e.target.value)} />
           </div>
-          <div className="fld" style={{ flex: "1 1 160px" }}>
+          <div className="fld u-flex-1-1-160px">
             <label className="lbl" htmlFor={`${id}-percent`}>
               {t("awardKit.federal.percent")}
             </label>
             <input id={`${id}-percent`} className="inp" type="number" min="0.01" max="100" step="0.01" value={percent} onChange={(e) => setPercent(e.target.value)} />
           </div>
-          <div className="fld" style={{ flex: "2 1 240px" }}>
+          <div className="fld u-flex-2-1-240px">
             <label className="lbl" htmlFor={`${id}-source`}>
               {t("awardKit.federal.agency")}
             </label>
@@ -137,7 +137,7 @@ export function FederalFundingSection({ awardId, federal, onSaved }: { awardId: 
           </div>
         </div>
       )}
-      <p className="help" style={{ margin: 0 }}>
+      <p className="help u-margin-0">
         {t("awardKit.federal.onlyWithBoth")}
       </p>
       {write.error !== null && <ErrorBanner error={write.error} title={t("awardKit.federal.notSaved")} />}
@@ -180,22 +180,22 @@ export function KitExtras({ kit, side, awardId }: { kit: AwardShareKit; side: Sh
   const alts = kit.carousel.pages.map((p) => p.alt).join("\n");
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
       {failed !== null && <ErrorBanner error={failed} title={t("awardKit.downloadFailed")} />}
       <div>
         <div className="small b" id={id("portrait")}>
           {t("awardKit.portrait.title")}
         </div>
-        <p className="small muted" style={{ margin: "4px 0 8px" }}>
+        <p className="small muted u-margin-sp-1-0-sp-2">
           {t("awardKit.portrait.detail")}
         </p>
-        <div className="row wrap" style={{ gap: "12px", alignItems: "center" }}>
+        <div className="row wrap u-gap-sp-3 u-align-items-center">
           <button type="button" className="btn btn-secondary" aria-describedby={id("portrait")} disabled={busy !== null} onClick={() => void download("portrait")}>
             <ImageIcon className="ic" aria-hidden="true" />
             {busy === "portrait" ? t("awardKit.drawing") : t("awardKit.portrait.download")}
           </button>
           <label className="cb" htmlFor={id("amount")}>
-            <input type="checkbox" id={id("amount")} checked={withAmount && !!kit.portrait.amount} disabled={!kit.portrait.amount} onChange={(e) => setWithAmount(e.target.checked)} style={{ marginTop: "3px" }} />
+            <input className="u-margin-top-3px" type="checkbox" id={id("amount")} checked={withAmount && !!kit.portrait.amount} disabled={!kit.portrait.amount} onChange={(e) => setWithAmount(e.target.checked)} />
             <span>{kit.portrait.amount ? t("awardKit.portrait.showAmount") : t("awardKit.portrait.amountHidden")}</span>
           </label>
         </div>
@@ -205,19 +205,19 @@ export function KitExtras({ kit, side, awardId }: { kit: AwardShareKit; side: Sh
         <div className="small b" id={id("carousel")}>
           {t("awardKit.carousel.title")}
         </div>
-        <p className="small muted" style={{ margin: "4px 0 8px" }}>
+        <p className="small muted u-margin-sp-1-0-sp-2">
           {t("awardKit.carousel.detail", { count: kit.carousel.pages.length })}
         </p>
-        <div className="row wrap" style={{ gap: "10px" }}>
+        <div className="row wrap u-gap-10px">
           <button type="button" className="btn btn-secondary" aria-describedby={id("carousel")} disabled={busy !== null} onClick={() => void download("carousel")}>
             <Download className="ic" aria-hidden="true" />
             {busy === "carousel" ? t("awardKit.drawing") : t("awardKit.carousel.download")}
           </button>
           <CopyButton value={alts} what={t("awardKit.carousel.whatAlt")} className="btn btn-sm btn-secondary" label={t("awardKit.carousel.copyAlt")} />
         </div>
-        <details style={{ marginTop: "8px" }}>
+        <details className="u-margin-top-sp-2">
           <summary className="small">{t("awardKit.carousel.altTitle")}</summary>
-          <ol aria-label={t("awardKit.carousel.altTitle")} className="small" style={{ margin: "6px 0 0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "4px" }}>
+          <ol aria-label={t("awardKit.carousel.altTitle")} className="small u-margin-6px-0-0 u-padding-left-sp-5 u-display-flex u-flex-direction-column u-gap-sp-1">
             {kit.carousel.pages.map((p) => (
               <li key={p.alt}>{p.alt}</li>
             ))}
@@ -229,38 +229,38 @@ export function KitExtras({ kit, side, awardId }: { kit: AwardShareKit; side: Sh
         <label htmlFor={id("press")} className="small b">
           {t("awardKit.press.title")}
         </label>
-        <p className="small muted" style={{ margin: "4px 0 6px" }}>
+        <p className="small muted u-margin-sp-1-0-6px">
           {t("awardKit.press.detail", { credit: kit.creditLine })}
         </p>
         <textarea id={id("press")} className="ta" rows={10} value={press} onChange={(e) => setPress(e.target.value)} />
-        <div className="row" style={{ justifyContent: "flex-end", marginTop: "6px" }}>
+        <div className="row u-justify-content-flex-end u-margin-top-6px">
           <CopyButton value={press} what={t("awardKit.press.what")} className="btn btn-sm btn-secondary" />
         </div>
       </div>
 
       {kit.federalStatement && (
         <div>
-          <label htmlFor={id("federal")} className="small b" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <label htmlFor={id("federal")} className="small b u-display-flex u-align-items-center u-gap-6px">
             <Landmark className="ic" aria-hidden="true" />
             {t("awardKit.federal.statementTitle")}
           </label>
-          <p className="small muted" style={{ margin: "4px 0 6px" }}>
+          <p className="small muted u-margin-sp-1-0-6px">
             {t("awardKit.federal.statementDetail")}
           </p>
           <textarea id={id("federal")} className="ta" rows={4} readOnly value={kit.federalStatement} />
-          <div className="row" style={{ justifyContent: "flex-end", marginTop: "6px" }}>
+          <div className="row u-justify-content-flex-end u-margin-top-6px">
             <CopyButton value={kit.federalStatement} what={t("awardKit.federal.what")} className="btn btn-sm btn-secondary" />
           </div>
         </div>
       )}
 
       <div>
-        <div className="small b" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+        <div className="small b u-display-flex u-align-items-center u-gap-6px">
           <Tag className="ic" aria-hidden="true" />
           {t("awardKit.tag.title")}
         </div>
         {tag ? (
-          <div className="row wrap" style={{ gap: "10px", alignItems: "center", marginTop: "6px" }}>
+          <div className="row wrap u-gap-10px u-align-items-center u-margin-top-6px">
             <span className="small">{t("awardKit.tag.on", { name: tag.name, handle: tag.handle, platform: PLATFORM_NAME[tag.platform] })}</span>
             <a href={tag.url} target="_blank" rel="noopener noreferrer" className="small">
               {t("awardKit.tag.openPage")}
@@ -268,7 +268,7 @@ export function KitExtras({ kit, side, awardId }: { kit: AwardShareKit; side: Sh
             <CopyButton value={tag.handle} what={t("awardKit.tag.what")} className="btn btn-sm btn-secondary" />
           </div>
         ) : (
-          <p className="small muted" style={{ margin: "4px 0 0" }}>
+          <p className="small muted u-margin-sp-1-0-0">
             {t("awardKit.tag.none", { name: other })}
           </p>
         )}
@@ -325,15 +325,15 @@ function ShareKitSettingsDialog({ side, onClose }: { side: ShareSide; onClose: (
       <form onSubmit={(e) => void submit(e)}>
         <div className="hd">
           <div>
-            <h2 id={`${id}-title`} style={{ fontSize: "16px" }}>
+            <h2 className="fs-lg" id={`${id}-title`}>
               {t("awardKit.settings.title")}
             </h2>
-            <p className="small muted" style={{ marginTop: "4px" }}>
+            <p className="small muted u-margin-top-sp-1">
               {t("awardKit.settings.detail")}
             </p>
           </div>
         </div>
-        <div className="bd" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <div className="bd u-display-flex u-flex-direction-column u-gap-14px">
           {q.status === "error" && <ErrorBanner error={q.error} onRetry={q.reload} />}
           {write.error !== null && <ErrorBanner error={write.error} title={t("awardKit.settings.notSaved")} />}
           {p && !p.canChange && <Notice tone="neu" title={t("awardKit.settings.adminsChange")} />}
@@ -347,19 +347,19 @@ function ShareKitSettingsDialog({ side, onClose }: { side: ShareSide; onClose: (
             </span>
           </div>
           <label className="cb" htmlFor={`${id}-consent`}>
-            <input type="checkbox" id={`${id}-consent`} checked={consent} disabled={disabled || !pageUrl.trim()} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: "3px" }} />
+            <input className="u-margin-top-3px" type="checkbox" id={`${id}-consent`} checked={consent} disabled={disabled || !pageUrl.trim()} onChange={(e) => setConsent(e.target.checked)} />
             <span>{funder ? t("awardKit.settings.consentFunder") : t("awardKit.settings.consentGrantee")}</span>
           </label>
           {p?.tagConsent && p.page && (
-            <p className="small" style={{ display: "flex", alignItems: "center", gap: "6px", margin: 0 }}>
+            <p className="small u-display-flex u-align-items-center u-gap-6px u-margin-0">
               <BadgeCheck className="ic" aria-hidden="true" />
               {t("awardKit.settings.consentGiven", { handle: p.page.handle, platform: PLATFORM_NAME[p.page.platform] ?? p.page.platform })}
             </p>
           )}
           {funder && (
             <>
-              <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px" }}>
-                <legend className="lbl" style={{ marginBottom: "6px" }}>
+              <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-6px">
+                <legend className="lbl u-margin-bottom-6px">
                   {t("awardKit.settings.credit")}
                 </legend>
                 {(["funded_by", "supported_by"] as const).map((w) => (

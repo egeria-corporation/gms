@@ -76,7 +76,7 @@ export default function FundingSummary() {
               ) : (
                 <>
                   {current && (
-                    <section aria-label={t("fundingSummary.atAGlance", { year: fiscalYearName(current.fiscalYear, s.fiscalYearStartMonth) })} style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "14px" }}>
+                    <section className="u-display-grid u-grid-template-columns-repeat-4-minmax-0-1fr u-gap-14px" aria-label={t("fundingSummary.atAGlance", { year: fiscalYearName(current.fiscalYear, s.fiscalYearStartMonth) })}>
                       <div className="stat">
                         <span className="stat-l">{t("fundingSummary.submittedIn", { year: fiscalYearName(current.fiscalYear, s.fiscalYearStartMonth) })}</span>
                         <span className="stat-v">{current.submitted}</span>

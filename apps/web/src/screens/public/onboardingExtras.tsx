@@ -46,7 +46,7 @@ export function InviteTeammates({ api }: { api: ApplicantApi }) {
         <h3 id="invite-h">{t("onboardingExtras.inviteTeammates")}</h3>
         <span className="small muted">{t("onboardingExtras.optional")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         <p className="small muted">{t("onboardingExtras.teammatesEditApplicationsWithYou")}</p>
         <div className="fld-row">
           <Field id="onb-invite-email" label={t("onboardingExtras.email")}>
@@ -63,14 +63,14 @@ export function InviteTeammates({ api }: { api: ApplicantApi }) {
           </Field>
         </div>
         {error ? needsSecondStep(error) ? <SecondStepNotice next={here} /> : <ErrorBanner error={error} title={t("onboardingExtras.theInvitationWasNotSent")} /> : null}
-        <button type="submit" className="btn btn-secondary" style={{ alignSelf: "flex-start" }} disabled={busy || !email.trim()}>
+        <button type="submit" className="btn btn-secondary u-align-self-flex-start" disabled={busy || !email.trim()}>
           <UserPlus className="ic" aria-hidden="true" />
           {t("onboardingExtras.sendInvitation")}
         </button>
         {sent.length > 0 ? (
-          <ul role="status" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <ul className="u-display-flex u-flex-direction-column u-gap-6px" role="status">
             {sent.map((s) => (
-              <li key={s} className="row small" style={{ gap: "6px", color: "var(--s-ok-fg)", fontWeight: 700 }}>
+              <li key={s} className="row small u-gap-6px text-ok u-fw-700">
                 <Check className="ic" aria-hidden="true" />
                 {t("onboardingExtras.invitationSentTo", { s })}
               </li>
@@ -89,15 +89,15 @@ export function ConnectApps({ passportUrl }: { passportUrl: string | null }) {
         <h3 id="apps-onb-h">{t("onboardingExtras.connectApps")}</h3>
         <span className="small muted">{t("onboardingExtras.optionalInPassport")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        <div className="row" style={{ gap: "12px", alignItems: "flex-start" }}>
-          <span style={{ width: "36px", height: "36px", borderRadius: "8px", background: "var(--og-blue-light)", color: "var(--s-info-fg)", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+        <div className="row u-gap-sp-3 u-align-items-flex-start">
+          <span className="u-width-sp-9 u-height-sp-9 u-r-sm u-bg-blue-light u-c-info u-display-inline-flex u-align-items-center u-justify-content-center u-flex-none">
             <Cloud className="ic" aria-hidden="true" />
           </span>
           <p>{t("onboardingExtras.connectYourAccountingSystemAnd")}</p>
         </div>
         {passportUrl ? (
-          <a href={passportUrl} className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+          <a href={passportUrl} className="btn btn-secondary u-align-self-flex-start">
             {t("onboardingExtras.connectAppsInPassport")}
           </a>
         ) : (

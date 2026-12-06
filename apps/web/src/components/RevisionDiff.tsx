@@ -61,16 +61,16 @@ function Change({ change, label }: { change: RevisionChange; label: string }) {
       </div>
       <div className="cols">
         <div>
-          <div className="eyebrow" style={{ marginBottom: "4px" }}>
+          <div className="eyebrow u-margin-bottom-sp-1">
             {t("revisionDiff.before")}
           </div>
           {parts.before.length === 0 ? <span className="muted">{t("revisionDiff.empty")}</span> : parts.before.map((p, i) => (p.kind === "del" ? <del key={i} className="del">{p.text}</del> : <span key={i}>{p.text}</span>))}
         </div>
         <div>
-          <div className="eyebrow" style={{ marginBottom: "4px" }}>
+          <div className="eyebrow u-margin-bottom-sp-1">
             {t("revisionDiff.after")}
           </div>
-          {parts.after.length === 0 ? <span className="muted">{t("revisionDiff.empty")}</span> : parts.after.map((p, i) => (p.kind === "ins" ? <ins key={i} className="ins" style={{ textDecoration: "none" }}>{p.text}</ins> : <span key={i}>{p.text}</span>))}
+          {parts.after.length === 0 ? <span className="muted">{t("revisionDiff.empty")}</span> : parts.after.map((p, i) => (p.kind === "ins" ? <ins key={i} className="ins u-text-decoration-none">{p.text}</ins> : <span key={i}>{p.text}</span>))}
         </div>
       </div>
     </div>
@@ -83,7 +83,7 @@ export function RevisionDiff({ revision, labels = {} }: { revision: Revision; la
   const name = (c: RevisionChange) => labels[c.path] ?? labels[c.path.replace(/^\//, "")] ?? fieldName(c.path);
   if (!changes.length) return <p className="small muted">{t("revisionDiff.resubmittedWithoutChangesToThe")}</p>;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-10px">
       <p className="small muted">
         {t("revisionDiff.whatChangedSinceTheRequest", { requestedAt: formatDate(revision.requestedAt), join: changes.map(name).join(", "), net: delta(net) })}
       </p>

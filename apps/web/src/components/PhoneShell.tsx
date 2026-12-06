@@ -36,24 +36,24 @@ export function PhoneShell({ title, active, sheet, overlay, children }: PhoneShe
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const unread = ws.unreadNotifications;
   return (
-    <div className="gms gms-applicant gms-phone gms-frame gms-phone-frame" style={{ ...tenantStyle(ws), background: "var(--og-gray-50)" }}>
+    <div className="gms gms-applicant gms-phone gms-frame gms-phone-frame u-background-og-gray-50" style={{ ...tenantStyle(ws) }}>
       <header className="phone-bar">
-        <button className="iconbtn" type="button" aria-label={menu ? t("phoneShell.closeMenu") : t("phoneShell.menu")} aria-expanded={menu} aria-controls="phone-menu" style={{ width: "44px", height: "44px" }} onClick={() => setMenu(!menu)}>
+        <button className="iconbtn u-width-sp-11 u-height-sp-11" type="button" aria-label={menu ? t("phoneShell.closeMenu") : t("phoneShell.menu")} aria-expanded={menu} aria-controls="phone-menu" onClick={() => setMenu(!menu)}>
           {menu ? <X className="ic ic-md" aria-hidden="true" /> : <Menu className="ic ic-md" aria-hidden="true" />}
         </button>
-        <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "24px", height: "24px" }} />
-        <h1 style={{ fontSize: "17px", flex: 1, minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{title}</h1>
-        <Link to="/notifications" className="iconbtn" aria-label={unread > 0 ? t("phoneShell.notificationsUnread", { unread }) : t("phoneShell.notifications")} style={{ width: "44px", height: "44px" }}>
+        <img className="u-width-sp-6 u-height-sp-6" src="/brand/opengrants-icon-color.png" alt="" />
+        <h1 className="fs-xl u-flex-1 u-min-width-0 u-white-space-nowrap u-overflow-hidden u-text-overflow-ellipsis">{title}</h1>
+        <Link to="/notifications" className="iconbtn u-width-sp-11 u-height-sp-11" aria-label={unread > 0 ? t("phoneShell.notificationsUnread", { unread }) : t("phoneShell.notifications")}>
           <Bell className="ic ic-md" aria-hidden="true" />
           {unread > 0 && <span className="dot"></span>}
         </Link>
-        <Link to="/account/agents" className="av av-t" style={{ width: "36px", height: "36px", fontSize: "12px" }}>
+        <Link to="/account/agents" className="av av-t u-width-sp-9 u-height-sp-9 fs-xs">
           <span aria-hidden="true">{ws.member.initials}</span>
           <span className="sr">{t("phoneShell.account", { name: ws.member.name })}</span>
         </Link>
       </header>
       {menu && (
-        <nav id="phone-menu" className="rail" aria-label={t("phoneShell.applicantWorkspace")} style={{ flex: "none", borderRight: 0, borderBottom: "1px solid var(--og-gray-200)" }}>
+        <nav id="phone-menu" className="rail u-flex-none u-border-right-0 u-border-bottom-1px-solid-og-gray-200" aria-label={t("phoneShell.applicantWorkspace")}>
           <div className="rail-brand">
             <div>
               <div className="name">{ws.name}</div>
@@ -63,19 +63,19 @@ export function PhoneShell({ title, active, sheet, overlay, children }: PhoneShe
           <ul>
             {APPLICANT_RAIL.map(({ label, icon: Icon, path }) => (
               <li key={label}>
-                <Link to={`/w/${ws.handle}${path}`} className={label === active ? "on" : undefined} aria-current={label === active ? "page" : undefined} style={{ height: "44px" }} onClick={() => setMenu(false)}>
+                <Link to={`/w/${ws.handle}${path}`} className={[label === active ? "on" : undefined, "u-height-sp-11"].filter(Boolean).join(" ")} aria-current={label === active ? "page" : undefined} onClick={() => setMenu(false)}>
                   <Icon className="ic" aria-hidden="true" />
                   {railLabel(label)}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/workspaces" style={{ height: "44px" }}>
+              <Link className="u-height-sp-11" to="/workspaces">
                 {t("phoneShell.switchWorkspace")}
               </Link>
             </li>
           </ul>
-          <div style={{ padding: "8px 12px 12px" }}>
+          <div className="u-padding-sp-2-sp-3-sp-3">
             <LanguageSwitcher id="lang-phone" />
           </div>
         </nav>

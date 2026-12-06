@@ -51,7 +51,7 @@ function Value({ label, value, source = t("organization.fromPassport"), editUrl 
       {value !== null ? (
         <div>{value}</div>
       ) : (
-        <div className="row muted" style={{ gap: "8px" }}>
+        <div className="row muted u-gap-sp-2">
           <CircleDashed className="ic" aria-hidden="true" />
           {t("organization.notSet")}{editUrl ? <> · <a href={editUrl}>{t("organization.addInPassport")}</a></> : null}
         </div>
@@ -140,11 +140,11 @@ export default function Organization() {
                     </Notice>
                   )}
 
-                  <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                  <div className="u-display-grid u-grid-template-columns-minmax-0-1-4fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                    <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
                       <section className="card" aria-labelledby="identity-h">
                         <div className="card-h">
-                          <h2 id="identity-h" style={{ fontSize: "18px" }}>
+                          <h2 className="fs-xl" id="identity-h">
                             {t("organization.identity")}
                           </h2>
                           {org.editUrl && (
@@ -153,7 +153,7 @@ export default function Organization() {
                             </a>
                           )}
                         </div>
-                        <div className="card-b" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px 24px" }}>
+                        <div className="card-b u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-4-sp-6">
                           <Value label={t("organization.legalName")} value={text(at(o, "name"))} editUrl={org.editUrl} />
                           <Value label={t("organization.taxStatus")} value={subsection ? irsSubsection(subsection) : null} source={src("/commonApp/irs/subsection")} editUrl={org.editUrl} />
                           <Value label="EIN" value={text(at(o, "identifiers.org:us:ein.id"))?.replace(/^(\d{2})(\d{7})$/, "$1-$2") ?? null} editUrl={org.editUrl} />
@@ -165,7 +165,7 @@ export default function Organization() {
 
                       <section className="card" aria-labelledby="mission-h">
                         <div className="card-h">
-                          <h2 id="mission-h" style={{ fontSize: "18px" }}>
+                          <h2 className="fs-xl" id="mission-h">
                             {t("organization.mission")}
                           </h2>
                           {org.editUrl && (
@@ -174,10 +174,10 @@ export default function Organization() {
                             </a>
                           )}
                         </div>
-                        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
                           {text(at(o, "mission")) ? (
                             <>
-                              <span className="prov prov-passport" style={{ alignSelf: "flex-start" }}>
+                              <span className="prov prov-passport u-align-self-flex-start">
                                 <BadgeCheck className="ic" aria-hidden="true" />
                                 {t("organization.fromPassport")}
                               </span>
@@ -192,7 +192,7 @@ export default function Organization() {
                       <section className="card" aria-labelledby="fin-h">
                         <div className="card-h">
                           <div>
-                            <h2 id="fin-h" style={{ fontSize: "18px" }}>
+                            <h2 className="fs-xl" id="fin-h">
                               {t("organization.commonAppProfile")}
                             </h2>
                             <p className="small muted">{t("organization.confirmedValuesFundersCanUseFor")}</p>
@@ -203,7 +203,7 @@ export default function Organization() {
                             </a>
                           )}
                         </div>
-                        <div className="card-b" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px 24px" }}>
+                        <div className="card-b u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-4-sp-6">
                           <Value label={t("organization.annualOperatingBudget")} value={money(at(profile, "commonApp.financials.budget"))} source={src("/commonApp/financials/budget")} editUrl={org.editUrl} />
                           <Value label={t("organization.totalRevenue")} value={money(at(profile, "commonApp.financials.totalRevenue"))} source={src("/commonApp/financials/totalRevenue")} editUrl={org.editUrl} />
                           <Value label={t("organization.totalExpenses")} value={money(at(profile, "commonApp.financials.totalExpenses"))} source={src("/commonApp/financials/totalExpenses")} editUrl={org.editUrl} />
@@ -217,10 +217,10 @@ export default function Organization() {
                       <AccessCard consents={consents} base={base} onChanged={query.reload} />
                     </div>
 
-                    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                    <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
                       <section className="card" aria-labelledby="ready-h">
                         <div className="card-h">
-                          <h2 id="ready-h" style={{ fontSize: "18px" }}>
+                          <h2 className="fs-xl" id="ready-h">
                             {t("organization.readiness")}
                           </h2>
                           <LevelBadge level={readiness.level} />
@@ -247,7 +247,7 @@ export default function Organization() {
                               );
                             })}
                           </ul>
-                          <p className="small muted" style={{ marginTop: "10px" }}>
+                          <p className="small muted u-margin-top-10px">
                             {org.syncedAt ? t("organization.lastRead", { ago: timeAgo(org.syncedAt) }) : t("organization.notReadFromPassportYet")}
                             {org.verifiedAt ? ` ${t("organization.verifiedOn", { date: formatDate(org.verifiedAt) })}` : ""}
                           </p>
@@ -256,7 +256,7 @@ export default function Organization() {
 
                       <section className="card" aria-labelledby="payee-h">
                         <div className="card-h">
-                          <h2 id="payee-h" style={{ fontSize: "18px" }}>
+                          <h2 className="fs-xl" id="payee-h">
                             {t("organization.payeeStatus")}
                           </h2>
                           {payee?.state === "pass" ? (
@@ -268,21 +268,21 @@ export default function Organization() {
                             <span className="pay pay-none">{payee?.state === "unknown" ? t("organization.unknown") : t("organization.notVerified")}</span>
                           )}
                         </div>
-                        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                        <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
                           {payee && <div className="b">{readinessWords(payee).reason}</div>}
-                          <div className="bnr bnr-neu" style={{ padding: "10px 12px" }}>
+                          <div className="bnr bnr-neu u-padding-10px-sp-3">
                             <Lock className="ic" aria-hidden="true" />
                             <div>
-                              <div className="t" style={{ fontSize: "14px" }}>
+                              <div className="t fs-md">
                                 {t("organization.howDestinationChangesWork")}
                               </div>
-                              <div className="d" style={{ fontSize: "13px" }}>
+                              <div className="d fs-sm">
                                 {t("organization.destinationChangesAreMadeInPassport")}
                               </div>
                             </div>
                           </div>
                           {org.editUrl && (
-                            <a href={org.editUrl} className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+                            <a href={org.editUrl} className="btn btn-secondary u-align-self-flex-start">
                               {t("organization.manageDestinationInPassport")}
                             </a>
                           )}

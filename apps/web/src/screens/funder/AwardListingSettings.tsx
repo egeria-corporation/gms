@@ -62,7 +62,7 @@ export function AwardListingCard() {
         </div>
         <SaveNote state={save.state === "saving" || saveDefault.state === "saving" ? "saving" : save.state === "saved" || saveDefault.state === "saved" ? "saved" : "idle"} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {q.status === "loading" && <Loading label={t("awardListingSettings.loadingTheSettings")} />}
         {q.status === "error" && <ErrorBanner error={q.error} onRetry={q.reload} />}
         {failed && error !== null && <ErrorBanner error={error} title={t("awardListingSettings.theSettingDidNot")} />}
@@ -72,7 +72,7 @@ export function AwardListingCard() {
               <Row id="list-awards-label" label={t("awardListingSettings.listAwardsOnMy")} detail={t("awardListingSettings.detail.listAwards")} on={s.listAwards} disabled={!isAdmin || busy} onToggle={() => void toggle({ listAwards: !s.listAwards })} />
               <Row id="show-amounts-label" label={t("awardListingSettings.showAwardAmounts")} detail={t("awardListingSettings.detail.showAmounts")} on={s.showAmounts} disabled={!isAdmin || busy} onToggle={() => void toggle({ showAmounts: !s.showAmounts })} />
             </div>
-            <p className="small" style={{ margin: 0 }}>
+            <p className="small u-margin-0">
               {t("awardListingSettings.listedConfidentialKeptOff", { listed: s.counts.listed, confidential: s.counts.confidential, recipientUnlisted: s.counts.recipientUnlisted })}
               {s.listAwards && (
                 <>
@@ -83,7 +83,7 @@ export function AwardListingCard() {
             </p>
             {s.programs.length > 0 && (
               <div>
-                <h3 style={{ fontSize: "15px", marginBottom: "8px" }}>{t("awardListingSettings.newAwardsStartConfidential")}</h3>
+                <h3 className="fs-lg u-margin-bottom-sp-2">{t("awardListingSettings.newAwardsStartConfidential")}</h3>
                 <div className="rc">
                   {s.programs.map((p) => (
                     <Row key={p.id} id={`prog-conf-${p.id}`} label={p.name} detail={t("awardListingSettings.detail.confidential")} on={p.awardsConfidential} disabled={!canDefault || busy} onToggle={() => void toggleDefault(p.id, !p.awardsConfidential)} />

@@ -54,7 +54,7 @@ export function GoogleWorkspaceCard() {
 
   return (
     <div className="cmt">
-      <div className="row wrap" style={{ justifyContent: "space-between" }}>
+      <div className="row wrap u-justify-content-space-between">
         <div>
           <div className="b">{t("googleWorkspace.googleWorkspace")}</div>
           <div className="small muted">{t("googleWorkspace.exportLettersAndAgreements")}</div>
@@ -109,7 +109,7 @@ export function DriveExportButton({ kind, id, label, pick = pickDriveFolder, con
   if (!connector.data?.connected) return null;
 
   return (
-    <div className="col" style={{ gap: "6px", alignItems: "flex-end" }}>
+    <div className="col u-gap-6px u-align-items-flex-end">
       <button
         type="button"
         className="btn btn-sm btn-ghost"
@@ -180,7 +180,7 @@ export function DirectorySuggestions({ query, onChoose }: { query: string; onCho
   }, [api, connected, q]);
   if (people.length === 0) return null;
   return (
-    <div className="row wrap" role="group" aria-label={t("googleWorkspace.fromYourGoogleDirectory")} style={{ flexBasis: "100%" }}>
+    <div className="row wrap u-flex-basis-100" role="group" aria-label={t("googleWorkspace.fromYourGoogleDirectory")}>
       <span className="small muted">{t("googleWorkspace.fromYourGoogleDirectory2")}</span>
       {people.map((p) => (
         <button key={p.email} type="button" className="btn btn-sm btn-ghost" onClick={() => onChoose(p)}>

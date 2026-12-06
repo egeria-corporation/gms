@@ -7,7 +7,7 @@ import { translator } from "../i18n/index.tsx";
 const t = translator("shared");
 export function NotFound() {
   return (
-    <div className="gms gms-frame" style={{ alignItems: "center", justifyContent: "center" }}>
+    <div className="gms gms-frame u-align-items-center u-justify-content-center">
       <title>{t("notFound.pageNotFoundOpengrantsGms")}</title>
       <main className="empty">
         <SearchX className="ic" aria-hidden="true" />

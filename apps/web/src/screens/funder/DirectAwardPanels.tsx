@@ -135,7 +135,7 @@ export function InvitationPanel({ award, invitation, canAct, canWithdraw, mail, 
     <section className="card" aria-labelledby="invitation-h">
       <div className="card-h">
         <div>
-          <h2 id="invitation-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="invitation-h">
             {t("directAwardPanels.invitation")}
           </h2>
           <p className="small muted">
@@ -144,7 +144,7 @@ export function InvitationPanel({ award, invitation, canAct, canWithdraw, mail, 
         </div>
         <InvitationBadge invitation={invitation} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {resend.error !== null && <InvitationError error={resend.error} title={t("directAwardPanels.theInvitationWasNot")} />}
         {unsent && (
           <div role="alert">
@@ -155,7 +155,7 @@ export function InvitationPanel({ award, invitation, canAct, canWithdraw, mail, 
         )}
         {resent && !unsent && <div role="status"><Notice tone="ok" title={t("directAwardPanels.invitationSentAgain")}>{t("directAwardPanels.aNewLinkIs", { email: invitation.email })}</Notice></div>}
         <p>
-          <Mail className="ic" aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: "6px" }} />
+          <Mail className="ic u-vertical-align-3px u-margin-right-6px" aria-hidden="true" />
           {WHAT_NEXT[invitation.status](name, invitation)}
         </p>
         <dl className="kv">
