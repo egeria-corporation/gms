@@ -72,7 +72,7 @@ function DriveAttachOn({ onFile, pick, disabled }: AttachProps) {
     return file.name;
   });
   return (
-    <span className="col" style={{ gap: "4px", alignItems: "flex-start" }}>
+    <span className="col u-gap-sp-1 u-align-items-flex-start">
       <button
         type="button"
         className="btn btn-sm btn-secondary"
@@ -109,7 +109,7 @@ function SaveToDriveOn({ kind, id }: { kind: DriveSaveInput["kind"]; id: string 
   const [saved, setSaved] = useState<DriveSaved | null>(null);
   const save = useConnectedAppsMutation((api) => api.saveToDrive({ kind, id }));
   return (
-    <span className="col" style={{ gap: "4px", alignItems: "flex-start" }}>
+    <span className="col u-gap-sp-1 u-align-items-flex-start">
       <button
         type="button"
         className="btn btn-sm btn-ghost"

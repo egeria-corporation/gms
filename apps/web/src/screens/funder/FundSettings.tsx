@@ -204,7 +204,7 @@ function AdvisorDialog({ fund, onClose, onSent }: { fund: Fund; onClose: () => v
               <div>
                 <div className="t">{t("fundSettings.invitationCreatedFor", { email: email.trim() })}</div>
                 {link ? (
-                  <div className="d row" style={{ gap: "8px" }}>
+                  <div className="d row u-gap-sp-2">
                     {t.rich("fundSettings.sendThemThisLink", { link, span: (chunks) => <span className="mono small">{chunks}</span> })} <CopyButton value={link} label={t("fundSettings.copyLink")} what={t("fundSettings.invitationLink")} className="btn btn-sm btn-secondary" />
                   </div>
                 ) : (
@@ -251,7 +251,7 @@ function Advisors({ fundId, version }: { fundId: string; version: number }) {
   const people = detail.data.advisors;
   if (!people.length) return <p className="small muted">{t("fundSettings.noAdvisorsYet")}</p>;
   return (
-    <ul className="small" aria-label={t("fundSettings.advisors")} style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+    <ul className="small u-display-flex u-flex-direction-column u-gap-sp-1" aria-label={t("fundSettings.advisors")}>
       {people.map((a, i) => (
         <li key={`${a.email ?? a.userId}-${i}`}>
           {a.name ?? a.email ?? t("fundSettings.advisor")} · {ADVISOR_ROLES.find((r) => r.value === a.role)?.label ?? a.role.replace(/_/g, " ")}
@@ -266,10 +266,10 @@ function FundCard({ fund, handle, isAdmin, onEdit, onBudgets, onInvite, version 
   return (
     <section className="card" aria-labelledby={`fund-${fund.id}`}>
       <div className="card-h">
-        <div className="row" style={{ gap: "10px" }}>
+        <div className="row u-gap-10px">
           <FundMark fund={fund} size={28} />
           <div>
-            <h2 id={`fund-${fund.id}`} style={{ fontSize: "16px" }}>
+            <h2 className="fs-lg" id={`fund-${fund.id}`}>
               {fund.name}
               {fund.isDefault && <span className="small muted"> {t("fundSettings.defaultFund")}</span>}
             </h2>
@@ -279,7 +279,7 @@ function FundCard({ fund, handle, isAdmin, onEdit, onBudgets, onInvite, version 
           </div>
         </div>
         {isAdmin && (
-          <div className="row" style={{ gap: "8px" }}>
+          <div className="row u-gap-sp-2">
             <button type="button" className="btn btn-sm btn-secondary" onClick={onEdit} aria-label={t("fundSettings.edit", { name: fund.name })}>
               {t("fundSettings.edit2")}
             </button>
@@ -293,9 +293,9 @@ function FundCard({ fund, handle, isAdmin, onEdit, onBudgets, onInvite, version 
           </div>
         )}
       </div>
-      <div className="card-b" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-        <div style={{ minWidth: 0 }}>
-          {fund.description && <p style={{ marginBottom: "10px" }}>{fund.description}</p>}
+      <div className="card-b u-display-grid u-grid-template-columns-minmax-0-1-6fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+        <div className="u-min-width-0">
+          {fund.description && <p className="u-margin-bottom-10px">{fund.description}</p>}
           {fund.totals.length === 0 ? (
             <p className="small muted">{t("fundSettings.noBudgetYetSet")}</p>
           ) : (
@@ -336,7 +336,7 @@ function FundCard({ fund, handle, isAdmin, onEdit, onBudgets, onInvite, version 
           )}
         </div>
         <div>
-          <h3 style={{ fontSize: "14px", marginBottom: "6px" }}>{t("fundSettings.advisors")}</h3>
+          <h3 className="fs-md u-margin-bottom-6px">{t("fundSettings.advisors")}</h3>
           <Advisors fundId={fund.id} version={version} />
         </div>
       </div>
@@ -375,14 +375,14 @@ export default function FundSettings() {
             )
           }
         />
-        <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+        <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
           <SettingsNav base={base} active="funds" />
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
             <section className="card" aria-labelledby="funds-intro">
-              <div className="card-b row" style={{ gap: "12px", alignItems: "flex-start" }}>
+              <div className="card-b row u-gap-sp-3 u-align-items-flex-start">
                 <Landmark className="ic ic-md" aria-hidden="true" />
                 <div>
-                  <h2 id="funds-intro" style={{ fontSize: "16px" }}>
+                  <h2 className="fs-lg" id="funds-intro">
                     {t("fundSettings.funds2")}
                   </h2>
                   <p className="small muted">{t("fundSettings.runManyFundsFrom")}</p>
@@ -399,7 +399,7 @@ export default function FundSettings() {
                 </Fragment>
               ))}
             {!isAdmin && (
-              <p className="small muted row" style={{ gap: "6px" }}>
+              <p className="small muted row u-gap-6px">
                 <Info className="ic ic-sm" aria-hidden="true" />
                 {t("fundSettings.onlyWorkspaceAdminsCan")}
               </p>

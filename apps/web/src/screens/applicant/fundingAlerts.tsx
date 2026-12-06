@@ -22,11 +22,11 @@ export function FundingAlerts() {
     }
   };
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+    <div className="u-display-grid u-grid-template-columns-minmax-0-1-6fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
       <section className="card" aria-labelledby="alerts-h">
         <div className="card-h">
           <div>
-            <h2 id="alerts-h" style={{ fontSize: "18px" }}>
+            <h2 className="fs-xl" id="alerts-h">
               {t("fundingAlerts.alerts")}
             </h2>
             <p className="small muted">{t("fundingAlerts.topicsYourOrganizationKeepsWatchingFor")}</p>
@@ -41,8 +41,8 @@ export function FundingAlerts() {
             ) : (
               <ul>
                 {alerts.map((a, i) => (
-                  <li key={a.id} className="row" style={{ gap: "12px", padding: "14px 20px", borderTop: i ? "1px solid var(--og-gray-100)" : 0, flexWrap: "wrap" }}>
-                    <BellRing className="ic" aria-hidden="true" style={{ color: "var(--og-teal-dark)" }} />
+                  <li key={a.id} className={["row u-gap-sp-3 u-padding-14px-sp-5 u-flex-wrap-wrap", i ? "u-border-top-1px-solid-og-gray-100" : "u-border-top-0"].filter(Boolean).join(" ")}>
+                    <BellRing className="ic u-color-og-teal-dark" aria-hidden="true" />
                     <div className="grow">
                       <div className="b">{a.query}</div>
                       {a.createdAt ? <div className="small muted">{t("fundingAlerts.watchingSince", { date: formatDate(a.createdAt) })}</div> : null}
@@ -62,12 +62,12 @@ export function FundingAlerts() {
         <div className="card-h">
           <h3 id="new-alert-h">{t("fundingAlerts.newAlert")}</h3>
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
           <Field id="alert-query" label={t("fundingAlerts.watchFor")} help={t("fundingAlerts.forExampleRuralHealthNavigationHousing")}>
             <input id="alert-query" className="inp" value={text} onChange={(e) => setText(e.target.value)} />
           </Field>
           {create.error ? <ErrorBanner error={create.error} title={t("fundingAlerts.theAlertWasNotCreated")} /> : null}
-          <button type="submit" className="btn btn-primary" style={{ alignSelf: "flex-start" }} disabled={!text.trim() || create.state === "saving"}>
+          <button type="submit" className="btn btn-primary u-align-self-flex-start" disabled={!text.trim() || create.state === "saving"}>
             <BellRing className="ic" aria-hidden="true" />
             {t("fundingAlerts.createAlert")}
           </button>

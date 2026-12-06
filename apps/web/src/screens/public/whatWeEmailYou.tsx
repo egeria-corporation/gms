@@ -20,12 +20,12 @@ function Preview({ preview }: { preview: DigestPreview }) {
     );
   }
   return (
-    <div role="region" aria-label={t("whatWeEmailYou.previewOfEmail", { label: preview.label })} style={{ border: "1px solid var(--og-gray-200)", borderRadius: "8px", background: "var(--og-gray-50)", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "8px" }}>
+    <div className="u-border-1px-solid-og-gray-200 u-r-sm u-background-og-gray-50 u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-sp-2" role="region" aria-label={t("whatWeEmailYou.previewOfEmail", { label: preview.label })}>
       <div className="small">
         <span className="muted">{t("whatWeEmailYou.subject")} </span>
         <strong>{preview.subject}</strong>
       </div>
-      <div className="mono" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", maxHeight: "320px", overflowY: "auto" }} tabIndex={0}>
+      <div className="mono u-white-space-pre-wrap u-overflow-wrap-anywhere u-max-height-320px u-overflow-y-auto" tabIndex={0}>
         {preview.text}
       </div>
     </div>
@@ -68,9 +68,9 @@ function Choice({ workspaceId, choice, nextSendOn, onChange }: { workspaceId: st
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-      <div className="row" style={{ justifyContent: "space-between", gap: "12px", alignItems: "flex-start" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
+      <div className="row u-justify-content-space-between u-gap-sp-3 u-align-items-flex-start">
+        <div className="u-display-flex u-flex-direction-column u-gap-2px">
           <strong id={id}>{choice.label}</strong>
           <span className="small muted" id={`${id}-d`}>
             {choice.description}
@@ -82,7 +82,7 @@ function Choice({ workspaceId, choice, nextSendOn, onChange }: { workspaceId: st
         <button type="button" className={`tog${choice.on ? " on" : ""}`} role="switch" aria-checked={choice.on} aria-labelledby={id} aria-describedby={`${id}-d`} disabled={state === "saving"} onClick={() => void toggle()}></button>
       </div>
       {choice.on ? (
-        <div className="row" style={{ gap: "8px" }}>
+        <div className="row u-gap-sp-2">
           <button type="button" className="btn btn-sm btn-ghost" aria-expanded={showing} disabled={loading} onClick={() => void showPreview()}>
             {showing ? <EyeOff className="ic" aria-hidden="true" /> : <Eye className="ic" aria-hidden="true" />}
             {showing ? t("whatWeEmailYou.hideThePreview") : t("whatWeEmailYou.previewNextMondaySEmail")}
@@ -105,9 +105,9 @@ export function WhatWeEmailYou({ workspaceId, heading = "h3" }: { workspaceId: s
   if (!settings.digests.length) return null;
   const H = heading;
   return (
-    <section aria-labelledby={`wwe-${workspaceId}`} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+    <section className="u-display-flex u-flex-direction-column u-gap-sp-3" aria-labelledby={`wwe-${workspaceId}`}>
       <div>
-        <H id={`wwe-${workspaceId}`} style={{ fontSize: "15px" }}>
+        <H className="fs-lg" id={`wwe-${workspaceId}`}>
           {t("whatWeEmailYou.whatWeEmailYou")}
         </H>
         <p className="small muted">{t("whatWeEmailYou.weeklyEmailsYouChooseOn")}</p>

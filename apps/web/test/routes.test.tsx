@@ -27,7 +27,7 @@ describe("routes", () => {
     viewport.phone = false;
     const funder = open("/w/riverbend");
     const funderRail = await screen.findByRole("navigation", { name: "Funder workspace" });
-    expect(within(funderRail).getByRole("link", { name: "Dashboard" })).toHaveAttribute("aria-current", "page");
+    expect(within(funderRail).getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
     expect(within(funderRail).getByRole("link", { name: /Payments/ })).toHaveAttribute("href", "/w/riverbend/payments/due");
     funder.unmount();
 

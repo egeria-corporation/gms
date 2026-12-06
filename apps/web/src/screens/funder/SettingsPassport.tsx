@@ -36,8 +36,8 @@ export function SettingsNav({
   ] as const;
   return (
     <nav
-      className="card snav"
-      style={{ padding: "8px" }}
+      className="card snav u-padding-sp-2"
+
       aria-label={t("settingsPassport.settingsSections")}
     >
       {items.map((i) => (
@@ -72,17 +72,10 @@ export default function SettingsPassport() {
           title={t("settingsPassport.settings")}
           meta={<span>{ws.name}</span>}
         />
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "220px minmax(0, 1fr)",
-            gap: "20px",
-            alignItems: "start",
-          }}
+        <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start"
         >
           <SettingsNav base={base} active="passport" />
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "20px" }}
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-5"
           >
             <OrganizationProfileCard
               workspaceId={ws.id}

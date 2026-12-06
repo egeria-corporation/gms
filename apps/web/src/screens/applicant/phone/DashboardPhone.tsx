@@ -27,18 +27,18 @@ function Readiness({ readiness, base }: { readiness: ApplicantReadiness; base: s
   const passportFlags = usePassportFlags();
   return (
     <section className="card" aria-labelledby="ready-h">
-      <div className="card-h" style={{ padding: "14px 16px" }}>
-        <h3 id="ready-h" style={{ fontSize: "16px" }}>
+      <div className="card-h u-padding-14px-sp-4">
+        <h3 className="fs-lg" id="ready-h">
           {readiness.linked ? t("dashboardPhone.passportReadiness") : t("dashboardPhone.readiness")}
         </h3>
         {readiness.linked ? <LevelBadge level={readiness.level} /> : <VerificationBadge verification={{ source: "self_declared", level: null }} />}
       </div>
-      <div className="card-b" style={{ padding: "12px 16px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-        <ul className="rc" style={{ fontSize: "15px" }}>
+      <div className="card-b u-padding-sp-3-sp-4-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
+        <ul className="rc fs-lg">
           {readiness.checks.map((c, i) => {
             const look = CHECK[c.state];
             return (
-              <li key={c.key} className={`rc-row ${look.cls}`} style={{ padding: "8px 0", ...(i === 0 ? { borderTop: 0 } : {}) }}>
+              <li key={c.key} className={`rc-row ${look.cls} u-padding-sp-2-0`} style={{ ...(i === 0 ? { borderTop: 0 } : {}) }}>
                 <look.icon className="ic" role="img" aria-label={look.word} />
                 <div>
                   <div className="l">{readinessWords(c).label}</div>
@@ -67,16 +67,16 @@ function ApplicationCard({ app, base, progress }: { app: MyApplication; base: st
   const editable = app.status === "draft" || app.status === "revision_requested";
   const closes = editable ? closesPhrase(app.stage.closes) : null;
   return (
-    <Link to={`${base}/applications/${app.id}${editable ? "/edit" : ""}`} className="card" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px", textDecoration: "none", color: "inherit" }}>
-      <FunderChip name={app.funder.name} accent={accentOf(app.funder.brand)} style={{ alignSelf: "flex-start" }} />
-      <div className="h-card" style={{ color: "var(--og-navy-dark)" }}>{app.title}</div>
-      <div className="row wrap" style={{ gap: "8px" }}>
+    <Link to={`${base}/applications/${app.id}${editable ? "/edit" : ""}`} className="card u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px u-text-decoration-none color-inherit">
+      <FunderChip className="u-align-self-flex-start" name={app.funder.name} accent={accentOf(app.funder.brand)} />
+      <div className="u-fw-700 u-color-og-navy-dark fs-xl u-line-height-1-3">{app.title}</div>
+      <div className="row wrap u-gap-sp-2">
         <span className="small muted">{app.stage.label}</span>
         <StatusBadge kind="application" status={app.status} />
       </div>
-      <div className="row" style={{ justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
+      <div className="row u-justify-content-space-between u-gap-sp-2 u-flex-wrap-wrap">
         {closes ? (
-          <span className="row small b" style={{ gap: "5px", ...(closes.urgent ? { color: "var(--s-warn-fg)" } : {}) }}>
+          <span className={closes.urgent ? "row small b u-gap-5px text-warn" : "row small b u-gap-5px"}>
             <Clock className="ic" aria-hidden="true" />
             {closes.text}
           </span>
@@ -98,10 +98,10 @@ export default function DashboardPhone() {
     <>
       <title>{t("dashboard.pageTitle", { workspace: ws.name })}</title>
       <PhoneShell title={t("dashboardPhone.dashboard")} active="Dashboard">
-        <main className="main" style={{ flex: 1 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+        <main className="main u-flex-1">
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-1">
             <span className="eyebrow">{ws.name}</span>
-            <h2 style={{ fontSize: "22px" }}>
+            <h2 className="fs-2xl">
               {greeting()}, {firstName(ws.member.name)}
             </h2>
           </div>
@@ -110,9 +110,9 @@ export default function DashboardPhone() {
               <>
                 <UpNextCard next={d.next} base={base} />
                 <Readiness readiness={d.readiness} base={base} />
-                <section style={{ display: "flex", flexDirection: "column", gap: "10px" }} aria-labelledby="apps-h">
-                  <div className="row" style={{ justifyContent: "space-between" }}>
-                    <h3 id="apps-h" style={{ fontSize: "16px" }}>
+                <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="apps-h">
+                  <div className="row u-justify-content-space-between">
+                    <h3 className="fs-lg" id="apps-h">
                       {t("dashboardPhone.activeApplications")}
                     </h3>
                     <Link to={`${base}/find`} className="small b">

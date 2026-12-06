@@ -41,9 +41,9 @@ export function DeadlineText({ date, urgentWithin = 7 }: { date: string | null |
   const n = daysUntil(date);
   const urgent = n !== null && n >= 0 && n <= urgentWithin;
   return (
-    <span className="row" style={{ gap: "6px", flexWrap: "wrap" }}>
+    <span className="row u-gap-6px u-flex-wrap-wrap">
       <span>{formatDate(date)}</span>
-      <span className={urgent ? "small b" : "small muted"} style={urgent ? { color: "var(--s-warn-fg)" } : undefined}>
+      <span className={urgent ? "small b text-warn" : "small muted"}>
         {urgent && <CalendarClock className="ic ic-sm" aria-hidden="true" />} {dueIn(date)}
       </span>
     </span>

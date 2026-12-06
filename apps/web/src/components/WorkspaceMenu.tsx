@@ -23,43 +23,21 @@ function Item({ ws, current, onPick }: { ws: MeWorkspace; current: boolean; onPi
   const funder = ws.kind === "funder";
   return (
     <li role="none">
-      <Link
+      <Link className={["u-display-grid u-grid-template-columns-36px-minmax-0-1fr-auto u-gap-sp-3 u-align-items-center u-padding-10px u-r-sm u-text-decoration-none color-inherit", current ? "u-background-og-teal-soft" : ""].filter(Boolean).join(" ")}
         to={`/w/${ws.handle}`}
         role="menuitem"
         aria-current={current ? "true" : undefined}
         onClick={onPick}
-        style={{
-          display: "grid",
-          gridTemplateColumns: "36px minmax(0, 1fr) auto",
-          gap: "12px",
-          alignItems: "center",
-          padding: "10px",
-          borderRadius: "8px",
-          textDecoration: "none",
-          color: "inherit",
-          background: current ? "var(--og-teal-soft)" : undefined,
-        }}
+
       >
-        <span
+        <span className={["u-width-sp-9 u-height-sp-9 u-r-sm u-display-inline-flex u-align-items-center u-justify-content-center fs-xs u-font-weight-800 u-letter-spacing-04em", funder ? "u-background-og-navy-dark" : "u-bg-blue-light", funder ? "u-color-og-white" : "u-c-info"].filter(Boolean).join(" ")}
           aria-hidden="true"
-          style={{
-            width: "36px",
-            height: "36px",
-            borderRadius: "8px",
-            background: funder ? "var(--og-navy-dark)" : "var(--og-blue-light)",
-            color: funder ? "var(--og-white)" : "var(--s-info-fg)",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "11px",
-            fontWeight: 800,
-            letterSpacing: ".04em",
-          }}
+
         >
           {acronym(ws.name)}
         </span>
-        <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-          <span className="b" style={{ color: "var(--og-navy-dark)" }}>
+        <span className="u-display-flex u-flex-direction-column u-gap-2px u-min-width-0">
+          <span className="b u-color-og-navy-dark">
             {ws.name}
           </span>
           <span className="small muted">
@@ -67,9 +45,9 @@ function Item({ ws, current, onPick }: { ws: MeWorkspace; current: boolean; onPi
             {roleTitle(ws.role)}
           </span>
         </span>
-        <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <span className="u-display-flex u-align-items-center u-gap-sp-2">
           <span className="role">{funder ? t("workspaceMenu.funder") : t("workspaceMenu.applicant")}</span>
-          {current && <Check className="ic" aria-hidden="true" style={{ color: "var(--og-teal-dark)" }} />}
+          {current && <Check className="ic u-color-og-teal-dark" aria-hidden="true" />}
         </span>
       </Link>
     </li>
@@ -107,7 +85,7 @@ export function WorkspaceMenu({ currentHandle, children }: { currentHandle: stri
 
   const me = meState.status === "ready" ? meState.me : null;
   return (
-    <div style={{ position: "relative" }}>
+    <div className="u-position-relative">
       <button
         ref={button}
         id="ws-menu-button"
@@ -123,79 +101,52 @@ export function WorkspaceMenu({ currentHandle, children }: { currentHandle: stri
       </button>
       {open && (
         <>
-          <div className="ovl" style={{ padding: 0, background: "rgba(13,42,67,.35)" }} onMouseDown={() => setOpen(false)} />
+          <div className="ovl u-padding-0 u-background-rgba-13-42-67-35" onMouseDown={() => setOpen(false)} />
           <div
             ref={menu}
             id="ws-menu"
             role="menu"
             aria-label={t("workspaceMenu.switchWorkspace")}
-            className="card"
-            style={{
-              position: "absolute",
-              top: "44px",
-              left: 0,
-              zIndex: 6,
-              width: "440px",
-              maxWidth: "calc(100vw - 32px)",
-              boxShadow: "0 24px 64px rgba(13,42,67,.3)",
-              overflow: "hidden",
-              fontWeight: 400,
-            }}
+            className="card u-position-absolute u-top-sp-11 u-left-0 u-z-index-6 u-width-440px u-max-width-calc-100vw-sp-8 u-box-shadow-0-24px-64px-rgba-13-42-67-3 u-overflow-hidden u-font-weight-400"
+
           >
-            <div
-              style={{
-                padding: "14px 16px 10px",
-                borderBottom: "1px solid var(--og-gray-200)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: "8px",
-              }}
+            <div className="u-padding-14px-sp-4-10px u-border-bottom-1px-solid-og-gray-200 u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-2"
             >
               <span className="eyebrow">{t("workspaceMenu.yourWorkspaces")}</span>
               <span className="small muted">{me?.email}</span>
             </div>
             {/* A menu owns menu items only: the list is layout here (role none), not a list. */}
-            <ul role="none" style={{ display: "flex", flexDirection: "column", padding: "6px" }}>
+            <ul className="u-display-flex u-flex-direction-column u-padding-6px" role="none">
               {me?.workspaces.map((ws) => (
                 <Item key={ws.id} ws={ws} current={ws.handle === currentHandle} onPick={() => setOpen(false)} />
               ))}
               {meState.status === "loading" && (
-                <li role="none" className="small muted" style={{ padding: "10px" }} aria-busy="true">
+                <li role="none" className="small muted u-padding-10px" aria-busy="true">
                   {t("workspaceMenu.loadingWorkspaces")}
                 </li>
               )}
               {meState.status === "error" && (
-                <li role="none" className="err-msg" style={{ padding: "10px" }}>
+                <li role="none" className="err-msg u-padding-10px">
                   <span role="alert">{t("workspaceMenu.yourWorkspacesCouldNotBe")}</span>
                 </li>
               )}
             </ul>
-            <div
-              style={{
-                padding: "10px 16px 12px",
-                borderTop: "1px solid var(--og-gray-200)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: "12px",
-                fontSize: "13px",
-              }}
+            <div className="u-padding-10px-sp-4-sp-3 u-border-top-1px-solid-og-gray-200 u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-3 fs-sm"
             >
-              <Link
+              <Link className="u-fw-700 u-display-inline-flex u-align-items-center u-gap-6px"
                 to="/onboarding/funder"
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                style={{ fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "6px" }}
+
               >
                 <Plus className="ic" aria-hidden="true" />
                 {t("workspaceMenu.createAFunderWorkspace")}
               </Link>
-              <Link
+              <Link className="u-fw-700 u-display-inline-flex u-align-items-center u-gap-6px"
                 to="/onboarding/applicant"
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                style={{ fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "6px" }}
+
               >
                 <Plus className="ic" aria-hidden="true" />
                 {t("workspaceMenu.linkAnApplicantOrganization")}

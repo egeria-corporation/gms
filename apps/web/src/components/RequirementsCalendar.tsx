@@ -18,11 +18,11 @@ export interface CalendarItem {
   tone: "overdue" | "due" | "scheduled" | "received";
 }
 
-const TONES: Record<CalendarItem["tone"], { color: string; label: string }> = {
-  overdue: { color: "var(--s-dng-fg)", label: "Overdue" },
-  due: { color: "var(--s-warn-fg)", label: "Due" },
-  scheduled: { color: "var(--og-gray-600)", label: "Scheduled" },
-  received: { color: "var(--og-teal)", label: "Received" },
+const TONES: Record<CalendarItem["tone"], { label: string }> = {
+  overdue: { label: "Overdue" },
+  due: { label: "Due" },
+  scheduled: { label: "Scheduled" },
+  received: { label: "Received" },
 };
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const dayKey = (d: Date) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
@@ -82,18 +82,18 @@ export function RequirementsCalendar({
   return (
     <div className="card">
       <div className="card-h">
-        <div className="row" style={{ gap: "8px" }}>
-          <button type="button" className="iconbtn" style={{ width: "28px", height: "28px" }} aria-label={tr("requirementsCalendar.previousMonth")} onClick={() => move(-1)}>
+        <div className="row u-gap-sp-2">
+          <button type="button" className="iconbtn u-width-sp-7 u-height-sp-7" aria-label={tr("requirementsCalendar.previousMonth")} onClick={() => move(-1)}>
             <ChevronLeft className="ic" aria-hidden="true" />
           </button>
           <h3 aria-live="polite">{title}</h3>
-          <button type="button" className="iconbtn" style={{ width: "28px", height: "28px" }} aria-label={tr("requirementsCalendar.nextMonth")} onClick={() => move(1)}>
+          <button type="button" className="iconbtn u-width-sp-7 u-height-sp-7" aria-label={tr("requirementsCalendar.nextMonth")} onClick={() => move(1)}>
             <ChevronRight className="ic" aria-hidden="true" />
           </button>
         </div>
         <span className="small muted">{tr("requirementsCalendar.today", { date: today.toLocaleDateString(intlLocale(), { month: "short", day: "numeric", timeZone: "UTC" }) })}</span>
       </div>
-      <div className="card-b" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
         <div className="cal" role="group" aria-label={`${title} ${label}`}>
           {WEEKDAYS.map((w) => (
             <div key={w} className="wd" aria-hidden="true">
@@ -119,8 +119,7 @@ export function RequirementsCalendar({
               <button
                 key={key}
                 type="button"
-                className={cls}
-                style={{ opacity: 1, font: "inherit", textAlign: "left", cursor: "pointer", ...(worst ? { borderColor: "var(--s-dng-bd)" } : {}), ...(pressed ? { background: "var(--og-teal-soft)", borderColor: "var(--og-teal)" } : {}) }}
+                className={[cls, "u-opacity-1 u-font-inherit u-text-align-left u-cursor-pointer", worst && !pressed ? "u-bc-dng" : "", pressed ? "u-bg-teal-100 u-bc-teal" : ""].filter(Boolean).join(" ")}
                 aria-pressed={pressed}
                 aria-label={`${dayLabel}: ${due.map((d) => `${d.label} (${TONES[d.tone].label.toLowerCase()})`).join("; ")}`}
                 title={due.map((d) => `${d.label} · ${TONES[d.tone].label}`).join("\n")}
@@ -129,17 +128,17 @@ export function RequirementsCalendar({
                 {date.getUTCDate()}
                 <span className="dots" aria-hidden="true">
                   {due.slice(0, 6).map((d) => (
-                    <i key={d.id} style={{ background: TONES[d.tone].color }}></i>
+                    <i key={d.id} className={`tone-${d.tone}`}></i>
                   ))}
                 </span>
               </button>
             );
           })}
         </div>
-        <div className="row wrap small muted" style={{ gap: "12px" }}>
+        <div className="row wrap small muted u-gap-sp-3">
           {legend.map((t) => (
-            <span key={t} className="row" style={{ gap: "5px" }}>
-              <i aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: TONES[t].color, display: "inline-block" }}></i>
+            <span key={t} className="row u-gap-5px">
+              <i className={`u-width-sp-2 u-height-sp-2 u-r-full u-display-inline-block tone-${t}`} aria-hidden="true"></i>
               {TONES[t].label}
             </span>
           ))}

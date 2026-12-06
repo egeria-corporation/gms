@@ -73,7 +73,7 @@ test("the browser's language picks Spanish when nothing else has", async ({ brow
 test("a signed-in person switches language from the account menu, and focus comes back to it", async ({ app: page }) => {
   await start(page, "/workspaces");
   await page.getByRole("link", { name: /Riverbend Community Foundation/ }).first().click();
-  await expect(rail(page, "Dashboard")).toBeVisible();
+  await expect(rail(page, "Today")).toBeVisible();
 
   const menuButton = page.getByRole("banner").getByRole("button", { name: /(Funder|Applicant)$/ });
   await menuButton.click();
@@ -81,7 +81,7 @@ test("a signed-in person switches language from the account menu, and focus come
   await expect(spanish).toHaveAttribute("aria-checked", "false");
   await spanish.click();
   await expect(html(page)).toHaveAttribute("lang", "es");
-  await expect(railLink(page, "Panel principal")).toBeVisible();
+  await expect(railLink(page, "Hoy")).toBeVisible();
   const menuButtonEs = page.getByRole("banner").getByRole("button", { name: /(Financiador|Solicitante)$/ });
   await expect(menuButtonEs).toBeFocused();
 
@@ -89,6 +89,6 @@ test("a signed-in person switches language from the account menu, and focus come
   await expect(page.getByRole("menu").getByRole("menuitemradio", { name: "Español" })).toHaveAttribute("aria-checked", "true");
   await page.getByRole("menu").getByRole("menuitemradio", { name: "English" }).click();
   await expect(html(page)).toHaveAttribute("lang", "en");
-  await expect(rail(page, "Dashboard")).toBeVisible();
+  await expect(rail(page, "Today")).toBeVisible();
   await expect(menuButton).toBeFocused();
 });

@@ -87,10 +87,10 @@ export default function PassportReturn() {
   return (
     <>
       <title>{tr("passportReturn.signingInOpengrantsGms")}</title>
-      <div className="gms pub" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh", background: "var(--grad-hero)" }}>
-        <main className="card" style={{ padding: "28px", display: "flex", alignItems: "center", gap: "12px" }} aria-busy="true">
+      <div className="gms pub u-display-flex u-align-items-center u-justify-content-center u-min-height-100vh u-bg-hero">
+        <main className="card u-padding-sp-7 u-display-flex u-align-items-center u-gap-sp-3" aria-busy="true">
           <LoaderCircle className="ic" aria-hidden="true" />
-          <p role="status" style={{ margin: 0 }}>
+          <p className="u-margin-0" role="status">
             {tr("passportReturn.signingYouInWithPassport")}
           </p>
         </main>

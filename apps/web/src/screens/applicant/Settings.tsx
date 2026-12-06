@@ -56,13 +56,13 @@ function Preferences({ initial }: { initial: NotificationPreferences }) {
     <div className="card" id="notifications">
       <div className="card-h">
         <div>
-          <h2 style={{ fontSize: "18px" }}>{t("settings.notifications")}</h2>
+          <h2 className="fs-xl">{t("settings.notifications")}</h2>
           <p className="small muted">{t("settings.perEventForYouInThis")}</p>
         </div>
         <SaveNote state={save.state} />
       </div>
-      <div className="tbl-wrap" style={{ border: "0", borderRadius: "0" }} tabIndex={0} role="region" aria-label={t("settings.notificationPreferencesScrollable")}>
-        <table className="tbl" style={{ fontSize: "15px" }}>
+      <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("settings.notificationPreferencesScrollable")}>
+        <table className="tbl fs-lg">
           <caption className="sr">{t("settings.notificationPreferencesByEvent")}</caption>
           <thead>
             <tr>
@@ -74,7 +74,7 @@ function Preferences({ initial }: { initial: NotificationPreferences }) {
           <tbody>
             {EVENTS.map((e) => (
               <tr key={e.key}>
-                <td style={{ whiteSpace: "normal" }}>
+                <td className="u-white-space-normal">
                   <div className="ent">
                     <span className="nm">{e.label}</span>
                     <span className="small muted">{e.detail}</span>
@@ -91,11 +91,11 @@ function Preferences({ initial }: { initial: NotificationPreferences }) {
           </tbody>
         </table>
       </div>
-      <div className="card-f" style={{ gap: "14px", flexWrap: "wrap" }}>
+      <div className="card-f u-gap-14px u-flex-wrap-wrap">
         <label className="lbl" htmlFor="digest">
           {t("settings.emailDigest")}
         </label>
-        <select className="sel" id="digest" style={{ maxWidth: "260px" }} value={prefs.digest} onChange={(e) => void update({ ...prefs, digest: e.target.value as NotificationPreferences["digest"] })}>
+        <select className="sel u-max-width-260px" id="digest" value={prefs.digest} onChange={(e) => void update({ ...prefs, digest: e.target.value as NotificationPreferences["digest"] })}>
           {DIGESTS().map((d) => (
             <option key={d.value} value={d.value}>
               {d.label}
@@ -105,7 +105,7 @@ function Preferences({ initial }: { initial: NotificationPreferences }) {
         <span className="help">{t("settings.inAppChoicesTakeEffectNow")}</span>
       </div>
       {save.error ? (
-        <div style={{ padding: "0 20px 16px" }}>
+        <div className="u-padding-0-sp-5-sp-4">
           <ErrorBanner error={save.error} title={t("settings.yourPreferencesWereNotSaved")} />
         </div>
       ) : null}
@@ -144,14 +144,14 @@ export default function Settings() {
               </div>
             </div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div className="u-display-grid u-grid-template-columns-minmax-0-1-4fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+            <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
               <OrganizationProfileCard workspaceId={ws.id} connectTo="/onboarding/applicant" />
               <Loaded query={query} label={t("settings.loadingYourPreferences")}>
                 {(prefs) => <Preferences initial={prefs} />}
               </Loaded>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+            <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
               <WhatWeEmailYouCard workspaceId={ws.id} />
               <GrantSettingsCard />
               <CalendarFeedCard />

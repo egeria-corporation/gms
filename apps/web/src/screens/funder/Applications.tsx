@@ -2,11 +2,12 @@
 // The applications inbox. Views, filters, sort and page live in the URL so a view can be linked
 // and comes back after a reload. Bulk decline previews the letter before anything is sent, and an
 // agent's proposed declines wait here for a person to approve or reject them.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ArrowDown, ArrowUp, Bot, Inbox, X } from "lucide-react";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { Approval, InboxApplication, Rendered } from "../../api/funder.ts";
+import { useServices } from "../../app/services.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { FunderShell } from "../../components/shells.tsx";
@@ -97,7 +98,7 @@ function DeclineDialog({ ids, sample, onClose, onDone }: { ids: string[]; sample
           <section aria-label={t("funderApplications.letterPreview")} className="letter">
             <div className="small muted">{t("funderApplications.previewFor", { name: sample?.applicant.name ?? t("funderApplications.theFirstApplicant") })}</div>
             {preview.subject && <div className="b">{preview.subject}</div>}
-            <div style={{ whiteSpace: "pre-wrap" }}>{preview.text}</div>
+            <div className="u-white-space-pre-wrap">{preview.text}</div>
           </section>
         )}
       </div>
@@ -130,10 +131,26 @@ function DeclineDialog({ ids, sample, onClose, onDone }: { ids: string[]; sample
 export default function Applications() {
   useFunderMessages();
   const ws = useWorkspace("funder");
+  const { sessionState } = useServices();
   const base = `/w/${ws.handle}`;
   const [params, setParams] = useSearchParams();
   const { person, people } = usePeople();
-  const [compact, setCompact] = useState(false);
+  const who = sessionState.status === "signedIn" ? sessionState.session.userId : ws.id;
+  const densityKey = `gms.density.${who}`;
+  const [compact, setCompact] = useState(() => {
+    try {
+      return localStorage.getItem(densityKey) === "compact";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(densityKey, compact ? "compact" : "comfortable");
+    } catch {
+      /* a private window keeps the choice for this visit */
+    }
+  }, [compact, densityKey]);
   const [selected, setSelected] = useState<string[]>([]);
   const [declining, setDeclining] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -202,7 +219,7 @@ export default function Applications() {
   const select = (k: FilterKey, label: string, options: [string, string][]) => (
     <label className={params.get(k) ? "fchip on" : "fchip"}>
       {label}:
-      <select aria-label={label} value={params.get(k) ?? ""} onChange={(e) => set({ [k]: e.target.value || null })} style={{ border: 0, background: "transparent", font: "inherit", color: "inherit", fontWeight: 700 }}>
+      <select aria-label={label} value={params.get(k) ?? ""} onChange={(e) => set({ [k]: e.target.value || null })}>
         <option value="">{t("funderApplications.any")}</option>
         {options.map(([v, l]) => (
           <option key={v} value={v}>
@@ -217,7 +234,7 @@ export default function Applications() {
     const on = sortBy === k;
     return (
       <th className={numeric ? "num" : undefined} aria-sort={on ? (sortOrder === "asc" ? "ascending" : "descending") : "none"}>
-        <button type="button" className="row" style={{ gap: "4px", border: 0, background: "transparent", font: "inherit", color: "inherit", cursor: "pointer", padding: 0, textTransform: "inherit", letterSpacing: "inherit", fontWeight: 700 }} onClick={() => set({ sort: k, order: on && sortOrder === "asc" ? "desc" : "asc" })}>
+        <button type="button" className="th-sort" onClick={() => set({ sort: k, order: on && sortOrder === "asc" ? "desc" : "asc" })}>
           {label}
           {on && (sortOrder === "asc" ? <ArrowUp className="ic ic-sm" aria-hidden="true" /> : <ArrowDown className="ic ic-sm" aria-hidden="true" />)}
         </button>
@@ -229,7 +246,7 @@ export default function Applications() {
     <>
       <title>{t("funderApplications.applications2", { name: ws.name })}</title>
       <FunderShell active="Applications">
-        <main className="main">
+        <main className="main" data-density={compact ? "compact" : undefined}>
           <PageHeader
             crumbs={[{ label: ws.name, to: base }, { label: t("funderApplications.applications3") }]}
             title={t("funderApplications.applications3")}
@@ -289,14 +306,14 @@ export default function Applications() {
           {selected.length > 0 && (
             <div className="bulkbar" role="status">
               <span>{t("funderApplications.selected", { count: selected.length })}</span>
-              <span aria-hidden="true" style={{ opacity: ".4" }}>|</span>
+              <span className="u-opacity-4" aria-hidden="true">|</span>
               <button type="button" className="btn" onClick={() => setDeclining(true)}>
                 {t("funderApplications.decline")}
               </button>
               <Link to={`${base}/reviews/assign`} className="btn">
                 {t("funderApplications.assignReviewers")}
               </Link>
-              <button type="button" className="iconbtn" style={{ marginLeft: "auto", color: "#fff" }} aria-label={t("funderApplications.clearSelection")} onClick={() => setSelected([])}>
+              <button type="button" className="iconbtn" aria-label={t("funderApplications.clearSelection")} onClick={() => setSelected([])}>
                 <X className="ic" aria-hidden="true" />
               </button>
             </div>
@@ -309,7 +326,7 @@ export default function Applications() {
               <table className={compact ? "tbl tbl-compact" : "tbl"} aria-label={t("funderApplications.applications3")}>
                 <thead>
                   <tr>
-                    <th style={{ width: "36px" }}>
+                    <th className="u-width-sp-9">
                       <input type="checkbox" aria-label={t("funderApplications.selectAllOnThis")} checked={allSelected} onChange={() => setSelected(allSelected ? [] : rows.map((r) => r.id))} />
                     </th>
                     <th>{t("funderApplications.applicant")}</th>
@@ -335,11 +352,14 @@ export default function Applications() {
                           <td>
                             <input type="checkbox" aria-label={t("funderApplications.select", { name: r.applicant.name ?? r.title })} checked={selected.includes(r.id)} onChange={() => toggle(r.id)} />
                           </td>
-                          <td style={{ padding: "6px 12px" }}>
+                          <td>
                             <div className="ent">
-                              <Link to={to} className="nm">
+                              <Link to={to} className="nm ellipsis" title={r.applicant.name ?? r.title}>
                                 {r.applicant.name ?? t("funderApplications.applicant")}
                               </Link>
+                              <span className="ellipsis text-ink-700" title={r.title}>
+                                {r.title}
+                              </span>
                               <div className="sub">
                                 <VerificationBadge verification={r.applicant.verification} level={r.applicant.level ?? r.verificationLevelAtSubmit} />
                                 <WorkspaceName name={r.applicant.workspaceName} />
@@ -351,12 +371,12 @@ export default function Applications() {
                               </div>
                             </div>
                           </td>
-                          <td style={{ whiteSpace: "normal" }}>
-                            <Link to={to} style={{ color: "#1E2D2B" }}>
+                          <td>
+                            <Link to={to} className="text-ink-700">
                               {r.title}
                             </Link>
                             {proposal && (
-                              <div className="attrib" style={{ marginTop: "4px" }}>
+                              <div className="attrib proposal-line">
                                 <Bot className="ic" aria-hidden="true" />
                                 {t.rich("funderApplications.agentProposedDecline", { agent: proposal.requestedBy.clientId ?? t("funderApplications.anAgent"), ag: (chunks) => <span className="ag">{chunks}</span> })}
                                 <button type="button" className="btn btn-sm btn-primary" disabled={decide.state === "saving"} onClick={async () => (await decide.run(proposal, true)) && (approvals.reload(), list.reload(), totals.reload())}>
@@ -412,7 +432,7 @@ export default function Applications() {
           )}
 
           {pages > 1 && (
-            <nav className="row" aria-label={t("funderApplications.pages")} style={{ justifyContent: "flex-end" }}>
+            <nav className="row u-justify-content-flex-end" aria-label={t("funderApplications.pages")}>
               <button type="button" className="btn btn-sm btn-secondary" disabled={page <= 1} onClick={() => set({ page: String(page - 1) })}>
                 {t("funderApplications.previous")}
               </button>

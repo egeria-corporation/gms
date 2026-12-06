@@ -118,7 +118,7 @@ function Title({ row, progress }: { row: Row; progress?: { done: number; total: 
       <Link to={row.href} className="nm">
         {row.item.title}
       </Link>
-      <span className="small muted row" style={{ gap: "6px", flexWrap: "wrap" }}>
+      <span className="small muted row u-gap-6px u-flex-wrap-wrap">
         {row.item.funderName ?? ""}
         {row.item.kind !== "outside_application" && <span className="tag">{t("pipeline.onThisGms")}</span>}
         <Progress progress={progress} />
@@ -129,24 +129,24 @@ function Title({ row, progress }: { row: Row; progress?: { done: number; total: 
 
 function Board({ rows, lanes, progress }: { rows: Row[]; lanes: Lane[]; progress: Record<string, { done: number; total: number }> }) {
   return (
-    <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("pipeline.boardScrollable")} style={{ border: 0, background: "transparent", overflowX: "auto" }}>
-      <div style={{ display: "flex", gap: "12px", alignItems: "flex-start", paddingBottom: "8px" }}>
+    <div className="tbl-wrap u-border-0 bg-clear u-overflow-x-auto" tabIndex={0} role="region" aria-label={t("pipeline.boardScrollable")}>
+      <div className="u-display-flex u-gap-sp-3 u-align-items-flex-start u-padding-bottom-sp-2">
         {lanes.map((lane) => {
           const mine = rows.filter((r) => r.lane === lane);
           return (
-            <section key={lane} aria-label={`${LANE_LABELS[lane]}, ${mine.length}`} style={{ flex: "0 0 232px", background: "var(--og-gray-50)", border: "1px solid var(--og-gray-200)", borderRadius: "10px", padding: "10px", display: "flex", flexDirection: "column", gap: "8px" }}>
-              <h2 className="row" style={{ fontSize: "13px", justifyContent: "space-between", gap: "6px" }}>
+            <section className="u-flex-0-0-232px u-background-og-gray-50 u-border-1px-solid-og-gray-200 u-r-md u-padding-10px u-display-flex u-flex-direction-column u-gap-sp-2" key={lane} aria-label={`${LANE_LABELS[lane]}, ${mine.length}`}>
+              <h2 className="row fs-sm u-justify-content-space-between u-gap-6px">
                 {LANE_LABELS[lane]}
                 <span className="tag">{mine.length}</span>
               </h2>
               {mine.length === 0 && <p className="small muted">{t("pipeline.nothingHere")}</p>}
               {mine.map((r) => (
-                <article key={r.key} className="card" style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: "6px" }} aria-label={r.item.title}>
-                  <Link to={r.href} className="b" style={{ fontSize: "14px", overflowWrap: "anywhere" }}>
+                <article key={r.key} className="card u-padding-10px-sp-3 u-display-flex u-flex-direction-column u-gap-6px" aria-label={r.item.title}>
+                  <Link to={r.href} className="b fs-md u-overflow-wrap-anywhere">
                     {r.item.title}
                   </Link>
                   <span className="small muted">{r.item.funderName ?? ""}</span>
-                  <div className="row" style={{ gap: "6px", flexWrap: "wrap" }}>
+                  <div className="row u-gap-6px u-flex-wrap-wrap">
                     <StageCell row={r} />
                     {r.item.kind !== "outside_application" && <span className="tag">{t("pipeline.onThisGms")}</span>}
                   </div>
@@ -187,11 +187,11 @@ function CalendarView({ rows, progress }: { rows: Row[]; progress: Record<string
   });
   const shown = day ? all.filter((d) => d.date.slice(0, 10) === day) : all.filter((d) => (daysUntil(d.date) ?? -1) >= 0).slice(0, 12);
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+    <div className="u-display-grid u-grid-template-columns-minmax-0-1-2fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
       <RequirementsCalendar items={items} selectedDay={day} onSelectDay={setDay} legend={["overdue", "due", "scheduled"]} label={t("pipeline.deadlines")} />
       <section className="card" aria-labelledby="cal-list-h">
         <div className="card-h">
-          <h2 id="cal-list-h" style={{ fontSize: "16px" }}>
+          <h2 className="fs-lg" id="cal-list-h">
             {day ? t("pipeline.dueOn", { date: formatDate(day) }) : t("pipeline.comingUp")}
           </h2>
           {day && (
@@ -204,9 +204,9 @@ function CalendarView({ rows, progress }: { rows: Row[]; progress: Record<string
           {shown.length === 0 ? (
             <p className="muted">{day ? t("pipeline.nothingDueThatDay") : t("pipeline.noDeadlinesAhead")}</p>
           ) : (
-            <ul aria-label={t("pipeline.deadlines2")} style={{ display: "flex", flexDirection: "column", gap: "10px", listStyle: "none", padding: 0, margin: 0 }}>
+            <ul className="u-display-flex u-flex-direction-column u-gap-10px u-list-style-none u-padding-0 u-margin-0" aria-label={t("pipeline.deadlines2")}>
               {shown.map((d) => (
-                <li key={d.id} style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                <li className="u-display-flex u-flex-direction-column u-gap-2px" key={d.id}>
                   <Link to={d.row.href} className="b">
                     {d.row.item.title}
                   </Link>
@@ -376,8 +376,8 @@ export default function Applications() {
               </label>
               <select
                 id="apps-export"
-                className="sel"
-                style={{ width: "auto", height: "36px" }}
+                className="sel u-width-auto u-height-sp-9"
+
                 value=""
                 onChange={(e) => {
                   const v = e.target.value as "csv" | "json" | "";
@@ -409,14 +409,14 @@ export default function Applications() {
                 {t("pipeline.calendar")}
               </button>
             </div>
-            <div className="inp-icon" style={{ flex: "1 1 200px", maxWidth: "280px" }}>
+            <div className="inp-icon u-flex-1-1-200px u-max-width-280px">
               <Search className="ic" aria-hidden="true" />
               <input className="inp" type="search" aria-label={t("pipeline.searchApplications")} placeholder={t("pipeline.titleOrFunder")} value={q} onChange={(e) => setQ(e.target.value)} />
             </div>
             <label className="sr" htmlFor="apps-stage">
               {t("pipeline.stage")}
             </label>
-            <select id="apps-stage" className="sel" style={{ width: "auto", height: "30px" }} value={lane} onChange={(e) => setLane(e.target.value as Lane | "")}>
+            <select id="apps-stage" className="sel u-width-auto u-height-30px" value={lane} onChange={(e) => setLane(e.target.value as Lane | "")}>
               <option value="">{t("pipeline.allStages")}</option>
               {LANES.map((l) => (
                 <option key={l} value={l}>
@@ -427,7 +427,7 @@ export default function Applications() {
             <label className="sr" htmlFor="apps-deadline">
               {t("pipeline.deadline")}
             </label>
-            <select id="apps-deadline" className="sel" style={{ width: "auto", height: "30px" }} value={deadline} onChange={(e) => setDeadline(e.target.value as DeadlineFilter)}>
+            <select id="apps-deadline" className="sel u-width-auto u-height-30px" value={deadline} onChange={(e) => setDeadline(e.target.value as DeadlineFilter)}>
               <option value="any">{t("pipeline.anyDeadline")}</option>
               <option value="overdue">{t("pipeline.overdue")}</option>
               <option value="7">{t("pipeline.dueInTheNext7Days")}</option>
@@ -437,7 +437,7 @@ export default function Applications() {
             <label className="sr" htmlFor="apps-owner">
               {t("pipeline.owner")}
             </label>
-            <select id="apps-owner" className="sel" style={{ width: "auto", height: "30px" }} value={owner} onChange={(e) => setOwner(e.target.value)}>
+            <select id="apps-owner" className="sel u-width-auto u-height-30px" value={owner} onChange={(e) => setOwner(e.target.value)}>
               <option value="">{t("pipeline.anyone")}</option>
               <option value="me">{t("pipeline.me")}</option>
               <option value="none">{t("pipeline.noOwner")}</option>

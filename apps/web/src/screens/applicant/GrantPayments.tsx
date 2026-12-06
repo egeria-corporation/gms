@@ -7,6 +7,7 @@ import { Link, useParams } from "react-router";
 import { Award as AwardIcon, CircleCheck, CircleDashed, Info } from "lucide-react";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { accentOf, FunderChip, isNotFound } from "../../components/applicant.tsx";
+import { JourneyTimeline, toJourney } from "../../components/JourneyTimeline.tsx";
 import { NotFound } from "../../components/NotFound.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
@@ -83,8 +84,8 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
   return (
     <>
       <div className="ph">
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <FunderChip name={award.funder.name} accent={accentOf(award.funder.brand)} style={{ alignSelf: "flex-start" }} />
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
+          <FunderChip className="u-align-self-flex-start" name={award.funder.name} accent={accentOf(award.funder.brand)} />
           <div className="title">
             <h1>{award.title}</h1>
             <StatusBadge kind="award" status={award.status} large />
@@ -115,6 +116,17 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
 
       <HoldBanner data={data} />
 
+      {data.stages && data.stages.length > 0 && (
+        <section className="card" aria-labelledby="journey-h">
+          <div className="card-h">
+            <h2 id="journey-h">{t("applicationStatus.stages")}</h2>
+          </div>
+          <div className="card-b">
+            <JourneyTimeline stages={toJourney(data.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))} />
+          </div>
+        </section>
+      )}
+
       <div className="amounts">
         <div>
           <div className="stat-l">{t("grantPayments.awarded")}</div>
@@ -135,8 +147,8 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
         <div>
           <div className="stat-l">{t("grantPayments.period")}</div>
           {period && progress !== null ? (
-            <div className="mtr" style={{ marginTop: "8px" }}>
-              <div className="track" style={{ height: "8px" }} role="img" aria-label={t("grantPayments.progress", { pct: progress })}>
+            <div className="mtr u-margin-top-sp-2">
+              <div className="track u-height-sp-2" role="img" aria-label={t("grantPayments.progress", { pct: progress })}>
                 <div className="fill" style={{ width: `${progress}%` }}></div>
               </div>
               <div className="lbls">
@@ -171,7 +183,7 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
         </a>
       </nav>
 
-      <div id="payments" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+      <div className="u-display-grid u-grid-template-columns-minmax-0-1-6fr-minmax-0-1fr u-gap-sp-5 u-align-items-start" id="payments">
         <div className="card">
           <div className="card-h">
             <div>
@@ -180,12 +192,12 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
             </div>
           </div>
           {schedule.length === 0 ? (
-            <p className="small muted" style={{ padding: "16px 20px" }}>
+            <p className="small muted u-padding-sp-4-sp-5">
               {funder ? t("grantPayments.noSchedule", { funder }) : t("grantPayments.noScheduleYourFunder")}
             </p>
           ) : (
-            <div className="tbl-wrap" style={{ border: "0", borderRadius: "0" }} tabIndex={0} role="region" aria-label={t("grantPayments.paymentScheduleScrollable")}>
-              <table className="tbl" style={{ fontSize: "15px" }}>
+            <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("grantPayments.paymentScheduleScrollable")}>
+              <table className="tbl fs-lg">
                 <caption className="sr">{t("grantPayments.paymentSchedule")}</caption>
                 <thead>
                   <tr>
@@ -214,7 +226,7 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
               </table>
             </div>
           )}
-          <div className="card-f" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
+          <div className="card-f u-justify-content-space-between u-flex-wrap-wrap">
             <span className="notice">
               <Info className="ic" aria-hidden="true" />
               {award.status === "active" || award.status === "completed" ? t("grantPayments.paymentsAreSentThroughPassportTo") : t("grantPayments.paymentsStartOnceTheAgreementIs")}
@@ -226,7 +238,7 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
             )}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
           <DestinationCard payee={data.payee} destination={data.destination} orgHref={`${base}/organization`} />
           {sent && (
             <div className="card">
@@ -242,7 +254,7 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px", alignItems: "start" }}>
+      <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-5 u-align-items-start">
         <div className="card" id="budget">
           <div className="card-h">
             <div>
@@ -254,13 +266,13 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
           <BudgetMappingForm awardId={award.id} categories={[...new Set((data.budget.approved?.lines ?? []).map((l) => l.category))]} />
           {award.status === "active" && <ActualsForm data={data} onSaved={reload} />}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
           <AmendmentsCard data={data} onSaved={reload} />
           <Closeout data={data} />
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px", alignItems: "start" }}>
+      <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-5 u-align-items-start">
         <GrantDocuments award={award} base={base} />
         <GrantMessages award={award} />
       </div>

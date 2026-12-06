@@ -25,8 +25,8 @@ export function AccountShell({ active, children }: { active: "notifications" | "
           <LayoutGrid className="ic" aria-hidden="true" />
           {t("accountShell.workspaces")}
         </Link>
-        <div className="row" style={{ marginLeft: "auto", gap: "4px" }}>
-          <Link to="/notifications" className="iconbtn" aria-label={t("accountShell.notifications")} aria-current={active === "notifications" ? "page" : undefined} style={active === "notifications" ? { background: "var(--og-gray-100)", color: "var(--og-navy-dark)" } : undefined}>
+        <div className="row u-margin-left-auto u-gap-sp-1">
+          <Link to="/notifications" className={active === "notifications" ? "iconbtn u-bg-sunk text-ink-900" : "iconbtn"} aria-label={t("accountShell.notifications")} aria-current={active === "notifications" ? "page" : undefined}>
             <Bell className="ic ic-md" aria-hidden="true" />
           </Link>
           <Link to="/account/agents" className="av" aria-current={active === "account" ? "page" : undefined}>
@@ -35,7 +35,7 @@ export function AccountShell({ active, children }: { active: "notifications" | "
           </Link>
         </div>
       </header>
-      <main className="main" style={{ flex: "1 1 auto" }}>
+      <main className="main u-flex-1-1-auto">
         {children}
       </main>
     </div>

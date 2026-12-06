@@ -67,29 +67,29 @@ export function SocialPanel({ subject }: { subject: SocialSubject }) {
     if (await dismiss.run(reminder.id)) q.reload();
   };
   return (
-    <section className="card" aria-labelledby={`social-${subject.id}`} style={{ boxShadow: "none" }}>
+    <section className="card u-box-shadow-none" aria-labelledby={`social-${subject.id}`}>
       <div className="card-h">
         <div>
-          <h3 id={`social-${subject.id}`} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <h3 className="u-display-flex u-align-items-center u-gap-sp-2" id={`social-${subject.id}`}>
             <Share2 className="ic" aria-hidden="true" />
             {t("socialPanel.shareOnSocialMedia")}
           </h3>
           <p className="small muted">{t("socialPanel.postToYourOwnAccounts")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {q.status === "error" && <ErrorBanner error={q.error} onRetry={q.reload} title={t("socialPanel.socialPostingCouldNotBe")} />}
         {data && (
           <>
             {reminder && data.draft.shareable && (
               <div className="bnr bnr-info" role="group" aria-labelledby={`reminder-${subject.id}`}>
                 <BellRing className="ic" aria-hidden="true" />
-                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
                   <div className="t" id={`reminder-${subject.id}`}>
                     {t("socialPanel.twoWeeksLeft")}
                   </div>
                   <div className="d">{t("socialPanel.deadlineIsPostAReminder", { date: formatDateAs(reminder.deadline, "medium") })}</div>
-                  <div className="row wrap" style={{ gap: "8px" }}>
+                  <div className="row wrap u-gap-sp-2">
                     {canWrite && (
                       <button type="button" className="btn btn-sm btn-primary" onClick={() => setComposing((n) => n + 1)}>
                         <PenLine className="ic" aria-hidden="true" />
@@ -119,7 +119,7 @@ export function SocialPanel({ subject }: { subject: SocialSubject }) {
                 )}
               </Notice>
             ) : data.settings.canPost ? (
-              <div className="row wrap" style={{ gap: "8px", alignItems: "center" }}>
+              <div className="row wrap u-gap-sp-2 u-align-items-center">
                 <button type="button" className="btn btn-primary" onClick={() => setComposing((n) => n + 1)}>
                   <PenLine className="ic" aria-hidden="true" />
                   {t("socialPanel.writeAPost")}

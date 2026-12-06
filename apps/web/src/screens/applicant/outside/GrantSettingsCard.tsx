@@ -22,8 +22,8 @@ function Form({ initial, admin }: { initial: GrantSettings; admin: boolean }) {
   const dirty = form.goNoGoEnabled !== base.goNoGoEnabled || form.fiscalYearStartMonth !== base.fiscalYearStartMonth || GO_CRITERIA.some((c) => parsed[c] !== base.goNoGoWeights[c]);
   return (
     <>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        <div className="row" style={{ gap: "12px", justifyContent: "space-between" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
+        <div className="row u-gap-sp-3 u-justify-content-space-between">
           <div>
             <div className="b" id="gs-gng-l">
               {t("outsideGrantSettingsCard.goNoGoScorecard")}
@@ -33,8 +33,8 @@ function Form({ initial, admin }: { initial: GrantSettings; admin: boolean }) {
           <button type="button" className={`tog${form.goNoGoEnabled ? " on" : ""}`} role="switch" aria-checked={form.goNoGoEnabled} aria-labelledby="gs-gng-l" disabled={!admin} onClick={() => setForm({ ...form, goNoGoEnabled: !form.goNoGoEnabled })}></button>
         </div>
         {form.goNoGoEnabled && (
-          <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
-            <legend className="lbl" style={{ marginBottom: "6px" }}>
+          <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-10px">
+            <legend className="lbl u-margin-bottom-6px">
               {t("outsideGrantSettingsCard.weights", { max: WEIGHT_MAX })}
             </legend>
             {GO_CRITERIA.map((c) => (
@@ -43,7 +43,7 @@ function Form({ initial, admin }: { initial: GrantSettings; admin: boolean }) {
               </Field>
             ))}
             {badWeight && (
-              <span className="err-msg" role="alert" style={{ gridColumn: "1 / -1" }}>
+              <span className="err-msg u-grid-column-1-1" role="alert">
                 {t("outsideGrantSettingsCard.badWeight", { max: WEIGHT_MAX })}
               </span>
             )}
@@ -92,7 +92,7 @@ export function GrantSettingsCard() {
     <section className="card" aria-labelledby="gs-h">
       <div className="card-h">
         <div>
-          <h2 id="gs-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="gs-h">
             {t("outsideGrantSettingsCard.grantSeeking")}
           </h2>
           <p className="small muted">{t("outsideGrantSettingsCard.howYourTeamDecidesWhatTo")}</p>

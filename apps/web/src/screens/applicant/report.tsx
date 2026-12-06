@@ -271,11 +271,11 @@ export function ReportForm({ report, passportUrl }: { report: ReportState; passp
   if (!l.def) {
     return (
       <div className="card">
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
           <ErrorBanner error={new Error(t("report.formUnavailable"))} title={t("report.theFormIsNotAvailable")} />
           <dl className="kv">
             {Object.entries(l.form.response).map(([k, v]) => (
-              <div key={k} style={{ display: "contents" }}>
+              <div className="u-display-contents" key={k}>
                 <dt>{k}</dt>
                 <dd>{typeof v === "object" ? JSON.stringify(v) : String(v)}</dd>
               </div>
@@ -286,7 +286,7 @@ export function ReportForm({ report, passportUrl }: { report: ReportState; passp
     );
   }
   return (
-    <div ref={ref} style={{ display: "flex", flexDirection: "column", gap: "20px", minWidth: 0 }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-5 u-min-width-0" ref={ref}>
       <FormView
         form={l.def}
         response={report.response}
@@ -345,7 +345,7 @@ export function ShareReport({ loaded, requirement, funders, onShared }: { loaded
           <p className="small muted">{t("report.reportOnceGiveAnotherFunderA")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
         {done && (
           <div className="bnr bnr-ok" role="status">
             <CircleCheck className="ic" aria-hidden="true" />
@@ -358,7 +358,7 @@ export function ShareReport({ loaded, requirement, funders, onShared }: { loaded
         {others.length === 0 ? (
           <p className="small muted">{t("report.thereIsNoOtherFunderTo")}</p>
         ) : (
-          <button className="btn btn-secondary" type="button" style={{ alignSelf: "flex-start" }} onClick={() => setOpenDialog(true)}>
+          <button className="btn btn-secondary u-align-self-flex-start" type="button" onClick={() => setOpenDialog(true)}>
             <Share2 className="ic" aria-hidden="true" />
             {t("report.shareThisReport")}
           </button>
@@ -367,10 +367,10 @@ export function ShareReport({ loaded, requirement, funders, onShared }: { loaded
       <Dialog open={openDialog} onClose={() => setOpenDialog(false)} labelledBy="share-title">
         <div className="hd">
           <div>
-            <h2 id="share-title" style={{ fontSize: "18px" }}>
+            <h2 className="fs-xl" id="share-title">
               {t("report.shareTitle", { title: requirement.title })}
             </h2>
-            <p className="small muted" style={{ marginTop: "4px" }}>
+            <p className="small muted u-margin-top-sp-1">
               {requirement.funder?.name ? t("report.acceptedBy", { funder: requirement.funder.name }) : t("report.acceptedByYourFunder")}
             </p>
           </div>
@@ -388,13 +388,13 @@ export function ShareReport({ loaded, requirement, funders, onShared }: { loaded
               ))}
             </select>
           </div>
-          <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px" }}>
-            <legend className="lbl" style={{ marginBottom: "6px" }}>
+          <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-6px">
+            <legend className="lbl u-margin-bottom-6px">
               {t("report.fieldsToShare")}
             </legend>
             {fields.map((f) => (
-              <label key={f.key} className="cb" style={{ cursor: "pointer" }}>
-                <input type="checkbox" checked={picked.includes(f.key)} onChange={(e) => setPicked(e.target.checked ? [...picked, f.key] : picked.filter((k) => k !== f.key))} style={{ width: "18px", height: "18px", marginTop: "2px" }} />
+              <label key={f.key} className="cb u-cursor-pointer">
+                <input className="u-width-18px u-height-18px u-margin-top-2px" type="checkbox" checked={picked.includes(f.key)} onChange={(e) => setPicked(e.target.checked ? [...picked, f.key] : picked.filter((k) => k !== f.key))} />
                 <span>{f.label}</span>
               </label>
             ))}

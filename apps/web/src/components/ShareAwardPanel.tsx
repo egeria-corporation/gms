@@ -78,13 +78,13 @@ function Kit({ kit, awardId }: { kit: AwardShareKit; awardId: string }) {
   useEffect(() => setPosts(kit.posts), [kit.posts]);
   const id = (k: string) => `share-${k}-${awardId}`;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
       <div>
         <div className="small b" id={id("link")}>
           {t("shareAwardPanel.awardPage")}
         </div>
-        <div className="row wrap" style={{ gap: "10px", marginTop: "6px" }}>
-          <a href={kit.links.page} className="mono" aria-describedby={id("link")} style={{ wordBreak: "break-all" }}>
+        <div className="row wrap u-gap-10px u-margin-top-6px">
+          <a href={kit.links.page} className="mono u-word-break-break-all" aria-describedby={id("link")}>
             {kit.links.page}
           </a>
           <CopyButton value={kit.links.page} what={t("shareAwardPanel.what.pageLink")} className="btn btn-sm btn-secondary" label={t("shareAwardPanel.copyPageLink")} />
@@ -95,14 +95,14 @@ function Kit({ kit, awardId }: { kit: AwardShareKit; awardId: string }) {
           <label htmlFor={id(p.key)} className="small b">
             {t(POST_LABEL[p.key])}
           </label>
-          <textarea id={id(p.key)} className="ta" rows={p.rows} style={{ marginTop: "6px" }} value={posts[p.key]} onChange={(e) => setPosts({ ...posts, [p.key]: e.target.value })} />
-          <div className="row wrap" style={{ justifyContent: "space-between", gap: "10px", marginTop: "6px" }}>
+          <textarea id={id(p.key)} className="ta u-margin-top-6px" rows={p.rows} value={posts[p.key]} onChange={(e) => setPosts({ ...posts, [p.key]: e.target.value })} />
+          <div className="row wrap u-justify-content-space-between u-gap-10px u-margin-top-6px">
             <span className="small muted">{t("shareAwardPanel.characters", { length: posts[p.key].length })}</span>
             <CopyButton value={posts[p.key]} what={t(POST_WHAT[p.key])} className="btn btn-sm btn-secondary" />
           </div>
         </div>
       ))}
-      <div className="row wrap" style={{ gap: "10px" }}>
+      <div className="row wrap u-gap-10px">
         <a href={kit.links.image} download className="btn btn-secondary">
           <Download className="ic" aria-hidden="true" />
           {t("shareAwardPanel.downloadTheCardImage")}
@@ -111,10 +111,10 @@ function Kit({ kit, awardId }: { kit: AwardShareKit; awardId: string }) {
       </div>
       <div>
         <div className="small b">{t("shareAwardPanel.fundedByBadgeForYour")}</div>
-        <div className="row wrap" style={{ gap: "12px", marginTop: "8px", alignItems: "center" }}>
+        <div className="row wrap u-gap-sp-3 u-margin-top-sp-2 u-align-items-center">
           <img src={badgeDataUrl(kit.badge.svg)} alt={kit.badge.text} height={20} />
           {kit.badge.verified ? (
-            <span className="small muted" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <span className="small muted u-display-inline-flex u-align-items-center u-gap-6px">
               <ShieldCheck className="ic" aria-hidden="true" />
               {t("shareAwardPanel.verifiedTheFunderIsLinked")}
             </span>
@@ -122,11 +122,11 @@ function Kit({ kit, awardId }: { kit: AwardShareKit; awardId: string }) {
             <span className="small muted">{t("shareAwardPanel.notMarkedVerifiedTheFunder")}</span>
           )}
         </div>
-        <label htmlFor={id("badge")} className="small b" style={{ display: "block", marginTop: "10px" }}>
+        <label htmlFor={id("badge")} className="small b u-display-block u-margin-top-10px">
           {t("shareAwardPanel.badgeCode")}
         </label>
-        <textarea id={id("badge")} className="ta mono" rows={3} readOnly value={kit.badge.snippet} style={{ marginTop: "6px", fontSize: "12px" }} />
-        <div className="row" style={{ justifyContent: "flex-end", marginTop: "6px" }}>
+        <textarea id={id("badge")} className="ta mono u-margin-top-6px fs-xs" rows={3} readOnly value={kit.badge.snippet} />
+        <div className="row u-justify-content-flex-end u-margin-top-6px">
           <CopyButton value={kit.badge.snippet} what={t("shareAwardPanel.what.badge")} className="btn btn-sm btn-secondary" />
         </div>
       </div>
@@ -155,12 +155,12 @@ export function ShareAwardPanel({ awardId, side, funderName, settingsHref }: { a
           <h2 id={`share-h-${awardId}`}>{t("shareAwardPanel.shareThisAward")}</h2>
           <p className="small muted">{t("shareAwardPanel.postsALinkACard")}</p>
         </div>
-        <div className="row" style={{ gap: "10px" }}>
+        <div className="row u-gap-10px">
           <SaveNote state={save.state} />
           {data && <ListedBadge listed={data.listed} />}
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
         {q.status === "loading" && <Loading label={t("shareAwardPanel.loadingSharing")} />}
         {q.status === "error" && <ErrorBanner error={q.error} onRetry={q.reload} />}
         {failed && save.error !== null && <ErrorBanner error={save.error} title={t("shareAwardPanel.theSettingDidNotChange")} />}
@@ -183,7 +183,7 @@ export function ShareAwardPanel({ awardId, side, funderName, settingsHref }: { a
               </Notice>
             )}
             {data.listed && data.awardsPage && (
-              <p className="small" style={{ display: "flex", alignItems: "center", gap: "6px", margin: 0 }}>
+              <p className="small u-display-flex u-align-items-center u-gap-6px u-margin-0">
                 <Info className="ic" aria-hidden="true" />
                 <span>
                   {t.rich(LISTED[side === "funder" ? "yours" : funderName ? "theirs" : "funder"][data.amountsShown ? 0 : 1], { funder: funderName ?? "", link: (chunks) => <Link to={new URL(data.awardsPage!).pathname}>{chunks}</Link> })}

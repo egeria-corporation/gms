@@ -31,7 +31,7 @@ function CreateTokenDialog({ onClose, onCreated }: { onClose: () => void; onCrea
     <Dialog open onClose={onClose} labelledBy="token-title">
       <div className="hd">
         <div>
-          <h2 id="token-title" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="token-title">
             {t("settingsCards.createAnApiToken")}
           </h2>
           <p className="small muted">{t("settingsCards.forScriptsAndIntegrationsAToken")}</p>
@@ -41,12 +41,12 @@ function CreateTokenDialog({ onClose, onCreated }: { onClose: () => void; onCrea
         <Field id="token-name" label={t("settingsCards.name")} help={t("settingsCards.whatUsesItSoYouCan")} required>
           <input id="token-name" className="inp" value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
-        <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
-          <legend className="lbl" style={{ marginBottom: "6px" }}>
+        <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-2">
+          <legend className="lbl u-margin-bottom-6px">
             {t("settingsCards.whatItMayDo")}
           </legend>
           {APPLICANT_TOKEN_SCOPES.map((s) => (
-            <label key={s.scope} className="cb" style={{ alignItems: "center" }}>
+            <label key={s.scope} className="cb u-align-items-center">
               <input type="checkbox" checked={scopes.includes(s.scope)} onChange={() => toggle(s.scope)} />
               <span>
                 {s.label} <span className="tag">{s.scope}</span>
@@ -78,22 +78,22 @@ export function TokensCard({ base }: { base: string }) {
     <div className="card" id="tokens">
       <div className="card-h">
         <div>
-          <h2 style={{ fontSize: "18px" }}>{t("settingsCards.apiTokens")}</h2>
+          <h2 className="fs-xl">{t("settingsCards.apiTokens")}</h2>
           <p className="small muted">
             {t.rich("settingsCards.forScripts", { link: (chunks) => <Link to={`${base}/team`}>{chunks}</Link> })}
           </p>
         </div>
       </div>
       {fresh ? (
-        <div style={{ padding: "16px 20px 0" }}>
+        <div className="u-padding-sp-4-sp-5-0">
           <Notice tone="ok" title={t("settingsCards.created2", { name: fresh.name })}>
-            <div className="row wrap userback-block" style={{ gap: "8px", marginTop: "8px" }}>
-              <code className="mono" style={{ wordBreak: "break-all" }}>
+            <div className="row wrap userback-block u-gap-sp-2 u-margin-top-sp-2">
+              <code className="mono u-word-break-break-all">
                 {fresh.clientSecret}
               </code>
               <CopyButton value={fresh.clientSecret} what={t("settingsCards.theSecret")} className="btn btn-sm btn-secondary" />
             </div>
-            <div className="small" style={{ marginTop: "6px" }}>
+            <div className="small u-margin-top-6px">
               {t("settingsCards.clientId")} <span className="mono">{fresh.clientId}</span>
             </div>
           </Notice>
@@ -106,8 +106,8 @@ export function TokensCard({ base }: { base: string }) {
               <p className="muted">{t("settingsCards.noTokensYet")}</p>
             </div>
           ) : (
-            <div className="tbl-wrap" style={{ border: "0", borderRadius: "0" }} tabIndex={0} role="region" aria-label={t("settingsCards.apiTokensScrollable")}>
-              <table className="tbl" style={{ fontSize: "14px" }}>
+            <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("settingsCards.apiTokensScrollable")}>
+              <table className="tbl fs-md">
                 <caption className="sr">{t("settingsCards.apiTokensForThisWorkspace")}</caption>
                 <thead>
                   <tr>
@@ -125,7 +125,7 @@ export function TokensCard({ base }: { base: string }) {
                     <tr key={tok.id}>
                       <td className="b">{tok.name}</td>
                       <td>
-                        <div className="row wrap" style={{ gap: "4px" }}>
+                        <div className="row wrap u-gap-sp-1">
                           {tok.scopes.map((s) => (
                             <span key={s} className="tag">
                               {s}
@@ -158,11 +158,11 @@ export function TokensCard({ base }: { base: string }) {
         }
       </Loaded>
       {revoke.error ? (
-        <div style={{ padding: "0 20px 12px" }}>
+        <div className="u-padding-0-sp-5-sp-3">
           <ErrorBanner error={revoke.error} title={t("settingsCards.theTokenWasNotRevoked")} />
         </div>
       ) : null}
-      <div className="card-f" style={{ gap: "12px", flexWrap: "wrap" }}>
+      <div className="card-f u-gap-sp-3 u-flex-wrap-wrap">
         {admin ? (
         <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>
           <Key className="ic" aria-hidden="true" />
@@ -208,13 +208,13 @@ export function ExportsCard({ handle }: { handle: string }) {
     <div className="card" id="exports">
       <div className="card-h">
         <div>
-          <h2 style={{ fontSize: "18px" }}>{t("settingsCards.exports")}</h2>
+          <h2 className="fs-xl">{t("settingsCards.exports")}</h2>
           <p className="small muted">{t("settingsCards.everythingYouHaveEnteredIsYours")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
         {access.admin ? (
-        <button type="button" className="btn btn-secondary" style={{ justifyContent: "flex-start" }} disabled={bundle.state === "saving"} onClick={() => void exportAll()}>
+        <button type="button" className="btn btn-secondary u-justify-content-flex-start" disabled={bundle.state === "saving"} onClick={() => void exportAll()}>
           <Download className="ic" aria-hidden="true" />
           {t("settingsCards.exportAllApplicationsCommongrantsJson")}
         </button>
@@ -222,7 +222,7 @@ export function ExportsCard({ handle }: { handle: string }) {
           <p className="small muted">{t("access.adminTokens")}</p>
         )}
         {access.readReports ? (
-        <button type="button" className="btn btn-secondary" style={{ justifyContent: "flex-start" }} disabled={reports.state === "saving"} onClick={() => void exportReports()}>
+        <button type="button" className="btn btn-secondary u-justify-content-flex-start" disabled={reports.state === "saving"} onClick={() => void exportReports()}>
           <Download className="ic" aria-hidden="true" />
           {t("settingsCards.exportReportsCsv")}
         </button>
@@ -252,11 +252,11 @@ export function DangerZone({ workspaceId, name }: { workspaceId: string; name: s
     void navigate("/workspaces");
   };
   return (
-    <div className="card" style={{ borderColor: "var(--s-dng-bd)" }}>
+    <div className="card u-border-color-s-dng-bd">
       <div className="card-h">
-        <h2 style={{ fontSize: "18px", color: "var(--s-dng-fg)" }}>{t("settingsCards.dangerZone")}</h2>
+        <h2 className="fs-xl text-dng">{t("settingsCards.dangerZone")}</h2>
       </div>
-      <div className="card-b" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
+      <div className="card-b u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-4 u-flex-wrap-wrap">
         <div>
           <div className="b">{t("settingsCards.leaveThisWorkspace")}</div>
           <div className="help">{t("settingsCards.loseAccess", { name })}</div>
@@ -268,7 +268,7 @@ export function DangerZone({ workspaceId, name }: { workspaceId: string; name: s
       {confirming ? (
         <Dialog open onClose={() => setConfirming(false)} labelledBy="leave-title">
           <div className="hd">
-            <h2 id="leave-title" style={{ fontSize: "18px" }}>
+            <h2 className="fs-xl" id="leave-title">
               {t("settingsCards.leaveName", { name })}
             </h2>
           </div>

@@ -28,7 +28,11 @@ import { QuestionsTab } from "./outside/QuestionsTab.tsx";
 import { SendToFunderButton } from "./outside/SendToFunder.tsx";
 import { DEADLINE_LABELS, DeadlineText, moneyText, StageBadge } from "./outside/shared.tsx";
 import { ActivityTab, EditDetailsDialog, NotesTab, SubmissionTab } from "./outside/tabs.tsx";
+import { useToast } from "../../components/Toast.tsx";
+import { translator } from "../../i18n/index.tsx";
 import { t, useApplicantText } from "./i18n.ts";
+
+const shared = translator("shared");
 
 type Tab = "questions" | "checklist" | "submission" | "notes" | "activity";
 const TABS: Tab[] = ["questions", "checklist", "submission", "notes", "activity"];
@@ -49,6 +53,7 @@ const load = async (api: OutsideApi, applicant: ApplicantApi, wk: WriteKeepApi, 
 
 export default function OutsideApplication() {
   useApplicantText();
+  const toast = useToast();
   const ws = useWorkspace("applicant");
   const base = `/w/${ws.handle}`;
   const { outsideId = "" } = useParams();
@@ -172,8 +177,8 @@ export default function OutsideApplication() {
                             </label>
                             <select
                               id="oa-move"
-                              className="sel"
-                              style={{ width: "auto", height: "36px" }}
+                              className="sel u-width-auto u-height-sp-9"
+
                               value=""
                               disabled={busy}
                               onChange={async (e) => {
@@ -206,7 +211,20 @@ export default function OutsideApplication() {
                           </button>
                         )}
                         {access.applications && (
-                        <button type="button" className="btn btn-ghost" disabled={busy} onClick={async () => after(await archive.run(!archived), archived ? t("outsideApplication.unarchivedNote") : t("outsideApplication.archivedNote"))}>
+                        <button type="button" className="btn btn-ghost" disabled={busy} onClick={async () => {
+                          const wasArchived = archived;
+                          const saved = await archive.run(!archived);
+                          after(saved, wasArchived ? t("outsideApplication.unarchivedNote") : t("outsideApplication.archivedNote"));
+                          if (!saved) return;
+                          toast({
+                            message: wasArchived ? shared("toast.restored") : shared("toast.archived"),
+                            onUndo: () => {
+                              void archive.run(wasArchived).then((row) => {
+                                if (row) query.reload();
+                              });
+                            },
+                          });
+                        }}>
                           {archived ? <ArchiveArrowUp className="ic" aria-hidden="true" /> : <Archive className="ic" aria-hidden="true" />}
                           {archived ? t("outsideApplication.unarchive") : t("outsideApplication.archive")}
                         </button>
@@ -216,15 +234,15 @@ export default function OutsideApplication() {
                       )
                     }
                   />
-                  <div className="row" style={{ gap: "24px", flexWrap: "wrap", fontSize: "14px" }} aria-label={t("outsideApplication.deadlines")} role="group">
+                  <div className="row u-gap-sp-6 u-flex-wrap-wrap fs-md" aria-label={t("outsideApplication.deadlines")} role="group">
                     {(Object.keys(DEADLINE_LABELS) as (keyof typeof DEADLINE_LABELS)[]).map((k) => (
-                      <div key={k} style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      <div className="u-display-flex u-flex-direction-column u-gap-2px" key={k}>
                         <span className="small muted">{DEADLINE_LABELS[k]}</span>
                         <DeadlineText date={detail[k]} />
                       </div>
                     ))}
                     {detail.rolling && (
-                      <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      <div className="u-display-flex u-flex-direction-column u-gap-2px">
                         <span className="small muted">{t("outsideApplication.timing")}</span>
                         <span>{t("outsideApplication.rolling")}</span>
                       </div>

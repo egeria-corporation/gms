@@ -113,7 +113,7 @@ export default function Funders() {
                     </div>
                   </div>
                   <FunderRecordsCard base={base} />
-                  <h2 style={{ fontSize: "18px" }}>{t("funders.fundersOnThisGms")}</h2>
+                  <h2 className="fs-xl">{t("funders.fundersOnThisGms")}</h2>
                   <DataTable
                     label={t("funders.funders")}
                     columns={columns}
@@ -130,17 +130,17 @@ export default function Funders() {
                     const mine = awards.filter((w) => w.funder.workspaceId === f.workspaceId);
                     const open = openFor(f);
                     return (
-                      <div key={f.workspaceId} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+                      <div className="u-display-grid u-grid-template-columns-minmax-0-1-4fr-minmax-0-1fr u-gap-sp-5 u-align-items-start" key={f.workspaceId}>
                       <section className="card" aria-label={t("funders.historyWith", { name: f.name })}>
                         <div className="card-h">
-                          <div className="row" style={{ gap: "12px" }}>
+                          <div className="row u-gap-sp-3">
                             <FunderChip name={f.name} accent={accentOf(f.brand)} />
-                            <h2 style={{ fontSize: "18px" }}>{t("funders.history")}</h2>
+                            <h2 className="fs-xl">{t("funders.history")}</h2>
                           </div>
                         </div>
-                        <ul className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                        <ul className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                           {apps.map((a) => (
-                            <li key={a.id} className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+                            <li key={a.id} className="row u-gap-10px u-flex-wrap-wrap">
                               <StatusBadge kind="application" status={a.status} />
                               <Link to={`${base}/applications/${a.id}`} className="b">
                                 {a.title}
@@ -152,7 +152,7 @@ export default function Funders() {
                             </li>
                           ))}
                           {mine.map((w) => (
-                            <li key={w.id} className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+                            <li key={w.id} className="row u-gap-10px u-flex-wrap-wrap">
                               <StatusBadge kind="award" status={w.status} />
                               <Link to={`${base}/grants/${w.id}/offer`} className="b">
                                 {w.title}
@@ -162,15 +162,15 @@ export default function Funders() {
                           ))}
                         </ul>
                       </section>
-                        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                        <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
                           <section className="card" aria-label={t("funders.openItemsWith", { name: f.name })}>
                             <div className="card-h">
                               <h3>{t("funders.openItems")}</h3>
                             </div>
-                            <ul className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                            <ul className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                               {open.reports.length + open.apps.length === 0 && <li className="muted">{t("funders.nothingIsWaitingOnYou")}</li>}
                               {open.reports.map((r) => (
-                                <li key={r.id} className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+                                <li key={r.id} className="row u-gap-10px u-flex-wrap-wrap">
                                   <StatusBadge kind="requirement" status={r.status} />
                                   <Link to={`${base}/reports?r=${r.id}`} className="b">
                                     {r.title}
@@ -179,7 +179,7 @@ export default function Funders() {
                                 </li>
                               ))}
                               {open.apps.map((a) => (
-                                <li key={a.id} className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+                                <li key={a.id} className="row u-gap-10px u-flex-wrap-wrap">
                                   <StatusBadge kind="application" status={a.status} />
                                   <Link to={`${base}/applications/${a.id}/edit`} className="b">
                                     {a.title}
@@ -192,7 +192,7 @@ export default function Funders() {
                             <div className="card-h">
                               <h3>{t("funders.documentsFrom", { name: f.name })}</h3>
                             </div>
-                            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                            <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
                               {mine.length === 0 && <p className="muted">{t("funders.noDocuments", { name: f.name })}</p>}
                               {mine.map((w) => (
                                 <div className="doc" key={w.id}>
@@ -215,7 +215,7 @@ export default function Funders() {
                               <h3>{t("funders.contact")}</h3>
                             </div>
                             <div className="card-b">
-                              <dl className="kv" style={{ fontSize: "15px" }}>
+                              <dl className="kv fs-lg">
                                 <FunderContactRows handle={f.handle} fallbackEmail={contacts[f.workspaceId] ?? null} />
                                 <dt>{t("funders.publicPage")}</dt>
                                 <dd>

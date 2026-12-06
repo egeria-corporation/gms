@@ -7,7 +7,7 @@ import { DriveAttachButton } from "../../components/DriveAttach.tsx";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
-import { BookOpen, Check, CircleCheck, CircleDashed, CircleX, Clock, FileText, Lock, MessageSquare, ShieldCheck, ShieldOff, TriangleExclamationPoint, Upload, X } from "lucide-react";
+import { BookOpen, Check, CircleCheck, CircleDashed, CircleX, Clock, FileText, Lock, MessageSquare, Plus, ShieldCheck, ShieldOff, TriangleExclamationPoint, Upload, X } from "lucide-react";
 import { passportFieldPaths, type FormDefinition, type JsonObject } from "@gms/forms";
 import type { Answer, AppDocument, AppForm, ApplicantApi, ApplicantMember, ApplicantReadiness, Application, Comment, MyApplication, MyOrganization } from "../../api/applicant.ts";
 import { useApplicantApi, useApplicantQuery, useRealtime } from "../../api/applicantHooks.ts";
@@ -31,7 +31,7 @@ import type { ShownText } from "@gms/forms";
 import { getLocale } from "../../i18n/index.tsx";
 import { EditorAssistant } from "./editorAssist.tsx";
 import type { DraftInvitation } from "../../api/invites.ts";
-import { InviteDialog, InviteOptions, InvitePicker, InviteSentNote, TeamNote, useDraftInvites } from "./inviteDraft.tsx";
+import { InviteDialog, InviteOptions, InvitePicker, InviteSentNote, useDraftInvites } from "./inviteDraft.tsx";
 import { validationMessage } from "../../forms/FormView.tsx";
 import { t, useApplicantText } from "./i18n.ts";
 import { YourProfilePanel } from "./YourProfilePanel.tsx";
@@ -124,6 +124,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   // It starts open when this stage already has something to fix, so the errors are not hidden.
   const phoneErrors = phone && editableForms.some((f) => (f.validationErrors?.length ?? 0) > 0);
   const [sheetOpen, setSheetOpen] = useState(phoneErrors);
+  const [notes, setNotes] = useState<"auto" | "open" | "closed">("auto");
   const sawErrors = useRef(phoneErrors);
   const sheetSlot = usePhoneSheetSlot();
   const dock = (panel: ReactElement) => (phone && sheetSlot ? createPortal(panel, sheetSlot) : panel);
@@ -340,6 +341,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   // Library answers go into free-text fields only: never into a value that comes from Passport.
   const fromPassport = passportFieldPaths(def);
   const textFields = Object.entries(def.jsonSchema.properties ?? {}).filter(([k, s]) => s.type === "string" && !s.enum && !s.format && !rejected.includes(`/${k}`) && !fromPassport.includes(`/${k}`));
+  const here = peers.find((p): p is Peer & { section: string } => typeof p.section === "string" && p.section.length > 0);
 
   return (
     <>
@@ -351,24 +353,25 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
         <span>{app.title}</span>
       </div>
 
-      <div className="card" style={{ padding: "14px 20px", display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+      <div className="card editor-bar u-padding-14px-sp-5 u-display-flex u-align-items-center u-gap-sp-4 u-flex-wrap-wrap">
         <FunderChip name={summary?.funder.name} accent={accentOf(summary?.funder.brand)} />
-        <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-          {phone ? <h2 style={{ fontSize: "20px" }}>{app.title}</h2> : <h1 style={{ fontSize: "20px" }}>{app.title}</h1>}
+        <div className="u-display-flex u-flex-direction-column u-gap-2px u-min-width-0">
+          {phone ? <h2 className="fs-2xl">{app.title}</h2> : <h1 className="fs-2xl">{app.title}</h1>}
           <MetaLine
             parts={[
               summary?.opportunity.title,
               <StatusBadge key="status" kind="application" status={app.status} label={`${summary?.stage.label ?? app.stage} · ${app.status === "draft" ? t("editor.draft") : t("editor.revisionRequested")}`} />,
               closes && (
-                <span className="b" style={closes.urgent ? { color: "var(--s-warn-fg)" } : undefined}>
+                <span className={closes.urgent ? "b text-warn" : "b"}>
                   {closes.text}
                 </span>
               ),
               progress.total > 0 ? t("dashboard.sectionsOf", { done: progress.done, total: progress.total }) : null,
             ]}
           />
+          {here && <p className="small">{t("editor.inSection", { name: here.name.split(/\s+/)[0] || here.name, section: here.section })}</p>}
         </div>
-        <div className="row" style={{ marginLeft: "auto", gap: "14px", flexWrap: "wrap" }}>
+        <div className="row u-margin-left-auto u-gap-14px u-flex-wrap-wrap">
           <span className="notice" role="status">
             {save.state === "saving" && t("editor.saving")}
             {save.state === "saved" && (
@@ -390,12 +393,24 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               </span>
             )}
           </span>
-          <div className="pres" role="img" aria-label={t("editor.editingNow", { names: [me, ...peers].map((p) => p.name).join(", ") })}>
-            <Avatar name={me.name} note={t("editor.youNote")} live />
-            {peers.map((p, i) => (
-              <Avatar key={p.userId} name={p.name} {...(p.section ? { note: `· ${p.section}` } : {})} index={i + 1} live />
-            ))}
+          <div className="row">
+            <div className="pres" role="img" aria-label={t("editor.editingNow", { names: [me, ...peers].map((p) => p.name).join(", ") })}>
+              <Avatar name={me.name} note={t("editor.youNote")} live />
+              {peers.map((p, i) => (
+                <Avatar key={p.userId} name={p.name} {...(p.section ? { note: `· ${p.section}` } : {})} index={i + 1} live />
+              ))}
+            </div>
+            {!consultant && inviteList?.canInvite && (
+              <button type="button" className="btn btn-sm btn-ghost" aria-haspopup="dialog" aria-label={t("editor.inviteToWrite")} onClick={() => setInviting({ section: null })}>
+                <Plus className="ic" aria-hidden="true" />
+              </button>
+            )}
           </div>
+          {!phone && (
+            <button type="button" className="btn btn-secondary" aria-pressed={notes === "open" || (notes === "auto" && window.matchMedia("(min-width: 1280px)").matches)} onClick={() => setNotes((n) => (n === "closed" || (n === "auto" && !window.matchMedia("(min-width: 1280px)").matches) ? "open" : "closed"))}>
+              {t("editor.notes")}
+            </button>
+          )}
           {/* The template preview is a design reference with sample content: demo mode only. */}
           {mock && (
             <Link to="/preview/pdf/application-snapshot" className="btn btn-secondary">
@@ -404,7 +419,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           )}
           {canSubmit ? (
             <button className="btn btn-primary" type="button" aria-haspopup="dialog" onClick={() => setSubmitOpen(true)}>
-              {t("editor.submit")}
+              {t("editor.reviewAndSubmit")}
             </button>
           ) : applicantAccess(role).draft ? (
             <p className="small muted">{t("access.adminSubmits")}</p>
@@ -419,12 +434,12 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
       )}
 
       {phone && (
-        <nav className="pillrow" aria-label={t("editor.sections")} style={{ display: "flex", gap: "8px", overflowX: "auto", padding: "4px 0", scrollbarWidth: "none" }}>
+        <nav className="pillrow u-display-flex u-gap-sp-2 u-overflow-x-auto u-padding-sp-1-0 u-scrollbar-width-none" aria-label={t("editor.sections")}>
           {sections.map((sec) => {
             const st = sectionState(sec, active.response, errors);
             const Icon = SEC_ICON[st.state];
             return (
-              <a key={sec.label} href={`#${slug(sec.label)}`} className="fchip" style={{ height: "36px", flex: "none", textDecoration: "none", ...(st.state === "done" ? { color: "var(--s-ok-fg)" } : {}) }}>
+              <a key={sec.label} href={`#${slug(sec.label)}`} className={[st.state === "done" ? "fchip text-ok" : "fchip", "u-height-sp-9 u-flex-none u-text-decoration-none"].filter(Boolean).join(" ")}>
                 <Icon className="ic ic-sm" aria-hidden="true" />
                 <InLang s={sec.shown} />
               </a>
@@ -432,13 +447,13 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           })}
         </nav>
       )}
-      <div style={{ display: "grid", gridTemplateColumns: "248px minmax(0, 1fr) 320px", gap: "20px", alignItems: "start" }}>
-        <aside className="card" style={{ padding: "12px", ...(phone ? { display: "none" } : {}) }}>
-          <div className="eyebrow" style={{ padding: "4px 10px 10px" }}>
+      <div className="editor-grid">
+        <aside className="card u-padding-sp-3" style={{ ...(phone ? { display: "none" } : {}) }}>
+          <div className="eyebrow u-padding-sp-1-10px-10px">
             {t("editor.sectionsComplete", { done: sections.filter((s) => sectionState(s, active.response, errors).state === "done").length, total: sections.length })}
           </div>
           {editableForms.length > 1 && (
-            <div className="seg" role="group" aria-label={t("editor.form")} style={{ margin: "0 6px 10px" }}>
+            <div className="seg u-margin-0-6px-10px" role="group" aria-label={t("editor.form")}>
               {editableForms.map((f) => (
                 <button key={f.formId} type="button" className={f.formId === activeFormId ? "on" : ""} aria-pressed={f.formId === activeFormId} onClick={() => setActiveFormId(f.formId)}>
                   {defs[f.formId] ? <InLang s={formTitleShown(defs[f.formId]!)} /> : t("editor.form")}
@@ -449,7 +464,6 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           <nav className="sec" aria-label={t("editor.applicationSections")}>
             {sections.map((s) => {
               const st = sectionState(s, active.response, errors);
-              const Icon = SEC_ICON[st.state];
               const owner = memberName(formOwners[s.label]);
               const n = openComments.filter((c) => c.fieldPath && sectionFor(sections, c.fieldPath) === s).length;
               return (
@@ -463,7 +477,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                     room.current?.focus(s.label);
                   }}
                 >
-                  <Icon className="ic" aria-hidden="true" />
+                  <SectionRing state={st.state} />
                   <div>
                     <div className="nm">
                       <InLang s={s.shown} />
@@ -493,13 +507,12 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               </a>
             ))}
           </nav>
-          <div className="small muted" style={{ padding: "10px 10px 4px" }}>
+          <div className="small muted u-padding-10px-10px-sp-1">
             {summary?.funder.name ? t("editor.formPinnedBy", { version: String(active.version), funder: summary.funder.name }) : t("editor.formPinned", { version: String(active.version) })}
           </div>
         </aside>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px", minWidth: 0 }}>
-          {!consultant && <TeamNote canInvite={!!inviteList?.canInvite} onInvite={() => setInviting({ section: null })} />}
+        <div className="editor-column stack-16">
           {invited && <InviteSentNote sent={invited} onDone={() => setInvited(null)} />}
           {rejected.length > 0 && (
             <p className="meta">
@@ -514,7 +527,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               <a href={`#${slug("Organization")}`}>{t("dashboard.orgLine.view")}</a>
             </p>
           )}
-          <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+          <div className="row u-gap-10px u-flex-wrap-wrap">
             {!readOnly && (
               <button className="btn btn-sm btn-secondary" type="button" aria-haspopup="dialog" onClick={() => setLibraryOpen(true)} disabled={!data.answers.length || !textFields.length}>
                 <BookOpen className="ic" aria-hidden="true" />
@@ -546,6 +559,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               {...(data.org?.editUrl ? { passportUrl: data.org?.editUrl } : {})}
               profileUrl={`${base}/settings#organization-details`}
               passportLinked={data.readiness?.linked}
+              sectionExtra={(label) => (/organi[sz]/i.test(label) ? <OrganizationNote /> : null)}
             />
           </div>
 
@@ -560,7 +574,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                 {t("editor.fileCount", { count: attachments.length })}
               </span>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
               {attachments.map((d) => (
                 <div className="doc" key={d.id}>
                   <span className={`ft${fileKind(d.name) ? ` ft-${fileKind(d.name)}` : ""}`}>{fileKind(d.name) ? fileKind(d.name).toUpperCase() : t("form.file")}</span>
@@ -583,7 +597,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                 <p className="small muted">{t("access.cannotChangeApplication")}</p>
               ) : (
                 <>
-                  <label className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+                  <label className="btn btn-secondary u-align-self-flex-start">
                     <Upload className="ic" aria-hidden="true" />
                     {t("editor.uploadAFile")}
                     <input
@@ -617,10 +631,10 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                   </span>
                 </div>
                 <details className="card-b">
-                  <summary className="b" style={{ cursor: "pointer" }}>
+                  <summary className="b u-cursor-pointer">
                     {t("editor.showWhatWasSubmitted")}
                   </summary>
-                  <div style={{ marginTop: "12px" }}>
+                  <div className="u-margin-top-sp-3">
                     <FormView form={d} response={f.response} mode="funder" provenance={f.provenance} />
                   </div>
                 </details>
@@ -631,13 +645,14 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
 
         {dock(
         <aside
-          {...(phone ? { className: "sheet", "aria-label": t("editor.validationAndComments") } : {})}
-          style={{ display: "flex", flexDirection: "column", gap: phone ? "0" : "16px", minWidth: 0, ...(phone ? { flex: "none", maxHeight: "60vh", overflowY: sheetOpen ? "auto" : "hidden" } : {}) }}
+          {...(phone
+            ? { className: "sheet", "aria-label": t("editor.validationAndComments"), style: { display: "flex", flexDirection: "column", flex: "none", maxHeight: "60vh", overflowY: sheetOpen ? "auto" : "hidden" } }
+            : { className: `editor-notes${notes === "open" ? " is-open" : ""}${notes === "closed" ? " is-closed" : ""}`, "aria-label": t("editor.notes") })}
         >
           {phone && (
             <>
               <div className="grab" aria-hidden="true"></div>
-              <button type="button" className="row" aria-expanded={sheetOpen} aria-controls="ed-sheet" style={{ width: "100%", minHeight: "44px", padding: "0 16px", border: 0, background: "transparent", font: "inherit", fontWeight: 700, color: "var(--og-navy-dark)", justifyContent: "space-between", cursor: "pointer" }} onClick={() => setSheetOpen(!sheetOpen)}>
+              <button type="button" className="row sheet-toggle" aria-expanded={sheetOpen} aria-controls="ed-sheet" onClick={() => setSheetOpen(!sheetOpen)}>
                 <span>
                   {stageErrors.length ? t("editor.sheetToFix", { count: stageErrors.length, comments: openComments.length }) : t("editor.sheetNothingToFix", { comments: openComments.length })}
                 </span>
@@ -645,8 +660,8 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               </button>
             </>
           )}
-          <div id="ed-sheet" className="card" style={phone ? { border: 0, borderRadius: 0, display: sheetOpen ? undefined : "none" } : undefined}>
-            <div style={{ padding: "0 12px" }}>
+          <div id="ed-sheet" className={phone ? "card flush" : "card"} style={phone ? { display: sheetOpen ? undefined : "none" } : undefined}>
+            <div className="u-padding-0-sp-3">
               <Tabs<PanelTab>
                 label={t("editor.applicationPanel")}
                 idPrefix="ed"
@@ -660,16 +675,16 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                 ]}
               />
             </div>
-            <div className="card-b" style={{ padding: "16px" }}>
+            <div className="card-b u-padding-sp-4">
               <TabPanel idPrefix="ed" tab="validation" active={tab}>
                 {errors.length === 0 ? (
-                  <div className="row" style={{ gap: "8px", color: "var(--s-ok-fg)", fontWeight: 700 }}>
+                  <div className="row text-ok u-gap-sp-2 u-fw-700">
                     <CircleCheck className="ic" aria-hidden="true" />
                     {t("editor.nothingLeftToFixInThis")}
                   </div>
                 ) : (
                   <>
-                    <div className="eyebrow" style={{ marginBottom: "6px" }}>
+                    <div className="eyebrow u-margin-bottom-6px">
                       {t("editor.toFixCount", { count: errors.length })}
                     </div>
                     <ul className="rc">
@@ -705,18 +720,18 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                     </ul>
                   </>
                 )}
-                <div className="divider" style={{ margin: "14px 0" }}></div>
-                <div className="eyebrow" style={{ marginBottom: "8px" }}>
+                <div className="divider u-margin-14px-0"></div>
+                <div className="eyebrow u-margin-bottom-sp-2">
                   {t("editor.eligibilityPreview")}
                 </div>
                 {eligibility ? (
-                  <ul style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px" }}>
+                  <ul className="fs-md u-display-flex u-flex-direction-column u-gap-6px">
                     {eligibility.results.map((r, i) => {
                       const Icon = r.outcome === "pass" ? CircleCheck : r.outcome === "fail" ? CircleX : CircleDashed;
-                      const color = r.outcome === "pass" ? "var(--s-ok-fg)" : r.outcome === "fail" ? "var(--s-dng-fg)" : "var(--og-gray-600)";
+                      const tone = r.outcome === "pass" ? "text-ok" : r.outcome === "fail" ? "text-dng" : "text-ink-500";
                       return (
-                        <li key={i} className="row" style={{ gap: "6px", color, alignItems: "flex-start" }} title={explainResult(r)}>
-                          <Icon className="ic" role="img" aria-label={r.outcome === "pass" ? t("editor.passes") : r.outcome === "fail" ? t("editor.doesNotPass") : t("editor.couldNotBeChecked")} style={{ marginTop: "3px" }} />
+                        <li key={i} className={`row ${tone} u-gap-6px u-align-items-flex-start`} title={explainResult(r)}>
+                          <Icon className="ic u-margin-top-3px" role="img" aria-label={r.outcome === "pass" ? t("editor.passes") : r.outcome === "fail" ? t("editor.doesNotPass") : t("editor.couldNotBeChecked")} />
                           {r.label} <SelfReportedTag result={r} />
                         </li>
                       );
@@ -726,13 +741,13 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                   <p className="small muted">{t("editor.eligibilityIsEvaluatedWhenYouSubmit")}</p>
                 )}
                 {data.readiness?.linked && (
-                  <div className="bnr bnr-info" style={{ marginTop: "12px" }}>
+                  <div className="bnr bnr-info u-margin-top-sp-3">
                     <ShieldCheck className="ic" aria-hidden="true" />
                     <div>
-                      <div className="t" style={{ fontSize: "14px" }}>
+                      <div className="t fs-md">
                         {t("editor.levelWillBeAttached", { level: data.readiness?.level ?? "—" })}
                       </div>
-                      <div className="d" style={{ fontSize: "13px" }}>
+                      <div className="d">
                         {t("editor.yourAttestationAndPayeeStatusTravel")}
                       </div>
                     </div>
@@ -757,19 +772,18 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               </TabPanel>
 
               <TabPanel idPrefix="ed" tab="assignments" active={tab}>
-                <p className="small muted" style={{ marginBottom: "10px" }}>
+                <p className="small muted u-margin-bottom-10px">
                   {readOnly ? t("access.cannotChangeApplication") : t("editor.whoOwnsEachSectionAConsultant")}
                 </p>
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                <div className="u-display-flex u-flex-direction-column u-gap-10px">
                   {sections.map((s) => (
                     <div className="fld" key={s.label}>
-                      <label className="lbl" htmlFor={`own-${slug(s.label)}`} style={{ fontSize: "13px" }}>
+                      <label className="lbl fs-sm" htmlFor={`own-${slug(s.label)}`}>
                         {s.label}
                       </label>
                       <InvitePicker
-                        className="sel"
+                        className="sel control"
                         id={`own-${slug(s.label)}`}
-                        style={{ height: "36px", fontSize: "14px" }}
                         value={formOwners[s.label] ?? ""}
                         disabled={consultant || readOnly}
                         onInvite={() => setInviting({ section: s.label })}
@@ -816,10 +830,10 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
       <Dialog open={submitOpen} onClose={() => setSubmitOpen(false)} labelledBy="submit-title" size="lg">
         <div className="hd">
           <div>
-            <h2 id="submit-title" style={{ fontSize: "20px" }}>
+            <h2 id="submit-title" className="fs-2xl">
               {t("editor.readyToSubmit")}
             </h2>
-            <p className="small muted" style={{ marginTop: "4px" }}>
+            <p className="small muted u-margin-top-sp-1">
               {[summary?.funder.name, summary?.opportunity.title, summary?.stage.label].filter(Boolean).join(" · ")}
             </p>
           </div>
@@ -827,7 +841,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
             <X className="ic ic-md" aria-hidden="true" />
           </button>
         </div>
-        <div className="bd" style={{ gap: "10px" }}>
+        <div className="bd u-gap-10px">
           <ReadinessChecklist checklist={checklist} />
           {submit.error && submitProblems.length === 0 ? <ErrorBanner error={submit.error} title={t("editor.theApplicationWasNotSubmitted")} /> : null}
           {submitProblems.length > 0 && (
@@ -897,7 +911,7 @@ function CommentsPanel({ comments, def, onAdd, onResolve, readOnly = false }: { 
   const [busy, setBusy] = useState(false);
   const fields = Object.entries(def.jsonSchema.properties ?? {});
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-10px">
       {comments.length === 0 && <p className="small muted">{t("editor.noCommentsYetCommentsAreFor")}</p>}
       {comments.map((c) => (
         <div key={c.id} className={c.resolvedAt ? "cmt cmt-res" : "cmt"}>
@@ -912,7 +926,7 @@ function CommentsPanel({ comments, def, onAdd, onResolve, readOnly = false }: { 
           {c.resolvedAt ? (
             <span className="small muted">{t("editor.resolvedAgo", { ago: timeAgo(c.resolvedAt) })}</span>
           ) : readOnly ? null : (
-            <button className="btn btn-sm btn-ghost" type="button" style={{ alignSelf: "flex-start" }} onClick={() => void onResolve(c.id)}>
+            <button className="btn btn-sm btn-ghost u-align-self-flex-start" type="button" onClick={() => void onResolve(c.id)}>
               {t("editor.resolve")}
             </button>
           )}
@@ -938,7 +952,7 @@ function CommentsPanel({ comments, def, onAdd, onResolve, readOnly = false }: { 
         <label className="sr" htmlFor="cmt-field">
           {t("editor.fieldThisCommentIsAbout")}
         </label>
-        <select className="sel" id="cmt-field" style={{ height: "36px", fontSize: "14px" }} value={field} onChange={(e) => setField(e.target.value)}>
+        <select className="sel control" id="cmt-field" value={field} onChange={(e) => setField(e.target.value)}>
           <option value="">{t("editor.wholeApplication")}</option>
           {fields.map(([k]) => {
             const label = fieldLabelShown(def, `/${k}`);
@@ -952,8 +966,8 @@ function CommentsPanel({ comments, def, onAdd, onResolve, readOnly = false }: { 
         <label className="sr" htmlFor="cmt-body">
           {t("editor.writeACommentForYourTeam")}
         </label>
-        <textarea className="ta" id="cmt-body" style={{ minHeight: "60px" }} placeholder={t("editor.writeACommentForYourTeam")} value={body} onChange={(e) => setBody(e.target.value)} />
-        <button className="btn btn-secondary" type="submit" disabled={busy || !body.trim()} style={{ alignSelf: "flex-start" }}>
+        <textarea className="ta u-min-height-sp-15" id="cmt-body" placeholder={t("editor.writeACommentForYourTeam")} value={body} onChange={(e) => setBody(e.target.value)} />
+        <button className="btn btn-secondary u-align-self-flex-start" type="submit" disabled={busy || !body.trim()}>
           {t("editor.comment")}
         </button>
       </form>
@@ -970,7 +984,7 @@ function InsertAnswer({ answers, fields, onInsert, onClose }: { answers: Answer[
     <>
       <div className="hd">
         <div>
-          <h3 id="lib-title" style={{ fontSize: "16px" }}>
+          <h3 id="lib-title" className="fs-lg">
             {t("editor.insertFromAnswerLibrary")}
           </h3>
           <p className="small muted">{t("editor.theTextReplacesWhatIsIn")}</p>
@@ -1005,7 +1019,7 @@ function InsertAnswer({ answers, fields, onInsert, onClose }: { answers: Answer[
           </select>
         </div>
         {answer && (
-          <p className="small" style={{ maxHeight: "140px", overflow: "auto" }}>
+          <p className="small u-max-height-140px u-overflow-auto">
             {answer.body}
           </p>
         )}
@@ -1019,6 +1033,25 @@ function InsertAnswer({ answers, fields, onInsert, onClose }: { answers: Answer[
         </button>
       </div>
     </>
+  );
+}
+
+function SectionRing({ state }: { state: string }) {
+  const turn = state === "done" ? 1 : state === "prog" ? 0.5 : 0;
+  return (
+    <svg className="ring" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="6" fill="none" stroke="var(--line)" strokeWidth="2" />
+      <circle cx="8" cy="8" r="6" fill="none" stroke="var(--teal-600)" strokeWidth="2" strokeDasharray={`${turn * 37.7} 37.7`} transform="rotate(-90 8 8)" />
+    </svg>
+  );
+}
+
+function OrganizationNote() {
+  return (
+    <div className="stack-8">
+      <p className="small muted">{t("yourProfile.reused")}</p>
+      <YourProfilePanel variant="disclosure" />
+    </div>
   );
 }
 
@@ -1037,7 +1070,7 @@ export default function Editor({ openSubmit = false, phone = false }: { openSubm
   if (query.status === "error" && isNotFound(query.error)) return <NotFound />;
   const body = (
     <main className="main" style={phone ? { flex: 1 } : { gap: "16px" }}>
-      <YourProfilePanel compact />
+      {phone && <YourProfilePanel compact />}
       <Loaded query={query} label={t("editor.openingTheApplication")}>
         {(data) =>
           data.app.status === "draft" || data.app.status === "revision_requested" ? (

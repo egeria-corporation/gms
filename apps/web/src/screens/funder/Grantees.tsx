@@ -84,7 +84,7 @@ function OrgChangeCard({ change, organization, onDone }: { change: OrgChange; or
         </div>
       ))}
       {(accept.error !== null || dismiss.error !== null) && (
-        <div style={{ padding: "8px 12px" }}>
+        <div className="u-padding-sp-2-sp-3">
           <ErrorBanner error={accept.error ?? dismiss.error} />
         </div>
       )}
@@ -185,12 +185,12 @@ function Record({ workspaceId, base, onChanged }: { workspaceId: string; base: s
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
       <section className="card" aria-labelledby="grantee-h">
         <div className="card-h">
-          <div className="col" style={{ gap: "4px" }}>
+          <div className="col u-gap-sp-1">
             <div className="row wrap">
-              <h2 id="grantee-h" style={{ fontSize: "18px" }}>
+              <h2 className="fs-xl" id="grantee-h">
                 {g.name}
               </h2>
               <VerificationBadge verification={g.verification} level={g.verificationLevel} />
@@ -207,7 +207,7 @@ function Record({ workspaceId, base, onChanged }: { workspaceId: string; base: s
             {t("funderGrantees.proposeAChange")}
           </button>
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
           {message && <Notice tone="ok" title={message} />}
           {!g.consent && <Notice tone="warn" title={t("funderGrantees.noConsentToRead")}>{t("funderGrantees.youSeeOnlyWhat")}</Notice>}
           {org && (
@@ -238,7 +238,7 @@ function Record({ workspaceId, base, onChanged }: { workspaceId: string; base: s
             <h3 id="changes-h">{t("funderGrantees.changesToThePassport")}</h3>
             <span className="small muted">{t("funderGrantees.pending2", { count: pending.length })}</span>
           </div>
-          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
             {g.orgChanges.map((c) => (
               <OrgChangeCard key={c.id} change={c} organization={org} onDone={done} />
             ))}
@@ -251,7 +251,7 @@ function Record({ workspaceId, base, onChanged }: { workspaceId: string; base: s
           <h3 id="notes-h">{t("funderGrantees.relationshipNotes")}</h3>
           <SaveNote state={save.state} />
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
           {save.error !== null && <ErrorBanner error={save.error} />}
           <Field id="grantee-notes" label={t("funderGrantees.notes")} help={t("funderGrantees.visibleToYourTeam")}>
             <textarea className="ta" id="grantee-notes" value={notes ?? g.notes ?? ""} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== null && notes !== (g.notes ?? "") && update({ notes: notes.trim() ? notes : null })} />
@@ -260,7 +260,7 @@ function Record({ workspaceId, base, onChanged }: { workspaceId: string; base: s
             {g.tags.map((tag) => (
               <span key={tag} className="tag">
                 {tag}
-                <button type="button" className="iconbtn" style={{ width: "18px", height: "18px", marginLeft: "4px" }} aria-label={t("funderGrantees.removeTag", { tag })} onClick={() => update({ tags: g.tags.filter((x) => x !== tag) })}>
+                <button type="button" className="iconbtn u-width-18px u-height-18px u-margin-left-sp-1" aria-label={t("funderGrantees.removeTag", { tag })} onClick={() => update({ tags: g.tags.filter((x) => x !== tag) })}>
                   ×
                 </button>
               </span>
@@ -275,7 +275,7 @@ function Record({ workspaceId, base, onChanged }: { workspaceId: string; base: s
                 void update({ tags: [...g.tags, item] });
               }}
             >
-              <input className="inp" aria-label={t("funderGrantees.addATag")} placeholder={t("funderGrantees.addATag")} value={tagText} onChange={(e) => setTagText(e.target.value)} style={{ height: "28px", width: "140px", fontSize: "12px" }} />
+              <input className="inp u-height-sp-7 u-width-140px fs-xs" aria-label={t("funderGrantees.addATag")} placeholder={t("funderGrantees.addATag")} value={tagText} onChange={(e) => setTagText(e.target.value)} />
               <button type="submit" className="btn btn-sm btn-secondary" disabled={!tagText.trim()} title={!tagText.trim() ? fillRequiredLabel() : undefined}>
                 {t("funderGrantees.add")}
               </button>
@@ -288,7 +288,7 @@ function Record({ workspaceId, base, onChanged }: { workspaceId: string; base: s
         <div className="card-h">
           <h3 id="history-h">{t("funderGrantees.awardsAndApplications")}</h3>
         </div>
-        <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("funderGrantees.awardsAndApplicationsScrollable")}>
+        <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("funderGrantees.awardsAndApplicationsScrollable")}>
           <table className="tbl" aria-label={t("funderGrantees.awardsAndApplications")}>
             <thead>
               <tr>
@@ -376,7 +376,7 @@ function GranteeReports({ awardIds, base }: { awardIds: string[]; base: string }
       )}
       {submissions.status === "ready" && !mine.length && <div className="card-b muted small">{t("funderGrantees.noReportsYet")}</div>}
       {mine.length > 0 && (
-        <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("funderGrantees.reportsFromThisGrantee")}>
+        <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("funderGrantees.reportsFromThisGrantee")}>
           <table className="tbl" aria-label={t("funderGrantees.reportsFromThisGrantee2")}>
             <thead>
               <tr>
@@ -391,7 +391,7 @@ function GranteeReports({ awardIds, base }: { awardIds: string[]; base: string }
                 <tr key={r.id}>
                   <td className="b">
                     {r.requirement?.title ?? t("funderGrantees.report")}
-                    {r.shared && <span className="tag" style={{ marginLeft: "6px" }}>{t("funderGrantees.sharedByGrantee")}</span>}
+                    {r.shared && <span className="tag u-margin-left-6px">{t("funderGrantees.sharedByGrantee")}</span>}
                   </td>
                   <td>{formatDate(r.requirement?.dueAt)}</td>
                   <td>{formatDate(r.submittedAt)}</td>
@@ -440,7 +440,7 @@ export default function Grantees() {
             }
           />
           <div className="filterbar">
-            <div className="inp-icon" style={{ flex: "1 1 260px", maxWidth: "360px" }}>
+            <div className="inp-icon u-flex-1-1-260px u-max-width-360px">
               <Search className="ic" aria-hidden="true" />
               <input className="inp" type="search" aria-label={t("funderGrantees.searchGrantees")} placeholder={t("funderGrantees.searchGrantees")} defaultValue={q} onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })} />
             </div>
@@ -455,7 +455,7 @@ export default function Grantees() {
             </div>
           )}
           {rows.length > 0 && (
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.5fr)", gap: "20px", alignItems: "start" }}>
+            <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1-5fr u-gap-sp-5 u-align-items-start">
               <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("funderGrantees.granteeDirectoryScrollable")}>
                 <table className="tbl" aria-label={t("funderGrantees.granteeDirectory")}>
                   <thead>
@@ -495,7 +495,7 @@ export default function Grantees() {
                         <td className="num">{awards.status === "ready" ? formatMinor(awardedTo(r.workspaceId)) : "—"}</td>
                         <td>{r.ownerUserId ? (person(r.ownerUserId)?.name ?? t("funderGrantees.aTeammate")) : <span className="muted">—</span>}</td>
                         <td>
-                          <span className="row wrap" style={{ gap: "4px" }}>
+                          <span className="row wrap u-gap-sp-1">
                             {r.tags.map((item) => (
                               <span key={item} className="tag">
                                 {item}

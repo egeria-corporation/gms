@@ -9,12 +9,16 @@ import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { InboxApplication, ReviewAssignment, ReviewAssignmentDetail, ReviewAssignmentPatch } from "../../api/funder.ts";
 import { useServices } from "../../app/services.tsx";
 import type { RubricCriterion } from "../../api/types.ts";
+import { useToast } from "../../components/Toast.tsx";
 import { ErrorBanner, Loading, Notice, problemsOf } from "../../components/ui.tsx";
 import { ResponseCard } from "./ApplicationDetail.tsx";
 import { ASSIGNMENT_LOOK, ReviewerFrame, assignmentName, usePortal } from "./ReviewerAssignments.tsx";
 import { AiSummaryPanel } from "./ApplicationPanels.tsx";
 import { formatDateAs } from "../../lib/format.ts";
 import { t, useFunderMessages } from "./i18n.ts";
+
+/** A rough minute each, used only where this screen already has a criterion count. */
+const MINUTES_PER_QUESTION = 4;
 
 type ScoreValue = number | string;
 interface Entry {
@@ -29,7 +33,7 @@ const toScores = (entries: Record<string, Entry>) =>
 function ScoreCard({ c, entry, onChange, readOnly, error }: { c: RubricCriterion; entry: Entry; onChange: (e: Entry) => void; readOnly: boolean; error: boolean }) {
   const id = `score-${c.key}`;
   return (
-    <div className="score" style={error ? { borderColor: "#C53030" } : undefined}>
+    <div className={error ? "score u-bc-err" : "score"}>
       <div className="hd">
         <div>
           <h3 id={`${id}-h`}>{c.label}</h3>
@@ -67,7 +71,7 @@ function ScoreCard({ c, entry, onChange, readOnly, error }: { c: RubricCriterion
           {t("reviewerScoring.scoreThisCriterionBefore")}
         </span>
       )}
-      <textarea className="ta" style={{ minHeight: "64px" }} aria-label={t("reviewerScoring.commentOn", { label: c.label })} placeholder={t("reviewerScoring.commentOptional")} value={entry.comment ?? ""} readOnly={readOnly} onChange={(e) => onChange({ ...entry, comment: e.target.value })} />
+      <textarea className="ta u-min-height-sp-16" aria-label={t("reviewerScoring.commentOn", { label: c.label })} placeholder={t("reviewerScoring.commentOptional")} value={entry.comment ?? ""} readOnly={readOnly} onChange={(e) => onChange({ ...entry, comment: e.target.value })} />
     </div>
   );
 }
@@ -79,12 +83,14 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
   const { userId, workspace } = usePortal();
   const { api } = useServices();
   const navigate = useNavigate();
+  const toast = useToast();
   /** After a submit: a guest reviewer whose last review this was goes to the done screen. */
   const afterSubmit = async () => {
-    if (workspace.member.role === "external_reviewer") {
-      const mine = await api.listAssignments({ reviewerUserId: userId }).catch(() => null);
-      if (mine && guestReviewDone(mine)) return navigate(`/review/done?ws=${encodeURIComponent(workspace.handle)}`);
+    const mine = await api.listAssignments({ reviewerUserId: userId }).catch(() => null);
+    if (workspace.member.role === "external_reviewer" && mine && guestReviewDone(mine)) {
+      return navigate(`/review/done?ws=${encodeURIComponent(workspace.handle)}`);
     }
+    if (mine && guestReviewDone(mine)) toast({ message: t("reviewerScoring.reviewsAreIn"), voice: t("reviewerScoring.reviewsAreInVoice") });
     detail.reload();
   };
   const detail = useApiQuery((api) => api.getAssignment(assignmentId), [assignmentId]);
@@ -162,6 +168,12 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
                 <span>{t("reviewerScoring.due", { date: formatDateAs(d.dueAt, "short") })}</span>
               </>
             )}
+            {criteria.length > 0 && (
+              <>
+                <span>·</span>
+                <span>{t("reviewerScoring.aboutMinutes", { minutes: criteria.length * MINUTES_PER_QUESTION })}</span>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -178,8 +190,8 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
       {!own && <Notice tone="info" title={t("reviewerScoring.youAreViewingAnother")}>{t("reviewerScoring.onlyTheAssignedReviewer")}</Notice>}
       {d.status === "recused" && <Notice tone="neu" title={t("reviewerScoring.recused")}>{t("reviewerScoring.thisApplicationIsNot")}</Notice>}
 
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.25fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-        <div className="col" style={{ gap: "16px" }}>
+      <div className="u-display-grid u-grid-template-columns-minmax-0-1-25fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+        <div className="col u-gap-sp-4">
           {app && !needsCoi && d.status !== "recused" && <AiSummaryPanel applicationId={app.id} />}
           {app && !app.organization && (
             <span className="masked">
@@ -191,9 +203,9 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
             <ResponseCard key={`${r.formId}:${r.formVersion}`} r={r} mode="reviewer" external={!app?.organization} />
           ))}
         </div>
-        <aside className="col" style={{ gap: "12px" }} aria-label={t("reviewerScoring.scoreCard")}>
-          <div className="row" style={{ justifyContent: "space-between" }}>
-            <h2 style={{ fontSize: "16px" }}>{t("reviewerScoring.scoreCard")}</h2>
+        <aside className="col u-gap-sp-3" aria-label={t("reviewerScoring.scoreCard")}>
+          <div className="row u-justify-content-space-between">
+            <h2 className="fs-lg">{t("reviewerScoring.scoreCard")}</h2>
             <span className="small muted">
               {t("reviewerScoring.ofScored", { scored, count: criteria.length })}
             </span>
@@ -217,12 +229,12 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
                 ))}
               </div>
             )}
-            <label className="lbl" htmlFor="narr" style={{ marginTop: "4px" }}>
+            <label className="lbl u-margin-top-sp-1" htmlFor="narr">
               {t("reviewerScoring.narrativeForThePanel")}
             </label>
             <textarea className="ta" id="narr" value={narrative} readOnly={readOnly || needsCoi} onChange={(e) => { edit("narrative"); setNarrative(e.target.value); }} />
             {/* .col spaces the two radios so each keeps a 24px target (WCAG 2.5.8). */}
-            <fieldset className="col" style={{ border: 0, padding: 0, margin: "4px 0 0" }}>
+            <fieldset className="col u-border-0 u-padding-0 u-margin-sp-1-0-0">
               <legend className="lbl">{t("reviewerScoring.whoReadsYourNarrative")}</legend>
               <label className="radio">
                 <input type="radio" name="visibility" checked={visibility === "panel"} disabled={readOnly || needsCoi} onChange={() => { edit("visibility"); setVisibility("panel"); }} />
@@ -235,8 +247,8 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
             </fieldset>
           </div>
           {save.error !== null && <ErrorBanner error={save.error} />}
-          <div className="card stick-foot" style={{ padding: "12px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
-            <span className="small muted row" style={{ gap: "6px" }} role="status">
+          <div className="card stick-foot u-padding-sp-3-sp-4 u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-3 u-flex-wrap-wrap">
+            <span className="small muted row u-gap-6px" role="status">
               {d.status === "submitted" ? (
                 <>
                   <Lock className="ic" aria-hidden="true" />
@@ -244,7 +256,7 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
                 </>
               ) : savedAt ? (
                 <>
-                  <Check className="ic" aria-hidden="true" style={{ color: "#0B5E47" }} />
+                  <Check className="ic text-ok" aria-hidden="true" />
                   {t("reviewerScoring.draftSaved")}
                 </>
               ) : (

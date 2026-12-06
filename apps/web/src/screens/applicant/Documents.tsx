@@ -30,7 +30,7 @@ function EditDialog({ doc, onClose, onDone }: { doc: VaultDocument; onClose: () 
     <Dialog open onClose={onClose} labelledBy="vedit-title">
       <div className="hd">
         <div>
-          <h3 id="vedit-title" style={{ fontSize: "16px" }}>
+          <h3 className="fs-lg" id="vedit-title">
             {doc.name}
           </h3>
           <p className="small muted">{t("documents.changeWhatItIsOrWhen")}</p>
@@ -91,10 +91,10 @@ export default function Documents() {
       header: t("documents.col.document"),
       sort: (d) => d.name.toLowerCase(),
       cell: (d) => (
-        <div className="row" style={{ gap: "10px" }}>
-          <FileText className="ic" aria-hidden="true" style={{ flex: "none" }} />
+        <div className="row u-gap-10px">
+          <FileText className="ic u-flex-none" aria-hidden="true" />
           <div className="ent">
-            <button type="button" className="nm" style={{ background: "none", border: 0, padding: 0, font: "inherit", fontWeight: 700, color: "var(--og-teal-dark)", cursor: "pointer", textAlign: "left" }} onClick={() => void open.run(d)} aria-label={t("documents.openName", { name: d.name })}>
+            <button type="button" className="nm bg-clear u-border-0 u-padding-0 u-font-inherit u-fw-700 u-color-og-teal-dark u-cursor-pointer u-text-align-left" onClick={() => void open.run(d)} aria-label={t("documents.openName", { name: d.name })}>
               {d.name}
             </button>
             <span className="small muted">
@@ -111,7 +111,7 @@ export default function Documents() {
       header: t("documents.col.actions"),
       cell: (d) =>
         confirm === d.id ? (
-          <span className="row" style={{ gap: "6px" }}>
+          <span className="row u-gap-6px">
             <button
               type="button"
               className="btn btn-sm btn-danger"
@@ -130,7 +130,7 @@ export default function Documents() {
             </button>
           </span>
         ) : (
-          <span className="row" style={{ gap: "4px" }}>
+          <span className="row u-gap-sp-1">
             <button type="button" className="btn btn-sm btn-ghost" aria-haspopup="dialog" aria-label={t("documents.editName", { name: d.name })} onClick={() => setDialog(d)}>
               <Pencil className="ic" aria-hidden="true" />
               {t("documents.edit")}
@@ -204,8 +204,8 @@ export default function Documents() {
               );
             }}
           </Loaded>
-          <p className="small muted row" style={{ gap: "6px", alignItems: "flex-start" }}>
-            <Lock className="ic ic-sm" aria-hidden="true" style={{ marginTop: "2px" }} />
+          <p className="small muted row u-gap-6px u-align-items-flex-start">
+            <Lock className="ic ic-sm u-margin-top-2px" aria-hidden="true" />
             <span>{t("documents.theAssistantNeverReadsTheseDocuments")}</span>
           </p>
         </main>

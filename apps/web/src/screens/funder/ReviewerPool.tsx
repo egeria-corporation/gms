@@ -25,27 +25,27 @@ export function ReviewerPool({ competitionId, stages, base }: { competitionId: s
   const pool = people.filter((p) => REVIEWING_ROLES.includes(p.role) && (p.role !== "admin" || assigned(p.userId).length > 0));
   return (
     <section className="card" aria-labelledby="comp-pool-title">
-      <div className="card-h" style={{ padding: "12px 16px" }}>
-        <h3 id="comp-pool-title" style={{ fontSize: "14px" }}>
+      <div className="card-h u-padding-sp-3-sp-4">
+        <h3 className="fs-md" id="comp-pool-title">
           {t("reviewerPool.reviewerPool")}
         </h3>
         <Link to={`${base}/reviews/assign`} className="small b">
           {t("reviewerPool.assign")}
         </Link>
       </div>
-      <div className="card-b" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px" }}>
+      <div className="card-b u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px fs-sm">
         {assignments.status === "error" && <ErrorBanner error={assignments.error} onRetry={assignments.reload} />}
         {!pool.length && <span className="muted">{t("reviewerPool.noReviewersYetAdd")}</span>}
         {pool.map((p) => {
           const mine = assigned(p.userId);
           const open = mine.filter((a) => a.status !== "submitted").length;
           return (
-            <div key={p.userId} className="row" style={{ gap: "8px" }}>
+            <div key={p.userId} className="row u-gap-sp-2">
               <span className={p.role === "external_reviewer" ? "av av-sm av-g" : "av av-sm av-t"} aria-hidden="true">
                 {p.initials}
               </span>
               <div>
-                <div className="b" style={{ color: "var(--og-navy-dark)" }}>
+                <div className="b u-color-og-navy-dark">
                   {p.name} {p.role === "external_reviewer" && <span className="tag">{t("reviewerPool.external")}</span>}
                 </div>
                 <div className="muted xs">
@@ -57,7 +57,7 @@ export function ReviewerPool({ competitionId, stages, base }: { competitionId: s
         })}
         <div className="divider"></div>
         <div>
-          <div className="b" style={{ color: "var(--og-navy-dark)" }}>
+          <div className="b u-color-og-navy-dark">
             {t("reviewerPool.entryRules")}
           </div>
           {stages.length <= 1 ? (

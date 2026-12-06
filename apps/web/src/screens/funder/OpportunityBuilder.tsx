@@ -211,29 +211,29 @@ export function PreviewCard({ draft, brand, apply, closed = false }: { draft: Dr
   const count = formatAwardCount(input.funding);
   return (
     <section className="card" aria-labelledby="preview-card-title">
-      <div className="card-h" style={{ padding: "12px 16px" }}>
-        <h3 id="preview-card-title" style={{ fontSize: "14px" }}>
+      <div className="card-h u-padding-sp-3-sp-4">
+        <h3 className="fs-md" id="preview-card-title">
           {t("opportunityBuilder.livePreviewPublicCard")}
         </h3>
       </div>
-      <div className="card-b" style={{ padding: "14px 16px" }}>
-        <div className="pub" style={{ fontSize: "15px", "--tenant": brand.accent, "--on-tenant": brand.onAccent, background: "transparent" } as CSSProperties}>
-          <div className="oc" style={{ padding: "18px" }}>
+      <div className="card-b u-padding-14px-sp-4">
+        <div className="pub fs-lg bg-clear" style={{ "--tenant": brand.accent, "--on-tenant": brand.onAccent } as CSSProperties}>
+          <div className="oc u-padding-18px">
             <span className="eyebrow">{draft.closes ? t("opportunityBuilder.closesOn", { name: draft.closesName, date: formatDate(draft.closes) }) : t("opportunityBuilder.noClosingDate")}</span>
-            <h3 style={{ fontSize: "17px" }}>{draft.title || t("opportunityBuilder.untitledOpportunity")}</h3>
-            <div className="amt" style={{ fontSize: "18px" }}>
+            <h3 className="fs-xl">{draft.title || t("opportunityBuilder.untitledOpportunity")}</h3>
+            <div className="amt fs-xl">
               {formatAwardRange(input.funding)}
             </div>
-            <div className="meta" style={{ fontSize: "13px" }}>
+            <div className="meta fs-sm">
               {count && <span>{count}</span>}
               <span>{draft.types.map(applicantTypeLabel).join(", ") || t("opportunityBuilder.noApplicantTypesChosen")}</span>
             </div>
             {apply ? (
-              <span className="btn btn-tenant btn-sm" style={{ alignSelf: "flex-start" }} aria-hidden="true">
+              <span className="btn btn-tenant btn-sm u-align-self-flex-start" aria-hidden="true">
                 {t("opportunityBuilder.apply")}
               </span>
             ) : !closed ? (
-              <span className="bdg bdg-neutral" style={{ alignSelf: "flex-start" }}>
+              <span className="bdg bdg-neutral u-align-self-flex-start">
                 <Clock className="ic" aria-hidden="true" />
                 {t("opportunityBuilder.notTakingApplicationsYet")}
               </span>
@@ -251,8 +251,8 @@ function LanguagesSection({ draft, error, onChange, assist }: { draft: Draft; er
   const status = added ? textStatus(draft, added) : null;
   const kindOf = { title: "oppTitle", description: "oppSummary", eligibility: "oppEligibility" } as const;
   return (
-    <section aria-labelledby="opp-languages-h" style={{ display: "flex", flexDirection: "column", gap: "12px", borderTop: "1px solid var(--og-gray-100)", paddingTop: "16px" }}>
-      <h3 id="opp-languages-h" style={{ fontSize: "15px" }}>
+    <section className="u-display-flex u-flex-direction-column u-gap-sp-3 u-border-top-1px-solid-og-gray-100 u-padding-top-sp-4" aria-labelledby="opp-languages-h">
+      <h3 className="fs-lg" id="opp-languages-h">
         {t("opportunityBuilder.translate.heading")}
       </h3>
       <LanguagePicker
@@ -273,7 +273,7 @@ function LanguagesSection({ draft, error, onChange, assist }: { draft: Draft; er
           <p className="small muted">{t("opportunityBuilder.translate.intro", { language: added })}</p>
           {assist}
           <RowsHead source={source} language={added} />
-          <ul style={{ display: "flex", flexDirection: "column" }} aria-label={t("opportunityBuilder.translate.heading")}>
+          <ul className="u-display-flex u-flex-direction-column" aria-label={t("opportunityBuilder.translate.heading")}>
             {status.items.map((item) => (
               <TranslationRow
                 key={`${item.kind}:${item.key}`}
@@ -468,9 +468,9 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
       />
       {writeError !== null && <ErrorBanner error={writeError} />}
 
-      <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr) 360px", gap: "20px", alignItems: "start" }}>
-        <nav className="card" style={{ padding: "18px 16px" }} aria-label={t("opportunityBuilder.builderSteps")}>
-          <div className="eyebrow" style={{ marginBottom: "14px" }}>
+      <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr-360px u-gap-sp-5 u-align-items-start">
+        <nav className="card u-padding-18px-sp-4" aria-label={t("opportunityBuilder.builderSteps")}>
+          <div className="eyebrow u-margin-bottom-14px">
             {t("opportunityBuilder.steps")}
           </div>
           <ol className="stp-v">
@@ -481,7 +481,7 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
                 <li key={s.key} className={on ? "s on" : done ? "s done" : "s"}>
                   <span className="n">{done && !on ? <Check className="ic ic-sm" role="img" aria-label={t("opportunityBuilder.complete")} /> : i + 1}</span>
                   <div>
-                    <Link to={{ hash: `#${s.key}` }} replace className="t" aria-current={on ? "step" : undefined} style={{ display: "block", textDecoration: "none" }}>
+                    <Link to={{ hash: `#${s.key}` }} replace className="t u-display-block u-text-decoration-none" aria-current={on ? "step" : undefined}>
                       {s.title}
                     </Link>
                     <div className="d">{s.hint}</div>
@@ -506,14 +506,14 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
               </p>
             </div>
           </div>
-          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          <div className="card-b u-display-flex u-flex-direction-column u-gap-18px">
             {step === "basics" && (
               <>
                 <Field id="opp-title" label={t("opportunityBuilder.title")} required error={err("title") ?? problemFor(save.error, "title")}>
                   <input className={err("title") ? "inp err" : "inp"} id="opp-title" {...text("title")} required aria-invalid={!!err("title")} />
                 </Field>
                 <Field id="opp-description" label={t("opportunityBuilder.summary")} help={t("opportunityBuilder.oneOrTwoParagraphs")}>
-                  <textarea className="ta" id="opp-description" style={{ minHeight: "140px" }} {...text("description")} />
+                  <textarea className="ta u-min-height-140px" id="opp-description" {...text("description")} />
                 </Field>
                 <div className="fld-row">
                   <Field id="opp-program" label={t("opportunityBuilder.program2")} help={t("opportunityBuilder.theBudgetThisOpportunity")}>
@@ -604,8 +604,8 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
               <>
                 <ApplicantTypes value={draft.types} onChange={(v) => set("types", v)} />
                 <RuleRows rows={draft.rows} onChange={(rows) => set("rows", rows)} />
-                <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
-                  <legend className="lbl" style={{ marginBottom: "8px" }}>
+                <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-10px">
+                  <legend className="lbl u-margin-bottom-sp-2">
                     {t("opportunityBuilder.verification")}
                   </legend>
                   {(
@@ -615,10 +615,10 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
                     ] as const
                   ).map(([key, label, help]) => (
                     <label key={key} className="cb" htmlFor={`verify-${key}`}>
-                      <input type="checkbox" id={`verify-${key}`} checked={draft[key]} onChange={(e) => set(key, e.target.checked)} style={{ marginTop: "3px" }} />
+                      <input className="u-margin-top-3px" type="checkbox" id={`verify-${key}`} checked={draft[key]} onChange={(e) => set(key, e.target.checked)} />
                       <span>
                         <span className="b">{label}</span>
-                        <span className="help" style={{ display: "block" }}>
+                        <span className="help u-display-block">
                           {help}
                         </span>
                       </span>
@@ -629,8 +629,8 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
             )}
             {step === "publish" && (
               <>
-                <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
-                  <legend className="lbl" style={{ marginBottom: "8px" }}>
+                <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-10px">
+                  <legend className="lbl u-margin-bottom-sp-2">
                     {t("opportunityBuilder.publishTargets")}
                   </legend>
                   {(
@@ -641,10 +641,10 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
                     ] as const
                   ).map(([key, label, help]) => (
                     <label key={key} className="cb" htmlFor={`target-${key}`}>
-                      <input type="checkbox" id={`target-${key}`} checked={draft[key]} onChange={(e) => set(key, e.target.checked)} style={{ marginTop: "3px" }} />
+                      <input className="u-margin-top-3px" type="checkbox" id={`target-${key}`} checked={draft[key]} onChange={(e) => set(key, e.target.checked)} />
                       <span>
                         <span className="b">{label}</span>
-                        <span className="help" style={{ display: "block" }}>
+                        <span className="help u-display-block">
                           {help}
                         </span>
                       </span>
@@ -656,7 +656,7 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
                     <CircleCheck className="ic" aria-hidden="true" />
                     <div className="grow">
                       <div className="t">
-                        {t.rich("opportunityBuilder.publishedLiveAt", { publicPath, link: (chunks) => <Link to={publicPath} className="mono" style={{ fontSize: "13px" }}>{chunks}</Link> })}
+                        {t.rich("opportunityBuilder.publishedLiveAt", { publicPath, link: (chunks) => <Link to={publicPath} className="mono fs-sm">{chunks}</Link> })}
                       </div>
                       <div className="d">{t("opportunityBuilder.publishedSavedChangesAppear", { date: formatDate(opportunity.publishedAt) })}</div>
                     </div>
@@ -670,7 +670,7 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
                 {opportunity?.status === "closed" && <Notice tone="neu" title={t("opportunityBuilder.thisOpportunityIsClosed")}>{t("opportunityBuilder.itNoLongerAccepts")}</Notice>}
                 {!draft.description.trim() && <Notice tone="warn" title={t("opportunityBuilder.addASummaryBefore")}>{t("opportunityBuilder.thePublicPageAnd")}</Notice>}
                 {opportunity?.status !== "closed" && (
-                  <div className="row wrap" style={{ gap: "8px" }}>
+                  <div className="row wrap u-gap-sp-2">
                     <button type="button" className="btn btn-primary" disabled={!draft.description.trim() || publish.state === "saving"} onClick={() => publishAs("open")}>
                       {opportunity?.published && opportunity.status === "open" ? t("opportunityBuilder.publishChanges") : t("opportunityBuilder.publishAsOpen")}
                     </button>
@@ -701,7 +701,7 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
             )}
             {step === "applications" && <ApplicationsStep opportunity={opportunity} competition={competition} base={base} publicPath={publicPath} onChanged={comps.reload} />}
           </div>
-          <div className="card-f" style={{ justifyContent: "space-between" }}>
+          <div className="card-f u-justify-content-space-between">
             {prev ? (
               <Link to={{ hash: `#${prev.key}` }} replace className="btn btn-ghost">
                 <ArrowLeft className="ic" aria-hidden="true" />
@@ -710,7 +710,7 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
             ) : (
               <span />
             )}
-            <div className="row" style={{ gap: "8px" }}>
+            <div className="row u-gap-sp-2">
               <button type="button" className="btn btn-secondary" onClick={saveDraft} disabled={save.state === "saving"}>
                 {t("opportunityBuilder.saveDraft")}
               </button>
@@ -724,7 +724,7 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
           </div>
         </section>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px", minWidth: "0" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-4 u-min-width-0">
           <PreviewCard draft={draft} brand={ws.brand} apply={offersApply(opportunity, competitions)} closed={opportunity?.status === "closed"} />
           {step === "who" && <EligibilityDryRun rows={draft.rows} />}
         </div>

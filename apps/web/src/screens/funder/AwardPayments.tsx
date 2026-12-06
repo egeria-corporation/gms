@@ -68,7 +68,7 @@ function ScheduleEditor({ schedule, requirements, onClose, onSaved }: { schedule
         <div className="bd">
           {save.error !== null && <ErrorBanner error={save.error} />}
           {lines.map((l, i) => (
-            <fieldset key={i} className="card" style={{ padding: "12px 16px", margin: 0 }}>
+            <fieldset key={i} className="card u-padding-sp-3-sp-4 u-margin-0">
               <legend className="small b">{t("awardPayments.tranche", { count: fixed.length + i + 1 })}</legend>
               <div className="fld-row">
                 <Field id={`sch-amount-${i}`} label={t("awardPayments.amountUsd")} required>
@@ -85,7 +85,7 @@ function ScheduleEditor({ schedule, requirements, onClose, onSaved }: { schedule
               </div>
               {l.type === "onDate" && (
                 <Field id={`sch-date-${i}`} label={t("awardPayments.date")} required>
-                  <input className="inp" id={`sch-date-${i}`} type="date" value={l.date} onChange={(e) => set(i, { date: e.target.value })} style={{ maxWidth: "220px" }} />
+                  <input className="inp u-max-width-220px" id={`sch-date-${i}`} type="date" value={l.date} onChange={(e) => set(i, { date: e.target.value })} />
                 </Field>
               )}
               {l.type === "onReportAccepted" && (
@@ -108,7 +108,7 @@ function ScheduleEditor({ schedule, requirements, onClose, onSaved }: { schedule
               )}
             </fieldset>
           ))}
-          <button type="button" className="btn btn-secondary" style={{ alignSelf: "flex-start" }} onClick={() => setLines((rows) => [...rows, { amount: "", type: "manual", date: "", requirementId: "" }])}>
+          <button type="button" className="btn btn-secondary u-align-self-flex-start" onClick={() => setLines((rows) => [...rows, { amount: "", type: "manual", date: "", requirementId: "" }])}>
             <Plus className="ic" aria-hidden="true" />
             {t("awardPayments.addTranche")}
           </button>
@@ -172,7 +172,7 @@ function TrancheCard({ row, requirementTitle, recipientName, onChanged }: { row:
         </div>
         {openTiming(row.status, row.dueAt) === "overdue" ? <StatusBadge kind="requirement" status="overdue" /> : <StatusBadge kind="tranche" status={openTiming(row.status, row.dueAt)} />}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {row.status === "scheduled" && !note && <p className="muted small">{t("awardPayments.notDueYetIt", { condition: conditionLabel(row.condition, requirementTitle).replace(/^./, (c) => c.toLowerCase()) })}</p>}
         {note && <Notice tone="ok" title={note} />}
         {(unhold.error !== null || hold.error !== null || cancel.error !== null) && <ErrorBanner error={unhold.error ?? hold.error ?? cancel.error} />}
@@ -441,7 +441,7 @@ export default function AwardPayments() {
               </div>
               <AwardTabs active={tab} onChange={setTab} counts={{ payments: d.rows.filter((r) => OPEN.includes(r.status)).length, requirements: d.requirements.length }} />
               <TabPanel idPrefix="award" tab="payments" active={tab}>
-                <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
                   {!facilitatedPayments && <PaymentsOffNotice />}
                   {!d.rows.length && (
                     <div className="card">

@@ -75,8 +75,8 @@ export function PassportLinkPanel({ workspaceId, onLinked }: { workspaceId: stri
   const consoleUrl = s.passportOrgId ? `${env.passportWebUrl}/funders/${s.passportOrgId}/clients` : env.passportWebUrl;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-      <div className={`rc-row ${look.cls}`} style={{ borderTop: 0, padding: 0 }} role="status">
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
+      <div className={`rc-row ${look.cls} u-border-top-0 u-padding-0`} role="status">
         <look.icon className="ic" role="img" aria-label={look.word} />
         <div>
           <div className="l">{s.linked ? (s.check.state === "pass" ? t("passportLinkPanel.passportIsConnected") : s.check.state === "unknown" ? t("passportLinkPanel.passportConnectionSavedStatusUnknown") : t("passportLinkPanel.passportConnectionNeedsAttention")) : t("passportLinkPanel.passportIsNotConnected")}</div>
@@ -98,7 +98,7 @@ export function PassportLinkPanel({ workspaceId, onLinked }: { workspaceId: stri
             <dd>{s.canDebit === null ? t("passportLinkPanel.unknown") : s.canDebit ? t("passportLinkPanel.yesAFundingSourceCan") : t("passportLinkPanel.noFundingSourceYetAdd")}</dd>
           </dl>
           {unlink.error !== null && <ErrorBanner error={unlink.error} />}
-          <div className="row" style={{ gap: "8px" }}>
+          <div className="row u-gap-sp-2">
             <button type="button" className="btn btn-secondary" aria-busy={refreshed.busy || undefined} onClick={() => { refreshed.start(); status.reload(); }}>
               <RefreshCw className={refreshed.busy ? "ic spin" : "ic"} aria-hidden="true" />
               {t("passportLinkPanel.checkAgain")}
@@ -119,8 +119,8 @@ export function PassportLinkPanel({ workspaceId, onLinked }: { workspaceId: stri
       )}
 
       {!s.linked && (
-        <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <ol style={{ listStyle: "decimal", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "4px" }}>
+        <form className="u-display-flex u-flex-direction-column u-gap-14px" onSubmit={submit}>
+          <ol className="u-list-style-decimal u-padding-left-sp-5 u-display-flex u-flex-direction-column u-gap-sp-1">
             <li>
               {t("passportLinkPanel.openYourOrganizationSClient")}
               <a href={consoleUrl} target="_blank" rel="noopener noreferrer">

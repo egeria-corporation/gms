@@ -1,0 +1,153 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* ============================================================
+   OpenGrants GMS — product tokens ("Tended").
+   Loads after tokens.css (the brand export; do not edit that file)
+   and before app.css. One-line switches are marked SWITCH.
+   Joy colors are decorative only: mint on the canvas is below 4.5:1.
+   ============================================================ */
+
+:root {
+  /* SWITCH: product canvas. Marketing pages (.gms.pub) stay on --surface. */
+  --canvas: #F6F7F4;
+  --surface: var(--og-white);
+  --surface-sunk: var(--og-gray-100);
+  --surface-hover: var(--og-gray-50);
+  --surface-tint: var(--og-teal-soft);
+
+  /* Ink. 900/700/500 alias the brand neutrals; 400 is the new secondary ink (4.91:1 on --canvas). */
+  --ink-900: var(--og-navy-dark);
+  --ink-700: var(--og-gray-800);
+  --ink-500: var(--og-gray-600);
+  --ink-400: #5F6F6D;
+
+  --line-subtle: #E4E9E7;
+  --line: var(--og-gray-200);
+  --line-strong: #748382;
+
+  --teal-50: #F0FAF8;
+  --teal-100: #E1F8F6;
+  --teal-200: #C2F0ED;
+  --teal-400: #29A79F;
+  --teal-600: #1C7D77;
+  --teal-700: #145450;
+  --teal-800: #0F4441;
+
+  /* Accent-bar colors. Not for text. */
+  --joy-1: var(--og-teal);
+  --joy-2: var(--og-mint);
+  --joy-3: var(--og-blue);
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 22px;
+  --fs-3xl: 28px;
+  --fs-4xl: 36px;
+  --lh-display: 1.15;
+  --lh-heading: 1.25;
+  --lh-ui: 1.45;
+  --lh-body: 1.65;
+  --lh-prose: 1.7;
+  --tracking-display: -0.015em;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 28px;
+  --sp-8: 32px;
+  --sp-9: 36px;
+  --sp-10: 40px;
+  --sp-11: 44px;
+  --sp-12: 48px;
+  --sp-13: 52px;
+  --sp-14: 56px;
+  --sp-15: 60px;
+  --sp-16: 64px;
+  --sp-17: 68px;
+  --sp-18: 72px;
+
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* SWITCH: product buttons. .btn-cta and .gms.pub keep the brand's sharp corners. */
+  --btn-radius: var(--r-sm);
+
+  --e1: 0 1px 2px rgba(13, 42, 67, 0.06);
+  --e2: 0 4px 14px rgba(13, 42, 67, 0.08);
+  --e3: 0 16px 40px rgba(13, 42, 67, 0.16);
+  /* The passing focus from screens.css: 2px dark teal, 2px offset, white halo (WCAG 1.4.11, 2.4.7). */
+  --focus-ring: 2px solid var(--og-teal-dark);
+  --focus-halo: 0 0 0 2px var(--surface);
+
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 560ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Comfortable table density. [data-density="compact"] tightens a workspace. */
+  --row-h: 40px;
+  --fs-cell: var(--fs-sm);
+
+  /* Outline of a form control: 3:1 or more on white, gray-50, gray-100, teal-soft and the canvas. */
+  --ctl-border: var(--line-strong);
+
+  /* Default tenant, until a workspace sets --tenant. */
+  --tenant-default: #1F6F8B;
+
+  /* Status tokens, moved unchanged from .gms. Inks and borders are the banner colors that sat beside them. */
+  --s-ok-bg: #D9F5EC;
+  --s-ok-fg: #0B5E47;
+  --s-ok-bd: #9FE3CB;
+  --s-info-bg: #E3EDFB;
+  --s-info-fg: #1E4F8F;
+  --s-info-bd: #B9CFF2;
+  --s-info-ink: #173F73;
+  --s-prog-bg: #E1F8F6;
+  --s-prog-fg: #145450;
+  --s-warn-bg: #FCEFD3;
+  --s-warn-fg: #7A4A00;
+  --s-warn-bd: #E9C77D;
+  --s-warn-ink: #5C3700;
+  --s-dng-bg: #FBE3E3;
+  --s-dng-fg: #9B1C1C;
+  --s-dng-bd: #F1B4B4;
+  --s-dng-ink: #7A1515;
+  --s-err: #C53030;
+  --s-agent-bg: #ECE6FA;
+  --s-agent-fg: #4B2E9E;
+  --s-agent-bd: #CDBFF0;
+  --s-agent-ink: #3C2380;
+  --s-agent-wash: #F7F4FD;
+  --s-neu-bg: #EEF3F3;
+  --s-neu-fg: #4A5C5A;
+  --s-done-bg: #D6DEDE;
+  --s-done-fg: #1E2D2B;
+  --s-alert: #C2410C;
+}
+
+[data-density="compact"] {
+  --row-h: 32px;
+  --fs-cell: var(--fs-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -48,15 +48,15 @@ function FilterRow({ ds, filter, index, onChange, onRemove }: { ds: DataSet; fil
   };
   const id = `rb-filter-${index}`;
   return (
-    <div className="row" style={{ gap: "8px", flexWrap: "wrap" }} role="group" aria-label={t("reportBuilder.filter", { index: index + 1 })}>
-      <select className="sel" aria-label={t("reportBuilder.filterColumn", { index: index + 1 })} value={filter.column} onChange={(e) => onChange(reset(e.target.value))} style={{ maxWidth: "200px" }}>
+    <div className="row u-gap-sp-2 u-flex-wrap-wrap" role="group" aria-label={t("reportBuilder.filter", { index: index + 1 })}>
+      <select className="sel u-max-width-200px" aria-label={t("reportBuilder.filterColumn", { index: index + 1 })} value={filter.column} onChange={(e) => onChange(reset(e.target.value))}>
         {ds.columns.map((c) => (
           <option key={c.key} value={c.key}>
             {c.label}
           </option>
         ))}
       </select>
-      <select className="sel" aria-label={t("reportBuilder.filterCondition", { index: index + 1 })} value={filter.op} onChange={(e) => onChange(reset(filter.column, e.target.value as Filter["op"]))} style={{ maxWidth: "150px" }}>
+      <select className="sel u-max-width-150px" aria-label={t("reportBuilder.filterCondition", { index: index + 1 })} value={filter.op} onChange={(e) => onChange(reset(filter.column, e.target.value as Filter["op"]))}>
         {ops.map((o) => (
           <option key={o} value={o}>
             {OP_WORDS()[o]}
@@ -64,7 +64,7 @@ function FilterRow({ ds, filter, index, onChange, onRemove }: { ds: DataSet; fil
         ))}
       </select>
       {filter.op === "eq" && col.values && (
-        <select className="sel" aria-label={t("reportBuilder.filterValue", { index: index + 1 })} value={String(filter.value ?? "")} onChange={(e) => onChange({ ...filter, value: e.target.value })} style={{ maxWidth: "200px" }}>
+        <select className="sel u-max-width-200px" aria-label={t("reportBuilder.filterValue", { index: index + 1 })} value={String(filter.value ?? "")} onChange={(e) => onChange({ ...filter, value: e.target.value })}>
           {col.values.map((v) => (
             <option key={v} value={v}>
               {valueLabel(col, v)}
@@ -72,9 +72,9 @@ function FilterRow({ ds, filter, index, onChange, onRemove }: { ds: DataSet; fil
           ))}
         </select>
       )}
-      {filter.op === "eq" && !col.values && <input className="inp" id={id} aria-label={t("reportBuilder.filterValue", { index: index + 1 })} value={toText(filter.value)} onChange={(e) => onChange({ ...filter, value: fromText(e.target.value) ?? null })} style={{ maxWidth: "200px" }} placeholder={col.type === "date" ? t("reportBuilder.yyyyMmDd") : money ? t("reportBuilder.dollars") : ""} />}
+      {filter.op === "eq" && !col.values && <input className="inp u-max-width-200px" id={id} aria-label={t("reportBuilder.filterValue", { index: index + 1 })} value={toText(filter.value)} onChange={(e) => onChange({ ...filter, value: fromText(e.target.value) ?? null })} placeholder={col.type === "date" ? t("reportBuilder.yyyyMmDd") : money ? t("reportBuilder.dollars") : ""} />}
       {filter.op === "in" && col.values && (
-        <select className="sel" multiple aria-label={t("reportBuilder.filterValues", { index: index + 1 })} value={filter.values.map(String)} onChange={(e) => onChange({ ...filter, values: [...e.target.selectedOptions].map((o) => o.value) })} style={{ maxWidth: "220px", height: "84px" }}>
+        <select className="sel u-max-width-220px u-height-84px" multiple aria-label={t("reportBuilder.filterValues", { index: index + 1 })} value={filter.values.map(String)} onChange={(e) => onChange({ ...filter, values: [...e.target.selectedOptions].map((o) => o.value) })}>
           {col.values.map((v) => (
             <option key={v} value={v}>
               {valueLabel(col, v)}
@@ -82,12 +82,12 @@ function FilterRow({ ds, filter, index, onChange, onRemove }: { ds: DataSet; fil
           ))}
         </select>
       )}
-      {filter.op === "in" && !col.values && <input className="inp" aria-label={t("reportBuilder.filterValuesSeparatedBy", { index: index + 1 })} value={filter.values.join(", ")} onChange={(e) => onChange({ ...filter, values: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} style={{ maxWidth: "260px" }} placeholder={t("reportBuilder.oneAnother")} />}
+      {filter.op === "in" && !col.values && <input className="inp u-max-width-260px" aria-label={t("reportBuilder.filterValuesSeparatedBy", { index: index + 1 })} value={filter.values.join(", ")} onChange={(e) => onChange({ ...filter, values: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} placeholder={t("reportBuilder.oneAnother")} />}
       {filter.op === "between" && (
         <>
-          <input className="inp" aria-label={t("reportBuilder.filterFrom", { index: index + 1 })} value={toText(filter.from)} onChange={(e) => onChange({ ...filter, from: fromText(e.target.value) })} style={{ maxWidth: "150px" }} placeholder={col.type === "date" ? t("reportBuilder.fromYyyyMmDd") : money ? t("reportBuilder.from") : t("reportBuilder.from2")} />
+          <input className="inp u-max-width-150px" aria-label={t("reportBuilder.filterFrom", { index: index + 1 })} value={toText(filter.from)} onChange={(e) => onChange({ ...filter, from: fromText(e.target.value) })} placeholder={col.type === "date" ? t("reportBuilder.fromYyyyMmDd") : money ? t("reportBuilder.from") : t("reportBuilder.from2")} />
           <span className="small muted">{t("reportBuilder.and")}</span>
-          <input className="inp" aria-label={t("reportBuilder.filterTo", { index: index + 1 })} value={toText(filter.to)} onChange={(e) => onChange({ ...filter, to: fromText(e.target.value) })} style={{ maxWidth: "150px" }} placeholder={col.type === "date" ? t("reportBuilder.toYyyyMmDd") : money ? t("reportBuilder.to") : t("reportBuilder.to2")} />
+          <input className="inp u-max-width-150px" aria-label={t("reportBuilder.filterTo", { index: index + 1 })} value={toText(filter.to)} onChange={(e) => onChange({ ...filter, to: fromText(e.target.value) })} placeholder={col.type === "date" ? t("reportBuilder.toYyyyMmDd") : money ? t("reportBuilder.to") : t("reportBuilder.to2")} />
         </>
       )}
       <button type="button" className="iconbtn" aria-label={t("reportBuilder.removeFilter", { index: index + 1 })} onClick={onRemove}>
@@ -164,7 +164,7 @@ function SaveDialog({ initial, onClose, onSaved }: { initial: { name: string; de
           <Field id="rb-save-description" label={t("reportBuilder.description")} help={t("reportBuilder.optionalShownWithThe")}>
             <textarea className="ta" id="rb-save-description" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} />
           </Field>
-          <fieldset className="col" style={{ border: 0, padding: 0, margin: 0, gap: "8px" }}>
+          <fieldset className="col u-border-0 u-padding-0 u-margin-0 u-gap-sp-2">
             <legend className="lbl">{t("reportBuilder.whoSeesIt")}</legend>
             <label className="row">
               <input type="radio" name="rb-visibility" checked={visibility === "private"} onChange={() => setVisibility("private")} />
@@ -211,12 +211,12 @@ function ScheduleDialog({ view, onClose, onSaved }: { view: ReportView; onClose:
         </div>
         <div className="bd">
           {(save.error ?? stop.error) !== null && <ErrorBanner error={save.error ?? stop.error} />}
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted u-margin-0">
             {t("reportBuilder.theCsvIsKept")}
           </p>
-          <fieldset className="col" style={{ border: 0, padding: 0, margin: 0, gap: "8px" }}>
+          <fieldset className="col u-border-0 u-padding-0 u-margin-0 u-gap-sp-2">
             <legend className="lbl">{t("reportBuilder.howOften")}</legend>
-            <div className="row" style={{ gap: "16px" }}>
+            <div className="row u-gap-sp-4">
               <label className="row">
                 <input type="radio" name="rb-cadence" checked={cadence === "weekly"} onChange={() => setCadence("weekly")} /> {t("reportBuilder.weekly")}
               </label>
@@ -240,7 +240,7 @@ function ScheduleDialog({ view, onClose, onSaved }: { view: ReportView; onClose:
               <input className="inp" id="rb-day" type="number" min={1} max={28} value={dayOfMonth} onChange={(e) => setDayOfMonth(Math.min(28, Math.max(1, Number(e.target.value) || 1)))} />
             </Field>
           )}
-          <fieldset className="col" style={{ border: 0, padding: 0, margin: 0, gap: "6px" }}>
+          <fieldset className="col u-border-0 u-padding-0 u-margin-0 u-gap-6px">
             <legend className="lbl">{t("reportBuilder.sendTo")}</legend>
             {recipients.status === "loading" && <Loading label={t("reportBuilder.loadingMembers")} />}
             {recipients.status === "error" && <ErrorBanner error={recipients.error} onRetry={recipients.reload} />}
@@ -282,16 +282,16 @@ function ScheduleDialog({ view, onClose, onSaved }: { view: ReportView; onClose:
 function ViewButton({ view, active, onPick }: { view: ReportView; active: boolean; onPick: () => void }) {
   return (
     <li>
-      <button type="button" className={active ? "fchip on" : "fchip"} aria-pressed={active} onClick={onPick} style={{ width: "100%", height: "auto", minHeight: "30px", padding: "6px 10px", justifyContent: "flex-start", textAlign: "left", flexWrap: "wrap" }}>
+      <button type="button" className={[active ? "fchip on" : "fchip", "u-width-100 u-height-auto u-min-height-30px u-padding-6px-10px u-justify-content-flex-start u-text-align-left u-flex-wrap-wrap"].filter(Boolean).join(" ")} aria-pressed={active} onClick={onPick}>
         <span className="grow">{view.name}</span>
         {!view.starter && (
-          <span className="small muted row" style={{ gap: "4px" }}>
+          <span className="small muted row u-gap-sp-1">
             {view.visibility === "workspace" ? <Users className="ic ic-sm" aria-hidden="true" /> : <Lock className="ic ic-sm" aria-hidden="true" />}
             {view.visibility === "workspace" ? t("reportBuilder.shared") : t("reportBuilder.private")}
           </span>
         )}
         {view.schedule && (
-          <span className="small muted row" style={{ gap: "4px", width: "100%" }}>
+          <span className="small muted row u-gap-sp-1 u-width-100">
             <CalendarClock className="ic ic-sm" aria-hidden="true" />
             {view.schedule.active ? cadenceWords(view.schedule) : t("reportBuilder.scheduleStopped")}
           </span>
@@ -417,10 +417,10 @@ export default function ReportBuilder() {
         <main className="main">
           <PageHeader crumbs={[{ label: ws.name, to: base }, { label: t("reportBuilder.analytics"), to: `${base}/analytics` }, { label: t("reportBuilder.reportBuilder2") }]} title={t("reportBuilder.reportBuilder2")} meta={<span>{t("reportBuilder.yourWorkspacesOwnRecords")}</span>} />
           {fileId && (
-            <div style={{ marginBottom: "16px" }}>
+            <div className="u-margin-bottom-sp-4">
               {sentFile ? (
                 <Notice tone="ok" title={t("reportBuilder.yourScheduledReportIs", { viewName: sentFile.viewName })}>
-                  <span className="row" style={{ gap: "12px", flexWrap: "wrap" }}>
+                  <span className="row u-gap-sp-3 u-flex-wrap-wrap">
                     {t("reportBuilder.rowsKeptUntil", { rows: sentFile.rows, date: formatDate(sentFile.expiresAt) })}
                     <button type="button" className="btn btn-primary btn-sm" onClick={() => void fileDownload.run(sentFile.id)}>
                       <Download className="ic" aria-hidden="true" /> {t("reportBuilder.downloadTheFile")}
@@ -438,14 +438,14 @@ export default function ReportBuilder() {
               {fileDownload.error !== null && <ErrorBanner error={fileDownload.error} />}
             </div>
           )}
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(220px, 280px) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+          <div className="u-display-grid u-grid-template-columns-af422a94 u-gap-sp-5 u-align-items-start">
             <aside className="card" aria-label={t("reportBuilder.reportViews")}>
-              <div className="card-b col" style={{ gap: "16px" }}>
+              <div className="card-b col u-gap-sp-4">
                 <section aria-labelledby="rb-starters">
                   <h2 id="rb-starters" className="lbl">
                     {t("reportBuilder.starterViews")}
                   </h2>
-                  <ul className="col" style={{ listStyle: "none", padding: 0, margin: "8px 0 0", gap: "6px" }}>
+                  <ul className="col u-list-style-none u-padding-0 u-margin-sp-2-0-0 u-gap-6px">
                     {views.starters.map((v) => (
                       <ViewButton key={v.id} view={v} active={current?.id === v.id} onPick={() => pick(v)} />
                     ))}
@@ -456,7 +456,7 @@ export default function ReportBuilder() {
                     {t("reportBuilder.savedViews")}
                   </h2>
                   {views.saved.length ? (
-                    <ul className="col" style={{ listStyle: "none", padding: 0, margin: "8px 0 0", gap: "6px" }}>
+                    <ul className="col u-list-style-none u-padding-0 u-margin-sp-2-0-0 u-gap-6px">
                       {views.saved.map((v) => (
                         <ViewButton key={v.id} view={v} active={current?.id === v.id} onPick={() => pick(v)} />
                       ))}
@@ -470,9 +470,9 @@ export default function ReportBuilder() {
                     <h2 id="rb-files" className="lbl">
                       {t("reportBuilder.sentToYou")}
                     </h2>
-                    <ul className="col" style={{ listStyle: "none", padding: 0, margin: "8px 0 0", gap: "6px" }}>
+                    <ul className="col u-list-style-none u-padding-0 u-margin-sp-2-0-0 u-gap-6px">
                       {files.map((f) => (
-                        <li key={f.id} className="row small" style={{ justifyContent: "space-between", gap: "8px" }}>
+                        <li key={f.id} className="row small u-justify-content-space-between u-gap-sp-2">
                           <span>
                             {f.viewName} · {f.period}
                           </span>
@@ -487,31 +487,31 @@ export default function ReportBuilder() {
               </div>
             </aside>
 
-            <div className="col" style={{ gap: "16px", minWidth: 0 }}>
+            <div className="col u-gap-sp-4 u-min-width-0">
               <section className="card" aria-labelledby="rb-build">
                 <div className="card-h">
-                  <h2 id="rb-build" style={{ fontSize: "16px" }}>
+                  <h2 className="fs-lg" id="rb-build">
                     {current ? current.name : t("reportBuilder.buildAReport")}
                   </h2>
                   {current?.starter && <span className="tag">{t("reportBuilder.starterViewReadOnly")}</span>}
                   {current && !current.starter && current.schedule && (
-                    <span className="small muted row" style={{ gap: "4px" }}>
+                    <span className="small muted row u-gap-sp-1">
                       <CalendarClock className="ic ic-sm" aria-hidden="true" />
                       {current.schedule.active ? t("reportBuilder.to3", { cadence: cadenceWords(current.schedule), count: current.schedule.recipients.length }) : current.schedule.stoppedReason ? stoppedWords(current.schedule.stoppedReason) : t("reportBuilder.scheduleStopped")}
                     </span>
                   )}
                 </div>
-                <div className="card-b col" style={{ gap: "16px" }}>
+                <div className="card-b col u-gap-sp-4">
                   <Field id="rb-dataset" label={t("reportBuilder.dataSet")} help={set.description}>
                     <select
-                      className="sel"
+                      className="sel u-max-width-320px"
                       id="rb-dataset"
                       value={d.dataSet}
                       onChange={(e) => {
                         setCurrent(null);
                         change(defaultDefinition(dataSets.find((x) => x.key === (e.target.value as DataSetKey))!));
                       }}
-                      style={{ maxWidth: "320px" }}
+
                     >
                       {dataSets.map((x) => (
                         <option key={x.key} value={x.key} disabled={!x.available}>
@@ -521,9 +521,9 @@ export default function ReportBuilder() {
                     </select>
                   </Field>
 
-                  <fieldset className="col" style={{ border: 0, padding: 0, margin: 0, gap: "8px" }}>
+                  <fieldset className="col u-border-0 u-padding-0 u-margin-0 u-gap-sp-2">
                     <legend className="lbl">{t("reportBuilder.columns")}</legend>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "6px 16px" }}>
+                    <div className="u-display-grid u-grid-template-columns-d0085c2e u-gap-6px-sp-4">
                       {set.columns.map((c) => (
                         <label key={c.key} className="row small" title={c.source}>
                           <input type="checkbox" checked={d.columns.includes(c.key)} onChange={() => toggleColumn(c.key)} disabled={d.columns.length === 1 && d.columns.includes(c.key)} />
@@ -534,7 +534,7 @@ export default function ReportBuilder() {
                     </div>
                   </fieldset>
 
-                  <fieldset className="col" style={{ border: 0, padding: 0, margin: 0, gap: "8px" }}>
+                  <fieldset className="col u-border-0 u-padding-0 u-margin-0 u-gap-sp-2">
                     <legend className="lbl">{t("reportBuilder.filters")}</legend>
                     {d.filters.map((f, i) => (
                       <FilterRow key={i} ds={set} filter={f} index={i} onChange={(nf) => change({ ...d, filters: d.filters.map((x, j) => (j === i ? nf : x)) })} onRemove={() => change({ ...d, filters: d.filters.filter((_, j) => j !== i) })} />
@@ -573,31 +573,31 @@ export default function ReportBuilder() {
                   </div>
 
                   {grouped && (
-                    <fieldset className="col" style={{ border: 0, padding: 0, margin: 0, gap: "8px" }}>
+                    <fieldset className="col u-border-0 u-padding-0 u-margin-0 u-gap-sp-2">
                       <legend className="lbl">{t("reportBuilder.summaries")}</legend>
                       <div className="filterbar">
                         {d.aggregates.map((a) => (
                           <span key={aggregateKey(a)} className="chip">
                             {aggregateLabel(a.fn, set.columns.find((c) => c.key === a.column)?.label ?? a.column ?? "")}
-                            <button type="button" className="iconbtn" aria-label={t("reportBuilder.remove", { summary: aggregateLabel(a.fn, set.columns.find((c) => c.key === a.column)?.label ?? a.column ?? "").toLowerCase() })} onClick={() => change({ ...d, aggregates: d.aggregates.filter((x) => aggregateKey(x) !== aggregateKey(a)), sort: [] })} style={{ width: "20px", height: "20px" }}>
+                            <button type="button" className="iconbtn u-width-sp-5 u-height-sp-5" aria-label={t("reportBuilder.remove", { summary: aggregateLabel(a.fn, set.columns.find((c) => c.key === a.column)?.label ?? a.column ?? "").toLowerCase() })} onClick={() => change({ ...d, aggregates: d.aggregates.filter((x) => aggregateKey(x) !== aggregateKey(a)), sort: [] })}>
                               <X className="ic ic-sm" aria-hidden="true" />
                             </button>
                           </span>
                         ))}
                       </div>
-                      <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+                      <div className="row u-gap-sp-2 u-flex-wrap-wrap">
                         <label className="sr" htmlFor="rb-agg">
                           {t("reportBuilder.addASummary")}
                         </label>
                         <select
-                          className="sel"
+                          className="sel u-max-width-320px"
                           id="rb-agg"
                           value=""
                           onChange={(e) => {
                             const [fn, column] = e.target.value.split(":") as [Aggregate["fn"], string | undefined];
                             if (fn) addAggregate(fn === "count" ? { fn } : { fn, column: column! });
                           }}
-                          style={{ maxWidth: "320px" }}
+
                         >
                           <option value="">{t("reportBuilder.addASummary2")}</option>
                           <option value="count">{t("reportBuilder.count")}</option>
@@ -634,7 +634,7 @@ export default function ReportBuilder() {
                   </div>
 
                   {(preview.error ?? download.error ?? update.error ?? remove.error) !== null && <ErrorBanner error={preview.error ?? download.error ?? update.error ?? remove.error} />}
-                  <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+                  <div className="row u-gap-sp-2 u-flex-wrap-wrap">
                     <button type="button" className="btn btn-primary" onClick={() => void preview.run(d).then((r) => r && setResult(r))} disabled={preview.state === "saving"}>
                       <Play className="ic" aria-hidden="true" /> {t("reportBuilder.preview")}
                     </button>
@@ -690,12 +690,12 @@ export default function ReportBuilder() {
 
               <section className="card" aria-labelledby="rb-preview">
                 <div className="card-h">
-                  <h2 id="rb-preview" style={{ fontSize: "16px" }}>
+                  <h2 className="fs-lg" id="rb-preview">
                     {t("reportBuilder.preview")}
                   </h2>
                   {result && <span className="small muted">{result.truncated ? t(grouped ? "reportBuilder.showingFirstGroups" : "reportBuilder.showingFirstRows", { shown: result.rows.length, total: result.total }) : t(grouped ? "reportBuilder.groupCount" : "reportBuilder.rowCount", { count: result.total })}</span>}
                 </div>
-                <div className="card-b col" style={{ gap: "12px" }}>
+                <div className="card-b col u-gap-sp-3">
                   {result?.warnings.map((w) => (
                     <Notice key={w} tone="warn" title={t("reportBuilder.note")}>
                       {w}

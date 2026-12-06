@@ -15,7 +15,11 @@ import { usePeople, type Person } from "./shared.tsx";
 import { VerificationBadge } from "../../components/status.tsx";
 import { ReviewSettingsCard } from "./ReviewParity.tsx";
 import { readyToCommit } from "../../lib/panelNav.ts";
+import { useToast } from "../../components/Toast.tsx";
+import { translator } from "../../i18n/index.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
+
+const shared = translator("shared");
 
 const REVIEWER_ROLES = ["reviewer", "external_reviewer", "program_officer", "admin", "finance"];
 const STATUS_TEXT: Record<Assignment["status"], () => string> = {
@@ -39,7 +43,7 @@ function AutoAssignDialog({ competitionId, stage, onClose, onDone }: { competiti
         {run.error !== null && <ErrorBanner error={run.error} />}
         <Field id="auto-per" label={t("reviewAssignment.reviewersPerApplication")} help={t("reviewAssignment.fillsTheGapsOnly")}>
           <input
-            className="inp"
+            className="inp u-width-100px"
             id="auto-per"
             inputMode="numeric"
             value={per}
@@ -47,7 +51,7 @@ function AutoAssignDialog({ competitionId, stage, onClose, onDone }: { competiti
               setPer(e.target.value);
               setPlan(null);
             }}
-            style={{ width: "100px" }}
+
           />
         </Field>
         {plan && (
@@ -137,6 +141,7 @@ export default function ReviewAssignment() {
   const [dialog, setDialog] = useState<"auto" | "invite" | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [hint, setHint] = useState<string | null>(null);
+  const toast = useToast();
   const toggle = useApiMutation(async (api, applicationId: string, reviewer: Person, existing: Assignment | undefined) => {
     if (existing) return api.updateAssignment(existing.id, { action: "recuse", reason: t("reviewAssignment.removedByStaff") });
     return api.createAssignment({ applicationId, reviewerUserId: reviewer.userId, ...(stage ? { stage: stage.key } : {}) });
@@ -166,7 +171,7 @@ export default function ReviewAssignment() {
                   <span>·</span>
                   <label className="row">
                     {t("reviewAssignment.stage")}
-                    <select className="sel" style={{ width: "auto", height: "28px" }} value={stage.key} onChange={(e) => setParams({ competition: competition.id, stage: e.target.value })}>
+                    <select className="sel u-width-auto u-height-sp-7" value={stage.key} onChange={(e) => setParams({ competition: competition.id, stage: e.target.value })}>
                       {competition.stages.map((s) => (
                         <option key={s.key} value={s.key}>
                           {s.label}
@@ -205,7 +210,7 @@ export default function ReviewAssignment() {
               <div className="card-h">
                 <h2 id="panels-h">{t("funderPanel.panelAndDecisions")}</h2>
               </div>
-              <ul className="card-b" style={{ margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+              <ul className="card-b u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-2">
                 {ready.map((c) => (
                   <li key={c.id}>
                     <Link to={`${base}/competitions/${c.id}/panel`}>{c.title}</Link>
@@ -242,10 +247,10 @@ export default function ReviewAssignment() {
                     <th>{t("reviewAssignment.reviewer")}</th>
                     {rows.map((a) => (
                       <th key={a.id}>
-                        <div className="col" style={{ gap: "2px", alignItems: "center" }}>
+                        <div className="col u-gap-2px u-align-items-center">
                           <Link to={`${base}/applications/${a.id}`}>{a.applicant.name ?? a.title}</Link>
                           <VerificationBadge verification={a.applicant.verification} level={a.applicant.level} />
-                          <span className="xs muted" style={{ textTransform: "none", letterSpacing: 0 }}>
+                          <span className="xs muted u-text-transform-none u-letter-spacing-0">
                             {t("reviewAssignment.assigned", { active: active(a.id) })}
                           </span>
                         </div>
@@ -257,7 +262,7 @@ export default function ReviewAssignment() {
                 <tbody>
                   {reviewers.map((r) => (
                     <tr key={r.userId}>
-                      <td style={{ padding: "6px 12px" }}>
+                      <td className="u-padding-6px-sp-3">
                         <div className="ent">
                           <span className="nm">{r.name}</span>
                           <span className="small muted">{r.role.replace(/_/g, " ") || t("reviewAssignment.reviewer2")}</span>
@@ -279,10 +284,21 @@ export default function ReviewAssignment() {
                               title={label}
                               disabled={coi || locked || toggle.state === "saving"}
                               onClick={async () => {
+                                const removing = on;
                                 const out = await toggle.run(a.id, r, on ? x : undefined);
                                 if (!out) return;
                                 setHint(out.coiHint?.detail ?? null);
                                 assignments.reload();
+                                if (removing) {
+                                  toast({
+                                    message: shared("toast.reviewerRemoved"),
+                                    onUndo: () => {
+                                      void toggle.run(a.id, r, undefined).then((restored) => {
+                                        if (restored) assignments.reload();
+                                      });
+                                    },
+                                  });
+                                }
                               }}
                             >
                               {coi ? <Slash className="ic ic-sm" aria-hidden="true" /> : on ? <Check className="ic ic-sm" aria-hidden="true" /> : null}

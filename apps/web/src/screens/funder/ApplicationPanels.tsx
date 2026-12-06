@@ -97,7 +97,7 @@ export function BudgetPanel({ app }: { app: InboxApplication }) {
         const over = requested !== null && total > requested;
         return (
           <div key={`${b.form}-${b.field}`}>
-            <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("applicationPanels.scrollable", { field: b.field })}>
+            <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("applicationPanels.scrollable", { field: b.field })}>
               <table className="tbl bud" aria-label={`${b.field} · ${b.form}`}>
                 <thead>
                   <tr>
@@ -111,7 +111,7 @@ export function BudgetPanel({ app }: { app: InboxApplication }) {
                     <tr key={i}>
                       <td>{r.label ?? words(r.category)}</td>
                       <td className="num">{formatMinor(r.amountMinor, r.currency)}</td>
-                      <td style={{ whiteSpace: "normal" }}>{r.notes ?? ""}</td>
+                      <td className="u-white-space-normal">{r.notes ?? ""}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -142,7 +142,7 @@ export function DocumentsPanel({ app }: { app: InboxApplication }) {
         <h3>{t("applicationPanels.documents")}</h3>
         <span className="small muted">{t("applicationPanels.fileCount", { count: docs.length })}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
         {!docs.length && <p className="muted small">{t("applicationPanels.noFilesAreAttached")}</p>}
         {docs.map((d, i) => {
           const ext = /\.([a-z0-9]{2,4})$/i.exec(d.name)?.[1]?.toLowerCase() ?? "";
@@ -199,23 +199,23 @@ export function AiSummaryPanel({ applicationId }: { applicationId: string }) {
   return (
     <section className="assist" aria-labelledby="ai-summary-h">
       <div className="hd">
-        <Sparkles className="ic" aria-hidden="true" style={{ color: "var(--s-agent-fg)" }} />
+        <Sparkles className="ic u-c-agent" aria-hidden="true" />
         <span id="ai-summary-h">{t("applicationPanels.aiSummary")}</span>
         <span className="draft-mark">
           <TriangleExclamationPoint className="ic ic-sm" aria-hidden="true" />
           {view?.label ?? t("applicationPanels.reviewBeforeRelyingOn")}
         </span>
       </div>
-      <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px" }}>
+      <div className="u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px fs-sm">
         {kept.status === "loading" && !written ? <p className="muted small" role="status">{t("applicationPanels.lookingForThisApplications")}</p> : null}
         {kept.status === "error" ? <ErrorBanner error={kept.error} onRetry={kept.reload} title={t("applicationPanels.theSummaryCouldNot")} /> : null}
         {s ? (
-          <div className="col" style={{ gap: "8px" }} aria-label={t("applicationPanels.aiSummaryOfThis")} role="group">
+          <div className="col u-gap-sp-2" aria-label={t("applicationPanels.aiSummaryOfThis")} role="group">
             <p>{s.summary}</p>
             {s.strengths.length > 0 && <DraftList title={t("applicationPanels.strengths")} items={s.strengths} />}
             {s.openQuestions.length > 0 && <DraftList title={t("applicationPanels.openQuestions")} items={s.openQuestions} />}
             {s.quotes.map((q, i) => (
-              <blockquote key={i} className="cmt" style={{ margin: 0 }}>
+              <blockquote key={i} className="cmt u-margin-0">
                 <span className="fld-ref">{t("applicationPanels.applicantSupplied", { field: q.field })}</span>
                 <span className="bd">“{q.text}”</span>
               </blockquote>
@@ -235,8 +235,8 @@ export function AiSummaryPanel({ applicationId }: { applicationId: string }) {
             <p className="muted small">{t("applicationPanels.noSummaryYetFor", { remaining: view.quota.remaining })}</p>
             <button
               type="button"
-              className="btn btn-sm btn-secondary"
-              style={{ alignSelf: "flex-start" }}
+              className="btn btn-sm btn-secondary u-align-self-flex-start"
+
               disabled={spent || write.state === "saving"}
               onClick={async () => {
                 const r = await write.run();
@@ -270,7 +270,7 @@ export function AssistantPanel({ app, rubricId, criterionLabel }: { app: InboxAp
   return (
     <section className="assist" aria-labelledby="assist-h">
       <div className="hd">
-        <Sparkles className="ic" aria-hidden="true" style={{ color: "var(--s-agent-fg)" }} />
+        <Sparkles className="ic u-c-agent" aria-hidden="true" />
         <span id="assist-h">{t("applicationPanels.assistant")}</span>
         <span className="draft-mark">{t("applicationPanels.draftReviewBeforeUse")}</span>
         {latest && (
@@ -279,9 +279,9 @@ export function AssistantPanel({ app, rubricId, criterionLabel }: { app: InboxAp
           </span>
         )}
       </div>
-      <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "13px" }}>
+      <div className="u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-sp-3 fs-sm">
         <p className="muted small">{t("applicationPanels.draftsAreWrittenFrom")}</p>
-        <div className="row wrap" style={{ gap: "8px" }}>
+        <div className="row wrap u-gap-sp-2">
           <button
             type="button"
             className="btn btn-sm btn-secondary"
@@ -298,14 +298,14 @@ export function AssistantPanel({ app, rubricId, criterionLabel }: { app: InboxAp
         {spent && <p className="help">{t("applicationPanels.thisMonthsDraftsAre", { date: new Date(latest.resetsAt).toLocaleDateString(intlLocale(), { month: "short", day: "numeric", timeZone: "UTC" }) })}</p>}
         {compare.error !== null && <ErrorBanner error={compare.error} title={t("applicationPanels.theAssistantCouldNot2")} />}
         {comparison && (
-          <div className="col" style={{ gap: "8px" }} aria-label={t("applicationPanels.rubricComparisonDraft")} role="group">
+          <div className="col u-gap-sp-2" aria-label={t("applicationPanels.rubricComparisonDraft")} role="group">
             <h4>{t("applicationPanels.againstTheRubric")}</h4>
             {comparison.criteria.map((c) => (
-              <div key={c.key} className="col" style={{ gap: "4px" }}>
+              <div key={c.key} className="col u-gap-sp-1">
                 <div className="b">{criterionLabel(c.key)}</div>
                 <p>{c.observations}</p>
                 {c.evidence.map((q, i) => (
-                  <blockquote key={i} className="cmt" style={{ margin: 0 }}>
+                  <blockquote key={i} className="cmt u-margin-0">
                     <span className="fld-ref">{t("applicationPanels.applicantSupplied", { field: q.field })}</span>
                     <span className="bd">“{q.text}”</span>
                   </blockquote>
@@ -325,7 +325,7 @@ function DraftList({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
       <div className="eyebrow">{title}</div>
-      <ul style={{ listStyle: "disc", paddingLeft: "18px", marginTop: "4px" }}>
+      <ul className="u-list-style-disc u-padding-left-18px u-margin-top-sp-1">
         {items.map((s, i) => (
           <li key={i}>{s}</li>
         ))}

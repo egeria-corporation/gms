@@ -38,19 +38,19 @@ export function ApprovalDetail({ approvalId, base, title }: { approvalId: string
         <h3 id="request-detail-h">{t("approvalDetail.requestDetail")}</h3>
         <span className="small muted">{title}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
         {detail.status === "loading" && <Loading label={t("approvalDetail.loadingTheRequest")} />}
         {detail.status === "error" && <ErrorBanner error={detail.error} onRetry={detail.reload} />}
         {detail.data && (
           <>
-            <div className="col" style={{ gap: "6px" }}>
+            <div className="col u-gap-6px">
               <span className="eyebrow">{t("approvalDetail.exactInputs")}</span>
-              <pre tabIndex={0} role="region" aria-label={t("approvalDetail.toolInputAsThe")} style={{ margin: 0, maxHeight: "200px", overflow: "auto" }}>
+              <pre className="u-margin-0 u-max-height-200px u-overflow-auto" tabIndex={0} role="region" aria-label={t("approvalDetail.toolInputAsThe")}>
                 {JSON.stringify({ tool: detail.data.approval.tool, input: detail.data.approval.input }, null, 2)}
               </pre>
             </div>
             {apps.length > 0 && (
-              <div className="col" style={{ gap: "6px" }}>
+              <div className="col u-gap-6px">
                 <span className="eyebrow">{t("approvalDetail.affectedCount", { count: apps.length })}</span>
                 <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("approvalDetail.applicationsAffectedScrollable")}>
                   <table className="tbl mini" aria-label={t("approvalDetail.applicationsAffected2")}>
@@ -84,12 +84,12 @@ export function ApprovalDetail({ approvalId, base, title }: { approvalId: string
               </div>
             )}
             {templateId && current && (
-              <div className="col" style={{ gap: "6px" }}>
-                <div className="row" style={{ justifyContent: "space-between" }}>
+              <div className="col u-gap-6px">
+                <div className="row u-justify-content-space-between">
                   <span className="eyebrow">
                     {t("approvalDetail.letterPreviewOf", { index: index + 1, count: apps.length })}
                   </span>
-                  <span className="row" style={{ gap: "4px" }}>
+                  <span className="row u-gap-sp-1">
                     <button type="button" className="iconbtn" aria-label={t("approvalDetail.previousLetter")} disabled={index === 0} title={index === 0 ? t("approvalDetail.atTheFirst") : undefined} onClick={() => setLetter(index - 1)}>
                       <ChevronLeft className="ic" aria-hidden="true" />
                     </button>
@@ -103,7 +103,7 @@ export function ApprovalDetail({ approvalId, base, title }: { approvalId: string
                 {preview.data && (
                   <div className="letter" aria-label={t("approvalDetail.letterTo", { name: current.applicant.name ?? t("approvalDetail.theApplicant") })} role="group">
                     {preview.data.subject && <div className="b">{preview.data.subject}</div>}
-                    <div style={{ whiteSpace: "pre-wrap" }}>{preview.data.text}</div>
+                    <div className="u-white-space-pre-wrap">{preview.data.text}</div>
                   </div>
                 )}
                 <p className="small muted">{t("approvalDetail.renderedByTheServer")}</p>

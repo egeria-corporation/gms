@@ -63,9 +63,9 @@ export function Avatar({ person, size = "sm" }: { person: Person | null; size?: 
 }
 
 const ELIGIBILITY = {
-  true: { icon: CircleCheck, get label() { return t("funderShared.eligibility.pass"); }, color: "#0B5E47" },
-  false: { icon: CircleX, get label() { return t("funderShared.eligibility.fail"); }, color: "#9B1C1C" },
-  unknown: { icon: CircleDashed, get label() { return t("funderShared.eligibility.unknown"); }, color: "#4A5C5A" },
+  true: { icon: CircleCheck, get label() { return t("funderShared.eligibility.pass"); }, tone: "text-ok" },
+  false: { icon: CircleX, get label() { return t("funderShared.eligibility.fail"); }, tone: "text-dng" },
+  unknown: { icon: CircleDashed, get label() { return t("funderShared.eligibility.unknown"); }, tone: "text-ink-500" },
 } as const;
 
 /** Eligibility is three-valued: unknown is shown as unknown, never as pass or fail. */
@@ -73,7 +73,7 @@ export function EligibilityMark({ value }: { value: boolean | "unknown" | null |
   const look = ELIGIBILITY[String(value ?? "unknown") as keyof typeof ELIGIBILITY] ?? ELIGIBILITY.unknown;
   const Icon = look.icon;
   return (
-    <span className="row" style={{ gap: "5px", color: look.color, fontWeight: 700 }}>
+    <span className={`row u-gap-5px u-fw-700 ${look.tone}`}>
       <Icon className="ic" aria-hidden="true" />
       {look.label}
     </span>

@@ -10,6 +10,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { BadgeCheck, CircleDashed, ExternalLink, IdCard, Pencil, ShieldCheck } from "lucide-react";
+import { LevelBadge } from "../../components/status.tsx";
 import { forgetReferral, pendingReferral, type FunderSeenField, type ReusableProfile } from "../../api/loops.ts";
 import { useLoopsApi, useLoopsQuery } from "../../api/loopsHooks.ts";
 import { usePassportFlags } from "../../api/launchHooks.ts";
@@ -73,7 +74,7 @@ function Fields({ profile }: { profile: ReusableProfile }) {
   return (
     <dl className="kv">
       {profile.fields.map((f) => (
-        <div key={f.key} style={{ display: "contents" }}>
+        <div className="u-display-contents" key={f.key}>
           <dt>{t(FIELD_KEY[f.key])}</dt>
           <dd>{(f.key === "orgType" ? orgTypeLabel(f.value) : f.value) ?? <span className="muted">{t("yourProfile.notGiven")}</span>}</dd>
         </div>
@@ -85,20 +86,20 @@ function Fields({ profile }: { profile: ReusableProfile }) {
 function Links({ profile }: { profile: ReusableProfile }) {
   const flags = usePassportFlags();
   return (
-    <div className="row" style={{ gap: "16px", flexWrap: "wrap" }}>
+    <div className="row u-gap-sp-4 u-flex-wrap-wrap">
       {profile.editUrl ? (
-        <a href={profile.editUrl} className="b row" style={{ gap: "6px" }}>
+        <a href={profile.editUrl} className="b row u-gap-6px">
           <ExternalLink className="ic ic-sm" aria-hidden="true" />
           {t("yourProfile.editInPassport")}
         </a>
       ) : profile.editPath ? (
-        <Link to={profile.editPath} className="b row" style={{ gap: "6px" }}>
+        <Link to={profile.editPath} className="b row u-gap-6px">
           <Pencil className="ic ic-sm" aria-hidden="true" />
           {t("yourProfile.edit")}
         </Link>
       ) : null}
       {profile.verifyPath && flags.linking && (
-        <Link to={profile.verifyPath} className="b row" style={{ gap: "6px" }}>
+        <Link to={profile.verifyPath} className="b row u-gap-6px">
           <ShieldCheck className="ic ic-sm" aria-hidden="true" />
           {t("yourProfile.verify")}
         </Link>
@@ -107,7 +108,7 @@ function Links({ profile }: { profile: ReusableProfile }) {
   );
 }
 
-export function YourProfilePanel({ compact = false }: { compact?: boolean }) {
+export function YourProfilePanel({ compact = false, variant = "full" }: { compact?: boolean; variant?: "full" | "side" | "disclosure" }) {
   useApplicantText();
   const ws = useWorkspace("applicant");
   usePendingClaim(ws.id, (ws.member.role ?? "admin") === "admin");
@@ -115,20 +116,45 @@ export function YourProfilePanel({ compact = false }: { compact?: boolean }) {
   if (query.status === "loading") return null;
   if (query.status === "error") return compact ? null : <ErrorBanner error={query.error} onRetry={query.reload} title={t("yourProfile.notLoaded")} />;
   const p = query.data;
+  if (variant === "disclosure") {
+    return (
+      <details>
+        <summary className="b small">{t("yourProfile.seeWhatFundersSee")}</summary>
+        <div className="stack-12 u-margin-top-10px">
+          <Fields profile={p} />
+          <Links profile={p} />
+        </div>
+      </details>
+    );
+  }
+  if (variant === "side") {
+    const name = p.fields.find((f) => f.key === "legalName")?.value || ws.name;
+    return (
+      <section className="card" aria-label={t("yourProfile.title")}>
+        <div className="card-b stack-8">
+          <h2 id="your-profile-side" className="fs-lg">{name}</h2>
+          <p className="small muted">{t("yourProfile.reused")}</p>
+          <ProfileSource profile={p} />
+          {p.verified && p.level ? <LevelBadge level={p.level} /> : null}
+          <Links profile={p} />
+        </div>
+      </section>
+    );
+  }
   if (compact)
     return (
       <section className="card" aria-labelledby="your-profile-compact">
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
+          <div className="row u-gap-10px u-flex-wrap-wrap">
             <IdCard className="ic" aria-hidden="true" />
-            <h2 id="your-profile-compact" style={{ fontSize: "14px" }}>
+            <h2 className="fs-md" id="your-profile-compact">
               {t("yourProfile.reused")}
             </h2>
             <ProfileSource profile={p} />
           </div>
           <details>
             <summary className="b small">{t("yourProfile.seeWhatFundersSee")}</summary>
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "10px" }}>
+            <div className="u-display-flex u-flex-direction-column u-gap-10px u-margin-top-10px">
               <Fields profile={p} />
               <Links profile={p} />
             </div>
@@ -138,14 +164,14 @@ export function YourProfilePanel({ compact = false }: { compact?: boolean }) {
     );
   return (
     <section className="card" aria-labelledby="your-profile">
-      <div className="card-h" style={{ flexWrap: "wrap", gap: "8px" }}>
-        <h2 id="your-profile" style={{ fontSize: "18px" }} className="row">
+      <div className="card-h u-flex-wrap-wrap u-gap-sp-2">
+        <h2 id="your-profile" className="row fs-xl">
           <IdCard className="ic" aria-hidden="true" />
           {t("yourProfile.title")}
         </h2>
         <ProfileSource profile={p} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         <p>{t("yourProfile.reused")}</p>
         <p className="small muted">{p.verified ? t("yourProfile.verifiedNote") : t("yourProfile.selfDeclaredNote")}</p>
         <Fields profile={p} />

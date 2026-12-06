@@ -99,6 +99,8 @@ export interface FormViewProps {
   language?: FormLanguage;
   /** The funder's own preview: show the assistant's unreviewed translation drafts too. */
   previewDrafts?: boolean;
+  /** Extra copy under a section title, keyed by the section's own label. */
+  sectionExtra?: (label: string) => ReactNode;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -225,6 +227,7 @@ interface Ctx {
   text: FormText;
   /** The page's language. */
   pageLang: string;
+  sectionExtra?: (label: string) => ReactNode;
 }
 
 /**
@@ -303,18 +306,19 @@ function FormBody(props: FormViewProps) {
     passportLinked: props.passportLinked ?? true,
     text,
     pageLang,
+    sectionExtra: props.sectionExtra,
   };
 
   const body = <Element el={form.uiSchema} path="" ctx={ctx} />;
-  if (mode === "print") return <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>{body}</div>;
+  if (mode === "print") return <div className="u-display-flex u-flex-direction-column u-gap-14px">{body}</div>;
   // Reviewers and staff may read the questions in the form's other language.
   const canSwitch = (mode === "reviewer" || mode === "funder") && !props.language && text.languages.length > 1;
   return (
-    <div className="gms-form" data-mode={mode} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div className="gms-form u-display-flex u-flex-direction-column u-gap-sp-4" data-mode={mode}>
       {(canSwitch || text.coverage !== "full") && (
-        <div className="row" style={{ gap: "12px", flexWrap: "wrap", justifyContent: "space-between" }}>
+        <div className="row u-gap-sp-3 u-flex-wrap-wrap u-justify-content-space-between">
           {text.coverage !== "full" ? (
-            <p className="row small muted" style={{ gap: "6px" }} data-testid="form-language-note">
+            <p className="row small muted u-gap-6px" data-testid="form-language-note">
               <Languages className="ic ic-sm" aria-hidden="true" />
               {t(text.coverage === "none" ? "form.language.notTranslated" : "form.language.partlyTranslated", { language: text.source })}
             </p>
@@ -322,7 +326,7 @@ function FormBody(props: FormViewProps) {
             <span />
           )}
           {canSwitch && (
-            <div className="row" style={{ gap: "8px" }}>
+            <div className="row u-gap-sp-2">
               <span className="small muted" id={`${uid}-language`}>
                 {t("form.language.questionsIn")}
               </span>
@@ -366,7 +370,7 @@ function Element({ el, path, ctx }: { el: UiElement; path: string; ctx: Ctx }) {
     case "Category":
       if (ctx.mode === "print") {
         return (
-          <section style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          <section className="u-display-flex u-flex-direction-column u-gap-sp-2">
             <h2>{title && <Shown s={title} page={ctx.pageLang} />}</h2>
             {children}
           </section>
@@ -375,9 +379,12 @@ function Element({ el, path, ctx }: { el: UiElement; path: string; ctx: Ctx }) {
       return (
         <section className="card" aria-label={title?.text}>
           <div className="card-h">
-            <h3>{title && <Shown s={title} page={ctx.pageLang} />}</h3>
+            <div>
+              <h3>{title && <Shown s={title} page={ctx.pageLang} />}</h3>
+              {el.label && ctx.sectionExtra?.(el.label)}
+            </div>
           </div>
-          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
             {children}
           </div>
         </section>
@@ -385,7 +392,7 @@ function Element({ el, path, ctx }: { el: UiElement; path: string; ctx: Ctx }) {
     case "Categorization":
       return <Categorization el={el} path={path} ctx={ctx} />;
     default:
-      return <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>{children}</div>;
+      return <div className="u-display-flex u-flex-direction-column u-gap-sp-4">{children}</div>;
   }
 }
 
@@ -414,7 +421,7 @@ function Categorization({ el, path, ctx }: { el: UiLayout; path: string; ctx: Ct
     return ctx.errors.filter((err) => paths.some((p) => (err.field === p || err.field.startsWith(p + "/")) && ctx.showError(p))).length;
   };
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
       <div className="tabs" role="tablist" aria-label={sectionText(ctx, path, el.label)?.text ?? t("form.sections")}>
         {categories.map((c, i) => {
           const n = countErrors(c);
@@ -435,7 +442,7 @@ function Categorization({ el, path, ctx }: { el: UiLayout; path: string; ctx: Ct
         })}
       </div>
       {current && (
-        <div role="tabpanel" aria-label={currentTitle?.text} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-4" role="tabpanel" aria-label={currentTitle?.text}>
           {current.elements.map((child, i) => (
             <Element key={i} el={child} path={`${atOf(current)}/elements/${i}`} ctx={ctx} />
           ))}
@@ -472,7 +479,7 @@ function Control({ control, ctx }: { control: UiControl; ctx: Ctx }) {
           {ctx.mode === "funder" && source && <ProvenanceChip source={source} forApplicant={false} />}
         </div>
         {ctx.masked.has(path) ? (
-          <span className="masked" style={{ alignSelf: "flex-start" }}>
+          <span className="masked u-align-self-flex-start">
             <EyeOff className="ic ic-sm" aria-hidden="true" />
             {t("form.hiddenFromExternalReviewers")}
           </span>
@@ -552,7 +559,7 @@ function Control({ control, ctx }: { control: UiControl; ctx: Ctx }) {
           · {t("form.passportReadOnly")}
         </span>
       )}
-      <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start", gap: "12px" }}>
+      <div className="row u-justify-content-space-between u-align-items-flex-start u-gap-sp-3">
         <span className="help" id={`${id}-help`}>
           {help}
         </span>
@@ -658,7 +665,7 @@ function ReadValue({ schema, widget, value, option, page }: { schema: FormSchema
   if (widget === "address" && isPlainObject(value)) {
     const line3 = [value.city, value.region, value.postalCode].filter(Boolean).join(", ");
     return (
-      <div style={{ whiteSpace: "pre-line" }}>
+      <div className="u-white-space-pre-line">
         {[value.line1, value.line2, line3, value.country].filter((s) => typeof s === "string" && s).join("\n")}
       </div>
     );
@@ -678,7 +685,7 @@ function ReadValue({ schema, widget, value, option, page }: { schema: FormSchema
   if (typeof value === "string") {
     if (schema.format === "date" || schema.format === "date-time") return <div>{formatDate(value)}</div>;
     if (schema.enum?.includes(value)) return <div><Shown s={option(value)} page={page} /></div>;
-    return <div style={{ whiteSpace: "pre-wrap" }}>{value}</div>;
+    return <div className="u-white-space-pre-wrap">{value}</div>;
   }
   if (typeof value === "number") return <div>{value.toLocaleString(intlLocale())}</div>;
   if (Array.isArray(value)) {
@@ -724,7 +731,7 @@ function ReadValue({ schema, widget, value, option, page }: { schema: FormSchema
     return (
       <dl className="kv">
         {Object.entries(value).map(([k, v]) => (
-          <div key={k} style={{ display: "contents" }}>
+          <div className="u-display-contents" key={k}>
             <dt>{schema.properties?.[k]?.title ?? titleCase(k)}</dt>
             <dd>{formatCell(v)}</dd>
           </div>
@@ -761,7 +768,7 @@ function BudgetRead({ rows, option, page }: { rows: Json; option: OptionText; pa
             <tr key={i}>
               <td>{typeof r.label === "string" ? r.label : typeof r.category === "string" ? <Shown s={option(r.category)} page={page} /> : ""}</td>
               <td className="num">{formatMoney(r.amount)}</td>
-              <td style={{ whiteSpace: "normal" }}>{String(r.notes ?? "")}</td>
+              <td className="u-white-space-normal">{String(r.notes ?? "")}</td>
             </tr>
           ))}
         </tbody>
@@ -903,7 +910,7 @@ function Input(props: InputProps & { widget: WidgetName | undefined; required: b
   if (schema.type === "array" && schema.items?.enum) {
     const selected = Array.isArray(value) ? value : [];
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
         {schema.items.enum.map((o) => {
           const on = selected.includes(o);
           return (
@@ -984,10 +991,10 @@ function MoneyInput({ path, opts, value, ctx, invalid, base }: InputProps & { ba
   const currency = opts.currency ?? (isMoney(value) ? value.currency : "USD");
   const amount = isPlainObject(value) && typeof value.amount === "string" ? value.amount : "";
   return (
-    <div className="row" style={{ gap: "8px" }}>
+    <div className="row u-gap-sp-2">
       <input
         {...base}
-        className={cls("inp", invalid)}
+        className={[cls("inp", invalid), "u-text-align-right"].filter(Boolean).join(" ")}
         inputMode="decimal"
         value={amount}
         placeholder="0.00"
@@ -995,7 +1002,7 @@ function MoneyInput({ path, opts, value, ctx, invalid, base }: InputProps & { ba
           const cleaned = e.target.value.replace(/[^0-9.]/g, "");
           ctx.set(path, cleaned === "" ? undefined : { amount: cleaned, currency });
         }}
-        style={{ textAlign: "right" }}
+
       />
       <span className="tag">{currency}</span>
     </div>
@@ -1033,7 +1040,7 @@ function AddressInput({ id, path, value, ctx, disabled }: InputProps) {
     );
   };
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-3">
       {field("line1", t("form.address.line1"), "address-line1")}
       {field("line2", t("form.address.line2"), "address-line2")}
       <div className="fld-row">
@@ -1052,14 +1059,14 @@ function SignatureInput({ id, path, value, ctx, disabled, invalid }: InputProps)
   const v = isPlainObject(value) ? value : {};
   const update = (patch: JsonObject) => ctx.set(path, { ...v, ...patch });
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-10px">
       <div className="fld">
         <label className="lbl" htmlFor={sub(id, "name")}>
           {t("form.typeYourFullLegalName")}
         </label>
         <input
           id={sub(id, "name")}
-          className={cls("inp", invalid)}
+          className={[cls("inp", invalid), "u-font-family-font-emphasis u-font-style-italic"].filter(Boolean).join(" ")}
           disabled={disabled}
           autoComplete="name"
           value={typeof v.name === "string" ? v.name : ""}
@@ -1072,7 +1079,7 @@ function SignatureInput({ id, path, value, ctx, disabled, invalid }: InputProps)
             }, 150);
           }}
           onChange={(e) => update({ name: e.target.value })}
-          style={{ fontFamily: "var(--font-emphasis)", fontStyle: "italic" }}
+
         />
       </div>
       <label className="cb">
@@ -1111,7 +1118,7 @@ function FileInput({ id, path, value, ctx, disabled, describedBy, label }: Input
   const input = useRef<HTMLInputElement>(null);
   const v = isPlainObject(value) ? value : null;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
       {v && (
         <div className="doc">
           <span className="ft">{t("form.file")}</span>
@@ -1203,7 +1210,7 @@ function BudgetInput({ id, path, opts, value, ctx, disabled }: InputProps) {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
       <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("form.tableScrollable")}>
         <table className="tbl bud">
           <thead>
@@ -1239,7 +1246,7 @@ function BudgetInput({ id, path, opts, value, ctx, disabled }: InputProps) {
                   <td className="num">
                     <input
                       id={i === 0 ? id : undefined}
-                      className="inp"
+                      className="inp u-text-align-right u-width-140px"
                       inputMode="decimal"
                       aria-label={name ? t("form.amountFor", { name }) : t("form.amountForRow", { row: i + 1 })}
                       disabled={disabled}
@@ -1250,7 +1257,7 @@ function BudgetInput({ id, path, opts, value, ctx, disabled }: InputProps) {
                         const cleaned = e.target.value.replace(/[^0-9.]/g, "");
                         patch(i, { amount: cleaned === "" ? "" : { amount: cleaned, currency } });
                       }}
-                      style={{ textAlign: "right", width: "140px" }}
+
                     />
                   </td>
                   <td>
@@ -1395,7 +1402,7 @@ function RepeatingGroup({ path, schema, value, ctx, disabled, label }: InputProp
     ctx.set(path, next);
   };
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
       {rows.length > 0 && (
         <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("form.tableScrollable")}>
           <table className="tbl">

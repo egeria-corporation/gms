@@ -25,12 +25,12 @@ export function GrantDocuments({ award, base }: { award: AwardDetail; base: stri
   return (
     <section className="card" id="documents" aria-labelledby="grant-docs-h">
       <div className="card-h">
-        <h2 id="grant-docs-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="grant-docs-h">
           {t("grantExtras.documents")}
         </h2>
         <span className="small muted">{award.funder.name ? t("grantExtras.fromFunder", { funder: award.funder.name }) : t("grantExtras.fromYourFunder")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
         {ag ? (
           <div className="doc">
             <span className="ft ft-pdf">PDF</span>
@@ -92,8 +92,8 @@ export function GrantMessages({ award }: { award: AwardDetail }) {
   return (
     <section className="card" id="messages" aria-labelledby="grant-msg-h">
       <div className="card-h">
-        <div className="row" style={{ gap: "8px" }}>
-          <h2 id="grant-msg-h" style={{ fontSize: "18px" }}>
+        <div className="row u-gap-sp-2">
+          <h2 className="fs-xl" id="grant-msg-h">
             {t("grantExtras.messages")}
           </h2>
           <span className="shared-mark">{t("grantExtras.sharedWith", { funder })}</span>
@@ -123,8 +123,8 @@ export function GrantMessages({ award }: { award: AwardDetail }) {
               <label className="sr" htmlFor="grant-reply">
                 {t("grantExtras.messageTo", { funder })}
               </label>
-              <textarea className="ta" id="grant-reply" style={{ minHeight: "56px", flex: 1 }} placeholder={t("grantExtras.messageToPlaceholder", { funder })} value={reply} onChange={(e) => setReply(e.target.value)} />
-              <button className="btn btn-primary" type="submit" style={{ height: "44px" }} disabled={send.state === "saving" || !reply.trim()} title={!reply.trim() ? fillRequiredLabel() : undefined}>
+              <textarea className="ta u-min-height-sp-14 u-flex-1" id="grant-reply" placeholder={t("grantExtras.messageToPlaceholder", { funder })} value={reply} onChange={(e) => setReply(e.target.value)} />
+              <button className="btn btn-primary u-height-sp-11" type="submit" disabled={send.state === "saving" || !reply.trim()} title={!reply.trim() ? fillRequiredLabel() : undefined}>
                 <Send className="ic" aria-hidden="true" />
                 {t("grantExtras.send")}
               </button>
@@ -171,11 +171,11 @@ export function BeforeYouSign({ award }: { award: AwardDetail }) {
   return (
     <section className="card" aria-labelledby="before-sign-h">
       <div className="card-h">
-        <h2 id="before-sign-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="before-sign-h">
           {t("grantExtras.beforeYouSign")}
         </h2>
       </div>
-      <div className="card-b" style={{ paddingTop: "8px" }}>
+      <div className="card-b u-padding-top-sp-2">
         {query.status === "ready" ? <ReadinessChecklist checklist={query.data} /> : query.status === "error" ? <ErrorBanner error={query.error} onRetry={query.reload} /> : <p className="muted">{t("grantExtras.checking")}</p>}
       </div>
     </section>

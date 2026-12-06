@@ -55,14 +55,14 @@ function CodeInputs({ value, onChange, invalid }: { value: string; onChange: (v:
     if (digits && i < 5) refs.current[i + 1]?.focus();
   };
   return (
-    <div role="group" aria-label={t("signIn.oneTimeCode")} style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: "8px" }}>
+    <div className="u-display-grid u-grid-template-columns-repeat-6-minmax-0-1fr u-gap-sp-2" role="group" aria-label={t("signIn.oneTimeCode")}>
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <input
           key={i}
           ref={(el) => {
             refs.current[i] = el;
           }}
-          className={invalid ? "inp err userback-ignore" : "inp userback-ignore"}
+          className={[invalid ? "inp err userback-ignore" : "inp userback-ignore", "u-height-sp-12 u-text-align-center fs-2xl u-fw-700 u-padding-0"].filter(Boolean).join(" ")}
           aria-label={t("signIn.digit", { value: i + 1 })}
           {...problem}
           inputMode="numeric"
@@ -81,7 +81,7 @@ function CodeInputs({ value, onChange, invalid }: { value: string; onChange: (v:
             onChange(digits);
             refs.current[Math.min(digits.length, 6) - 1]?.focus();
           }}
-          style={{ height: "48px", textAlign: "center", fontSize: "20px", fontWeight: 700, padding: "0" }}
+
         />
       ))}
     </div>
@@ -278,45 +278,35 @@ export default function SignIn() {
   return (
     <>
       <title>{t("signIn.signInOpengrantsGms")}</title>
-      <div className="gms pub" style={{ display: "flex", flexDirection: "column", minHeight: "100vh", background: "var(--grad-hero)" }}>
-        <header style={{ background: "var(--og-white)", borderBottom: "1px solid var(--og-gray-200)" }}>
+      <div className="gms pub u-display-flex u-flex-direction-column u-min-height-100vh u-bg-hero">
+        <header className="u-bg-surface u-border-bottom-1px-solid-line">
           <div
-            className="wrap-c"
-            style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", height: "64px" }}
+            className="wrap-c u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-4 u-height-sp-16"
+
           >
-            <Link
+            <Link className="u-display-flex u-align-items-center u-gap-10px u-text-decoration-none u-font-family-font-display u-fw-700 text-ink-900 fs-lg"
               to="/"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                textDecoration: "none",
-                fontFamily: "var(--font-display)",
-                fontWeight: 700,
-                color: "var(--og-navy-dark)",
-                fontSize: "16px",
-              }}
+
             >
-              <img src="/brand/opengrants-logo-black.png" alt="OpenGrants" style={{ height: "22px", width: "auto", display: "block" }} />
-              <span style={{ color: "var(--og-teal-dark)", fontWeight: 500 }}>GMS</span>
+              <img className="u-height-22px u-width-auto u-display-block" src="/brand/opengrants-logo-black.png" alt="OpenGrants" />
+              <span className="u-c-teal u-font-weight-500">GMS</span>
             </Link>
-            <div style={{ fontSize: "14px", color: "var(--og-gray-600)" }}>
-              {t.rich("signIn.newHereLearnHowOpengrants", { link: (chunks) => <Link to="/" style={{ fontWeight: 700 }}>{chunks}</Link> })}
+            <div className="fs-md text-ink-500">
+              {t.rich("signIn.newHereLearnHowOpengrants", { link: (chunks) => <Link className="u-fw-700" to="/">{chunks}</Link> })}
             </div>
           </div>
         </header>
         <main
-          className="wrap-c"
-          style={{ paddingTop: "48px", paddingBottom: "56px", display: "flex", flexDirection: "column", gap: "28px", width: "100%" }}
+          className="wrap-c u-padding-top-sp-12 u-padding-bottom-sp-14 u-display-flex u-flex-direction-column u-gap-sp-7 u-width-100"
+
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "6px", textAlign: "center", alignItems: "center" }}>
-            <h1 style={{ fontSize: "32px" }}>{t("signIn.signInToOpengrantsGms")}</h1>
-            <p style={{ fontSize: "16px", color: "var(--og-gray-600)", maxWidth: "560px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-6px u-text-align-center u-align-items-center">
+            <h1 className="fs-4xl">{t("signIn.signInToOpengrantsGms")}</h1>
+            <p className="fs-lg text-ink-500 u-max-width-560px">
               {passportFlags.signIn ? t("signIn.signUpOrSignInOrPassport") : t("signIn.signUpOrSignIn")}
             </p>
           </div>
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "10px", width: "100%", maxWidth: "440px", alignSelf: "center" }}
+          <div className="u-display-flex u-flex-direction-column u-gap-10px u-width-100 u-max-width-440px u-align-self-center"
             aria-busy={busy || waiting}
           >
             {profileError && (
@@ -339,7 +329,7 @@ export default function SignIn() {
                   <div className="t">{passport.title}</div>
                   <div className="d">{passport.detail}</div>
                   {passport.action && (
-                    <a className="d" href={passport.action.href} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 700 }}>
+                    <a className="d u-display-inline-flex u-align-items-center u-gap-6px u-fw-700" href={passport.action.href} target="_blank" rel="noreferrer">
                       {passport.action.label}
                       <ExternalLink className="ic ic-sm" aria-hidden="true" />
                     </a>
@@ -349,15 +339,15 @@ export default function SignIn() {
             )}
 
             {step === "email" && (
-              <div className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }}>
-                <h2 style={{ fontSize: "20px" }}>{t("signIn.enterYourEmail")}</h2>
-                <form style={{ display: "flex", flexDirection: "column", gap: "14px" }} onSubmit={sendCode} noValidate>
+              <div className="card u-padding-sp-7 u-display-flex u-flex-direction-column u-gap-18px">
+                <h2 className="fs-2xl">{t("signIn.enterYourEmail")}</h2>
+                <form className="u-display-flex u-flex-direction-column u-gap-14px" onSubmit={sendCode} noValidate>
                   <div className="fld">
                     <label className="lbl" htmlFor="email">
                       {t("signIn.workEmail")}
                     </label>
                     <input
-                      className="inp"
+                      className="inp u-height-sp-11 fs-lg"
                       id="email"
                       type="email"
                       required
@@ -367,7 +357,7 @@ export default function SignIn() {
                       onChange={(e) => setEmail(e.target.value)}
                       aria-invalid={error ? true : undefined}
                       aria-describedby={error ? `${PROBLEM_ID} email-help email-help-2` : "email-help email-help-2"}
-                      style={{ height: "44px", fontSize: "16px" }}
+
                     />
                     <span className="help" id="email-help">
                       {t("signIn.weLlSendAOne")}
@@ -396,12 +386,12 @@ export default function SignIn() {
                 </button>
                 {passportFlags.signIn && (
                   <>
-                    <div style={{ display: "flex", alignItems: "center", gap: "12px", color: "var(--og-gray-600)", fontSize: "13px" }}>
-                      <span className="divider" style={{ flex: 1 }}></span>{t("signIn.applyingForFunding")}
-                      <span className="divider" style={{ flex: 1 }}></span>
+                    <div className="u-display-flex u-align-items-center u-gap-sp-3 text-ink-500 fs-sm">
+                      <span className="divider u-flex-1"></span>{t("signIn.applyingForFunding")}
+                      <span className="divider u-flex-1"></span>
                     </div>
                     <PassportButton returnTo={next} />
-                    <p className="help" style={{ textAlign: "center" }}>
+                    <p className="help u-text-align-center">
                       {t("signIn.signInAtPassportAnd")}
                     </p>
                   </>
@@ -410,10 +400,10 @@ export default function SignIn() {
             )}
 
             {step === "sso" && (
-              <form className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }} onSubmit={startSso} noValidate>
+              <form className="card u-padding-sp-7 u-display-flex u-flex-direction-column u-gap-18px" onSubmit={startSso} noValidate>
                 <div>
-                  <h2 style={{ fontSize: "20px" }}>{t("signIn.useSingleSignOn2")}</h2>
-                  <p style={{ fontSize: "14px", color: "var(--og-gray-600)", marginTop: "4px" }}>
+                  <h2 className="fs-2xl">{t("signIn.useSingleSignOn2")}</h2>
+                  <p className="fs-md text-ink-500 u-margin-top-sp-1">
                     {t("signIn.signInThroughYourOrganization")}
                   </p>
                 </div>
@@ -435,7 +425,7 @@ export default function SignIn() {
                     {t("signIn.workEmail")}
                   </label>
                   <input
-                    className="inp"
+                    className="inp u-height-sp-11 fs-lg"
                     id="sso-email"
                     type="email"
                     required
@@ -445,7 +435,7 @@ export default function SignIn() {
                     onChange={(e) => setSsoEmail(e.target.value)}
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? `${PROBLEM_ID} sso-email-help` : "sso-email-help"}
-                    style={{ height: "44px", fontSize: "16px" }}
+
                   />
                   <span className="help" id="sso-email-help">{t("signIn.weSendYouToYour")}</span>
                 </div>
@@ -475,18 +465,18 @@ export default function SignIn() {
 
             {step === "code" && (
               <form
-                className="card"
-                style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }}
+                className="card u-padding-sp-7 u-display-flex u-flex-direction-column u-gap-18px"
+
                 onSubmit={verifyCode}
               >
                 <div>
-                  <h2 style={{ fontSize: "20px" }}>{t("signIn.checkYourEmail")}</h2>
-                  <p style={{ fontSize: "14px", color: "var(--og-gray-600)", marginTop: "4px" }}>
+                  <h2 className="fs-2xl">{t("signIn.checkYourEmail")}</h2>
+                  <p className="fs-md text-ink-500 u-margin-top-sp-1">
                     {t.rich("signIn.weSentA6Digit", { email, b: (chunks) => <b>{chunks}</b> })}
                   </p>
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                <div className="u-display-flex u-flex-direction-column u-gap-10px">
+                  <div className="u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-2">
                     <span className="lbl">{t("signIn.enterThe6DigitCode")}</span>
                     {error && (
                       <span className="bdg bdg-dng">
@@ -498,7 +488,7 @@ export default function SignIn() {
                   <CodeInputs value={code} onChange={setCode} invalid={!!error} />
                   {error && <Problem>{error}</Problem>}
                   {mock && <span className="help">{t("signIn.mockModeTheCodeIs", { MOCK_CODE })}</span>}
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", fontSize: "13px" }}>
+                  <div className="u-display-flex u-align-items-center u-justify-content-space-between u-gap-sp-2 fs-sm">
                     <button className="btn btn-sm btn-ghost" type="button" onClick={() => sendCode()} disabled={busy}>
                       {t("signIn.sendANewCode")}
                     </button>
@@ -522,31 +512,20 @@ export default function SignIn() {
 
             {step === "mfa" && (
               <form
-                className="card userback-block"
-                style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }}
+                className="card userback-block u-padding-sp-7 u-display-flex u-flex-direction-column u-gap-18px"
+
                 onSubmit={verifyTotp}
               >
-                <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-                  <div
-                    style={{
-                      width: "44px",
-                      height: "44px",
-                      borderRadius: "10px",
-                      background: "var(--og-teal-soft)",
-                      color: "var(--og-teal-dark)",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flex: "none",
-                    }}
+                <div className="u-display-flex u-align-items-flex-start u-gap-sp-3">
+                  <div className="u-width-sp-11 u-height-sp-11 u-r-md u-bg-teal-100 u-c-teal u-display-inline-flex u-align-items-center u-justify-content-center u-flex-none"
                   >
                     <Lock className="ic ic-md" aria-hidden="true" />
                   </div>
                   <div>
-                    <h2 style={{ fontSize: "20px" }}>{enrollment ? t("signIn.setUpTwoStepVerification") : t("signIn.twoStepVerification")}</h2>
+                    <h2 className="fs-2xl">{enrollment ? t("signIn.setUpTwoStepVerification") : t("signIn.twoStepVerification")}</h2>
                     {/* Until Supabase says whether an authenticator is already set up, say neither: the
                         "open your app" wording flashed for new admins before the set-up screen loaded. */}
-                    <p style={{ fontSize: "14px", color: "var(--og-gray-600)", marginTop: "4px" }} role="status" aria-live="polite">
+                    <p className="fs-md text-ink-500 u-margin-top-sp-1" role="status" aria-live="polite">
                       {enrollment
                         ? t("signIn.yourRoleInThisWorkspace")
                         : factorId
@@ -558,62 +537,32 @@ export default function SignIn() {
                   </div>
                 </div>
                 {enrollment && (
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: "16px",
-                      alignItems: "center",
-                      padding: "14px",
-                      border: "1px solid var(--og-gray-200)",
-                      borderRadius: "10px",
-                      background: "var(--og-gray-50)",
-                    }}
+                  <div className="u-display-flex u-gap-sp-4 u-align-items-center u-padding-14px u-border-1px-solid-line u-r-md u-bg-hover"
                   >
                     {enrollment.qrCode ? (
-                      <img
+                      <img className="u-width-120px u-height-120px u-border-2px-solid-ink-900 u-r-sm u-bg-surface u-flex-none"
                         src={enrollment.qrCode}
                         alt={t("signIn.qrCodeToScanWith")}
-                        style={{
-                          width: "120px",
-                          height: "120px",
-                          border: "2px solid var(--og-navy-dark)",
-                          borderRadius: "6px",
-                          background: "var(--og-white)",
-                          flex: "none",
-                        }}
+
                       />
                     ) : (
-                      <div
+                      <div className="u-width-120px u-height-120px u-border-2px-solid-ink-900 u-r-sm u-bg-surface u-display-flex u-align-items-center u-justify-content-center fs-xs u-fw-700 text-ink-500 u-flex-none u-text-align-center"
                         role="img"
                         aria-label={t("signIn.qrCodeUnavailableEnterThe")}
-                        style={{
-                          width: "120px",
-                          height: "120px",
-                          border: "2px solid var(--og-navy-dark)",
-                          borderRadius: "6px",
-                          background: "var(--og-white)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontSize: "12px",
-                          fontWeight: 700,
-                          color: "var(--og-gray-600)",
-                          flex: "none",
-                          textAlign: "center",
-                        }}
+
                       >
                         {t("signIn.qrCode")}
                       </div>
                     )}
-                    <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0" }}>
+                    <div className="u-display-flex u-flex-direction-column u-gap-6px u-min-width-0">
                       <span className="help">{t("signIn.canTScanEnterThis")}</span>
                       <span
-                        className="mono"
-                        style={{ fontSize: "14px", fontWeight: 700, color: "var(--og-navy-dark)", letterSpacing: ".06em", overflowWrap: "anywhere" }}
+                        className="mono fs-md u-fw-700 text-ink-900 u-letter-spacing-06em u-overflow-wrap-anywhere"
+
                       >
                         {enrollment.secret}
                       </span>
-                      <span style={{ alignSelf: "flex-start" }}>
+                      <span className="u-align-self-flex-start">
                         <CopyButton value={enrollment.secret} label={t("signIn.copyKey")} what={t("signIn.whatSetupKey")} className="btn btn-sm btn-secondary" />
                       </span>
                     </div>
@@ -628,7 +577,7 @@ export default function SignIn() {
                     {t("signIn.enterThe6DigitCode2")}
                   </label>
                   <input
-                    className={error ? "inp err" : "inp"}
+                    className={[error ? "inp err" : "inp", "u-height-sp-11 fs-xl u-letter-spacing-12em u-fw-700"].filter(Boolean).join(" ")}
                     id="totp"
                     inputMode="numeric"
                     autoComplete="one-time-code"
@@ -638,7 +587,7 @@ export default function SignIn() {
                     autoFocus
                     value={totp}
                     onChange={(e) => setTotp(e.target.value)}
-                    style={{ height: "44px", fontSize: "18px", letterSpacing: ".12em", fontWeight: 700 }}
+
                   />
                   {error && <Problem>{error}</Problem>}
                   {mock && <span className="help">{t("signIn.mockModeTheCodeIs", { MOCK_CODE })}</span>}
@@ -655,17 +604,17 @@ export default function SignIn() {
             )}
 
             {step === "first-run" && (
-              <div className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }}>
+              <div className="card u-padding-sp-7 u-display-flex u-flex-direction-column u-gap-18px">
                 <div>
-                  <h2 style={{ fontSize: "20px" }}>{t("signIn.howWillYouUseOpengrants")}</h2>
-                  <p style={{ fontSize: "14px", color: "var(--og-gray-600)", marginTop: "4px" }}>
+                  <h2 className="fs-2xl">{t("signIn.howWillYouUseOpengrants")}</h2>
+                  <p className="fs-md text-ink-500 u-margin-top-sp-1">
                     {t.rich("signIn.signedInAsYouCan", { signedInEmail, b: (chunks) => <b>{chunks}</b> })}
                   </p>
                 </div>
-                <div
+                <div className="u-display-flex u-flex-direction-column u-gap-10px"
                   role="radiogroup"
                   aria-label={t("signIn.howWillYouUseOpengrants2")}
-                  style={{ display: "flex", flexDirection: "column", gap: "10px" }}
+
                 >
                   {(
                     [
@@ -686,17 +635,11 @@ export default function SignIn() {
                     return (
                       <div
                         key={key}
-                        className="radio"
-                        style={{
-                          padding: "14px",
-                          border: `1px solid ${on ? "var(--og-teal)" : "var(--og-gray-200)"}`,
-                          borderRadius: "10px",
-                          background: on ? "var(--og-teal-soft)" : undefined,
-                        }}
+                        className={["radio u-padding-14px u-r-md", on ? "u-bg-teal-100 u-b-teal" : "u-border-1px-solid-line"].join(" ")}
                       >
                         <span className={on ? "r on" : "r"} aria-hidden="true"></span>
-                        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "8px" }}>
-                          <button
+                        <div className="u-flex-1 u-display-flex u-flex-direction-column u-gap-sp-2">
+                          <button className="bg-clear u-border-0 u-padding-0 u-font-inherit color-inherit u-text-align-left u-cursor-pointer u-display-block u-width-100"
                             type="button"
                             role="radio"
                             aria-checked={on}
@@ -704,19 +647,9 @@ export default function SignIn() {
                               setChoice(key);
                               setError(null);
                             }}
-                            style={{
-                              background: "none",
-                              border: 0,
-                              padding: 0,
-                              font: "inherit",
-                              color: "inherit",
-                              textAlign: "left",
-                              cursor: "pointer",
-                              display: "block",
-                              width: "100%",
-                            }}
+
                           >
-                            <div className="b" style={{ color: "var(--og-navy-dark)" }}>
+                            <div className="b text-ink-900">
                               {title}
                             </div>
                             <div className="help">{help}</div>
@@ -727,12 +660,12 @@ export default function SignIn() {
                                 {t("signIn.invitationLink")}
                               </label>
                               <input
-                                className="inp"
+                                className="inp u-height-sp-10"
                                 id="invite"
                                 placeholder={t("signIn.pasteTheLinkFromYour")}
                                 value={invite}
                                 onChange={(e) => setInvite(e.target.value)}
-                                style={{ height: "40px" }}
+
                               />
                             </div>
                           )}
@@ -751,22 +684,13 @@ export default function SignIn() {
               </div>
             )}
           </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "18px",
-              fontSize: "13px",
-              color: "var(--og-gray-600)",
-              flexWrap: "wrap",
-            }}
+          <div className="u-display-flex u-align-items-center u-justify-content-center u-gap-18px fs-sm text-ink-500 u-flex-wrap-wrap"
           >
             <span>{t("signIn.opengrantsGmsIsFreeAnd")}</span>
             <a href="https://github.com/egeria-corporation/gms">{t("signIn.source")}</a>
             <Link to="/agents">{t("signIn.forAgents")}</Link>
           </div>
-          <div style={{ display: "flex", justifyContent: "center", fontSize: "13px" }}>
+          <div className="u-display-flex u-justify-content-center fs-sm">
             <LanguageSwitcher />
           </div>
         </main>

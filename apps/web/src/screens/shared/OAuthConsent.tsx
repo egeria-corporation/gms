@@ -44,13 +44,13 @@ export const browser = { go: (url: string) => window.location.assign(url) };
 
 function Step({ n, title, note }: { n: number; title: string; note?: string }) {
   return (
-    <div className="row" style={{ gap: "10px" }}>
+    <div className="row u-gap-10px">
       <span className="stp">
         <span className="s on">
           <span className="n">{n}</span>
         </span>
       </span>
-      <h2 style={{ fontSize: "15px" }}>{title}</h2>
+      <h2 className="fs-lg">{title}</h2>
       {note && <span className="small muted">{note}</span>}
     </div>
   );
@@ -90,15 +90,15 @@ export default function OAuthConsent() {
   return (
     <>
       <title>{t("oAuthConsent.connectAnAgentOpengrantsGms")}</title>
-      <div className="gms gms-frame" style={{ background: "var(--grad-hero)" }}>
-        <header style={{ height: "64px", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 40px", borderBottom: "1px solid #D6DEDE", background: "#FFFFFF" }}>
-          <Link to="/" className="row" style={{ gap: "10px" }}>
-            <img src="/brand/opengrants-logo-black.png" alt="OpenGrants" style={{ height: "20px" }} />
-            <span style={{ fontFamily: "var(--font-display)", fontWeight: 500, color: "#145450", fontSize: "15px" }}>GMS</span>
+      <div className="gms gms-frame u-bg-hero">
+        <header className="u-height-sp-16 u-display-flex u-align-items-center u-justify-content-space-between u-padding-0-sp-10 u-border-bottom-1px-solid-line u-bg-surface">
+          <Link to="/" className="row u-gap-10px">
+            <img className="u-height-sp-5" src="/brand/opengrants-logo-black.png" alt="OpenGrants" />
+            <span className="u-font-family-font-display u-font-weight-500 u-c-teal fs-lg">GMS</span>
           </Link>
           {me && (
-            <div className="row" style={{ gap: "10px", minWidth: 0 }}>
-              <span className="small muted" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+            <div className="row u-gap-10px u-min-width-0">
+              <span className="small muted u-min-width-0 u-overflow-wrap-anywhere">
                 {t("oAuthConsent.signedInAs", { email: me.email })}
               </span>
               <span className="av" aria-hidden="true">
@@ -107,38 +107,38 @@ export default function OAuthConsent() {
             </div>
           )}
         </header>
-        <main style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", alignItems: "center", padding: "32px 16px 64px", gap: "20px" }}>
-          <section className="card" style={{ width: "760px", maxWidth: "100%", boxShadow: "var(--shadow-card-hover)" }}>
-            <div className="card-b" style={{ padding: "32px", display: "flex", flexDirection: "column", gap: "24px" }}>
+        <main className="u-flex-1-1-auto u-display-flex u-flex-direction-column u-align-items-center u-padding-sp-8-sp-4-sp-16 u-gap-sp-5">
+          <section className="card u-width-760px u-max-width-100 u-box-shadow-shadow-card-hover">
+            <div className="card-b u-padding-sp-8 u-display-flex u-flex-direction-column u-gap-sp-6">
               {(request.status === "loading" || sessionState.status === "loading") && <Loading label={t("oAuthConsent.readingTheRequest")} />}
               {request.status === "error" && <ErrorBanner error={request.error} title={t("oAuthConsent.thisConnectionRequestCannotBe")} />}
               {data && (
                 <>
-                  <div className="row wrap" style={{ gap: "16px" }}>
-                    <div className="row" style={{ gap: "10px" }}>
-                      <span className="av av-xl av-a" style={{ borderRadius: "12px" }}>
+                  <div className="row wrap u-gap-sp-4">
+                    <div className="row u-gap-10px">
+                      <span className="av av-xl av-a u-r-md">
                         <Bot className="ic ic-md" aria-hidden="true" />
                       </span>
-                      <ArrowRight className="ic ic-md" aria-hidden="true" style={{ color: "#4A5C5A" }} />
-                      <span style={{ width: "48px", height: "48px", borderRadius: "12px", background: "#FFFFFF", border: "1px solid #D6DEDE", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                        <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "28px", height: "28px" }} />
+                      <ArrowRight className="ic ic-md text-ink-500" aria-hidden="true" />
+                      <span className="u-width-sp-12 u-height-sp-12 u-r-md u-bg-surface u-border-1px-solid-line u-display-inline-flex u-align-items-center u-justify-content-center">
+                        <img className="u-width-sp-7 u-height-sp-7" src="/brand/opengrants-icon-color.png" alt="" />
                       </span>
                     </div>
                     <div>
-                      <h1 style={{ fontSize: "22px" }}>{t("oAuthConsent.wantsToConnectToOpengrants", { name: data.client.name })}</h1>
-                      <p className="small muted" style={{ marginTop: "4px" }}>
+                      <h1 className="fs-2xl">{t("oAuthConsent.wantsToConnectToOpengrants", { name: data.client.name })}</h1>
+                      <p className="small muted u-margin-top-sp-1">
                         {t.rich("oAuthConsent.theAgentActsAsYou", { redirectHost: data.client.redirectHost, span: (chunks) => <span className="mono">{chunks}</span> })}
                         {data.client.dynamicallyRegistered && ` ${t("oAuthConsent.thisClientRegisteredItselfConnect")}`}
                       </p>
                     </div>
                   </div>
 
-                  <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-10px">
                     <legend className="sr">{t("oAuthConsent.chooseAWorkspace")}</legend>
                     <Step n={1} title={t("oAuthConsent.chooseAWorkspace")} />
                     {data.workspaces.length === 0 && <p className="muted">{t("oAuthConsent.youAreNotAMember")}</p>}
                     {data.workspaces.map((w) => (
-                      <label key={w.id} className="radio card" style={{ padding: "12px 14px", alignItems: "center", cursor: "pointer", ...(w.id === workspaceId ? { borderColor: "#29A79F", background: "#E1F8F6" } : {}) }}>
+                      <label key={w.id} className={["radio card u-padding-sp-3-14px u-align-items-center u-cursor-pointer", w.id === workspaceId ? "u-bc-teal u-bg-teal-100" : ""].filter(Boolean).join(" ")}>
                         <input type="radio" name="workspace" value={w.id} checked={w.id === workspaceId} onChange={() => setWorkspaceId(w.id)} />
                         <div className="grow">
                           <div className="b">{w.name}</div>
@@ -152,10 +152,10 @@ export default function OAuthConsent() {
                     ))}
                   </fieldset>
 
-                  <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-10px">
                     <legend className="sr">{t("oAuthConsent.scopes")}</legend>
                     <Step n={2} title={t("oAuthConsent.scopes")} note={`${selected.length} of ${data.scopes.length} selected`} />
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px 16px" }}>
+                    <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-2-sp-4">
                       {data.scopes.map((s) => (
                         <label key={s.scope} className="cb">
                           <input type="checkbox" checked={grantable(s.scope) && !off.includes(s.scope)} disabled={!grantable(s.scope)} onChange={(e) => setOff((o) => (e.target.checked ? o.filter((x) => x !== s.scope) : [...o, s.scope]))} />
@@ -168,7 +168,7 @@ export default function OAuthConsent() {
                     </div>
                   </fieldset>
 
-                  <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <div className="u-display-flex u-flex-direction-column u-gap-10px">
                     <Step n={3} title={t("oAuthConsent.gatedActions")} />
                     <div className="apr">
                       <div className="hd">
@@ -177,10 +177,10 @@ export default function OAuthConsent() {
                       </div>
                       <div className="bd">
                         <p>{t("oAuthConsent.whenTheAgentCallsA")}</p>
-                        <ul style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                        <ul className="u-display-flex u-flex-direction-column u-gap-6px">
                           {data.gatedActions.map((g) => (
-                            <li key={g} className="row" style={{ gap: "8px" }}>
-                              <Lock className="ic" aria-hidden="true" style={{ color: "#4B2E9E" }} />
+                            <li key={g} className="row u-gap-sp-2">
+                              <Lock className="ic u-c-agent" aria-hidden="true" />
                               <span>
                                 {t.rich(NEVER.includes(g) ? "oAuthConsent.gateNever" : "oAuthConsent.gateWaits", { action: GATE_LABELS[g] ?? g.replace(/_/g, " "), b: (chunks) => <span className="b">{chunks}</span> })}
                               </span>
@@ -203,11 +203,11 @@ export default function OAuthConsent() {
                     </div>
                   )}
                   {decide.error !== null && <ErrorBanner error={decide.error} />}
-                  <div className="row" style={{ justifyContent: "space-between", gap: "12px", flexWrap: "wrap", paddingTop: "10px", borderTop: "1px solid #EEF3F3" }}>
+                  <div className="row u-justify-content-space-between u-gap-sp-3 u-flex-wrap-wrap u-padding-top-10px u-border-top-1px-solid-surface-sunk">
                     <span className="small muted">
                       {t.rich("oAuthConsent.revokeAnyTimeInAccount", { link: (chunks) => <Link to="/account/agents">{chunks}</Link> })}
                     </span>
-                    <div className="row" style={{ gap: "10px" }}>
+                    <div className="row u-gap-10px">
                       <button type="button" className="btn btn-secondary btn-lg" disabled={decide.state === "saving"} onClick={() => answer(false)}>
                         {t("oAuthConsent.deny")}
                       </button>

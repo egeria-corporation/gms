@@ -54,21 +54,21 @@ function AwardSummary({ lookup }: { lookup: InvitationLookup }) {
       <div className="card-h">
         <div>
           <span className="eyebrow">{t("claimAward.from")}</span>
-          <div className="row wrap" style={{ gap: "8px" }}>
+          <div className="row wrap u-gap-sp-2">
             <span className="b">{funder.name}</span>
             <VerificationBadge verification={funder.verification} />
             {funder.workspaceName && funder.workspaceName !== funder.name && <span className="small muted">{t("claimAward.workspaceName", { workspaceName: funder.workspaceName })}</span>}
           </div>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {!funderIsVerified(funder) && (
-          <p className="row small" style={{ gap: "6px" }}>
+          <p className="row small u-gap-6px">
             <ShieldOff className="ic" aria-hidden="true" />
             <span>{t("claimAward.thisFunderSOrganizationIs")}</span>
           </p>
         )}
-        <h2 id="claim-award-h" style={{ fontSize: "20px" }}>
+        <h2 className="fs-2xl" id="claim-award-h">
           {award.title}
         </h2>
         <dl className="kv">
@@ -86,7 +86,7 @@ function AwardSummary({ lookup }: { lookup: InvitationLookup }) {
           <dd>{lookup.invitedEmail}</dd>
         </dl>
         {award.message && (
-          <blockquote style={{ margin: 0, padding: "8px 12px", borderLeft: "3px solid var(--og-gray-200)", whiteSpace: "pre-wrap" }}>
+          <blockquote className="u-margin-0 u-padding-sp-2-sp-3 u-border-left-3px-solid-og-gray-200 u-white-space-pre-wrap">
             <span className="eyebrow">{t("claimAward.messageFrom", { name: funder.name })}</span>
             <p>{award.message}</p>
           </blockquote>
@@ -205,7 +205,7 @@ export function ClaimView({ lookup, claimUrl, signedInAs, onAccept, onDecline, o
           <div className="d">
             {t("claimAward.signInWithTheAddress2", { invitedEmail: lookup.invitedEmail, signedInAs })}
           </div>
-          <div style={{ marginTop: "8px" }}>
+          <div className="u-margin-top-sp-2">
             <button type="button" className="btn btn-secondary" onClick={onSwitchAddress}>
               <LogOut className="ic" aria-hidden="true" />
               {t("claimAward.signInWithADifferent")}
@@ -218,20 +218,20 @@ export function ClaimView({ lookup, claimUrl, signedInAs, onAccept, onDecline, o
     body = (
       <section className="card" aria-labelledby="claim-who-h">
         <div className="card-h">
-          <h2 id="claim-who-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="claim-who-h">
             {lookup.workspaces.length > 0 ? t("claimAward.whichOrganizationIsAccepting") : t("claimAward.setUpYourOrganization")}
           </h2>
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
           {error !== undefined && error !== null && <AcceptProblem error={error} claimUrl={claimUrl} onSwitchAddress={onSwitchAddress} />}
           {lookup.workspaces.length > 0 ? (
             <>
-              <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+              <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-10px">
                 <legend className="sr">{t("claimAward.organizationAcceptingThisAward")}</legend>
                 {lookup.workspaces.map((w) => (
-                  <label key={w.id} className="radio" style={{ cursor: "pointer" }}>
+                  <label key={w.id} className="radio u-cursor-pointer">
                     <input type="radio" name="claim-workspace" value={w.id} checked={chosen === w.id} onChange={() => setChosen(w.id)} />
-                    <span className="row wrap" style={{ gap: "8px" }}>
+                    <span className="row wrap u-gap-sp-2">
                       <span className="b">{w.name}</span>
                       <VerificationBadge verification={w.verification} />
                     </span>
@@ -279,7 +279,7 @@ export function ClaimView({ lookup, claimUrl, signedInAs, onAccept, onDecline, o
 
   return (
     <>
-      <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+      <div className="u-display-flex u-flex-direction-column u-gap-sp-1">
         <h1>{t("claimAward.acceptAnAwardFrom", { funderName })}</h1>
         <p className="muted">{t("claimAward.signedInAs", { signedInAs })}</p>
       </div>
@@ -363,7 +363,7 @@ function ClaimAward() {
             <span className="suffix">GMS</span>
           </Link>
         </header>
-        <main className="main" style={{ maxWidth: "720px", width: "100%", margin: "0 auto", display: "flex", flexDirection: "column", gap: "16px" }}>
+        <main className="main u-max-width-720px u-width-100 u-margin-0-auto u-display-flex u-flex-direction-column u-gap-sp-4">
           {lookup.status === "loading" && <Loading label={t("claimAward.openingTheInvitation")} />}
           {notFound && (
             <div className="empty" role="alert">

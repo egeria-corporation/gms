@@ -46,13 +46,13 @@ function PaymentsReceived({ appId, currency, awardedMinor, obligations, readOnly
     <section className="card" aria-labelledby="pay-h">
       <div className="card-h">
         <div>
-          <h2 id="pay-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="pay-h">
             {t("outsideAward.paymentsReceived")}
           </h2>
           <p className="small muted">{t("outsideAward.theAmountsAndDatesTheFunder")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         <div className="mtr">
           <div className="lbls">
             <span>
@@ -67,11 +67,11 @@ function PaymentsReceived({ appId, currency, awardedMinor, obligations, readOnly
         {received.length === 0 ? (
           <p className="muted">{t("outsideAward.noPaymentsRecordedYet")}</p>
         ) : (
-          <ul aria-label={t("outsideAward.paymentsReceived")} style={{ display: "flex", flexDirection: "column", gap: "6px", listStyle: "none", padding: 0, margin: 0 }}>
+          <ul className="u-display-flex u-flex-direction-column u-gap-6px u-list-style-none u-padding-0 u-margin-0" aria-label={t("outsideAward.paymentsReceived")}>
             {received.map((o) => (
-              <li key={o.id} className="row" style={{ gap: "10px", justifyContent: "space-between", fontSize: "14px" }}>
-                <span className="row" style={{ gap: "6px" }}>
-                  <CircleCheck className="ic ic-sm" aria-hidden="true" style={{ color: "var(--s-ok-fg)" }} />
+              <li key={o.id} className="row u-gap-10px u-justify-content-space-between fs-md">
+                <span className="row u-gap-6px">
+                  <CircleCheck className="ic ic-sm text-ok" aria-hidden="true" />
                   {o.title}
                 </span>
                 <span>
@@ -83,8 +83,8 @@ function PaymentsReceived({ appId, currency, awardedMinor, obligations, readOnly
         )}
         {!readOnly && (
           <form
-            className="row"
-            style={{ gap: "8px", flexWrap: "wrap", alignItems: "flex-end" }}
+            className="row u-gap-sp-2 u-flex-wrap-wrap u-align-items-flex-end"
+
             onSubmit={async (e) => {
               e.preventDefault();
               if (!money) return;
@@ -94,13 +94,13 @@ function PaymentsReceived({ appId, currency, awardedMinor, obligations, readOnly
               }
             }}
           >
-            <div className="fld" style={{ flex: "1 1 140px" }}>
+            <div className="fld u-flex-1-1-140px">
               <label className="lbl" htmlFor="pay-amount">
                 {t("outsideAward.amountReceivedIn", { currency })}
               </label>
               <input id="pay-amount" className={form.amount && !money ? "inp err" : "inp"} inputMode="decimal" value={form.amount} aria-invalid={form.amount && !money ? true : undefined} aria-describedby={form.amount && !money ? "pay-amount-err" : undefined} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
             </div>
-            <div className="fld" style={{ flex: "1 1 140px" }}>
+            <div className="fld u-flex-1-1-140px">
               <label className="lbl" htmlFor="pay-date">
                 {t("outsideAward.dateItArrived")}
               </label>
@@ -229,8 +229,8 @@ export default function OutsideAward() {
                     </div>
                   )}
 
-                  <div className="card" style={{ padding: "18px 22px", display: "flex", flexDirection: "column", gap: "14px" }}>
-                    <div className="amounts" style={{ flexWrap: "wrap" }}>
+                  <div className="card u-padding-18px-22px u-display-flex u-flex-direction-column u-gap-14px">
+                    <div className="amounts u-flex-wrap-wrap">
                       <div>
                         <div className="stat-l">{t("outsideAward.awarded")}</div>
                         <div className="stat-v">{moneyText(detail.awardedAmount)}</div>
@@ -246,10 +246,10 @@ export default function OutsideAward() {
                     </div>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+                  <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
                     <section className="card" aria-labelledby="yr-h">
                       <div className="card-h">
-                        <h2 id="yr-h" style={{ fontSize: "18px" }}>
+                        <h2 className="fs-xl" id="yr-h">
                           {t("outsideAward.amountByYear")}
                         </h2>
                       </div>
@@ -261,22 +261,22 @@ export default function OutsideAward() {
                           { key: "y", header: t("outsideAward.col.year"), cell: (y) => y.year },
                           { key: "a", header: t("outsideAward.col.amount"), numeric: true, cell: (y) => formatMinor(y.amountMinor, detail.currency) },
                         ]}
-                        empty={<p className="muted" style={{ padding: "12px 16px" }}>{t("outsideAward.notSplit", { amount: moneyText(detail.awardedAmount) })}</p>}
+                        empty={<p className="muted u-padding-sp-3-sp-4">{t("outsideAward.notSplit", { amount: moneyText(detail.awardedAmount) })}</p>}
                       />
                     </section>
                     <section className="card" aria-labelledby="ltr-h">
                       <div className="card-h">
                         <div>
-                          <h2 id="ltr-h" style={{ fontSize: "18px" }}>
+                          <h2 className="fs-xl" id="ltr-h">
                             {t("outsideAward.awardLetter")}
                           </h2>
                           <p className="small muted">{t("outsideAward.keepTheFundersLetterOrAgreement")}</p>
                         </div>
                       </div>
-                      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                         {awardLetter ? <DocumentRow doc={awardLetter} applicationId={detail.id} note={t("outsideAward.awardLetterNote")} /> : <p className="muted">{t("outsideAward.noAwardLetterYet")}</p>}
                         {!readOnly && (
-                          <label className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start", cursor: "pointer" }}>
+                          <label className="btn btn-sm btn-secondary u-align-self-flex-start u-cursor-pointer">
                             <Upload className="ic" aria-hidden="true" />
                             {letter.state === "saving" ? t("outsideAward.uploading") : awardLetter ? t("outsideAward.replaceTheAwardLetter") : t("outsideAward.uploadTheAwardLetter")}
                             <input
@@ -300,7 +300,7 @@ export default function OutsideAward() {
                   <section className="card" aria-labelledby="obl-h">
                     <div className="card-h">
                       <div>
-                        <h2 id="obl-h" style={{ fontSize: "18px" }}>
+                        <h2 className="fs-xl" id="obl-h">
                           {t("outsideAward.whatTheGrantAsksFor")}
                         </h2>
                         <p className="small muted">{t("outsideAward.reportsConditionsAndPaymentsExpectedReminders")}</p>
@@ -322,7 +322,7 @@ export default function OutsideAward() {
                           {t("outsideAward.addTheReportsTheFunderAsks")}
                         </EmptyState>
                       ) : (
-                        <ul aria-label={t("outsideAward.obligations")} style={{ display: "flex", flexDirection: "column", gap: "10px", listStyle: "none", padding: 0, margin: 0 }}>
+                        <ul className="u-display-flex u-flex-direction-column u-gap-10px u-list-style-none u-padding-0 u-margin-0" aria-label={t("outsideAward.obligations")}>
                           {duties.map((o) => (
                             <ObligationRow
                               key={o.id}

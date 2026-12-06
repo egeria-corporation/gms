@@ -117,7 +117,7 @@ export function MigrationRequestForm({ defaultSystem, labelledBy }: { defaultSys
 
   if (sent)
     return (
-      <div className="landing-stack" style={{ gap: "12px" }}>
+      <div className="landing-stack u-gap-sp-3">
         <Notice tone="ok" title={tr("migrationRequestForm.requestSent")}>
           {sent.message}
         </Notice>
@@ -132,16 +132,16 @@ export function MigrationRequestForm({ defaultSystem, labelledBy }: { defaultSys
   const noteLeft = NOTE_MAX - fields.note.length;
   return (
     <form
-      className="card"
+      className="card u-padding-sp-6 u-display-flex u-flex-direction-column u-gap-14px u-max-width-760px"
       aria-labelledby={labelledBy}
       noValidate
-      style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "14px", maxWidth: "760px" }}
+
       onSubmit={(e) => {
         e.preventDefault();
         void (preview ? doSend() : doPreview());
       }}
     >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "12px" }}>
+      <div className="u-display-grid u-grid-template-columns-4af8127d u-gap-sp-3">
         <Field id={f("name")} label={tr("migrationRequestForm.yourName")} required error={fieldError("name")}>
           <input id={f("name")} className="inp" autoComplete="name" maxLength={200} value={fields.name} aria-invalid={!!fieldError("name")} onChange={(e) => set("name", e.target.value)} />
         </Field>
@@ -213,7 +213,7 @@ export function MigrationRequestForm({ defaultSystem, labelledBy }: { defaultSys
       {preview ? <PreviewView p={preview} /> : <p className="muted">{tr("migrationRequestForm.previewTheRequestToSee")}</p>}
       {error ? <ErrorBanner error={error} title={preview ? tr("migrationRequestForm.theRequestWasNotSent") : tr("migrationRequestForm.thePreviewCouldNotBe")} /> : null}
 
-      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+      <div className="u-display-flex u-gap-10px u-flex-wrap-wrap">
         {preview ? (
           <>
             <button className="btn btn-primary" type="submit" disabled={busy !== null}>
@@ -238,8 +238,8 @@ export function MigrationRequestForm({ defaultSystem, labelledBy }: { defaultSys
 
 function PreviewView({ p }: { p: MigrationRequestPreview }) {
   return (
-    <section aria-label={tr("migrationRequestForm.whatWillBeSent")} style={{ border: "1px solid var(--og-gray-200)", borderRadius: "8px", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "10px", background: "var(--og-gray-50)" }}>
-      <dl className="kv" style={{ fontSize: "14px", overflowWrap: "anywhere" }}>
+    <section className="u-border-1px-solid-og-gray-200 u-r-sm u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-10px u-background-og-gray-50" aria-label={tr("migrationRequestForm.whatWillBeSent")}>
+      <dl className="kv fs-md u-overflow-wrap-anywhere">
         <dt>{tr("migrationRequestForm.to")}</dt>
         <dd>{p.to}</dd>
         <dt>{tr("migrationRequestForm.repliesGoTo")}</dt>
@@ -247,21 +247,21 @@ function PreviewView({ p }: { p: MigrationRequestPreview }) {
         <dt>{tr("migrationRequestForm.subject")}</dt>
         <dd>{p.subject}</dd>
       </dl>
-      <div data-testid="migration-email-text" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontSize: "14px", lineHeight: 1.5, color: "var(--og-gray-800)", background: "var(--og-white)", border: "1px solid var(--og-gray-200)", borderRadius: "6px", padding: "10px 12px" }}>
+      <div className="u-white-space-pre-wrap u-overflow-wrap-anywhere fs-md u-line-height-1-5 u-color-og-gray-800 u-background-og-white u-border-1px-solid-og-gray-200 u-r-sm u-padding-10px-sp-3" data-testid="migration-email-text">
         {p.text}
       </div>
       {p.numbersRemoved > 0 && (
-        <p className="small" style={{ margin: 0 }}>
+        <p className="small u-margin-0">
           {tr("migrationRequestForm.numbersRemoved", { count: p.numbersRemoved })}
         </p>
       )}
       <details>
-        <summary style={{ fontSize: "14px" }}>{tr("migrationRequestForm.theConfirmationYouWillGet", { to: p.confirmation.to })}</summary>
-        <dl className="kv" style={{ fontSize: "14px", overflowWrap: "anywhere", marginTop: "8px" }}>
+        <summary className="fs-md">{tr("migrationRequestForm.theConfirmationYouWillGet", { to: p.confirmation.to })}</summary>
+        <dl className="kv fs-md u-overflow-wrap-anywhere u-margin-top-sp-2">
           <dt>{tr("migrationRequestForm.subject")}</dt>
           <dd>{p.confirmation.subject}</dd>
         </dl>
-        <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontSize: "14px", lineHeight: 1.5, color: "var(--og-gray-800)", background: "var(--og-white)", border: "1px solid var(--og-gray-200)", borderRadius: "6px", padding: "10px 12px", marginTop: "8px" }}>
+        <div className="u-white-space-pre-wrap u-overflow-wrap-anywhere fs-md u-line-height-1-5 u-color-og-gray-800 u-background-og-white u-border-1px-solid-og-gray-200 u-r-sm u-padding-10px-sp-3 u-margin-top-sp-2">
           {p.confirmation.text}
         </div>
       </details>

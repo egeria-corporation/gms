@@ -9,6 +9,7 @@ import { appNow } from "./lib/now.ts";
 
 setDisplayClock(appNow);
 import "./theme/tokens.css";
+import "./theme/product.css";
 import "./theme/app.css";
 import "./theme/screens.css";
 

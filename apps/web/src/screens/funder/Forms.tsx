@@ -32,15 +32,15 @@ export default function Forms() {
   };
 
   const own: Column<FormSummary>[] = [
-    { key: "title", header: t("funderForms.form"), cell: (f) => <Link to={`${base}/forms/${f.id}/edit`} className="b" style={{ color: "#0D2A43" }}>{f.title}</Link>, sort: (f) => f.title },
+    { key: "title", header: t("funderForms.form"), cell: (f) => <Link to={`${base}/forms/${f.id}/edit`} className="b text-ink-900">{f.title}</Link>, sort: (f) => f.title },
     { key: "purpose", header: t("funderForms.usedFor"), cell: (f) => purposeLabel(f.purpose), sort: (f) => f.purpose },
     { key: "version", header: t("funderForms.latestVersion"), cell: (f) => <span className="tag">{t("funderForms.v", { version: f.version })}</span>, sort: (f) => f.version },
     { key: "status", header: t("funderForms.status"), cell: (f) => <StatusBadge kind="form" status={f.status} /> },
     { key: "updated", header: t("funderForms.updated"), cell: (f) => formatDate(f.updatedAt), sort: (f) => f.updatedAt },
   ];
   const library: Column<FormSummary>[] = [
-    { key: "title", header: t("funderForms.libraryForm"), cell: (f) => <span className="b" style={{ color: "#0D2A43" }}>{f.title}</span>, sort: (f) => f.title },
-    { key: "about", header: t("funderForms.whatItCovers"), cell: (f) => <span style={{ whiteSpace: "normal" }}>{f.description ?? "—"}</span> },
+    { key: "title", header: t("funderForms.libraryForm"), cell: (f) => <span className="b text-ink-900">{f.title}</span>, sort: (f) => f.title },
+    { key: "about", header: t("funderForms.whatItCovers"), cell: (f) => <span className="u-white-space-normal">{f.description ?? "—"}</span> },
     { key: "purpose", header: t("funderForms.usedFor"), cell: (f) => purposeLabel(f.purpose) },
     {
       key: "use",
@@ -88,7 +88,7 @@ export default function Forms() {
                 </EmptyState>
               }
             />
-            <h2 style={{ marginTop: "8px" }}>{t("funderForms.sharedLibrary")}</h2>
+            <h2 className="u-margin-top-sp-2">{t("funderForms.sharedLibrary")}</h2>
             <DataTable label={t("funderForms.sharedLibraryForms")} rows={data.data.library} rowKey={(f) => f.id} columns={library} empty={<EmptyState icon={FileText} title={t("funderForms.theSharedLibraryIs")} />} />
             <GallerySubmissionsPanel />
           </>

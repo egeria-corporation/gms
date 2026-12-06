@@ -33,18 +33,18 @@ export function SalesforcePick({ value, onChange }: { value: SalesforceChoice; o
   ];
   return (
     <>
-      <p className="row" style={{ gap: "8px", margin: 0 }}>
+      <p className="row u-gap-sp-2 u-margin-0">
         <ShieldCheck className="ic" aria-hidden="true" />
         <span className="small">{tr("salesforcePick.readOnly")}</span>
       </p>
-      <fieldset className="col" style={{ gap: "8px", border: 0, padding: 0, margin: 0 }}>
+      <fieldset className="col u-gap-sp-2 u-border-0 u-padding-0 u-margin-0">
         <legend className="b">{tr("salesforcePick.whatToRead")}</legend>
         {options.map(([what, label, help]) => (
-          <label key={what} className="row" style={{ gap: "8px", alignItems: "flex-start" }}>
+          <label key={what} className="row u-gap-sp-2 u-align-items-flex-start">
             <input type="radio" name={`${id}-what`} checked={value.what === what} onChange={() => onChange({ ...value, what })} />
             <span>
               <span className="b">{label}</span>
-              <span className="small muted" style={{ display: "block" }}>
+              <span className="small muted u-display-block">
                 {help}
               </span>
             </span>
@@ -53,7 +53,7 @@ export function SalesforcePick({ value, onChange }: { value: SalesforceChoice; o
       </fieldset>
       {value.what === "query" && (
         <Field id={`${id}-soql`} label={tr("salesforcePick.soql")} help={tr("salesforcePick.soqlHelp")}>
-          <textarea id={`${id}-soql`} className="ta mono" style={{ minHeight: "90px", fontSize: "12px" }} value={value.query} onChange={(e) => onChange({ ...value, query: e.target.value })} spellCheck={false} />
+          <textarea id={`${id}-soql`} className="ta mono u-min-height-90px fs-xs" value={value.query} onChange={(e) => onChange({ ...value, query: e.target.value })} spellCheck={false} />
         </Field>
       )}
     </>

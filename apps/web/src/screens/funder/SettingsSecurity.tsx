@@ -19,7 +19,7 @@ import { t, useFunderMessages } from "./i18n.ts";
 /** Status is an icon and a label, never colour alone. */
 export function DomainStatus({ d }: { d: SsoDomain }) {
   return (
-    <span className="row" style={{ gap: "6px", flexWrap: "wrap" }}>
+    <span className="row u-gap-6px u-flex-wrap-wrap">
       {d.status === "active" ? (
         <span className="bdg bdg-ok">
           <CircleCheck className="ic" aria-hidden="true" />
@@ -69,16 +69,16 @@ function DomainRow({ d, onChanged }: { d: SsoDomain; onChanged: () => void }) {
   };
   const label = `sso-domain-${d.id}`;
   return (
-    <li className="card" style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }} aria-labelledby={label}>
-      <div className="row" style={{ justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
-        <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+    <li className="card u-padding-sp-4 u-display-flex u-flex-direction-column u-gap-sp-3" aria-labelledby={label}>
+      <div className="row u-justify-content-space-between u-gap-sp-3 u-flex-wrap-wrap">
+        <div className="row u-gap-10px u-flex-wrap-wrap">
           <span id={label} className="b mono">
             {d.domain}
           </span>
           <DomainStatus d={d} />
         </div>
         {confirm ? (
-          <span className="row" style={{ gap: "8px" }}>
+          <span className="row u-gap-sp-2">
             <span className="small">{t("settingsSecurity.remove", { domain: d.domain })}</span>
             <button type="button" className="btn btn-sm btn-danger" disabled={busy !== null} onClick={() => void act("remove")}>
               {t("settingsSecurity.remove2")}
@@ -102,21 +102,21 @@ function DomainRow({ d, onChanged }: { d: SsoDomain; onChanged: () => void }) {
             <dt>{t("settingsSecurity.type")}</dt>
             <dd className="mono">{d.dns.recordType}</dd>
             <dt>{t("settingsSecurity.name")}</dt>
-            <dd className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
-              <span className="mono" style={{ overflowWrap: "anywhere" }}>
+            <dd className="row u-gap-sp-2 u-flex-wrap-wrap">
+              <span className="mono u-overflow-wrap-anywhere">
                 {d.dns.recordName}
               </span>
               <CopyButton value={d.dns.recordName} what={t("settingsSecurity.copyWhat.recordName")} className="btn btn-sm btn-secondary" />
             </dd>
             <dt>{t("settingsSecurity.value")}</dt>
-            <dd className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
-              <span className="mono" style={{ overflowWrap: "anywhere" }}>
+            <dd className="row u-gap-sp-2 u-flex-wrap-wrap">
+              <span className="mono u-overflow-wrap-anywhere">
                 {d.dns.recordValue}
               </span>
               <CopyButton value={d.dns.recordValue} what={t("settingsSecurity.copyWhat.recordValue")} className="btn btn-sm btn-secondary" />
             </dd>
           </dl>
-          <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+          <div className="row u-gap-10px u-flex-wrap-wrap">
             <button type="button" className="btn btn-sm btn-primary" disabled={busy !== null} onClick={() => void act("check")}>
               <RefreshCw className="ic" aria-hidden="true" />
               {busy === "check" ? t("settingsSecurity.checking") : t("settingsSecurity.checkDnsRecord")}
@@ -165,8 +165,8 @@ function AddDomain({ disabled, onAdded }: { disabled: boolean; onAdded: () => vo
     }
   };
   return (
-    <form className="row" style={{ gap: "10px", alignItems: "flex-end", flexWrap: "wrap" }} onSubmit={(e) => void submit(e)}>
-      <div style={{ flex: "1 1 260px" }}>
+    <form className="row u-gap-10px u-align-items-flex-end u-flex-wrap-wrap" onSubmit={(e) => void submit(e)}>
+      <div className="u-flex-1-1-260px">
         <Field id="sso-add-domain" label={t("settingsSecurity.emailDomain")} help={t("settingsSecurity.thePartOfYour")} error={problem}>
           <input id="sso-add-domain" className="inp" value={domain} placeholder={t("settingsSecurity.exampleOrg")} disabled={disabled} onChange={(e) => setDomain(e.target.value)} />
         </Field>
@@ -191,12 +191,12 @@ function ServiceProviderValues({ sp, workspaceName }: { sp: NonNullable<SsoSetti
   };
   return (
     <>
-      <dl className="kv" style={{ gridTemplateColumns: "160px minmax(0, 1fr)" }}>
+      <dl className="kv u-grid-template-columns-160px-minmax-0-1fr">
         {rows.map(([k, v]) => (
-          <div key={k} style={{ display: "contents" }}>
+          <div className="u-display-contents" key={k}>
             <dt>{k}</dt>
-            <dd className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
-              <span className="mono" style={{ overflowWrap: "anywhere" }}>
+            <dd className="row u-gap-sp-2 u-flex-wrap-wrap">
+              <span className="mono u-overflow-wrap-anywhere">
                 {v}
               </span>
               {v.startsWith("http") && <CopyButton value={v} what={k.toLowerCase()} className="btn btn-sm btn-secondary" />}
@@ -204,7 +204,7 @@ function ServiceProviderValues({ sp, workspaceName }: { sp: NonNullable<SsoSetti
           </div>
         ))}
       </dl>
-      <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+      <div className="row u-gap-10px u-flex-wrap-wrap">
         <a className="btn btn-secondary" href={sp.metadataDownloadUrl} download>
           <Download className="ic" aria-hidden="true" />
           {t("settingsSecurity.downloadMetadataFile")}
@@ -255,9 +255,9 @@ export default function SettingsSecurity() {
       <title>{t("settingsSecurity.securitySettings", { name: ws.name })}</title>
       <main className="main">
         <PageHeader crumbs={[{ label: ws.name, to: base }, { label: t("settingsSecurity.settings") }, { label: t("settingsSecurity.security") }]} title={t("settingsSecurity.settings")} meta={<span>{ws.name}</span>} />
-        <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+        <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
           <SettingsNav base={base} active="security" />
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
             {state.status === "loading" && <Loading label={t("settingsSecurity.loadingSingleSignOn")} />}
             {state.status === "error" && <ErrorBanner error={state.error} onRetry={load} />}
             {s && (
@@ -271,15 +271,15 @@ export default function SettingsSecurity() {
                       </p>
                     </div>
                   </div>
-                  <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                    <span className="row small" style={{ gap: "6px" }} role="status">
+                  <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
+                    <span className="row small u-gap-6px" role="status">
                       {s.session.signedInThroughSso ? <ShieldCheck className="ic ic-sm" aria-hidden="true" /> : <Mail className="ic ic-sm" aria-hidden="true" />}
                       {s.session.signedInThroughSso ? t("settingsSecurity.youAreSignedIn") : t("settingsSecurity.youAreSignedIn2")}
                     </span>
                     {s.domains.length === 0 ? (
                       <p className="small muted">{t("settingsSecurity.noDomainsYet")}</p>
                     ) : (
-                      <ul aria-label={t("settingsSecurity.singleSignOnDomains")} style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <ul className="u-list-style-none u-margin-0 u-padding-0 u-display-flex u-flex-direction-column u-gap-10px" aria-label={t("settingsSecurity.singleSignOnDomains")}>
                         {s.domains.map((d) => (
                           <DomainRow key={d.id} d={d} onChanged={load} />
                         ))}
@@ -296,8 +296,8 @@ export default function SettingsSecurity() {
                       <p className="small muted">{t("settingsSecurity.onlyActiveDomainsAre")}</p>
                     </div>
                   </div>
-                  <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                    <div className="row" style={{ gap: "12px", justifyContent: "space-between" }}>
+                  <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+                    <div className="row u-gap-sp-3 u-justify-content-space-between">
                       <div>
                         <div className="b" id="sso-require-l">
                           {t("settingsSecurity.requireSingleSignOn2")}
@@ -306,7 +306,7 @@ export default function SettingsSecurity() {
                       </div>
                       <button type="button" className={`tog${s.requireSso ? " on" : ""}`} role="switch" aria-checked={s.requireSso} aria-labelledby="sso-require-l" disabled={toggleDisabled} title={!s.requireSso && !s.canRequire.ok ? s.canRequire.reason || t("settingsSecurity.notAvailableYet") : undefined} onClick={() => void setRequirement(!s.requireSso)}></button>
                     </div>
-                    <span className="row small" style={{ gap: "6px" }}>
+                    <span className="row small u-gap-6px">
                       {s.requireSso ? <Lock className="ic ic-sm" aria-hidden="true" /> : <KeyRound className="ic ic-sm" aria-hidden="true" />}
                       {s.requireSso ? t("settingsSecurity.required") : t("settingsSecurity.notRequired")}
                     </span>
@@ -325,7 +325,7 @@ export default function SettingsSecurity() {
                       <p className="small muted">{t("settingsSecurity.setUpOpengrantsGms")}</p>
                     </div>
                   </div>
-                  <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                  <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
                     {s.serviceProvider ? <ServiceProviderValues sp={s.serviceProvider} workspaceName={ws.name} /> : <Notice tone="warn" title={t("settingsSecurity.notConfiguredOnThis")}>{t("settingsSecurity.theServerHasNo")}</Notice>}
                   </div>
                 </section>

@@ -7,44 +7,25 @@ export default function PdfSnapshot() {
   return (
     <>
       <title>{t("pdfSnapshot.pdfApplicationSnapshot")}</title>
-      <div className="gms print" style={{ width: "816px", minHeight: "100vh", padding: "56px 72px 48px", gap: "14px" }}>
+      <div className="gms print u-width-816px u-min-height-100vh u-padding-sp-14-sp-18-sp-12 u-gap-14px">
         <div
-          className="row"
-          style={{
-            justifyContent: "space-between",
-            fontSize: "10.5px",
-            color: "#4A5C5A",
-            letterSpacing: ".04em",
-            textTransform: "uppercase",
-            fontWeight: 700,
-            borderBottom: "1px solid #D6DEDE",
-            paddingBottom: "8px",
-          }}
+          className="row u-justify-content-space-between fs-xs text-ink-500 u-letter-spacing-04em u-text-transform-uppercase u-fw-700 u-border-bottom-1px-solid-line u-padding-bottom-sp-2"
+
         >
           <span>{t("pdfSnapshot.riverbendCommunityFoundationCommunityHealth")}</span>
           <span>{t("pdfSnapshot.applicationSnapshot")}</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "8px" }}>
-          <h1 style={{ fontSize: "22px" }}>{t("pdfSnapshot.mobileHealthNavigationForRural")}</h1>
-          <div style={{ fontSize: "13px", color: "#4A5C5A" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-6px u-margin-top-sp-2">
+          <h1 className="fs-2xl">{t("pdfSnapshot.mobileHealthNavigationForRural")}</h1>
+          <div className="fs-sm text-ink-500">
             {t("pdfSnapshot.alderCreekFamilyServicesFull")}
           </div>
         </div>
-        <div
-          style={{
-            border: "1px solid #D6DEDE",
-            borderRadius: "6px",
-            padding: "12px 14px",
-            display: "grid",
-            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            gap: "6px 24px",
-            fontSize: "11.5px",
-            background: "#F7FAFA",
-          }}
+        <div className="u-border-1px-solid-line u-r-sm u-padding-sp-3-14px u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-6px-sp-6 fs-xs u-bg-hover"
         >
           <div>
             <span className="muted">{t("pdfSnapshot.applicationId")}</span> ·{" "}
-            <span className="mono" style={{ fontSize: "11px" }}>
+            <span className="mono fs-xs">
               {t("pdfSnapshot.app01hzx4")}
             </span>
           </div>
@@ -62,7 +43,7 @@ export default function PdfSnapshot() {
           </div>
           <div>
             <span className="muted">{t("pdfSnapshot.documentHash")}</span> ·{" "}
-            <span className="mono" style={{ fontSize: "11px" }}>
+            <span className="mono fs-xs">
               {t("pdfSnapshot.sha2569c4e711a7b")}
             </span>
           </div>
@@ -92,23 +73,23 @@ export default function PdfSnapshot() {
           <dt>{t("pdfSnapshot.requestedAmount")}</dt>
           <dd>
             $150,000{" "}
-            <span className="src" style={{ color: "#4A5C5A" }}>
+            <span className="src text-ink-500">
               {t("pdfSnapshot.entered")}
             </span>
           </dd>
         </dl>
         <div className="sec-h">{t("pdfSnapshot.n2NeedStatement")}</div>
-        <p style={{ fontSize: "12.5px" }}>
+        <p className="fs-sm">
           {t("pdfSnapshot.familiesInTheAlderCreek")}
         </p>
-        <p style={{ fontSize: "12.5px" }}>
-          {t.rich("pdfSnapshot.mobileHealthNavigationPairsA", { span: (chunks) => <span className="src" style={{ color: "#1E4F8F" }}>{chunks}</span> })}
+        <p className="fs-sm">
+          {t.rich("pdfSnapshot.mobileHealthNavigationPairsA", { span: (chunks) => <span className="src u-c-info">{chunks}</span> })}
         </p>
         <div className="sec-h">{t("pdfSnapshot.n3ApproachActivities")}</div>
-        <p style={{ fontSize: "12.5px" }}>
+        <p className="fs-sm">
           {t("pdfSnapshot.twoNavigatorsCoverAWeekly")}
         </p>
-        <table className="tbl" style={{ fontSize: "12px" }}>
+        <table className="tbl fs-xs">
           <thead>
             <tr>
               <th>{t("pdfSnapshot.keyStaff")}</th>
@@ -130,7 +111,7 @@ export default function PdfSnapshot() {
           </tbody>
         </table>
         <div className="sec-h">{t("pdfSnapshot.n4Budget")}</div>
-        <table className="tbl bud" style={{ fontSize: "12px" }}>
+        <table className="tbl bud fs-xs">
           <thead>
             <tr>
               <th>{t("pdfSnapshot.category")}</th>
@@ -181,7 +162,7 @@ export default function PdfSnapshot() {
           </tfoot>
         </table>
         <div className="sec-h">{t("pdfSnapshot.n5Attachments")}</div>
-        <table className="tbl" style={{ fontSize: "12px" }}>
+        <table className="tbl fs-xs">
           <thead>
             <tr>
               <th>{t("pdfSnapshot.file")}</th>
@@ -195,7 +176,7 @@ export default function PdfSnapshot() {
               <td>{t("pdfSnapshot.irsDeterminationLetterPdf")}</td>
               <td>{t("pdfSnapshot.passportLocker")}</td>
               <td>{t("pdfSnapshot.n412Kb")}</td>
-              <td className="mono" style={{ fontSize: "11px" }}>
+              <td className="mono fs-xs">
                 {t("pdfSnapshot.sha2563f9aC21e")}
               </td>
             </tr>
@@ -203,7 +184,7 @@ export default function PdfSnapshot() {
               <td>{t("pdfSnapshot.fy2026AuditedFinancialsXlsx")}</td>
               <td>{t("pdfSnapshot.passportLocker")}</td>
               <td>{t("pdfSnapshot.n11Mb")}</td>
-              <td className="mono" style={{ fontSize: "11px" }}>
+              <td className="mono fs-xs">
                 {t("pdfSnapshot.sha2568b1077d4")}
               </td>
             </tr>
@@ -211,22 +192,15 @@ export default function PdfSnapshot() {
               <td>{t("pdfSnapshot.letterOfSupportCopperValley")}</td>
               <td>{t("pdfSnapshot.uploadedByJamalReed")}</td>
               <td>{t("pdfSnapshot.n240Kb")}</td>
-              <td className="mono" style={{ fontSize: "11px" }}>
+              <td className="mono fs-xs">
                 {t("pdfSnapshot.sha256E20455f0")}
               </td>
             </tr>
           </tbody>
         </table>
         <div
-          className="row"
-          style={{
-            justifyContent: "space-between",
-            marginTop: "auto",
-            paddingTop: "12px",
-            borderTop: "1px solid #D6DEDE",
-            fontSize: "10.5px",
-            color: "#4A5C5A",
-          }}
+          className="row u-justify-content-space-between u-margin-top-auto u-padding-top-sp-3 u-border-top-1px-solid-line fs-xs text-ink-500"
+
         >
           <span>{t("pdfSnapshot.generatedByOpengrantsGmsApr")}</span>
           <span>{t("pdfSnapshot.page1Of2")}</span>

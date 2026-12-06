@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Link } from "react-router";
+import { Tended } from "./Tended.tsx";
 import {
   ArrowRight,
   BadgeCheck,
@@ -38,24 +39,18 @@ export default function ComponentsA() {
     <>
       <title>{"Component additions A"}</title>
       <main
-        className="gms"
-        style={{
-          minHeight: "100vh",
-          background: "#FFFFFF",
-          padding: "40px 48px 56px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "28px",
-        }}
+        className="gms u-min-height-100vh u-bg-surface u-padding-sp-10-sp-12-sp-14 u-display-flex u-flex-direction-column u-gap-sp-7"
+
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "900px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-2 u-max-width-900px">
           <span className="eyebrow">OpenGrants GMS · Component additions</span>
-          <h1 style={{ fontSize: "28px" }}>Component Additions A</h1>
-          <p style={{ fontSize: "15px", color: "#4A5C5A" }}>
+          <h1 className="fs-3xl">Component Additions A</h1>
+          <p className="fs-lg text-ink-500">
             Eleven components added to the OpenGrants Design System for the GMS, each rendered once in every state. Tokens come from the
             system unchanged; the semantic status tones are the only new colors. The tenant accent never appears in any of these.
           </p>
         </div>
+        <Tended />
         <div className="card">
           <div className="card-h">
             <div>
@@ -68,10 +63,10 @@ export default function ComponentsA() {
               Open C1 →
             </Link>
           </div>
-          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          <div className="card-b u-display-flex u-flex-direction-column u-gap-18px">
             <div className="spec">
               <span className="cap">Tones</span>
-              <div className="row wrap" style={{ gap: "10px" }}>
+              <div className="row wrap u-gap-10px">
                 <span className="bdg bdg-neutral">
                   <Circle className="ic" aria-hidden="true" />
                   Neutral
@@ -110,7 +105,7 @@ export default function ComponentsA() {
                 </span>
               </div>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "16px" }}>
+            <div className="u-display-grid u-grid-template-columns-repeat-5-minmax-0-1fr u-gap-sp-4">
               <div className="spec">
                 <span className="cap">Application</span>
                 <span className="bdg bdg-neutral">
@@ -209,7 +204,7 @@ export default function ComponentsA() {
             </div>
           </div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <div>
@@ -219,32 +214,32 @@ export default function ComponentsA() {
                 </p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "12px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
+              <div className="u-display-grid u-grid-template-columns-repeat-5-minmax-0-1fr u-gap-sp-3">
                 <div className="spec">
                   <span className="cap">L0 · muted</span>
-                  <span className="lvl lvl-0" style={{ alignSelf: "flex-start" }}>
+                  <span className="lvl lvl-0 u-align-self-flex-start">
                     L0
                   </span>
                   <span className="xs muted">Claimed, nothing verified</span>
                 </div>
                 <div className="spec">
                   <span className="cap">L1 · outline</span>
-                  <span className="lvl lvl-1" style={{ alignSelf: "flex-start" }}>
+                  <span className="lvl lvl-1 u-align-self-flex-start">
                     L1
                   </span>
                   <span className="xs muted">Identity verified</span>
                 </div>
                 <div className="spec">
                   <span className="cap">L2 · filled</span>
-                  <span className="lvl lvl-2" style={{ alignSelf: "flex-start" }}>
+                  <span className="lvl lvl-2 u-align-self-flex-start">
                     L2
                   </span>
                   <span className="xs muted">Documents verified</span>
                 </div>
                 <div className="spec">
                   <span className="cap">L3 · filled + shield</span>
-                  <span className="lvl lvl-3" style={{ alignSelf: "flex-start" }}>
+                  <span className="lvl lvl-3 u-align-self-flex-start">
                     <Shield className="ic" aria-hidden="true" />
                     L3
                   </span>
@@ -252,31 +247,31 @@ export default function ComponentsA() {
                 </div>
                 <div className="spec">
                   <span className="cap">Unavailable</span>
-                  <span className="lvl lvl-na" style={{ alignSelf: "flex-start" }}>
+                  <span className="lvl lvl-na u-align-self-flex-start">
                     L? unavailable
                   </span>
                   <span className="xs muted">Passport unreachable</span>
                 </div>
               </div>
-              <div className="row" style={{ alignItems: "flex-start", gap: "16px" }}>
+              <div className="row u-align-items-flex-start u-gap-sp-4">
                 <div className="spec">
                   <span className="cap">Tooltip on hover / focus</span>
                   <div className="tip" role="tooltip">
-                    <div className="b" style={{ marginBottom: "4px" }}>
+                    <div className="b u-margin-bottom-sp-1">
                       Level 3 · Payee verified
                     </div>
                     <div>
                       Alder Creek Family Services has verified its identity, its governing documents, and a payment destination in
                       OpenGrants Passport. Attested Mar 4, 2027.
                     </div>
-                    <div style={{ marginTop: "8px" }}>
+                    <div className="u-margin-top-sp-2">
                       <Link to="/w/alder-creek/organization">View attestation →</Link>
                     </div>
                   </div>
                 </div>
-                <div className="spec" style={{ flex: 1 }}>
+                <div className="spec u-flex-1">
                   <span className="cap">In context</span>
-                  <div className="row" style={{ gap: "8px", padding: "10px 12px", border: "1px solid #D6DEDE", borderRadius: "8px" }}>
+                  <div className="row u-gap-sp-2 u-padding-10px-sp-3 u-border-1px-solid-line u-r-sm">
                     <span className="b">Copper Valley Clinic</span>
                     <span className="lvl lvl-1">L1</span>
                     <span className="pill-warn">
@@ -298,11 +293,11 @@ export default function ComponentsA() {
                 </p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "12px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
+              <div className="u-display-grid u-grid-template-columns-repeat-5-minmax-0-1fr u-gap-sp-3">
                 <div className="spec">
                   <span className="cap">Active</span>
-                  <span className="pay pay-active" style={{ alignSelf: "flex-start" }}>
+                  <span className="pay pay-active u-align-self-flex-start">
                     <Check className="ic" aria-hidden="true" />
                     Payee active
                   </span>
@@ -310,7 +305,7 @@ export default function ComponentsA() {
                 </div>
                 <div className="spec">
                   <span className="cap">Pending change</span>
-                  <span className="pay pay-pending" style={{ alignSelf: "flex-start" }}>
+                  <span className="pay pay-pending u-align-self-flex-start">
                     <Clock className="ic" aria-hidden="true" />
                     Pending change
                   </span>
@@ -318,7 +313,7 @@ export default function ComponentsA() {
                 </div>
                 <div className="spec">
                   <span className="cap">Cooling off</span>
-                  <span className="pay pay-cooling" style={{ alignSelf: "flex-start" }}>
+                  <span className="pay pay-cooling u-align-self-flex-start">
                     <Clock className="ic" aria-hidden="true" />
                     Cooling off
                   </span>
@@ -326,7 +321,7 @@ export default function ComponentsA() {
                 </div>
                 <div className="spec">
                   <span className="cap">Held</span>
-                  <span className="pay pay-held" style={{ alignSelf: "flex-start" }}>
+                  <span className="pay pay-held u-align-self-flex-start">
                     <Lock className="ic" aria-hidden="true" />
                     Held
                   </span>
@@ -334,7 +329,7 @@ export default function ComponentsA() {
                 </div>
                 <div className="spec">
                   <span className="cap">No destination</span>
-                  <span className="pay pay-none" style={{ alignSelf: "flex-start" }}>
+                  <span className="pay pay-none u-align-self-flex-start">
                     <CircleMinus className="ic" aria-hidden="true" />
                     No destination
                   </span>
@@ -343,11 +338,11 @@ export default function ComponentsA() {
               </div>
               <div className="spec">
                 <span className="cap">Expanded (destination card)</span>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
-                  <div className="row" style={{ gap: "12px", padding: "10px 12px", border: "1px solid #D6DEDE", borderRadius: "8px" }}>
-                    <Landmark className="ic ic-md" aria-hidden="true" style={{ color: "#4A5C5A" }} />
+                <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-3">
+                  <div className="row u-gap-sp-3 u-padding-10px-sp-3 u-border-1px-solid-line u-r-sm">
+                    <Landmark className="ic ic-md text-ink-500" aria-hidden="true" />
                     <div className="grow">
-                      <div className="b" style={{ fontSize: "13px" }}>
+                      <div className="b fs-sm">
                         River City Credit Union •••• 4821
                       </div>
                       <div className="xs muted">Alder Creek Family Services · ACH · verified Mar 4, 2027</div>
@@ -357,10 +352,10 @@ export default function ComponentsA() {
                       Payee active
                     </span>
                   </div>
-                  <div className="row" style={{ gap: "12px", padding: "10px 12px", border: "1px solid #D6DEDE", borderRadius: "8px" }}>
-                    <Landmark className="ic ic-md" aria-hidden="true" style={{ color: "#4A5C5A" }} />
+                  <div className="row u-gap-sp-3 u-padding-10px-sp-3 u-border-1px-solid-line u-r-sm">
+                    <Landmark className="ic ic-md text-ink-500" aria-hidden="true" />
                     <div className="grow">
-                      <div className="b" style={{ fontSize: "13px" }}>
+                      <div className="b fs-sm">
                         Harbor Bank •••• 0937 → new destination pending
                       </div>
                       <div className="xs muted">Harbor Light Shelter · change requested May 20 · freeze until Jun 3, 2027</div>
@@ -384,11 +379,11 @@ export default function ComponentsA() {
               </p>
             </div>
           </div>
-          <div className="card-b" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)", gap: "24px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "14px" }}>
+          <div className="card-b u-display-grid u-grid-template-columns-minmax-0-1-4fr-minmax-0-1fr u-gap-sp-6">
+            <div className="u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-14px">
               <div className="spec">
                 <span className="cap">From Passport</span>
-                <span className="prov prov-passport" style={{ alignSelf: "flex-start" }}>
+                <span className="prov prov-passport u-align-self-flex-start">
                   <BadgeCheck className="ic" aria-hidden="true" />
                   From Passport
                 </span>
@@ -396,7 +391,7 @@ export default function ComponentsA() {
               </div>
               <div className="spec">
                 <span className="cap">From library</span>
-                <span className="prov prov-library" style={{ alignSelf: "flex-start" }}>
+                <span className="prov prov-library u-align-self-flex-start">
                   <BookOpen className="ic" aria-hidden="true" />
                   From library · “Need”
                 </span>
@@ -404,7 +399,7 @@ export default function ComponentsA() {
               </div>
               <div className="spec">
                 <span className="cap">From prior report</span>
-                <span className="prov prov-report" style={{ alignSelf: "flex-start" }}>
+                <span className="prov prov-report u-align-self-flex-start">
                   <File className="ic" aria-hidden="true" />
                   From prior report
                 </span>
@@ -412,7 +407,7 @@ export default function ComponentsA() {
               </div>
               <div className="spec">
                 <span className="cap">From QuickBooks</span>
-                <span className="prov prov-qb" style={{ alignSelf: "flex-start" }}>
+                <span className="prov prov-qb u-align-self-flex-start">
                   <Database className="ic" aria-hidden="true" />
                   From QuickBooks
                 </span>
@@ -420,7 +415,7 @@ export default function ComponentsA() {
               </div>
               <div className="spec">
                 <span className="cap">Entered</span>
-                <span className="prov prov-entered" style={{ alignSelf: "flex-start" }}>
+                <span className="prov prov-entered u-align-self-flex-start">
                   <Pencil className="ic" aria-hidden="true" />
                   Entered
                 </span>
@@ -428,7 +423,7 @@ export default function ComponentsA() {
               </div>
               <div className="spec">
                 <span className="cap">By agent</span>
-                <span className="prov prov-agent" style={{ alignSelf: "flex-start" }}>
+                <span className="prov prov-agent u-align-self-flex-start">
                   <Bot className="ic" aria-hidden="true" />
                   By agent · Riverbend Triage Agent
                 </span>
@@ -437,7 +432,7 @@ export default function ComponentsA() {
             </div>
             <div className="spec">
               <span className="cap">Hover card</span>
-              <div className="fld" style={{ maxWidth: "360px" }}>
+              <div className="fld u-max-width-360px">
                 <label className="lbl" htmlFor="pv-legal">
                   Legal name
                   <span className="prov prov-passport">
@@ -447,19 +442,19 @@ export default function ComponentsA() {
                 </label>
                 <input className="inp" id="pv-legal" defaultValue="Alder Creek Family Services" readOnly />
               </div>
-              <div className="tip" role="tooltip" style={{ maxWidth: "360px" }}>
-                <div className="b" style={{ marginBottom: "4px" }}>
+              <div className="tip u-max-width-360px" role="tooltip">
+                <div className="b u-margin-bottom-sp-1">
                   Source: OpenGrants Passport · <code>org.legalName</code>
                 </div>
                 <div>Imported Apr 16, 2027 at 9:12 AM PT from the record consented to Riverbend on Jan 20, 2027 (scope org:read).</div>
-                <div style={{ marginTop: "8px" }}>
+                <div className="u-margin-top-sp-2">
                   <Link to="/w/alder-creek/organization">Edit in Passport →</Link>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <div>
@@ -470,8 +465,8 @@ export default function ComponentsA() {
                 </p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <div className="row wrap" style={{ gap: "8px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
+              <div className="row wrap u-gap-sp-2">
                 <span className="cap">Used by</span>
                 <Link to="/w/riverbend/payments/due" className="chip">
                   Payments · Release tranche
@@ -483,11 +478,11 @@ export default function ComponentsA() {
                   Application · Submit
                 </Link>
               </div>
-              <div className="rc" style={{ border: "1px solid #D6DEDE", borderRadius: "8px", padding: "4px 16px" }}>
+              <div className="rc u-border-1px-solid-line u-r-sm u-padding-sp-1-sp-4">
                 <div className="rc-sum">
-                  <CircleX className="ic ic-md" aria-hidden="true" style={{ color: "#9B1C1C" }} />
+                  <CircleX className="ic ic-md text-dng" aria-hidden="true" />
                   <span>Release tranche 2 · Harbor Light Shelter</span>
-                  <span className="muted" style={{ marginLeft: "auto", fontWeight: 400, fontSize: "12px" }}>
+                  <span className="muted u-margin-left-auto u-font-weight-400 fs-xs">
                     3 pass · 1 fail · 1 unknown
                   </span>
                 </div>
@@ -542,7 +537,7 @@ export default function ComponentsA() {
                   </Link>
                 </div>
               </div>
-              <div className="row" style={{ gap: "10px" }}>
+              <div className="row u-gap-10px">
                 <button className="btn btn-primary" disabled title="Shown unavailable until Passport can be reached">
                   Release $38,000
                 </button>
@@ -557,7 +552,7 @@ export default function ComponentsA() {
                 <p className="small muted">Anything blocking money. Always says what is blocked, why, and what clears it.</p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
               <div className="bnr bnr-warn">
                 <Clock className="ic" aria-hidden="true" />
                 <div className="grow">
@@ -628,7 +623,7 @@ export default function ComponentsA() {
             </div>
           </div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr)", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-08b63cf3 u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <div>
@@ -677,7 +672,7 @@ export default function ComponentsA() {
                   <span className="meta"></span>
                 </Link>
               </nav>
-              <div className="row wrap" style={{ gap: "12px", marginTop: "12px", fontSize: "11px", color: "#4A5C5A" }}>
+              <div className="row wrap u-gap-sp-3 u-margin-top-sp-3 fs-xs text-ink-500">
                 <span className="cap">States</span>
                 <span>Not started</span>
                 <span>In progress (selected)</span>
@@ -693,7 +688,7 @@ export default function ComponentsA() {
                 <p className="small muted">Who is editing now. Stack of 1–5, overflow count, live ring in the editor’s cursor color.</p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
               <div className="spec">
                 <span className="cap">One editor</span>
                 <div className="pres" role="img" aria-label="Editing now: Maria Santos">
@@ -739,20 +734,8 @@ export default function ComponentsA() {
               </div>
               <div className="spec">
                 <span className="cap">Live cursor label (in a field)</span>
-                <div style={{ position: "relative", height: "44px", border: "1px solid #4A86E8", borderRadius: "6px", background: "#fff" }}>
-                  <span
-                    style={{
-                      position: "absolute",
-                      top: "-10px",
-                      left: "12px",
-                      // The design's lighter blue (#4A86E8) gave white text 3.6:1; the navy token passes.
-                      background: "var(--og-navy)",
-                      color: "#fff",
-                      fontSize: "10px",
-                      fontWeight: 800,
-                      padding: "2px 6px",
-                      borderRadius: "4px",
-                    }}
+                <div className="u-position-relative u-height-sp-11 u-border-1px-solid-og-blue u-r-sm u-bg-surface">
+                  <span className="u-position-absolute u-top-10px u-left-sp-3 u-bg-navy u-c-surface fs-xs u-font-weight-800 u-padding-2px-6px u-r-xs"
                   >
                     Jamal Reed
                   </span>
@@ -769,7 +752,7 @@ export default function ComponentsA() {
                 </p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
               <div className="cmt">
                 <div className="hd">
                   <span className="av av-sm">JR</span>
@@ -790,7 +773,7 @@ export default function ComponentsA() {
                   <span className="who">Dana Ortiz</span>
                   <span>· Apr 2</span>
                   <span className="fld-ref">on “Budget › Indirect”</span>
-                  <span className="shared-mark" style={{ background: "#D2E1F9", color: "#1E4F8F" }}>
+                  <span className="shared-mark u-bg-blue-light u-c-info">
                     Shared with applicant
                   </span>
                 </div>
@@ -799,7 +782,7 @@ export default function ComponentsA() {
                   <Link to="/w/riverbend/applications/app_01HZX4">Reply</Link>
                 </div>
               </div>
-              <div className="cmt msg-int" style={{ background: "#EEF3F3", borderStyle: "dashed" }}>
+              <div className="cmt msg-int u-bg-sunk u-border-style-dashed">
                 <div className="hd">
                   <span className="av av-sm av-t">PN</span>
                   <span className="who">Priya Natarajan</span>
@@ -818,7 +801,7 @@ export default function ComponentsA() {
                   <span className="who">Maria Santos</span>
                   <span>· Mar 28</span>
                   <span className="fld-ref">on “Project summary”</span>
-                  <span className="bdg bdg-ok" style={{ height: "18px", fontSize: "10px" }}>
+                  <span className="bdg bdg-ok u-height-18px fs-xs">
                     <Check className="ic" aria-hidden="true" />
                     Resolved
                   </span>
@@ -828,7 +811,7 @@ export default function ComponentsA() {
             </div>
           </div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-minmax-0-1-1fr-minmax-0-1fr u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <div>
@@ -839,7 +822,7 @@ export default function ComponentsA() {
                 </p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
               <div className="spec">
                 <span className="cap">Side-by-side</span>
                 <div className="diff">
@@ -865,12 +848,12 @@ export default function ComponentsA() {
               </div>
               <div className="spec">
                 <span className="cap">Inline (phone)</span>
-                <div className="diff" style={{ maxWidth: "360px" }}>
+                <div className="diff u-max-width-360px">
                   <div className="hd">
                     <span>Budget › Indirect costs</span>
                     <span>v1 → v2</span>
                   </div>
-                  <div style={{ padding: "10px 12px", fontSize: "13px", lineHeight: 1.6 }}>
+                  <div className="u-padding-10px-sp-3 fs-sm u-line-height-1-6">
                     Indirect costs are requested at <span className="del">$18,000 (12%)</span> <span className="ins">$15,000 (10%)</span> to
                     cover administrative overhead<span className="ins">, within the opportunity’s cap</span>.
                   </div>
@@ -888,7 +871,7 @@ export default function ComponentsA() {
                 </p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
               <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Component table, scrollable">
                 <table className="tbl bud">
                   <thead>
@@ -898,7 +881,7 @@ export default function ComponentsA() {
                       <th className="num">Approved</th>
                       <th className="num">
                         Actual{" "}
-                        <span className="prov prov-qb" style={{ marginLeft: "4px" }}>
+                        <span className="prov prov-qb u-margin-left-sp-1">
                           <Database className="ic" aria-hidden="true" />
                           QuickBooks
                         </span>
@@ -947,11 +930,11 @@ export default function ComponentsA() {
                   </tfoot>
                 </table>
               </div>
-              <div className="row wrap" style={{ gap: "14px", fontSize: "12px", color: "#4A5C5A" }}>
-                <span className="row" style={{ gap: "5px" }}>
+              <div className="row wrap u-gap-14px fs-xs text-ink-500">
+                <span className="row u-gap-5px">
                   <span className="over">Red + bold</span>= over the approved line
                 </span>
-                <span className="row" style={{ gap: "5px" }}>
+                <span className="row u-gap-5px">
                   <span className="var-pos b">Green</span>= under
                 </span>
                 <span>

@@ -131,13 +131,13 @@ export default function Communications() {
           {templates.status === "loading" && <Loading label={t("funderCommunications.loadingTemplates")} />}
           {templates.status === "error" && <ErrorBanner error={templates.error} onRetry={templates.reload} />}
           {templates.status === "ready" && (
-            <div style={{ display: "grid", gridTemplateColumns: "420px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+            <div className="u-display-grid u-grid-template-columns-420px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
               <div className="card">
                 <div className="card-h">
                   <h3>{t("funderCommunications.templates")}</h3>
                   <span className="small muted">{t("funderCommunications.selectToEdit")}</span>
                 </div>
-                <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("funderCommunications.templatesScrollable")}>
+                <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("funderCommunications.templatesScrollable")}>
                   <table className="tbl tbl-compact" aria-label={t("funderCommunications.templates")}>
                     <thead>
                       <tr>
@@ -152,7 +152,7 @@ export default function Communications() {
                         <tr key={tpl.id} className={tpl.id === selected ? "sel" : undefined}>
                           <td>{KIND_LABEL[tpl.kind]()}</td>
                           <td>
-                            <button type="button" className="b" style={{ border: 0, background: "transparent", font: "inherit", fontWeight: 700, color: "#0D2A43", cursor: "pointer", padding: 0 }} aria-pressed={tpl.id === selected} onClick={() => setSelected(tpl.id)}>
+                            <button type="button" className="b u-border-0 bg-clear u-font-inherit u-fw-700 text-ink-900 u-cursor-pointer u-padding-0" aria-pressed={tpl.id === selected} onClick={() => setSelected(tpl.id)}>
                               {tpl.name}
                             </button>
                           </td>
@@ -168,11 +168,11 @@ export default function Communications() {
 
               <section className="card" aria-labelledby="editor-h">
                 <div className="card-h">
-                  <div className="row grow" style={{ gap: "10px" }}>
+                  <div className="row grow u-gap-10px">
                     <h3 id="editor-h" className="truncate" title={current ? current.name : t("funderCommunications.newTemplate")}>{current ? current.name : t("funderCommunications.newTemplate")}</h3>
                     {current && <span className="tag">{current.builtIn ? t("funderCommunications.kindBuiltIn", { kind: KIND_LABEL[current.kind]() }) : t("funderCommunications.kindVersion", { kind: KIND_LABEL[current.kind](), version: current.version })}</span>}
                   </div>
-                  <div className="row" style={{ gap: "8px" }}>
+                  <div className="row u-gap-sp-2">
                     <SaveNote state={save.state} savedText={t("funderCommunications.versionSaved")} />
                     {current && !current.builtIn && !current.shared && current.kind === "email" && <ShareToGalleryButton small source={{ type: "template", id: current.id }} name={current.name} disabledReason={dirty ? t("funderCommunications.saveBeforeSharing") : undefined} />}
                     {current && (
@@ -186,19 +186,19 @@ export default function Communications() {
                     </button>
                   </div>
                 </div>
-                <div className="card-b" style={{ display: "grid", gridTemplateColumns: "180px minmax(0, 1fr)", gap: "16px", alignItems: "start" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <div className="card-b u-display-grid u-grid-template-columns-180px-minmax-0-1fr u-gap-sp-4 u-align-items-start">
+                  <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
                     <span className="eyebrow">{t("funderCommunications.mergeFields")}</span>
                     <p className="small muted">{t("funderCommunications.clickToInsertAt")}</p>
                     {mergeFields.map((f) => (
-                      <button key={f} type="button" className="chip" style={{ justifyContent: "flex-start" }} onClick={() => insert(f)} aria-label={t("funderCommunications.insert", { f })}>
-                        <span className="mono" style={{ fontSize: "11px" }}>
+                      <button key={f} type="button" className="chip u-justify-content-flex-start" onClick={() => insert(f)} aria-label={t("funderCommunications.insert", { f })}>
+                        <span className="mono fs-xs">
                           {mergeField(f)}
                         </span>
                       </button>
                     ))}
                   </div>
-                  <div className="col" style={{ gap: "12px" }}>
+                  <div className="col u-gap-sp-3">
                     {(save.state === "saving" || !dirty) && <DisabledReason id="tpl-save-why">{save.state === "saving" ? savingLabel() : t("funderCommunications.nothingToSave")}</DisabledReason>}
                     {saveTried && fieldsMissing && <DisabledReason id="tpl-save-fields">{t("funderCommunications.enterNameSubjectBody")}</DisabledReason>}
                     {save.error !== null && <ErrorBanner error={save.error} />}
@@ -220,7 +220,7 @@ export default function Communications() {
                       </Field>
                     )}
                     <Field id="tpl-body" label={t("funderCommunications.body")}>
-                      <textarea className="ta" id="tpl-body" ref={body} style={{ minHeight: "300px", fontSize: "13px", lineHeight: 1.6 }} value={draft.body} onChange={(e) => setDraft((d) => ({ ...d, body: e.target.value }))} />
+                      <textarea className="ta u-min-height-300px fs-sm u-line-height-1-6" id="tpl-body" ref={body} value={draft.body} onChange={(e) => setDraft((d) => ({ ...d, body: e.target.value }))} />
                     </Field>
                     {unknown.map((f) => (
                       <div key={f} className="bnr bnr-warn">
@@ -274,7 +274,7 @@ export default function Communications() {
               </EmptyState>
             )}
             {log.status === "ready" && log.data.length > 0 && (
-              <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("funderCommunications.sendLogScrollable")}>
+              <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("funderCommunications.sendLogScrollable")}>
                 <table className="tbl" aria-label={t("funderCommunications.sendLog")}>
                   <thead>
                     <tr>

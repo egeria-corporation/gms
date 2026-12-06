@@ -38,7 +38,7 @@ function PreviewDialog({ preview, workspaceId, onClose, onSent }: { preview: Pee
       <div className="hd">
         <h2 id="invite-preview-title">{t("inviteFunder.preview.title")}</h2>
       </div>
-      <div className="bd" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="bd u-display-flex u-flex-direction-column u-gap-sp-3">
         <p className="small muted">{t("inviteFunder.preview.exactly")}</p>
         {preview.alreadyInvited && <Notice tone="warn" title={t("inviteFunder.preview.alreadyInvited")} />}
         {send.error !== null && <ErrorBanner error={send.error} title={t("inviteFunder.preview.notSent")} />}
@@ -52,10 +52,10 @@ function PreviewDialog({ preview, workspaceId, onClose, onSent }: { preview: Pee
           <dt>{t("inviteFunder.preview.subject")}</dt>
           <dd>{preview.subject}</dd>
         </dl>
-        <section aria-label={t("inviteFunder.preview.body")} style={{ whiteSpace: "pre-wrap", border: "1px solid var(--og-gray-200)", borderRadius: "8px", padding: "16px", background: "var(--og-gray-50)", fontSize: "14px" }} tabIndex={0}>
+        <section className="u-white-space-pre-wrap u-border-1px-solid-og-gray-200 u-r-sm u-padding-sp-4 u-background-og-gray-50 fs-md" aria-label={t("inviteFunder.preview.body")} tabIndex={0}>
           {preview.text}
         </section>
-        <p className="small muted row" style={{ gap: "6px" }}>
+        <p className="small muted row u-gap-6px">
           <Info className="ic ic-sm" aria-hidden="true" />
           {t("inviteFunder.preview.remaining", { count: preview.remainingThisWeek, perWeek: preview.perWeek })}
         </p>
@@ -114,14 +114,14 @@ export default function InviteFunder() {
       <title>{t("inviteFunder.pageTitle", { name: ws.name })}</title>
       <main className="main">
         <PageHeader crumbs={[{ label: ws.name, to: base }, { label: t("inviteFunder.settings") }, { label: t("inviteFunder.title") }]} title={t("inviteFunder.settings")} />
-        <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+        <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
           <SettingsNav base={base} active="invite-funders" />
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
             <section className="card" aria-labelledby="invite-intro">
-              <div className="card-b row" style={{ gap: "12px", alignItems: "flex-start" }}>
+              <div className="card-b row u-gap-sp-3 u-align-items-flex-start">
                 <UserPlus className="ic ic-md" aria-hidden="true" />
                 <div>
-                  <h2 id="invite-intro" style={{ fontSize: "16px" }}>
+                  <h2 className="fs-lg" id="invite-intro">
                     {t("inviteFunder.title")}
                   </h2>
                   <p className="small muted">{t("inviteFunder.intro")}</p>
@@ -139,13 +139,13 @@ export default function InviteFunder() {
                 )}
                 <section className="card" aria-labelledby="invite-form">
                   <div className="card-h">
-                    <h2 id="invite-form" style={{ fontSize: "15px" }}>
+                    <h2 className="fs-lg" id="invite-form">
                       {t("inviteFunder.form.title")}
                     </h2>
                     {data && <span className="small muted">{t("inviteFunder.remaining", { count: data.remainingThisWeek, perWeek: data.perWeek })}</span>}
                   </div>
                   <form onSubmit={submit} noValidate>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
                       {make.error !== null && !problemFor(make.error, "email") && !problemFor(make.error, "note") && <ErrorBanner error={make.error} title={t("inviteFunder.form.notPreviewed")} />}
                       <Field id="invite-email" label={t("inviteFunder.form.email")} required help={t("inviteFunder.form.emailHelp")} error={problemFor(make.error, "email")}>
                         <input id="invite-email" className="inp" type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -154,7 +154,7 @@ export default function InviteFunder() {
                         <textarea id="invite-note" className="ta" value={note} maxLength={PEER_INVITE_NOTE_MAX} onChange={(e) => setNote(e.target.value)} />
                       </Field>
                     </div>
-                    <div className="card-f" style={{ justifyContent: "flex-end" }}>
+                    <div className="card-f u-justify-content-flex-end">
                       <button type="submit" className="btn btn-primary" disabled={make.state === "saving" || !email.trim() || (data !== null && !data.canInvite)} title={!email.trim() ? fillRequiredLabel() : data && !data.canInvite ? data.reason || undefined : undefined}>
                         <Mail className="ic" aria-hidden="true" />
                         {make.state === "saving" ? t("inviteFunder.form.previewing") : t("inviteFunder.form.preview")}
@@ -171,7 +171,7 @@ export default function InviteFunder() {
                 </section>
                 <section className="card" aria-labelledby="invite-list">
                   <div className="card-h">
-                    <h2 id="invite-list" style={{ fontSize: "15px" }}>
+                    <h2 className="fs-lg" id="invite-list">
                       {t("inviteFunder.list.title")}
                     </h2>
                     {data && <span className="small muted">{t("inviteFunder.list.joined", { count: data.joined })}</span>}
@@ -198,7 +198,7 @@ export default function InviteFunder() {
                       ))}
                   </div>
                 </section>
-                <p className="small muted row" style={{ gap: "6px" }}>
+                <p className="small muted row u-gap-6px">
                   <Info className="ic ic-sm" aria-hidden="true" />
                   {t("inviteFunder.noReminders")}
                 </p>

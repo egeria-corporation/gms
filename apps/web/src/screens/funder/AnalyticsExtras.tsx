@@ -51,7 +51,7 @@ function regionOf(organization: Record<string, unknown> | null): string {
 
 function Bars({ rows, total, format }: { rows: { label: string; value: number }[]; total: number; format: (n: number) => string }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-10px">
       {rows.map((r) => (
         <div className="bar-h" key={r.label}>
           <span className="b">{r.label}</span>
@@ -104,7 +104,7 @@ export function PortfolioExtras() {
   const most = reviewers[0]?.[1].assigned ?? 0;
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px", alignItems: "start" }}>
+    <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-5 u-align-items-start">
       <section className="card" aria-labelledby="by-region-h">
         <div className="card-h">
           <h3 id="by-region-h">{t("analyticsExtras.awardsByRegion")}</h3>
@@ -123,7 +123,7 @@ export function PortfolioExtras() {
           <h3 id="reviewer-load-h">{t("analyticsExtras.reviewerLoad")}</h3>
           <span className="small muted">{t("analyticsExtras.assignedSubmitted")}</span>
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
           {assignments.status === "error" && <ErrorBanner error={assignments.error} onRetry={assignments.reload} />}
           {assignments.status === "ready" && !reviewers.length && <p className="muted small">{t("analyticsExtras.noReviewsHaveBeen")}</p>}
           {reviewers.map(([userId, r]) => (
@@ -141,7 +141,7 @@ export function PortfolioExtras() {
         </div>
       </section>
 
-      <section className="card" aria-labelledby="equity-h" style={{ gridColumn: "1 / -1" }}>
+      <section className="card u-grid-column-1-1" aria-labelledby="equity-h">
         <div className="card-h">
           <div>
             <h3 id="equity-h">{t("analyticsExtras.equityLens")}</h3>

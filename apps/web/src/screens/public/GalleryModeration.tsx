@@ -25,27 +25,27 @@ function QueueCard({ item, onDone }: { item: GalleryQueueItem; onDone: (message:
   const titleId = `queue-${item.id}`;
   return (
     <li className="card" aria-labelledby={titleId}>
-      <div className="card-h" style={{ flexWrap: "wrap" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+      <div className="card-h u-flex-wrap-wrap">
+        <div className="u-display-flex u-flex-direction-column u-gap-6px">
           <KindBadge kind={item.kind} />
-          <h2 id={titleId} style={{ fontSize: "17px", margin: 0 }}>
+          <h2 className="fs-xl u-margin-0" id={titleId}>
             {item.title}
           </h2>
           <AuthorLine author={item.author} />
           <span className="small muted">{t("galleryModeration.sent", { createdAt: formatDate(item.createdAt) })}</span>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {(approve.error !== null || reject.error !== null) && <ErrorBanner error={approve.error ?? reject.error} />}
         <p>{item.summary}</p>
         <TagList tags={item.tags} />
         <div>
-          <h3 style={{ fontSize: "14px" }}>{t("galleryModeration.takenOutBeforeItWas")}</h3>
+          <h3 className="fs-md">{t("galleryModeration.takenOutBeforeItWas")}</h3>
           <StrippedList stripped={item.stripped} />
         </div>
         <details>
           <summary className="b">{t("galleryModeration.previewTheContent")}</summary>
-          <div style={{ marginTop: "12px" }}>
+          <div className="u-margin-top-sp-3">
             <SnapshotPreview snapshot={item.snapshot} />
           </div>
         </details>
@@ -60,7 +60,7 @@ function QueueCard({ item, onDone }: { item: GalleryQueueItem; onDone: (message:
           </div>
         )}
       </div>
-      <div className="card-f" style={{ justifyContent: "flex-end" }}>
+      <div className="card-f u-justify-content-flex-end">
         {declining ? (
           <>
             <button type="button" className="btn btn-secondary" onClick={() => setDeclining(false)} disabled={busy}>
@@ -110,11 +110,11 @@ export default function GalleryModeration() {
   return (
     <GalleryFrame>
       <title>{t("galleryModeration.reviewSharedTemplatesOpengrantsGms")}</title>
-      <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "16px", paddingTop: "28px", paddingBottom: "48px" }}>
+      <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-4 u-padding-top-sp-7 u-padding-bottom-sp-12">
         <nav aria-label={t("galleryModeration.breadcrumb")} className="crumbs">
           <Link to="/templates">{t("galleryModeration.templateGallery")}</Link>
         </nav>
-        <h1 style={{ fontSize: "28px", color: "var(--og-navy-dark)" }} className="row">
+        <h1 className="row fs-3xl u-color-og-navy-dark">
           <ShieldCheck className="ic ic-lg" aria-hidden="true" />
           {t("galleryModeration.reviewSharedTemplates")}
         </h1>
@@ -139,7 +139,7 @@ export default function GalleryModeration() {
               (queue.data.length === 0 ? (
                 <EmptyState icon={ShieldCheck} title={t("galleryModeration.nothingWaitingForReview")} />
               ) : (
-                <ul aria-label={t("galleryModeration.waitingForReview")} style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "16px" }}>
+                <ul className="u-list-style-none u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-4" aria-label={t("galleryModeration.waitingForReview")}>
                   {queue.data.map((item) => (
                     <QueueCard
                       key={item.id}

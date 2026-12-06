@@ -5,7 +5,7 @@
 // fingerprint) and done → the payment arrives → close out → Awarded funding lists it as an outside
 // award → the Funding summary counts it and exports → a declined application sets an alert for
 // its next cycle.
-import { dialog, expect, rail, shown, start, test } from "./helpers.ts";
+import { dialog, dismissMoment, expect, rail, shown, start, test } from "./helpers.ts";
 
 const PINECREST = "oap_d1000000-0000-7000-8000-000000000003";
 const iso = (offsetDays: number) => new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
@@ -89,6 +89,7 @@ test("win and keep an outside award", async ({ app: page }) => {
     await expect(row).toContainText("Outside award");
     await expect(row).toContainText("Closed out");
     await expect(page.getByRole("table", { name: "Grants" }).getByRole("row", { name: /Clinic Navigation Pilot/ })).toContainText("On this GMS");
+    await dismissMoment(page);
   });
 
   await test.step("the funding summary counts it and exports", async () => {
