@@ -86,7 +86,7 @@ test("a funder adds Spanish to a form, and an applicant applies in Spanish", asy
     await attest.getByText("Estoy autorizado(a) para firmar y declaro que esta información es correcta.").click();
     await page.getByRole("tab", { name: /^Validación/ }).click();
     await expect(page.getByRole("tabpanel", { name: /^Validación/ })).toContainText("No queda nada por corregir en este formulario", { timeout: 15_000 });
-    await page.getByRole("button", { name: "Enviar…" }).click();
+    await page.getByRole("button", { name: "Revisar y enviar" }).click();
     const ready = page.getByRole("dialog", { name: "¿Lista para enviar?" });
     await ready.getByRole("button", { name: "Enviar la solicitud" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Enviada a Riverbend Community Foundation" })).toBeVisible();

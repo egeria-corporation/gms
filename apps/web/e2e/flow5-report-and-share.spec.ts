@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Flow 5 — Applicant: report and share. Dashboard → reports due → a prefilled report → submit →
+// Flow 5 — Applicant: report and share. Today → the report that is due → a prefilled report → submit →
 // the funder accepts it → the linked tranche becomes due → the applicant shares the accepted
 // report with another funder.
 import { expect, rail, start, switchWorkspace, test } from "./helpers.ts";
@@ -8,9 +8,10 @@ test("report and share", async ({ app: page }) => {
   await start(page, "/w/alder-creek");
 
   await test.step("open the report that is due", async () => {
-    const due = page.getByRole("region", { name: "Reports due" });
-    await expect(due).toContainText("Final report · Clinic Navigation Pilot");
-    await due.getByRole("link", { name: "Final report · Clinic Navigation Pilot" }).click();
+    const due = page.getByRole("region", { name: "Next up" });
+    const report = due.getByRole("link", { name: /Final report.*Clinic Navigation Pilot/ });
+    await expect(report).toBeVisible();
+    await report.click();
     await expect(page.getByRole("heading", { level: 2, name: "Final report · Clinic Navigation Pilot" })).toBeVisible();
   });
 
