@@ -251,6 +251,8 @@ describe("panel", () => {
     // Committing is final, so it is confirmed first.
     await userEvent.click(within(await screen.findByRole("dialog", { name: /Commit \d+ decisions?\?/ })).getByRole("button", { name: "Commit decisions" }));
     expect(await screen.findByText("1 decision committed")).toBeInTheDocument();
+    const published = await screen.findByRole("dialog", { name: "The decisions are in." }).catch(() => null);
+    if (published) await userEvent.keyboard("{Escape}");
     await userEvent.click(screen.getByRole("link", { name: "Open award for Harbor Light Shelter" }));
     expect(await screen.findByRole("heading", { level: 2, name: "Shelter Health Liaison" })).toBeInTheDocument();
     expect(await services.api.listAwards()).toHaveLength(2);

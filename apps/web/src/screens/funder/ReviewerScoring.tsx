@@ -9,6 +9,7 @@ import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { InboxApplication, ReviewAssignment, ReviewAssignmentDetail, ReviewAssignmentPatch } from "../../api/funder.ts";
 import { useServices } from "../../app/services.tsx";
 import type { RubricCriterion } from "../../api/types.ts";
+import { useToast } from "../../components/Toast.tsx";
 import { ErrorBanner, Loading, Notice, problemsOf } from "../../components/ui.tsx";
 import { ResponseCard } from "./ApplicationDetail.tsx";
 import { ASSIGNMENT_LOOK, ReviewerFrame, assignmentName, usePortal } from "./ReviewerAssignments.tsx";
@@ -82,12 +83,14 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
   const { userId, workspace } = usePortal();
   const { api } = useServices();
   const navigate = useNavigate();
+  const toast = useToast();
   /** After a submit: a guest reviewer whose last review this was goes to the done screen. */
   const afterSubmit = async () => {
-    if (workspace.member.role === "external_reviewer") {
-      const mine = await api.listAssignments({ reviewerUserId: userId }).catch(() => null);
-      if (mine && guestReviewDone(mine)) return navigate(`/review/done?ws=${encodeURIComponent(workspace.handle)}`);
+    const mine = await api.listAssignments({ reviewerUserId: userId }).catch(() => null);
+    if (workspace.member.role === "external_reviewer" && mine && guestReviewDone(mine)) {
+      return navigate(`/review/done?ws=${encodeURIComponent(workspace.handle)}`);
     }
+    if (mine && guestReviewDone(mine)) toast({ message: t("reviewerScoring.reviewsAreIn"), voice: t("reviewerScoring.reviewsAreInVoice") });
     detail.reload();
   };
   const detail = useApiQuery((api) => api.getAssignment(assignmentId), [assignmentId]);

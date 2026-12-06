@@ -2500,5 +2500,11 @@
   "yourProfile.verify": "Verificar con Passport",
   "yourProfile.seeWhatFundersSee": "Ver lo que ven los financiadores",
   "form.provenance.fromProfile": "De su perfil",
-  "form.provenance.fromProfileVerified": "De su perfil (verificado)"
+  "form.provenance.fromProfileVerified": "De su perfil (verificado)",
+  "editor.inSection": "{name} está en {section}.",
+  "moment.withFunder": "Ya está con {funder}.",
+  "moment.withTheFunder": "Ya está con el financiador.",
+  "moment.offered": "Hay una subvención lista.",
+  "moment.executed": "El convenio está firmado.",
+  "moment.close": "Cerrar"
 }

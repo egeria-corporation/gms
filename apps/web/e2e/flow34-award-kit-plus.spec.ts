@@ -8,7 +8,7 @@
 // "funded by" → "Meet our grantees" introduces the program's public grantee and posts it → the
 // grantee chooses "Don't list us publicly" and the funder has no one left to introduce.
 import { readFileSync } from "node:fs";
-import { dialog, expect, rail, start, switchWorkspace, test } from "./helpers.ts";
+import { dialog, dismissMoment, expect, rail, start, switchWorkspace, test } from "./helpers.ts";
 
 const STATEMENT = "This project is supported with federal funds as part of a financial assistance award totaling $80,000, with 62.5 percent of the project's total costs funded with federal money. The contents are those of the authors and do not necessarily represent the official views of, nor an endorsement by, the U.S. Government.";
 
@@ -101,6 +101,7 @@ test("funder posts a call's reminder, builds the award kit with the federal stat
   await test.step("a grantee that chooses not to be listed is not introduced", async () => {
     await switchWorkspace(page, "Alder Creek Family Services");
     await rail(page, "Awarded funding").click();
+    await dismissMoment(page);
     // The award's link in Awarded funding's own table: the page left behind (the dashboard) has a link
     // with the same name, to the application, until the new page has drawn.
     await page.getByRole("table", { name: "Grants" }).getByRole("link", { name: "Mobile Health Navigation for Rural Families" }).first().click();

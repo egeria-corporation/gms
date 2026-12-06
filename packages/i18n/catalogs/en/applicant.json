@@ -2500,5 +2500,11 @@
   "yourProfile.verify": "Verify with Passport",
   "yourProfile.seeWhatFundersSee": "See what funders see",
   "form.provenance.fromProfile": "From your profile",
-  "form.provenance.fromProfileVerified": "From your profile (verified)"
+  "form.provenance.fromProfileVerified": "From your profile (verified)",
+  "editor.inSection": "{name} is in {section}.",
+  "moment.withFunder": "It's with {funder}.",
+  "moment.withTheFunder": "It's with the funder.",
+  "moment.offered": "An award is ready.",
+  "moment.executed": "The agreement is signed.",
+  "moment.close": "Close"
 }

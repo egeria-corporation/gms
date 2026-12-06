@@ -1403,6 +1403,7 @@
   "funderPanel.decision2": "Decision",
   "funderPanel.decisionFor": "Decision for {name}",
   "funderPanel.decisionsAreFinalOnce": "Decisions are final once committed. Each approval creates an award in Offered with its agreement draft, and every applicant gets a letter.",
+  "funderPanel.decisionsAreIn": "The decisions are in.",
   "funderPanel.decisionsCommitted": "{count, plural, one {# decision committed} other {# decisions committed}}",
   "funderPanel.decisionsFailed": "{count, plural, one {# decision was not saved} other {# decisions were not saved}}",
   "funderPanel.decisionFailedLine": "{name}: {message}",
@@ -2561,6 +2562,8 @@
   "reviewerScoring.panelSeesCurrently": "The panel sees your recommendation beside your weighted score (currently {overall} of 100).",
   "reviewerScoring.programStaffOnlyLeft": "Program staff only (left out of the board docket unless staff include it)",
   "reviewerScoring.recused": "Recused",
+  "reviewerScoring.reviewsAreIn": "All of your loaded reviews are submitted.",
+  "reviewerScoring.reviewsAreInVoice": "The panel can read them.",
   "reviewerScoring.rubricVersion": "{name} v{version}",
   "reviewerScoring.saveDraft": "Save draft",
   "reviewerScoring.scoreCard": "Score card",
@@ -3104,5 +3107,6 @@
   "formBuilder.previewIn": "Preview in",
   "formBuilder.publishBlockedDrafts": "Review the assistant's drafts before publishing.",
   "opportunityBuilder.translate.heading": "Languages",
-  "opportunityBuilder.translate.intro": "Give the title, summary and eligibility rules in {language, select, en {English} es {Spanish} other {another language}}. People who read the public page in {language, select, en {English} es {Spanish} other {that language}} see them; the CommonGrants record keeps your own text and carries this one beside it."
+  "opportunityBuilder.translate.intro": "Give the title, summary and eligibility rules in {language, select, en {English} es {Spanish} other {another language}}. People who read the public page in {language, select, en {English} es {Spanish} other {that language}} see them; the CommonGrants record keeps your own text and carries this one beside it.",
+  "moment.close": "Close"
 }

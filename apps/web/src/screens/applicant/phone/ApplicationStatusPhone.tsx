@@ -10,6 +10,7 @@ import { useApplicantMutation, useApplicantQuery } from "../../../api/applicantH
 import { useWorkspace } from "../../../app/workspace.tsx";
 import { accentOf, Avatar, FunderChip, isNotFound, Loaded, timeAgo } from "../../../components/applicant.tsx";
 import { Dialog } from "../../../components/Dialog.tsx";
+import { JourneyTimeline, toJourney } from "../../../components/JourneyTimeline.tsx";
 import { NotFound } from "../../../components/NotFound.tsx";
 import { PhoneShell } from "../../../components/PhoneShell.tsx";
 import { RevisionDiff } from "../../../components/RevisionDiff.tsx";
@@ -73,6 +74,7 @@ export default function ApplicationStatusPhone() {
                       {status.submittedAt && <span className="small muted">{t("applicationStatus.submittedOn", { date: formatDate(status.submittedAt) })}</span>}
                     </div>
                     {now && <p className="small" style={{ margin: 0 }}>{now}</p>}
+                    <JourneyTimeline stages={toJourney(status.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))} />
                     {editable && (
                       <Link to={`${base}/applications/${status.id}/edit`} className="btn btn-primary btn-lg btn-block">
                         <Pencil className="ic" aria-hidden="true" />

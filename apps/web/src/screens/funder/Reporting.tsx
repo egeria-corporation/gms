@@ -11,6 +11,7 @@ import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { Requirement, Submission } from "../../api/funderMoney.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
+import { useToast } from "../../components/Toast.tsx";
 import { ReasonDialog } from "../../components/payments.tsx";
 import { RequirementsCalendar, type CalendarItem } from "../../components/RequirementsCalendar.tsx";
 import { FunderShell } from "../../components/shells.tsx";
@@ -105,6 +106,7 @@ function ReportBody({ submission }: { submission: Submission }) {
 }
 
 function Review({ id, releases, onChanged }: { id: string; releases: boolean; onChanged: (note: string) => void }) {
+  const toast = useToast();
   const sub = useApiQuery((api) => api.getSubmission(id), [id]);
   const accept = useApiMutation((api) => api.acceptSubmission(id));
   const send = useApiMutation((api, note: string) => api.returnSubmission(id, note));
@@ -149,7 +151,11 @@ function Review({ id, releases, onChanged }: { id: string; releases: boolean; on
             disabled={accept.state === "saving"}
             onClick={async () => {
               const out = await accept.run();
-              if (out) onChanged(out.trancheDue ? t("funderReporting.done.acceptedTranche") : t("funderReporting.done.accepted"));
+              if (out) {
+                const note = out.trancheDue ? t("funderReporting.done.acceptedTranche") : t("funderReporting.done.accepted");
+                onChanged(note);
+                toast({ message: t("funderReporting.done.accepted"), voice: out.trancheDue ? t("funderReporting.acceptingMakesTheNext") : t("funderReporting.acceptingClosesThisRequirement") });
+              }
             }}
           >
             <CircleCheck className="ic" aria-hidden="true" />

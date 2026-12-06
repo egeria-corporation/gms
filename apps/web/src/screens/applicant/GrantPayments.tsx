@@ -7,6 +7,7 @@ import { Link, useParams } from "react-router";
 import { Award as AwardIcon, CircleCheck, CircleDashed, Info } from "lucide-react";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { accentOf, FunderChip, isNotFound } from "../../components/applicant.tsx";
+import { JourneyTimeline, toJourney } from "../../components/JourneyTimeline.tsx";
 import { NotFound } from "../../components/NotFound.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
@@ -114,6 +115,17 @@ function Grant({ data, base, reload }: { data: GrantData; base: string; reload: 
       </div>
 
       <HoldBanner data={data} />
+
+      {data.stages && data.stages.length > 0 && (
+        <section className="card" aria-labelledby="journey-h">
+          <div className="card-h">
+            <h2 id="journey-h">{t("applicationStatus.stages")}</h2>
+          </div>
+          <div className="card-b">
+            <JourneyTimeline stages={toJourney(data.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))} />
+          </div>
+        </section>
+      )}
 
       <div className="amounts">
         <div>

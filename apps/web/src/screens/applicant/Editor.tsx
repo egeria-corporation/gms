@@ -324,6 +324,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   // Library answers go into free-text fields only: never into a value that comes from Passport.
   const fromPassport = passportFieldPaths(def);
   const textFields = Object.entries(def.jsonSchema.properties ?? {}).filter(([k, s]) => s.type === "string" && !s.enum && !s.format && !rejected.includes(`/${k}`) && !fromPassport.includes(`/${k}`));
+  const here = peers.find((p): p is Peer & { section: string } => typeof p.section === "string" && p.section.length > 0);
 
   return (
     <>
@@ -352,6 +353,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               </>
             )}
           </div>
+          {here && <p className="small">{t("editor.inSection", { name: here.name.split(/\s+/)[0] || here.name, section: here.section })}</p>}
         </div>
         <div className="row" style={{ marginLeft: "auto", gap: "14px", flexWrap: "wrap" }}>
           <span className="notice" role="status">

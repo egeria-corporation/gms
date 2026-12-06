@@ -679,9 +679,25 @@ a.card:hover, a.stat:hover, button.card:hover { transform: translateY(-1px); box
 .check-draw path { stroke-dasharray: 48; stroke-dashoffset: 0; animation: check-draw var(--dur-2) var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {
   .check-draw path, .bdg.is-in, .skeleton { animation: none; }
+  .confetti { display: none; }
 }
 .toaster { position: fixed; right: var(--sp-6); bottom: var(--sp-6); z-index: 80; display: flex; flex-direction: column; gap: var(--sp-2); }
 .toast { display: flex; align-items: center; gap: var(--sp-3); min-width: 240px; max-width: 420px; padding: var(--sp-3) var(--sp-4); background: var(--surface); color: var(--ink-900); border-radius: var(--r-md); box-shadow: var(--e3); }
+.toast-warm { flex-direction: column; align-items: flex-start; box-shadow: inset 0 3px 0 var(--teal-600), var(--e3); }
+.moment { position: relative; }
+.moment .hd { flex-wrap: wrap; }
+.moment-bar { height: 4px; background: var(--teal-600); }
+.gms .moment h2 { flex: 1; font-family: var(--font-emphasis); font-style: italic; font-weight: 500; font-size: var(--fs-2xl); }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti span { position: absolute; top: 0; width: 8px; height: 8px; border-radius: var(--r-xs); animation: confetti-fall var(--dur-4) var(--ease-out) forwards; }
+.confetti span:nth-child(1) { left: 12%; background: var(--joy-1); }
+.confetti span:nth-child(2) { left: 28%; background: var(--joy-2); }
+.confetti span:nth-child(3) { left: 44%; background: var(--joy-3); }
+.confetti span:nth-child(4) { left: 58%; background: var(--joy-1); }
+.confetti span:nth-child(5) { left: 72%; background: var(--joy-2); }
+.confetti span:nth-child(6) { left: 86%; background: var(--joy-3); }
+.journey { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.journey li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-width: 0; }
 .palette { position: fixed; inset: 0; z-index: 70; background: rgba(13, 42, 67, 0.4); display: flex; justify-content: center; padding: 12vh var(--sp-4) var(--sp-4); }
 .palette-box { width: min(560px, 100%); background: var(--surface); border-radius: var(--r-md); box-shadow: var(--e3); overflow: hidden; align-self: flex-start; }
 .palette-box .search { max-width: none; border: 0; border-radius: 0; border-bottom: 1px solid var(--line-subtle); background: var(--surface); }
@@ -693,6 +709,7 @@ a.card:hover, a.stat:hover, button.card:hover { transform: translateY(-1px); box
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @keyframes check-draw { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
 @keyframes badge-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@keyframes confetti-fall { from { transform: translateY(-8px); opacity: 1; } to { transform: translateY(48px); opacity: 0; } }
 
 /* Type and color utilities. Two classes, so they win over a single heading or label rule. */
 .gms .fs-xs { font-size: var(--fs-xs); }

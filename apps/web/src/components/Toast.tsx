@@ -8,6 +8,8 @@ const tr = translator("shared");
 
 export interface ToastInput {
   message: string;
+  /** A second line, in the emphasis face. Present on the warm tier. */
+  voice?: string;
   onUndo?: () => void;
 }
 
@@ -57,7 +59,7 @@ function ToastView({ item, onDone }: { item: Item; onDone: () => void }) {
   }, [paused, onDone]);
   return (
     <div
-      className="toast"
+      className={item.voice ? "toast toast-warm" : "toast"}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -66,6 +68,7 @@ function ToastView({ item, onDone }: { item: Item; onDone: () => void }) {
       }}
     >
       <span className="grow">{item.message}</span>
+      {item.voice ? <p className="voice">{item.voice}</p> : null}
       {item.onUndo && (
         <button
           type="button"

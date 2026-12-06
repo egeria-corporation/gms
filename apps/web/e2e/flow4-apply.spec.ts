@@ -2,7 +2,7 @@
 // Flow 4 — Applicant: apply. Opportunity page → Apply → sign in → onboarding →
 // find funding → start → editor (prefilled fields, assign the budget to a consultant, insert from
 // the library, validation) → submit → confirmation → status.
-import { expect, start, test } from "./helpers.ts";
+import { dismissMoment, expect, start, test } from "./helpers.ts";
 
 test("applicant applies", async ({ app: page }) => {
   await start(page, "/workspaces");
@@ -91,7 +91,9 @@ test("applicant applies", async ({ app: page }) => {
     await expect(ready).toContainText("Level L3 and your attestation are attached at submission");
     await ready.getByRole("button", { name: "Submit application" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Submitted to Riverbend Community Foundation" })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "It's with Riverbend Community Foundation." })).toBeVisible();
     await expect(page.locator("main")).toContainText(/L3\s*attestation\s*·\s*payee status \(bank name and last four digits only\)/);
+    await dismissMoment(page);
   });
 
   await test.step("the status page shows where it stands", async () => {

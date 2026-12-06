@@ -28,6 +28,8 @@ export interface GrantData {
   destination: PayoutDestination | null;
   budget: BudgetBook;
   requirements: MyRequirement[];
+  /** Applicant-facing stages, when this award came from an application. Null when it did not. */
+  stages: { key: string; label: string; closes: string | null; state: "done" | "current" | "upcoming" }[] | null;
 }
 
 /** Folds the live destination into the payee summary the screens already read. */
@@ -42,9 +44,19 @@ async function loadGrant(api: ApplicantApi, more: ApplicantMoreApi, full: Applic
   const awards = await api.awards();
   const id = awardId ?? awards.find((a) => a.status === "active")?.id ?? awards[0]?.id;
   if (!id) return null;
+  const picked = awards.find((a) => a.id === id);
   // The destination is read live from Passport; a failure there must not hide the grant.
-  const [award, schedule, payee, budget, requirements, destination] = await Promise.all([api.award(id), more.schedule(id), more.payee(), more.budget(id), more.requirements(), full.payoutDestination(id).catch(() => null)]);
-  return { awards, award, schedule, payee: withDestination(payee, destination), destination, budget, requirements: requirements.filter((r) => r.awardId === award.id) };
+  // Stages come from the application status the applicant already sees. A direct award has none.
+  const [award, schedule, payee, budget, requirements, destination, stages] = await Promise.all([
+    api.award(id),
+    more.schedule(id),
+    more.payee(),
+    more.budget(id),
+    more.requirements(),
+    full.payoutDestination(id).catch(() => null),
+    picked?.applicationId ? api.applicationStatus(picked.applicationId).then((s) => s.stages).catch(() => null) : Promise.resolve(null),
+  ]);
+  return { awards, award, schedule, payee: withDestination(payee, destination), destination, budget, requirements: requirements.filter((r) => r.awardId === award.id), stages };
 }
 
 export function useGrant(awardId: string | undefined, workspaceId: string): Query<GrantData | null> {
