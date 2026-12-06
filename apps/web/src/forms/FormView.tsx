@@ -98,6 +98,8 @@ export interface FormViewProps {
   language?: FormLanguage;
   /** The funder's own preview: show the assistant's unreviewed translation drafts too. */
   previewDrafts?: boolean;
+  /** Extra copy under a section title, keyed by the section's own label. */
+  sectionExtra?: (label: string) => ReactNode;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -224,6 +226,7 @@ interface Ctx {
   text: FormText;
   /** The page's language. */
   pageLang: string;
+  sectionExtra?: (label: string) => ReactNode;
 }
 
 /**
@@ -302,6 +305,7 @@ function FormBody(props: FormViewProps) {
     passportLinked: props.passportLinked ?? true,
     text,
     pageLang,
+    sectionExtra: props.sectionExtra,
   };
 
   const body = <Element el={form.uiSchema} path="" ctx={ctx} />;
@@ -374,7 +378,10 @@ function Element({ el, path, ctx }: { el: UiElement; path: string; ctx: Ctx }) {
       return (
         <section className="card" aria-label={title?.text}>
           <div className="card-h">
-            <h3>{title && <Shown s={title} page={ctx.pageLang} />}</h3>
+            <div>
+              <h3>{title && <Shown s={title} page={ctx.pageLang} />}</h3>
+              {el.label && ctx.sectionExtra?.(el.label)}
+            </div>
           </div>
           <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             {children}

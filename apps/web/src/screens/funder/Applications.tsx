@@ -2,11 +2,12 @@
 // The applications inbox. Views, filters, sort and page live in the URL so a view can be linked
 // and comes back after a reload. Bulk decline previews the letter before anything is sent, and an
 // agent's proposed declines wait here for a person to approve or reject them.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ArrowDown, ArrowUp, Bot, Inbox, X } from "lucide-react";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { Approval, InboxApplication, Rendered } from "../../api/funder.ts";
+import { useServices } from "../../app/services.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { FunderShell } from "../../components/shells.tsx";
@@ -129,10 +130,26 @@ function DeclineDialog({ ids, sample, onClose, onDone }: { ids: string[]; sample
 export default function Applications() {
   useFunderMessages();
   const ws = useWorkspace("funder");
+  const { sessionState } = useServices();
   const base = `/w/${ws.handle}`;
   const [params, setParams] = useSearchParams();
   const { person, people } = usePeople();
-  const [compact, setCompact] = useState(false);
+  const who = sessionState.status === "signedIn" ? sessionState.session.userId : ws.id;
+  const densityKey = `gms.density.${who}`;
+  const [compact, setCompact] = useState(() => {
+    try {
+      return localStorage.getItem(densityKey) === "compact";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(densityKey, compact ? "compact" : "comfortable");
+    } catch {
+      /* a private window keeps the choice for this visit */
+    }
+  }, [compact, densityKey]);
   const [selected, setSelected] = useState<string[]>([]);
   const [declining, setDeclining] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -228,7 +245,7 @@ export default function Applications() {
     <>
       <title>{t("funderApplications.applications2", { name: ws.name })}</title>
       <FunderShell active="Applications">
-        <main className="main">
+        <main className="main" data-density={compact ? "compact" : undefined}>
           <PageHeader
             crumbs={[{ label: ws.name, to: base }, { label: t("funderApplications.applications3") }]}
             title={t("funderApplications.applications3")}
@@ -334,11 +351,14 @@ export default function Applications() {
                           <td>
                             <input type="checkbox" aria-label={t("funderApplications.select", { name: r.applicant.name ?? r.title })} checked={selected.includes(r.id)} onChange={() => toggle(r.id)} />
                           </td>
-                          <td style={{ padding: "6px 12px" }}>
+                          <td>
                             <div className="ent">
-                              <Link to={to} className="nm">
+                              <Link to={to} className="nm ellipsis" title={r.applicant.name ?? r.title}>
                                 {r.applicant.name ?? t("funderApplications.applicant")}
                               </Link>
+                              <span className="ellipsis text-ink-700" title={r.title}>
+                                {r.title}
+                              </span>
                               <div className="sub">
                                 <VerificationBadge verification={r.applicant.verification} level={r.applicant.level ?? r.verificationLevelAtSubmit} />
                                 <WorkspaceName name={r.applicant.workspaceName} />
@@ -350,12 +370,12 @@ export default function Applications() {
                               </div>
                             </div>
                           </td>
-                          <td style={{ whiteSpace: "normal" }}>
+                          <td>
                             <Link to={to} className="text-ink-700">
                               {r.title}
                             </Link>
                             {proposal && (
-                              <div className="attrib" style={{ marginTop: "4px" }}>
+                              <div className="attrib proposal-line">
                                 <Bot className="ic" aria-hidden="true" />
                                 {t.rich("funderApplications.agentProposedDecline", { agent: proposal.requestedBy.clientId ?? t("funderApplications.anAgent"), ag: (chunks) => <span className="ag">{chunks}</span> })}
                                 <button type="button" className="btn btn-sm btn-primary" disabled={decide.state === "saving"} onClick={async () => (await decide.run(proposal, true)) && (approvals.reload(), list.reload(), totals.reload())}>

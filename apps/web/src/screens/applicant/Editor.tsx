@@ -7,7 +7,7 @@ import { DriveAttachButton } from "../../components/DriveAttach.tsx";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
-import { BookOpen, Check, CircleCheck, CircleDashed, CircleX, Clock, FileText, Lock, MessageSquare, ShieldCheck, ShieldOff, TriangleExclamationPoint, Upload, X } from "lucide-react";
+import { BookOpen, Check, CircleCheck, CircleDashed, CircleX, Clock, FileText, Lock, MessageSquare, Plus, ShieldCheck, ShieldOff, TriangleExclamationPoint, Upload, X } from "lucide-react";
 import { passportFieldPaths, type FormDefinition, type JsonObject } from "@gms/forms";
 import type { Answer, AppDocument, AppForm, ApplicantApi, ApplicantMember, ApplicantReadiness, Application, Comment, MyApplication, MyOrganization } from "../../api/applicant.ts";
 import { useApplicantApi, useApplicantQuery, useRealtime } from "../../api/applicantHooks.ts";
@@ -30,7 +30,7 @@ import type { ShownText } from "@gms/forms";
 import { getLocale } from "../../i18n/index.tsx";
 import { EditorAssistant } from "./editorAssist.tsx";
 import type { DraftInvitation } from "../../api/invites.ts";
-import { InviteDialog, InviteOptions, InvitePicker, InviteSentNote, TeamNote, useDraftInvites } from "./inviteDraft.tsx";
+import { InviteDialog, InviteOptions, InvitePicker, InviteSentNote, useDraftInvites } from "./inviteDraft.tsx";
 import { validationMessage } from "../../forms/FormView.tsx";
 import { t, useApplicantText } from "./i18n.ts";
 import { YourProfilePanel } from "./YourProfilePanel.tsx";
@@ -123,6 +123,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   // It starts open when this stage already has something to fix, so the errors are not hidden.
   const phoneErrors = phone && editableForms.some((f) => (f.validationErrors?.length ?? 0) > 0);
   const [sheetOpen, setSheetOpen] = useState(phoneErrors);
+  const [notes, setNotes] = useState<"auto" | "open" | "closed">("auto");
   const sawErrors = useRef(phoneErrors);
   const sheetSlot = usePhoneSheetSlot();
   const dock = (panel: ReactElement) => (phone && sheetSlot ? createPortal(panel, sheetSlot) : panel);
@@ -334,7 +335,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
         <span>{app.title}</span>
       </div>
 
-      <div className="card" style={{ padding: "14px 20px", display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+      <div className="card editor-bar" style={{ padding: "14px 20px", display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
         <FunderChip name={summary?.funder.name} accent={accentOf(summary?.funder.brand)} />
         <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
           {phone ? <h2 className="fs-2xl">{app.title}</h2> : <h1 className="fs-2xl">{app.title}</h1>}
@@ -374,12 +375,24 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               </span>
             )}
           </span>
-          <div className="pres" role="img" aria-label={t("editor.editingNow", { names: [me, ...peers].map((p) => p.name).join(", ") })}>
-            <Avatar name={me.name} note={t("editor.youNote")} live />
-            {peers.map((p, i) => (
-              <Avatar key={p.userId} name={p.name} {...(p.section ? { note: `· ${p.section}` } : {})} index={i + 1} live />
-            ))}
+          <div className="row">
+            <div className="pres" role="img" aria-label={t("editor.editingNow", { names: [me, ...peers].map((p) => p.name).join(", ") })}>
+              <Avatar name={me.name} note={t("editor.youNote")} live />
+              {peers.map((p, i) => (
+                <Avatar key={p.userId} name={p.name} {...(p.section ? { note: `· ${p.section}` } : {})} index={i + 1} live />
+              ))}
+            </div>
+            {!consultant && inviteList?.canInvite && (
+              <button type="button" className="btn btn-sm btn-ghost" aria-haspopup="dialog" aria-label={t("editor.inviteToWrite")} onClick={() => setInviting({ section: null })}>
+                <Plus className="ic" aria-hidden="true" />
+              </button>
+            )}
           </div>
+          {!phone && (
+            <button type="button" className="btn btn-secondary" aria-pressed={notes === "open" || (notes === "auto" && window.matchMedia("(min-width: 1280px)").matches)} onClick={() => setNotes((n) => (n === "closed" || (n === "auto" && !window.matchMedia("(min-width: 1280px)").matches) ? "open" : "closed"))}>
+              {t("editor.notes")}
+            </button>
+          )}
           {/* The template preview is a design reference with sample content: demo mode only. */}
           {mock && (
             <Link to="/preview/pdf/application-snapshot" className="btn btn-secondary">
@@ -388,7 +401,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           )}
           {canSubmit ? (
             <button className="btn btn-primary" type="button" aria-haspopup="dialog" onClick={() => setSubmitOpen(true)}>
-              {t("editor.submit")}
+              {t("editor.reviewAndSubmit")}
             </button>
           ) : applicantAccess(role).draft ? (
             <p className="small muted">{t("access.adminSubmits")}</p>
@@ -416,7 +429,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           })}
         </nav>
       )}
-      <div style={{ display: "grid", gridTemplateColumns: "248px minmax(0, 1fr) 320px", gap: "20px", alignItems: "start" }}>
+      <div className="editor-grid">
         <aside className="card" style={{ padding: "12px", ...(phone ? { display: "none" } : {}) }}>
           <div className="eyebrow" style={{ padding: "4px 10px 10px" }}>
             {t("editor.sectionsComplete", { done: sections.filter((s) => sectionState(s, active.response, errors).state === "done").length, total: sections.length })}
@@ -433,7 +446,6 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           <nav className="sec" aria-label={t("editor.applicationSections")}>
             {sections.map((s) => {
               const st = sectionState(s, active.response, errors);
-              const Icon = SEC_ICON[st.state];
               const owner = memberName(formOwners[s.label]);
               const n = openComments.filter((c) => c.fieldPath && sectionFor(sections, c.fieldPath) === s).length;
               return (
@@ -447,7 +459,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                     room.current?.focus(s.label);
                   }}
                 >
-                  <Icon className="ic" aria-hidden="true" />
+                  <SectionRing state={st.state} />
                   <div>
                     <div className="nm">
                       <InLang s={s.shown} />
@@ -482,8 +494,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           </div>
         </aside>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px", minWidth: 0 }}>
-          {!consultant && <TeamNote canInvite={!!inviteList?.canInvite} onInvite={() => setInviting({ section: null })} />}
+        <div className="editor-column stack-16">
           {invited && <InviteSentNote sent={invited} onDone={() => setInvited(null)} />}
           {rejected.length > 0 && (
             <Notice tone="info" title={data.readiness?.linked ? t("editor.someFieldsFollowYourPassportRecord") : t("editor.someFieldsFollowYourOrganizationDetails")}>
@@ -523,6 +534,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               {...(data.org?.editUrl ? { passportUrl: data.org?.editUrl } : {})}
               profileUrl={`${base}/settings#organization-details`}
               passportLinked={data.readiness?.linked}
+              sectionExtra={(label) => (/organi[sz]/i.test(label) ? <OrganizationNote /> : null)}
             />
           </div>
 
@@ -608,8 +620,9 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
 
         {dock(
         <aside
-          {...(phone ? { className: "sheet", "aria-label": t("editor.validationAndComments") } : {})}
-          style={{ display: "flex", flexDirection: "column", gap: phone ? "0" : "16px", minWidth: 0, ...(phone ? { flex: "none", maxHeight: "60vh", overflowY: sheetOpen ? "auto" : "hidden" } : {}) }}
+          {...(phone
+            ? { className: "sheet", "aria-label": t("editor.validationAndComments"), style: { display: "flex", flexDirection: "column", flex: "none", maxHeight: "60vh", overflowY: sheetOpen ? "auto" : "hidden" } }
+            : { className: `editor-notes${notes === "open" ? " is-open" : ""}${notes === "closed" ? " is-closed" : ""}`, "aria-label": t("editor.notes") })}
         >
           {phone && (
             <>
@@ -997,6 +1010,25 @@ function InsertAnswer({ answers, fields, onInsert, onClose }: { answers: Answer[
   );
 }
 
+function SectionRing({ state }: { state: string }) {
+  const turn = state === "done" ? 1 : state === "prog" ? 0.5 : 0;
+  return (
+    <svg className="ring" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="6" fill="none" stroke="var(--line)" strokeWidth="2" />
+      <circle cx="8" cy="8" r="6" fill="none" stroke="var(--teal-600)" strokeWidth="2" strokeDasharray={`${turn * 37.7} 37.7`} transform="rotate(-90 8 8)" />
+    </svg>
+  );
+}
+
+function OrganizationNote() {
+  return (
+    <div className="stack-8">
+      <p className="small muted">{t("yourProfile.reused")}</p>
+      <YourProfilePanel variant="disclosure" />
+    </div>
+  );
+}
+
 const keys = new WeakMap<object, number>();
 let nextKey = 0;
 const keyOf = (data: object): number => {
@@ -1012,7 +1044,7 @@ export default function Editor({ openSubmit = false, phone = false }: { openSubm
   if (query.status === "error" && isNotFound(query.error)) return <NotFound />;
   const body = (
     <main className="main" style={phone ? { flex: 1 } : { gap: "16px" }}>
-      <YourProfilePanel compact />
+      {phone && <YourProfilePanel compact />}
       <Loaded query={query} label={t("editor.openingTheApplication")}>
         {(data) =>
           data.app.status === "draft" || data.app.status === "revision_requested" ? (

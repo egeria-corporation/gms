@@ -6,7 +6,7 @@
 // application shows as a code ("Applicant A-1042"), never by who applied.
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { Ban, Bell, ChartColumn, ChevronDown, ClipboardCheck, EyeOff, Signature, Star } from "lucide-react";
+import { Ban, Bell, ChartColumn, ChevronDown, ClipboardCheck, EyeOff, Lock, Signature, Star } from "lucide-react";
 import { initialsOf, type MeWorkspace, type Workspace } from "../../api/client.ts";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { ReviewAssignment } from "../../api/funder.ts";
@@ -194,14 +194,17 @@ function AssignmentList() {
       <div className="ph">
         <div>
           <div className="title">
-            <h1>{t("reviewerAssignments.myAssignments")}</h1>
+            <h1>{t("reviewerAssignments.hello", { name: workspace.member.name.trim().split(/\s+/)[0] || workspace.member.name })}</h1>
           </div>
           <div className="meta">
             <span>{t("reviewerAssignments.signedInAs", { email })}</span>
             <span>·</span>
-            <span>
-              {t("reviewerAssignments.assignmentCount", { count: rows.length })}
-            </span>
+            <span>{t("reviewerAssignments.progressLabel", { done: count("submitted"), total: rows.length })}</span>
+          </div>
+          <div className="mtr" aria-hidden="true" style={{ marginTop: "8px", maxWidth: "280px" }}>
+            <div className="track">
+              <div className="fill" style={{ width: rows.length ? `${Math.round((count("submitted") / rows.length) * 100)}%` : "0%" }} />
+            </div>
           </div>
         </div>
         <div className="actions">
@@ -237,17 +240,10 @@ function AssignmentList() {
           </button>
         </div>
       ))}
-      <div className="bnr bnr-neu">
-        <EyeOff className="ic" aria-hidden="true" />
-        <div>
-          <div className="t">{t("reviewerAssignments.whatYouCanSee")}</div>
-          <div className="d">
-            {anonymized
-              ? t("reviewerAssignments.someOfYourApplications")
-              : t("reviewerAssignments.applicantContactDetailsAnd")}
-          </div>
-        </div>
-      </div>
+      <p className="row text-ink-500">
+        <Lock className="ic" aria-hidden="true" />
+        {anonymized ? t("reviewerAssignments.someOfYourApplications") : t("reviewerAssignments.applicantContactDetailsAnd")}
+      </p>
       {rows.length === 0 && (
         <EmptyState icon={ClipboardCheck} title={t("reviewerAssignments.nothingAssignedYet")}>
           {t("reviewerAssignments.assignmentsAppearHereWhen")}

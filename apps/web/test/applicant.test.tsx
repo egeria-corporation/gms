@@ -44,12 +44,12 @@ describe("applicant screens render from the API", () => {
     open("/w/alder-creek");
     expect(await screen.findByRole("heading", { name: "Passport readiness" })).toBeInTheDocument();
     expect(screen.getByText("Payee verified")).toBeInTheDocument();
-    const apps = screen.getByRole("region", { name: "Active applications" });
-    expect(within(apps).getByRole("link", { name: /Mobile Health Navigation for Rural Families/ })).toHaveAttribute("href", `/w/alder-creek/applications/${APP}/edit`);
+    const apps = screen.getByRole("region", { name: "Next up" });
+    expect(within(apps).getByRole("link", { name: /Draft/ })).toHaveAttribute("href", `/w/alder-creek/applications/${APP}/edit`);
     expect(within(apps).getByText("Draft")).toBeInTheDocument();
     expect(within(apps).getByText("Submitted")).toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "Payments" })).getByText("$75,000")).toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "Reports due" })).getByText(/Interim report/)).toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Your grants" })).getByText("$75,000")).toBeInTheDocument();
+    expect(within(apps).getByText(/Interim report/)).toBeInTheDocument();
     expect(within(screen.getByRole("region", { name: "Messages" })).getByText(/Interview slots/)).toBeInTheDocument();
     expect(within(screen.getByRole("region", { name: "Tasks" })).getByText("Add letters of support")).toBeInTheDocument();
   });
@@ -164,7 +164,7 @@ describe("apply: start, prefill, edit, validate, submit", () => {
     expect(within(panel).getByText("501(c)(3) in good standing")).toBeInTheDocument();
 
     // Submit is blocked while a check fails.
-    await userEvent.click(screen.getByRole("button", { name: "Submit…" }));
+    await userEvent.click(screen.getByRole("button", { name: "Review and submit" }));
     const dialog = screen.getByRole("dialog", { name: "Ready to submit?" });
     expect(within(dialog).getByRole("button", { name: "Submit application" })).toBeDisabled();
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));

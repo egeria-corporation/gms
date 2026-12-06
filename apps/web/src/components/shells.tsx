@@ -79,7 +79,18 @@ export interface RailItem {
   /** Path under `/w/:handle`. */
   path: string;
   count?: number;
+  /** Funder rail group. The identity label stays English; the group is what the person reads. */
+  group?: "daily" | "plan" | "people";
+  /** Shown instead of `railLabel(label)`. The identity `label` stays the English key. */
+  textKey?: Key<"shared">;
 }
+const railText = (item: Pick<RailItem, "label" | "textKey">): string => (item.textKey ? t(item.textKey) : railLabel(item.label));
+
+const RAIL_GROUP: Record<NonNullable<RailItem["group"]>, Key<"shared">> = {
+  daily: "shells.rail.daily",
+  plan: "shells.rail.plan",
+  people: "shells.rail.people",
+};
 
 interface ShellProps {
   /** Label of the rail item to mark current. */
@@ -154,15 +165,20 @@ function TopBar({
 }
 
 function RailList({ ws, items, active }: { ws: Workspace; items: RailItem[]; active: string }) {
+  let previous = "";
   return (
     <ul>
-      {items.map(({ label, icon: Icon, path, count }) => {
+      {items.map((item) => {
+        const { label, icon: Icon, path, count, group } = item;
         const on = label === active;
+        const heading = group && group !== previous ? group : "";
+        if (group) previous = group;
         return (
           <li key={label}>
+            {heading && <div className="sect">{t(RAIL_GROUP[heading])}</div>}
             <Link to={`/w/${ws.handle}${path}`} className={on ? "on" : undefined} aria-current={on ? "page" : undefined}>
               <Icon className="ic" aria-hidden="true" />
-              {railLabel(label)}
+              {railText(item)}
               {count ? <span className={label === "Approvals" ? "count wait" : "count"}>{count}</span> : null}
             </Link>
           </li>
@@ -177,23 +193,23 @@ function funderRail(ws: Workspace, panelPath: string | null): RailItem[] {
   // railLabel() is what the person reads, in their language. The API still decides access.
   const hidden = hiddenFunderRailItems(ws.member.role ?? "admin");
   const items: RailItem[] = [
-    { label: "Dashboard", icon: LayoutDashboard, path: "" },
-    { label: "Programs", icon: Briefcase, path: "/programs" },
-    { label: "Opportunities", icon: Layers, path: "/opportunities" },
-    { label: "Applications", icon: Inbox, path: "/applications" },
-    { label: "Reviews", icon: ClipboardCheck, path: "/reviews/assign" },
+    { label: "Dashboard", textKey: "shells.rail.today", icon: LayoutDashboard, path: "", group: "daily" },
+    { label: "Applications", icon: Inbox, path: "/applications", group: "daily" },
+    { label: "Reviews", icon: ClipboardCheck, path: "/reviews/assign", group: "daily" },
   ];
   // Shown only when a competition is open and a stage asks for a decision.
-  if (panelPath) items.push({ label: "Panel & decisions", icon: Gavel, path: panelPath });
+  if (panelPath) items.push({ label: "Panel & decisions", icon: Gavel, path: panelPath, group: "daily" });
   items.push(
-    { label: "Awards", icon: Award, path: "/awards" },
-    { label: "Payments", icon: Banknote, path: "/payments/due" },
-    { label: "Reporting", icon: FileText, path: "/reporting" },
-    { label: "Grantees", icon: Users, path: "/grantees" },
-    { label: "Analytics", icon: ChartColumn, path: "/analytics" },
-    { label: "Communications", icon: Mail, path: "/communications" },
-    { label: "Approvals", icon: Bot, path: "/approvals", count: ws.pendingApprovals },
-    { label: "Settings", icon: Settings, path: "/settings" },
+    { label: "Approvals", icon: Bot, path: "/approvals", count: ws.pendingApprovals, group: "daily" },
+    { label: "Programs", icon: Briefcase, path: "/programs", group: "plan" },
+    { label: "Opportunities", icon: Layers, path: "/opportunities", group: "plan" },
+    { label: "Awards", icon: Award, path: "/awards", group: "plan" },
+    { label: "Reporting", icon: FileText, path: "/reporting", group: "plan" },
+    { label: "Grantees", icon: Users, path: "/grantees", group: "people" },
+    { label: "Payments", icon: Banknote, path: "/payments/due", group: "people" },
+    { label: "Analytics", icon: ChartColumn, path: "/analytics", group: "people" },
+    { label: "Communications", icon: Mail, path: "/communications", group: "people" },
+    { label: "Settings", icon: Settings, path: "/settings", group: "people" },
   );
   return items.filter((item) => !hidden.has(item.label));
 }
@@ -278,7 +294,7 @@ export function FunderShell({ active, overlay, firstRun = false, children }: She
 }
 
 function placesOf(ws: Workspace, items: RailItem[]): PalettePlace[] {
-  return items.map((item) => ({ id: item.label, label: railLabel(item.label), to: `/w/${ws.handle}${item.path}` }));
+  return items.map((item) => ({ id: item.label, label: railText(item), to: `/w/${ws.handle}${item.path}` }));
 }
 
 export function ApplicantShell({ active, overlay, children }: ShellProps) {
