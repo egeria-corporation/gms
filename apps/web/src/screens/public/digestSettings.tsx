@@ -75,12 +75,12 @@ export function DigestSettings({ workspaces }: { workspaces: MeWorkspace[] }) {
   return (
     <aside className="card" aria-labelledby="digest-h">
       <div className="card-h">
-        <h2 id="digest-h" style={{ fontSize: "15px" }}>
+        <h2 className="fs-lg" id="digest-h">
           {t("digestSettings.digestSettings")}
         </h2>
         <SaveNote state={state} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {workspaces.length > 1 ? (
           <div className="fld">
             <label className="lbl" htmlFor="digest-ws">
@@ -95,17 +95,17 @@ export function DigestSettings({ workspaces }: { workspaces: MeWorkspace[] }) {
             </select>
           </div>
         ) : null}
-        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-10px">
           <div className="eyebrow">{t("digestSettings.notifyMeWhen")}</div>
           {events.map((e) => (
-            <div className="row" style={{ justifyContent: "space-between", gap: "12px" }} key={e.key}>
+            <div className="row u-justify-content-space-between u-gap-sp-3" key={e.key}>
               <span id={`digest-${e.key}`}>{e.label}</span>
               <button type="button" className={`tog${on(e.key) ? " on" : ""}`} role="switch" aria-checked={on(e.key)} aria-labelledby={`digest-${e.key}`} disabled={!prefs} onClick={() => toggle(e.key)}></button>
             </div>
           ))}
         </div>
         {funder ? (
-          <div className="row" style={{ justifyContent: "space-between", gap: "12px" }}>
+          <div className="row u-justify-content-space-between u-gap-sp-3">
             <span id="digest-report-email">{t("digestSettings.emailMeTheScheduledReports")}</span>
             <button type="button" className={`tog${on("report", "email") ? " on" : ""}`} role="switch" aria-checked={on("report", "email")} aria-labelledby="digest-report-email" disabled={!prefs} onClick={() => toggle("report", "email")}></button>
           </div>

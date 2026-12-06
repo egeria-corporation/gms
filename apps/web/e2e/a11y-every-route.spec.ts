@@ -11,6 +11,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { DIALOGS, ROUTES, type RouteCase } from "./a11y-routes.ts";
+import { dismissMoment } from "./helpers.ts";
 
 const require = createRequire(import.meta.url);
 const AXE = require.resolve("axe-core/axe.min.js");
@@ -140,6 +141,7 @@ for (const dc of DIALOGS) {
     test(`dialog${locale === "es" ? " in Spanish" : ""}: ${names.dialog} (${dc.path})`, async ({ browser }) => {
       const { page, problems, close } = await openCase(browser, { path: dc.path, who: dc.who }, COMBOS[0]!, locale);
       try {
+        await dismissMoment(page);
         const opener = page.getByRole("button", { name: names.opener, exact: true }).first();
         await opener.focus();
         await page.keyboard.press("Enter");

@@ -88,8 +88,8 @@ function DiscussionNotes({ applicationId }: { applicationId: string }) {
     }
   }
   return (
-    <div className="col" style={{ gap: "8px" }}>
-      <div className="row" style={{ gap: "8px" }}>
+    <div className="col u-gap-sp-2">
+      <div className="row u-gap-sp-2">
         <h3>{t("panelDetail.discussionNotes")}</h3>
         <span className="int-mark">
           <Lock className="ic" aria-hidden="true" />
@@ -110,7 +110,7 @@ function DiscussionNotes({ applicationId }: { applicationId: string }) {
         </div>
       ))}
       <form className="composer" onSubmit={submit}>
-        <textarea className="ta" style={{ minHeight: "44px" }} aria-label={t("panelDetail.addADiscussionNote")} placeholder={t("panelDetail.addANoteFor")} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea className="ta u-min-height-sp-11" aria-label={t("panelDetail.addADiscussionNote")} placeholder={t("panelDetail.addANoteFor")} value={text} onChange={(e) => setText(e.target.value)} />
         <button type="submit" className="btn btn-secondary" disabled={post.state === "saving"} aria-describedby={post.state === "saving" ? "note-saving" : noteTried && !text.trim() ? "note-why" : undefined} aria-invalid={noteTried && !text.trim() ? true : undefined}>
           {t("panelDetail.addNote")}
         </button>
@@ -134,7 +134,7 @@ function LetterPreview({ row, initial, amountMinor }: { row: RankingRow; initial
     [template?.id, row.applicationId, amountMinor],
   );
   return (
-    <div className="col" style={{ gap: "8px" }}>
+    <div className="col u-gap-sp-2">
       <h3>{t("panelDetail.letterPreview")}</h3>
       <div className="seg" role="radiogroup" aria-label={t("panelDetail.letterFor")}>
         {(["approve", "decline", "waitlist"] as const).map((o) => (
@@ -148,7 +148,7 @@ function LetterPreview({ row, initial, amountMinor }: { row: RankingRow; initial
       {preview.data && (
         <div className="letter" role="group" aria-label={t("panelDetail.to", { name: template?.name ?? t("panelDetail.letter"), applicant: row.applicant ?? t("panelDetail.theApplicant") })}>
           {preview.data.subject && <div className="b">{preview.data.subject}</div>}
-          <div style={{ whiteSpace: "pre-wrap" }}>{preview.data.text}</div>
+          <div className="u-white-space-pre-wrap">{preview.data.text}</div>
         </div>
       )}
       {template && (
@@ -210,9 +210,9 @@ export function PanelDetail({ row, stage, rubricId, outcome, amountMinor }: { ro
           {t("panelDetail.requested", { title: row.title, amount: formatMinor(row.requestedAmountMinor, row.currency) })}
         </span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
         <Scores row={row} stage={stage} rubricId={rubricId} />
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+        <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
           <DiscussionNotes applicationId={row.applicationId} />
           <LetterPreview key={`${row.applicationId}-${outcome}`} row={row} initial={outcome || "approve"} amountMinor={amountMinor} />
         </div>

@@ -6,7 +6,7 @@
 // the grantee chooses "Don't list us publicly" and the kit is gone.
 // Mock mode serves the app without the front Worker: the share card and the badge image are checked
 // in test/award-share-front.test.ts.
-import { expect, rail, shown, start, switchWorkspace, test } from "./helpers.ts";
+import { dismissMoment, expect, rail, shown, start, switchWorkspace, test } from "./helpers.ts";
 
 const AWARD = "awd_b0000000-0000-7000-8000-000000000001";
 
@@ -51,6 +51,7 @@ test("funder lists its awards and the grantee copies the share kit", async ({ ap
     await expect(page.getByRole("region", { name: "Grants awarded" })).toBeVisible();
     await switchWorkspace(page, "Alder Creek Family Services");
     await rail(page, "Awarded funding").click();
+    await dismissMoment(page);
     // The award's link in Awarded funding's own table: the page left behind (the dashboard) has a link
     // with the same name, to the application, until the new page has drawn.
     await page.getByRole("table", { name: "Grants" }).getByRole("link", { name: "Mobile Health Navigation for Rural Families" }).first().click();

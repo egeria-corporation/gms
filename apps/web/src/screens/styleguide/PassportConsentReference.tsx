@@ -7,132 +7,92 @@ export default function PassportConsentReference() {
     <>
       <title>{"Passport consent — OpenGrants GMS"}</title>
       <div
-        className="gms gms-applicant"
-        style={{ display: "flex", flexDirection: "column", minHeight: "100vh", background: "var(--grad-hero)" }}
+        className="gms gms-applicant u-display-flex u-flex-direction-column u-min-height-100vh u-bg-hero"
+
       >
-        <header
-          style={{
-            height: "64px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "0 40px",
-            borderBottom: "1px solid #D6DEDE",
-            background: "#FFFFFF",
-          }}
+        <header className="u-height-sp-16 u-display-flex u-align-items-center u-justify-content-space-between u-padding-0-sp-10 u-border-bottom-1px-solid-line u-bg-surface"
         >
-          <div className="row" style={{ gap: "10px" }}>
-            <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "28px", height: "28px" }} />
-            <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "17px", color: "#0D2A43" }}>
-              OpenGrants <span style={{ color: "#145450", fontWeight: 500 }}>Passport</span>
+          <div className="row u-gap-10px">
+            <img className="u-width-sp-7 u-height-sp-7" src="/brand/opengrants-icon-color.png" alt="" />
+            <span className="u-font-family-font-display u-fw-700 fs-xl text-ink-900">
+              OpenGrants <span className="u-c-teal u-font-weight-500">Passport</span>
             </span>
           </div>
-          <div className="row" style={{ gap: "10px" }}>
+          <div className="row u-gap-10px">
             <span className="small muted">Signed in as Maria Santos</span>
             <span className="av av-t">MS</span>
           </div>
         </header>
-        <main style={{ flex: "1 1 auto", display: "flex", justifyContent: "center", padding: "48px 40px 64px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "620px 320px", gap: "28px", alignItems: "start", maxWidth: "1120px" }}>
-            <section className="card" style={{ boxShadow: "var(--shadow-card-hover)" }}>
-              <div className="card-b" style={{ padding: "32px", display: "flex", flexDirection: "column", gap: "22px" }}>
-                <div className="row" style={{ gap: "16px" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <span
-                      style={{
-                        width: "48px",
-                        height: "48px",
-                        borderRadius: "12px",
-                        background: "#FFFFFF",
-                        border: "1px solid #D6DEDE",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
+        <main className="u-flex-1-1-auto u-display-flex u-justify-content-center u-padding-sp-12-sp-10-sp-16">
+          <div className="u-display-grid u-grid-template-columns-620px-320px u-gap-sp-7 u-align-items-start u-max-width-1120px">
+            <section className="card u-box-shadow-shadow-card-hover">
+              <div className="card-b u-padding-sp-8 u-display-flex u-flex-direction-column u-gap-22px">
+                <div className="row u-gap-sp-4">
+                  <div className="u-display-flex u-align-items-center u-gap-10px">
+                    <span className="u-width-sp-12 u-height-sp-12 u-r-md u-bg-surface u-border-1px-solid-line u-display-inline-flex u-align-items-center u-justify-content-center"
                     >
-                      <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "28px", height: "28px" }} />
+                      <img className="u-width-sp-7 u-height-sp-7" src="/brand/opengrants-icon-color.png" alt="" />
                     </span>
-                    <ArrowRight className="ic ic-md" aria-hidden="true" style={{ color: "#4A5C5A" }} />
-                    <span className="av av-xl av-t" style={{ borderRadius: "12px" }}>
+                    <ArrowRight className="ic ic-md text-ink-500" aria-hidden="true" />
+                    <span className="av av-xl av-t u-r-md">
                       AC
                     </span>
                   </div>
                   <div>
-                    <h1 style={{ fontSize: "22px" }}>OpenGrants GMS wants access to Alder Creek Family Services</h1>
-                    <p className="small muted" style={{ marginTop: "4px" }}>
+                    <h1 className="fs-2xl">OpenGrants GMS wants access to Alder Creek Family Services</h1>
+                    <p className="small muted u-margin-top-sp-1">
                       You are signed in to Passport as Maria Santos, Executive Director. You can allow this for your organization.
                     </p>
                   </div>
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                <div className="u-display-flex u-flex-direction-column u-gap-sp-3">
                   <span className="eyebrow">This will let OpenGrants GMS</span>
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      border: "1px solid #D6DEDE",
-                      borderRadius: "10px",
-                      overflow: "hidden",
-                    }}
+                  <div className="u-display-flex u-flex-direction-column u-border-1px-solid-line u-r-md u-overflow-hidden"
                   >
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "24px minmax(0, 1fr)",
-                        gap: "14px",
-                        padding: "14px 16px",
-                        borderBottom: "1px solid #EEF3F3",
-                      }}
+                    <div className="u-display-grid u-grid-template-columns-24px-minmax-0-1fr u-gap-14px u-padding-14px-sp-4 u-border-bottom-1px-solid-surface-sunk"
                     >
-                      <Building className="ic ic-md" aria-hidden="true" style={{ color: "#145450" }} />
+                      <Building className="ic ic-md u-c-teal" aria-hidden="true" />
                       <div>
                         <div className="b">Read your organization profile and documents</div>
-                        <div className="small muted" style={{ marginTop: "2px" }}>
+                        <div className="small muted u-margin-top-2px">
                           Legal name, tax status, address, representatives, and the files in your locker.
                         </div>
-                        <span className="mono muted" style={{ display: "inline-block", marginTop: "6px" }}>
+                        <span className="mono muted u-display-inline-block u-margin-top-6px">
                           org:read
                         </span>
                       </div>
                     </div>
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "24px minmax(0, 1fr)",
-                        gap: "14px",
-                        padding: "14px 16px",
-                        borderBottom: "1px solid #EEF3F3",
-                      }}
+                    <div className="u-display-grid u-grid-template-columns-24px-minmax-0-1fr u-gap-14px u-padding-14px-sp-4 u-border-bottom-1px-solid-surface-sunk"
                     >
-                      <Pencil className="ic ic-md" aria-hidden="true" style={{ color: "#145450" }} />
+                      <Pencil className="ic ic-md u-c-teal" aria-hidden="true" />
                       <div>
                         <div className="b">See change requests from funders and propose changes you approve</div>
-                        <div className="small muted" style={{ marginTop: "2px" }}>
+                        <div className="small muted u-margin-top-2px">
                           A funder can suggest a correction (for example a new contact). Nothing changes in Passport until you accept it.
                         </div>
-                        <span className="mono muted" style={{ display: "inline-block", marginTop: "6px" }}>
+                        <span className="mono muted u-display-inline-block u-margin-top-6px">
                           org.changes:read · org.changes:write
                         </span>
                       </div>
                     </div>
-                    <div style={{ display: "grid", gridTemplateColumns: "24px minmax(0, 1fr)", gap: "14px", padding: "14px 16px" }}>
-                      <Banknote className="ic ic-md" aria-hidden="true" style={{ color: "#145450" }} />
+                    <div className="u-display-grid u-grid-template-columns-24px-minmax-0-1fr u-gap-14px u-padding-14px-sp-4">
+                      <Banknote className="ic ic-md u-c-teal" aria-hidden="true" />
                       <div>
                         <div className="b">See payee status (bank name and last 4 digits only — never full account details)</div>
-                        <div className="small muted" style={{ marginTop: "2px" }}>
+                        <div className="small muted u-margin-top-2px">
                           So funders can tell whether a payment is ready to release. The GMS cannot add, edit or remove a destination.
                         </div>
-                        <span className="mono muted" style={{ display: "inline-block", marginTop: "6px" }}>
+                        <span className="mono muted u-display-inline-block u-margin-top-6px">
                           payee:status
                         </span>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-4">
+                  <div className="u-display-flex u-flex-direction-column u-gap-6px">
                     <span className="eyebrow">Who is asking</span>
-                    <div className="row" style={{ gap: "8px" }}>
+                    <div className="row u-gap-sp-2">
                       <span className="b">OpenGrants GMS</span>
                       <span className="bdg bdg-ok">
                         <BadgeCheck className="ic" aria-hidden="true" />
@@ -141,39 +101,33 @@ export default function PassportConsentReference() {
                     </div>
                     <span className="small muted">gms.opengrants.io · operated by OpenGrants</span>
                   </div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <div className="u-display-flex u-flex-direction-column u-gap-6px">
                     <span className="eyebrow">Not shared</span>
-                    <ul className="small" style={{ display: "flex", flexDirection: "column", gap: "4px", color: "#1E2D2B" }}>
-                      <li className="row" style={{ gap: "6px" }}>
-                        <X className="ic ic-sm" aria-hidden="true" style={{ color: "#9B1C1C" }} />
+                    <ul className="small u-display-flex u-flex-direction-column u-gap-sp-1 text-ink-700">
+                      <li className="row u-gap-6px">
+                        <X className="ic ic-sm text-dng" aria-hidden="true" />
                         Full account or routing details
                       </li>
-                      <li className="row" style={{ gap: "6px" }}>
-                        <X className="ic ic-sm" aria-hidden="true" style={{ color: "#9B1C1C" }} />
+                      <li className="row u-gap-6px">
+                        <X className="ic ic-sm text-dng" aria-hidden="true" />
                         Representatives’ personal identity documents
                       </li>
-                      <li className="row" style={{ gap: "6px" }}>
-                        <X className="ic ic-sm" aria-hidden="true" style={{ color: "#9B1C1C" }} />
+                      <li className="row u-gap-6px">
+                        <X className="ic ic-sm text-dng" aria-hidden="true" />
                         Your other funders’ private records
                       </li>
                     </ul>
                   </div>
                 </div>
                 <div
-                  className="row"
-                  style={{
-                    justifyContent: "space-between",
-                    gap: "12px",
-                    flexWrap: "wrap",
-                    paddingTop: "6px",
-                    borderTop: "1px solid #EEF3F3",
-                  }}
+                  className="row u-justify-content-space-between u-gap-sp-3 u-flex-wrap-wrap u-padding-top-6px u-border-top-1px-solid-surface-sunk"
+
                 >
-                  <span className="small muted row" style={{ gap: "6px" }}>
+                  <span className="small muted row u-gap-6px">
                     <Clock className="ic ic-sm" aria-hidden="true" />
                     Access lasts until you revoke it. You can revoke it any time in Passport.
                   </span>
-                  <div className="row" style={{ gap: "10px" }}>
+                  <div className="row u-gap-10px">
                     <button className="btn btn-secondary btn-lg">Deny</button>
                     <Link to="/onboarding/applicant" className="btn btn-primary btn-lg">
                       Allow
@@ -182,46 +136,46 @@ export default function PassportConsentReference() {
                 </div>
               </div>
             </section>
-            <aside style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <div className="card" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div className="row" style={{ gap: "8px" }}>
-                  <ShieldCheck className="ic" aria-hidden="true" style={{ color: "#145450" }} />
+            <aside className="u-display-flex u-flex-direction-column u-gap-sp-4">
+              <div className="card u-padding-sp-5 u-display-flex u-flex-direction-column u-gap-sp-3">
+                <div className="row u-gap-sp-2">
+                  <ShieldCheck className="ic u-c-teal" aria-hidden="true" />
                   <h3>Why this is safe</h3>
                 </div>
-                <ul style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "14px", color: "#1E2D2B" }}>
-                  <li style={{ display: "flex", gap: "8px" }}>
-                    <Check className="ic" aria-hidden="true" style={{ color: "#0B5E47", marginTop: "2px" }} />
+                <ul className="u-display-flex u-flex-direction-column u-gap-10px fs-md text-ink-700">
+                  <li className="u-display-flex u-gap-sp-2">
+                    <Check className="ic text-ok u-margin-top-2px" aria-hidden="true" />
                     <span>Your record stays in Passport. The GMS reads it; it does not keep a separate copy you have to maintain.</span>
                   </li>
-                  <li style={{ display: "flex", gap: "8px" }}>
-                    <Check className="ic" aria-hidden="true" style={{ color: "#0B5E47", marginTop: "2px" }} />
+                  <li className="u-display-flex u-gap-sp-2">
+                    <Check className="ic text-ok u-margin-top-2px" aria-hidden="true" />
                     <span>Every value the GMS shows carries a “From Passport” mark, so you always know where it came from.</span>
                   </li>
-                  <li style={{ display: "flex", gap: "8px" }}>
-                    <Check className="ic" aria-hidden="true" style={{ color: "#0B5E47", marginTop: "2px" }} />
+                  <li className="u-display-flex u-gap-sp-2">
+                    <Check className="ic text-ok u-margin-top-2px" aria-hidden="true" />
                     <span>
                       Each funder on the GMS asks for its own consent before reading your profile. Allowing the GMS does not grant any
                       funder.
                     </span>
                   </li>
-                  <li style={{ display: "flex", gap: "8px" }}>
-                    <Check className="ic" aria-hidden="true" style={{ color: "#0B5E47", marginTop: "2px" }} />
+                  <li className="u-display-flex u-gap-sp-2">
+                    <Check className="ic text-ok u-margin-top-2px" aria-hidden="true" />
                     <span>Bank destination changes happen only in Passport, with a cooling-off period and a notice to you.</span>
                   </li>
                 </ul>
               </div>
               <div
-                className="card"
-                style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "8px", background: "#F7FAFA" }}
+                className="card u-padding-sp-5 u-display-flex u-flex-direction-column u-gap-sp-2 u-bg-hover"
+
               >
                 <span className="eyebrow">Later</span>
-                <p style={{ fontSize: "14px" }}>See every app and funder with access, what they can read, and revoke any of them.</p>
-                <Link to="/w/alder-creek/team" className="small b row" style={{ gap: "6px" }}>
+                <p className="fs-md">See every app and funder with access, what they can read, and revoke any of them.</p>
+                <Link to="/w/alder-creek/team" className="small b row u-gap-6px">
                   Manage access later in Passport
                   <ArrowRight className="ic ic-sm" aria-hidden="true" />
                 </Link>
               </div>
-              <p className="small muted" style={{ padding: "0 4px" }}>
+              <p className="small muted u-padding-0-sp-1">
                 Problem with this request? <Link to="/">Report it to OpenGrants</Link>.
               </p>
             </aside>

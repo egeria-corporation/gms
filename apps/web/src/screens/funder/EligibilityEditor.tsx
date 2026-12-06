@@ -33,7 +33,7 @@ export function ApplicantTypes({ value, onChange }: { value: string[]; onChange:
       <span className="lbl" id="applicant-types-label">
         {t("eligibilityEditor.applicantTypes")}
       </span>
-      <div className="row wrap" style={{ gap: "6px" }} role="group" aria-labelledby="applicant-types-label">
+      <div className="row wrap u-gap-6px" role="group" aria-labelledby="applicant-types-label">
         {APPLICANT_TYPE_CHOICES.map((code) => {
           const on = value.includes(code);
           return (
@@ -55,11 +55,11 @@ function MultiChips({ label, options, value, onChange }: { label: string; option
   const id = useId();
   const remaining = Object.entries(options).filter(([code]) => !value.includes(code));
   return (
-    <div className="row wrap" style={{ gap: "6px" }}>
+    <div className="row wrap u-gap-6px">
       {value.map((code) => (
-        <span className="tag" key={code} style={{ gap: "4px" }}>
+        <span className="tag u-gap-sp-1" key={code}>
           {options[code] ?? code}
-          <button type="button" className="iconbtn" style={{ width: "18px", height: "18px" }} aria-label={t("eligibilityEditor.remove", { options: options[code] ?? code })} onClick={() => onChange(value.filter((v) => v !== code))}>
+          <button type="button" className="iconbtn u-width-18px u-height-18px" aria-label={t("eligibilityEditor.remove", { options: options[code] ?? code })} onClick={() => onChange(value.filter((v) => v !== code))}>
             ×
           </button>
         </span>
@@ -68,9 +68,9 @@ function MultiChips({ label, options, value, onChange }: { label: string; option
         {label}
       </label>
       <select
-        className="sel"
+        className="sel u-width-auto u-min-width-140px"
         id={id}
-        style={{ width: "auto", minWidth: "140px" }}
+
         value=""
         onChange={(e) => {
           if (e.target.value) onChange([...value, e.target.value]);
@@ -148,15 +148,15 @@ export function RuleRows({ rows, onChange }: { rows: RuleRow[]; onChange: (rows:
     <div className="fld">
       <span className="lbl">{t("eligibilityEditor.eligibilityRules")}</span>
       <span className="help">{t("eligibilityEditor.anApplicantMustMeet")}</span>
-      <ol style={{ display: "flex", flexDirection: "column", gap: "10px" }} aria-label={t("eligibilityEditor.eligibilityRules")}>
+      <ol className="u-display-flex u-flex-direction-column u-gap-10px" aria-label={t("eligibilityEditor.eligibilityRules")}>
         {rows.map((row, i) => {
           const problem = rowProblem(row);
           return (
-            <li key={row.id} style={{ border: "1px solid #D6DEDE", borderRadius: "8px", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "8px", background: "#fff" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.6fr) 32px", gap: "8px", alignItems: "center" }}>
+            <li className="u-border-1px-solid-line u-r-sm u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-sp-2 u-bg-surface" key={row.id}>
+              <div className="u-display-grid u-grid-template-columns-aedc7b60 u-gap-sp-2 u-align-items-center">
                 <span className="b">{row.fact === "custom" ? t("eligibilityEditor.customRule") : factLabel(row.fact)}</span>
                 <RowValue row={row} n={i + 1} onChange={(next) => onChange(rows.map((r) => (r.id === row.id ? next : r)))} />
-                <button type="button" className="iconbtn" style={{ width: "32px", height: "32px" }} aria-label={t("eligibilityEditor.removeRule", { i: i + 1 })} onClick={() => onChange(rows.filter((r) => r.id !== row.id))}>
+                <button type="button" className="iconbtn u-width-sp-8 u-height-sp-8" aria-label={t("eligibilityEditor.removeRule", { i: i + 1 })} onClick={() => onChange(rows.filter((r) => r.id !== row.id))}>
                   <Trash2 className="ic" aria-hidden="true" />
                 </button>
               </div>
@@ -165,7 +165,7 @@ export function RuleRows({ rows, onChange }: { rows: RuleRow[]; onChange: (rows:
                   {problem}
                 </span>
               ) : (
-                <div className="row small" style={{ gap: "6px", color: "#145450" }}>
+                <div className="row small u-gap-6px u-c-teal">
                   <MessageSquare className="ic ic-sm" aria-hidden="true" />
                   <span>
                     {t.rich("eligibilityEditor.applicantsRead", { describeRow: describeRow(row), span: (chunks) => <span className="b">{chunks}</span> })}
@@ -177,11 +177,11 @@ export function RuleRows({ rows, onChange }: { rows: RuleRow[]; onChange: (rows:
         })}
       </ol>
       {rows.length === 0 && <p className="muted small">{t("eligibilityEditor.noRulesYetAny")}</p>}
-      <div className="row wrap" style={{ gap: "8px" }}>
+      <div className="row wrap u-gap-sp-2">
         <label className="sr" htmlFor="add-rule-fact">
           {t("eligibilityEditor.ruleToAdd")}
         </label>
-        <select className="sel" id="add-rule-fact" style={{ width: "auto" }} value={adding} onChange={(e) => setAdding(e.target.value as typeof adding)}>
+        <select className="sel u-width-auto" id="add-rule-fact" value={adding} onChange={(e) => setAdding(e.target.value as typeof adding)}>
           {FACTS.map((f) => (
             <option key={f.key} value={f.key}>
               {f.source === "Passport profile" ? t("eligibilityEditor.factFromProfile", { fact: factLabel(f.key) }) : t("eligibilityEditor.factFromRecord", { fact: factLabel(f.key) })}
@@ -192,7 +192,7 @@ export function RuleRows({ rows, onChange }: { rows: RuleRow[]; onChange: (rows:
           <Plus className="ic" aria-hidden="true" />
           {t("eligibilityEditor.addRule")}
         </button>
-        <span className="help" style={{ flex: "1 1 240px" }}>
+        <span className="help u-flex-1-1-240px">
           {t("eligibilityEditor.aMissingValueShows")}
         </span>
       </div>
@@ -274,20 +274,20 @@ export function EligibilityDryRun({ rows }: { rows: RuleRow[] }) {
 
   return (
     <section className="card" aria-labelledby="dry-run-title">
-      <div className="card-h" style={{ padding: "12px 16px" }}>
-        <h3 id="dry-run-title" style={{ fontSize: "14px" }}>
+      <div className="card-h u-padding-sp-3-sp-4">
+        <h3 className="fs-md" id="dry-run-title">
           {t("eligibilityEditor.testAgainstAnOrg")}
         </h3>
       </div>
-      <div className="card-b" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-        <div className="row wrap" style={{ gap: "6px" }} role="group" aria-label={t("eligibilityEditor.sampleOrganizations")}>
+      <div className="card-b u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
+        <div className="row wrap u-gap-6px" role="group" aria-label={t("eligibilityEditor.sampleOrganizations")}>
           {PRESETS.map((p) => (
             <button key={p.label} type="button" className="btn btn-sm btn-secondary" disabled={blocked} onClick={() => test(p.facts)}>
               {p.label}
             </button>
           ))}
         </div>
-        <div className="fld-row" style={{ gap: "8px" }}>
+        <div className="fld-row u-gap-sp-2">
           <div className="fld">
             <label className="lbl" htmlFor="fact-type">
               {t("eligibilityEditor.taxStatus")}
@@ -337,8 +337,8 @@ export function EligibilityDryRun({ rows }: { rows: RuleRow[] }) {
         {run.error !== null && <ErrorBanner error={run.error} title={t("eligibilityEditor.theRulesCouldNot")} />}
         {result && (
           <div role="status" aria-label={t("eligibilityEditor.testResult")}>
-            <div className="row" style={{ justifyContent: "space-between" }}>
-              <span className="b" style={{ color: "#0D2A43" }}>
+            <div className="row u-justify-content-space-between">
+              <span className="b text-ink-900">
                 {t("eligibilityEditor.result")}
               </span>
               <Verdict result={result} />

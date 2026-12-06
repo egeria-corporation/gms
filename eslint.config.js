@@ -23,6 +23,25 @@ export default tseslint.config(
     rules: { "i18n/no-literal-strings": "error" },
   },
   {
+    // Product screens take color, type size and radius from product.css. Styleguide boards are
+    // design references, and the OG card (edge/og) paints a canvas that cannot read CSS variables.
+    files: ["apps/web/src/**/*.tsx"],
+    ignores: ["apps/web/src/screens/styleguide/**", "apps/web/src/edge/og/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Literal[value=/#[0-9A-Fa-f]{6}\\b/]",
+          message: "Use a product token instead of a hex color.",
+        },
+        {
+          selector: "JSXAttribute[name.name='style'] Property[key.name=/^(color|background|backgroundColor|borderColor|fontSize|borderRadius)$/]",
+          message: "Use a class instead of an inline color, size, or radius.",
+        },
+      ],
+    },
+  },
+  {
     files: ["scripts/**", "**/scripts/**"],
     languageOptions: { globals: { process: "readonly", console: "readonly", URL: "readonly", TextDecoder: "readonly" } },
     rules: { "no-console": "off" },

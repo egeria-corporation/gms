@@ -34,7 +34,7 @@ test("a funder in Spanish opens Applications, opens one, and records a review sc
     await expect(page.getByRole("heading", { level: 1, name: "Asignación de revisiones" })).toBeVisible();
     await page.getByRole("link", { name: "Mis asignaciones" }).click();
     const mine = page.getByRole("article").filter({ hasText: "Senior Wellness Navigators" });
-    await mine.getByRole("button", { name: "Declarar conflictos y abrir" }).click();
+    await mine.getByRole("button", { name: "Empezar la revisión" }).click();
     const coi = page.getByRole("dialog", { name: "Declaración de conflicto de intereses" });
     await expect(coi.getByRole("button", { name: "Declarar que no hay conflicto y abrir" })).toBeDisabled();
     for (const box of await coi.getByRole("checkbox").all()) await box.check();

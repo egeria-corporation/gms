@@ -123,7 +123,7 @@ export default function Landing() {
   return (
     <>
       <title>{tr("landing.opengrantsGmsFreeGrantsManagement")}</title>
-      <div className="gms pub" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+      <div className="gms pub u-display-flex u-flex-direction-column u-min-height-100vh">
         <Header />
         <main>
           <section className="landing-sec landing-hero" aria-labelledby="landing-h1">
@@ -178,7 +178,7 @@ export default function Landing() {
                 <div className="card landing-card" id="funders">
                   <h3>{tr("landing.funders")}</h3>
                   <Steps items={FUNDER_STEPS()} />
-                  <Link to="/signin?as=funder" className="btn btn-primary" style={{ alignSelf: "flex-start" }}>
+                  <Link to="/signin?as=funder" className="btn btn-primary u-align-self-flex-start">
                     {tr("landing.startAsAFunder")}
                   </Link>
                   <Link to="/switch" className="small">{tr("landing.switchingFromAnotherSystemSee")}</Link>
@@ -186,7 +186,7 @@ export default function Landing() {
                 <div className="card landing-card" id="grantees">
                   <h3>{tr("landing.granteesAndApplicants")}</h3>
                   <Steps items={GRANTEE_STEPS()} />
-                  <Link to="/signin?as=grantee" className="btn btn-primary" style={{ alignSelf: "flex-start" }}>
+                  <Link to="/signin?as=grantee" className="btn btn-primary u-align-self-flex-start">
                     {tr("landing.startAsAGrantee")}
                   </Link>
                 </div>
@@ -237,10 +237,10 @@ export default function Landing() {
             <section className="landing-sec" aria-labelledby="adds-h">
               <div className="wrap-c">
                 <div className="card landing-adds">
-                  <h2 id="adds-h" style={{ marginBottom: 0 }}>
+                  <h2 className="u-margin-bottom-0" id="adds-h">
                     {tr("landing.whatPassportAddsIfYou")}
                   </h2>
-                  <p className="landing-sub" style={{ marginBottom: 0 }}>
+                  <p className="landing-sub u-margin-bottom-0">
                     {PASSPORT_PITCH()}
                   </p>
                   <ul>
@@ -267,7 +267,7 @@ export default function Landing() {
                       {tr("landing.fundersCanSendPaymentsThrough")}
                     </li>
                   </ul>
-                  <a href="https://passport.opengrants.io" className="landing-links-row" style={{ fontWeight: 700 }}>
+                  <a href="https://passport.opengrants.io" className="landing-links-row u-fw-700">
                     {tr("landing.learnAboutOpengrantsPassport")}
                     <ExternalLink className="ic" aria-hidden="true" />
                   </a>
@@ -278,10 +278,10 @@ export default function Landing() {
 
           <section className="landing-sec" id="selfhost" aria-labelledby="oss-h">
             <div className="wrap-c landing-stack">
-              <h2 id="oss-h" style={{ marginBottom: 0 }}>
+              <h2 className="u-margin-bottom-0" id="oss-h">
                 {tr("landing.openSourceAndYouCan")}
               </h2>
-              <p className="landing-sub" style={{ marginBottom: 0 }}>
+              <p className="landing-sub u-margin-bottom-0">
                 {tr("landing.pointClaudeCodeOrAnother")}
               </p>
               <div className="landing-links-row">
@@ -310,7 +310,7 @@ export default function Landing() {
           </section>
 
           <section className="landing-sec" aria-labelledby="faq-h">
-            <div className="wrap-c landing-faq" style={{ maxWidth: "820px" }}>
+            <div className="wrap-c landing-faq u-max-width-820px">
               <h2 id="faq-h">{tr("landing.questionsPeopleAsk")}</h2>
               {FAQ().map(([q, a]) => (
                 <details key={q}>
@@ -324,13 +324,13 @@ export default function Landing() {
             </div>
           </section>
         </main>
-        <footer className="pub-foot" style={{ marginTop: "auto" }}>
+        <footer className="pub-foot u-margin-top-auto">
           <div className="wrap-c">
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "20px", height: "20px" }} />
+            <div className="u-display-flex u-align-items-center u-gap-10px">
+              <img className="u-width-sp-5 u-height-sp-5" src="/brand/opengrants-icon-color.png" alt="" />
               <span>{tr("landing.opengrantsGmsGmsOpengrantsIo")}</span>
             </div>
-            <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+            <div className="u-display-flex u-gap-18px u-flex-wrap-wrap">
               <Link to="/agents">{tr("landing.forAgents")}</Link>
               <Link to="/templates">{tr("landing.templateGallery")}</Link>
               <a href="/openapi.json">API</a>

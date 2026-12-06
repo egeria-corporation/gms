@@ -10,6 +10,7 @@ import { useApplicantMutation, useApplicantQuery } from "../../../api/applicantH
 import { useWorkspace } from "../../../app/workspace.tsx";
 import { accentOf, Avatar, FunderChip, isNotFound, Loaded, timeAgo } from "../../../components/applicant.tsx";
 import { Dialog } from "../../../components/Dialog.tsx";
+import { JourneyTimeline, toJourney } from "../../../components/JourneyTimeline.tsx";
 import { NotFound } from "../../../components/NotFound.tsx";
 import { PhoneShell } from "../../../components/PhoneShell.tsx";
 import { RevisionDiff } from "../../../components/RevisionDiff.tsx";
@@ -40,7 +41,7 @@ export default function ApplicationStatusPhone() {
     <>
       <title>{query.status === "ready" ? `${query.data.status.title} — ${ws.name}` : t("applicationStatus.pageTitle", { workspace: ws.name })}</title>
       <PhoneShell title={t("applicationStatusPhone.application")} active="Applications">
-        <main className="main" style={{ flex: 1 }}>
+        <main className="main u-flex-1">
           <Loaded query={query} label={t("applicationStatusPhone.loadingTheApplication")}>
             {({ status, summary, thread, awardId }) => {
               const access = applicantAccess(ws.member.role);
@@ -61,18 +62,19 @@ export default function ApplicationStatusPhone() {
               };
               return (
                 <>
-                  <div className="card" style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <FunderChip name={summary?.funder.name} accent={accentOf(summary?.funder.brand)} style={{ alignSelf: "flex-start" }} />
-                    <h2 style={{ fontSize: "20px", lineHeight: 1.3 }}>{status.title}</h2>
-                    <div className="row wrap" style={{ gap: "8px" }}>
+                  <div className="card u-padding-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
+                    <FunderChip className="u-align-self-flex-start" name={summary?.funder.name} accent={accentOf(summary?.funder.brand)} />
+                    <h2 className="fs-2xl u-line-height-1-3">{status.title}</h2>
+                    <div className="row wrap u-gap-sp-2">
                       <StatusBadge kind="application" status={status.status} large />
                       <span className="small muted">{[current?.label ?? summary?.stage.label, summary?.opportunity.title].filter(Boolean).join(" · ")}</span>
                     </div>
-                    <div className="row wrap" style={{ gap: "8px" }}>
+                    <div className="row wrap u-gap-sp-2">
                       <span className="mono muted">{status.id.slice(0, 12)}…</span>
                       {status.submittedAt && <span className="small muted">{t("applicationStatus.submittedOn", { date: formatDate(status.submittedAt) })}</span>}
                     </div>
-                    {now && <p className="small" style={{ margin: 0 }}>{now}</p>}
+                    {now && <p className="small u-margin-0">{now}</p>}
+                    <JourneyTimeline stages={toJourney(status.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))} />
                     {editable && (
                       <Link to={`${base}/applications/${status.id}/edit`} className="btn btn-primary btn-lg btn-block">
                         <Pencil className="ic" aria-hidden="true" />
@@ -85,13 +87,13 @@ export default function ApplicationStatusPhone() {
                   <DecisionSection status={status} funder={funder} base={base} awardId={awardId} />
 
                   <section className="card" aria-labelledby="tl-h">
-                    <div className="card-h" style={{ padding: "14px 16px" }}>
-                      <h3 id="tl-h" style={{ fontSize: "16px" }}>
+                    <div className="card-h u-padding-14px-sp-4">
+                      <h3 className="fs-lg" id="tl-h">
                         {t("applicationStatusPhone.timeline")}
                       </h3>
                       {current?.closes && <span className="small muted">{t("applicationStatusPhone.stageClosesOn", { date: formatDate(current.closes) })}</span>}
                     </div>
-                    <div className="card-b" style={{ padding: "16px 16px 4px" }}>
+                    <div className="card-b u-padding-sp-4-sp-4-sp-1">
                       <ol className="tl tl-sm">
                         {[...status.timeline].reverse().map((e) => {
                           const d = describe(e);
@@ -113,20 +115,20 @@ export default function ApplicationStatusPhone() {
                   </section>
 
                   <section className="card" aria-labelledby="msg-h">
-                    <div className="card-h" style={{ padding: "14px 16px", flexWrap: "wrap" }}>
-                      <h3 id="msg-h" style={{ fontSize: "16px" }}>
+                    <div className="card-h u-padding-14px-sp-4 u-flex-wrap-wrap">
+                      <h3 className="fs-lg" id="msg-h">
                         {t("applicationStatusPhone.messages")}
                       </h3>
                       <span className="shared-mark">{t("applicationStatus.sharedWith", { funder })}</span>
                     </div>
-                    <div className="card-b" style={{ padding: "14px 16px 16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <div className="card-b u-padding-14px-sp-4-sp-4 u-display-flex u-flex-direction-column u-gap-sp-3">
                       <div className="th">
                         {(thread?.messages ?? []).length === 0 && <p className="muted">{t("applicationStatus.noMessagesYet", { funder })}</p>}
                         {(thread?.messages ?? []).map((m) => (
                           <div className="msg" key={m.id}>
                             <Avatar name={m.author} index={m.authorUserId ? 0 : 3} />
                             <div className="bub">
-                              <div className="hd" style={{ flexWrap: "wrap" }}>
+                              <div className="hd u-flex-wrap-wrap">
                                 <span className="who">{m.author}</span>
                                 <span>· {timeAgo(m.createdAt)}</span>
                               </div>
@@ -136,11 +138,11 @@ export default function ApplicationStatusPhone() {
                         ))}
                       </div>
                       {access.messages ? (
-                      <form className="composer" style={{ flexDirection: "column", alignItems: "stretch" }} onSubmit={onSend}>
+                      <form className="composer u-flex-direction-column u-align-items-stretch" onSubmit={onSend}>
                         <label className="sr" htmlFor="reply">
                           {t("applicationStatusPhone.replyTo", { funder })}
                         </label>
-                        <textarea className="ta" id="reply" placeholder={t("applicationStatus.replyTo", { funder })} style={{ minHeight: "72px" }} value={reply} onChange={(e) => setReply(e.target.value)} />
+                        <textarea className="ta u-min-height-sp-18" id="reply" placeholder={t("applicationStatus.replyTo", { funder })} value={reply} onChange={(e) => setReply(e.target.value)} />
                         <button className="btn btn-primary btn-lg" type="submit" disabled={send.state === "saving" || !reply.trim()}>
                           {t("applicationStatusPhone.send")}
                         </button>
@@ -154,15 +156,15 @@ export default function ApplicationStatusPhone() {
 
                   {requests.length > 0 && (
                     <section className="card" aria-labelledby="rev-h">
-                      <div className="card-h" style={{ padding: "14px 16px" }}>
-                        <h3 id="rev-h" style={{ fontSize: "16px" }}>
+                      <div className="card-h u-padding-14px-sp-4">
+                        <h3 className="fs-lg" id="rev-h">
                           {t("applicationStatusPhone.revisionRequest")}
                         </h3>
                         {status.status === "revision_requested" ? <StatusBadge kind="application" status="revision_requested" /> : <span className="bdg bdg-ok">{t("applicationStatusPhone.answered")}</span>}
                       </div>
-                      <div className="card-b" style={{ padding: "14px 16px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div className="card-b u-padding-14px-sp-4-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
                         {requests.map((e) => (
-                          <p key={e.id} style={{ fontSize: "14px" }}>
+                          <p className="fs-md" key={e.id}>
                             <span className="b">{t("applicationStatusPhone.askedOn", { funder, date: formatDate(e.at) })}</span> {e.message ? `“${e.message}”` : t("applicationStatusPhone.forChanges")}
                           </p>
                         ))}
@@ -184,7 +186,7 @@ export default function ApplicationStatusPhone() {
 
                   <Dialog open={confirm} onClose={() => setConfirm(false)} labelledBy="wd-title">
                     <div className="hd">
-                      <h2 id="wd-title" style={{ fontSize: "16px" }}>
+                      <h2 className="fs-lg" id="wd-title">
                         {t("applicationStatusPhone.withdrawThisApplication")}
                       </h2>
                     </div>

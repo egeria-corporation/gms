@@ -59,8 +59,8 @@ export default function NewAward() {
               {t("newAward.onlyAWorkspaceAdmin")}
             </Notice>
           )}
-          <form className="card" onSubmit={submit} noValidate aria-label={t("newAward.newAward2")} style={{ maxWidth: "720px" }}>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <form className="card u-max-width-720px" onSubmit={submit} noValidate aria-label={t("newAward.newAward2")}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
               {create.error !== null && <InvitationError error={create.error} title={t("newAward.theInvitationWasNot")} />}
 
               <Field id="na-organizationName" label={t("newAward.organizationName")} required error={shown("organizationName")}>
@@ -75,7 +75,7 @@ export default function NewAward() {
               <Field id="na-amount" label={t("newAward.amountUsDollars")} required error={shown("amount")} help={t("newAward.dollarsAndCentsFor")}>
                 <input className={shown("amount") ? "inp err" : "inp"} inputMode="decimal" {...field("amount")} autoComplete="off" />
               </Field>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" }}>
+              <div className="u-display-grid u-grid-template-columns-60548870 u-gap-sp-4">
                 <Field id="na-startDate" label={t("newAward.startDate")} error={shown("startDate")} help={t("newAward.optional")}>
                   <input className={shown("startDate") ? "inp err" : "inp"} type="date" {...field("startDate")} />
                 </Field>
@@ -98,7 +98,7 @@ export default function NewAward() {
               </Field>
               <p className="small muted">{t("newAward.theAwardIsOffered")}</p>
             </div>
-            <div className="ft" style={{ display: "flex", gap: "8px", justifyContent: "flex-end", padding: "12px 20px" }}>
+            <div className="ft u-display-flex u-gap-sp-2 u-justify-content-flex-end u-padding-sp-3-sp-5">
               <Link to={`${base}/awards`} className="btn btn-secondary">
                 {t("newAward.cancel")}
               </Link>

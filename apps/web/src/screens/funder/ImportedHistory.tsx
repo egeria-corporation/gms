@@ -43,13 +43,13 @@ function Detail({ id }: { id: string }) {
   if (d.status === "error") return <ErrorBanner error={d.error} onRetry={d.reload} />;
   const a: HistoryApplicationDetail = d.data;
   return (
-    <div className="col" style={{ gap: "12px" }}>
+    <div className="col u-gap-sp-3">
       {a.answers.length > 0 ? (
         <dl className="kv">
           {a.answers.map((x, i) => (
-            <div key={i} style={{ display: "contents" }}>
+            <div className="u-display-contents" key={i}>
               <dt>{x.question}</dt>
-              <dd style={{ whiteSpace: "pre-wrap" }}>{x.answer}</dd>
+              <dd className="u-white-space-pre-wrap">{x.answer}</dd>
             </div>
           ))}
         </dl>
@@ -57,25 +57,25 @@ function Detail({ id }: { id: string }) {
         <p className="small muted">{t("importedHistory.noAnswers")}</p>
       )}
       {a.includes.reviews && (
-        <div className="col" style={{ gap: "6px" }}>
+        <div className="col u-gap-6px">
           <h4 className="lbl">{t("importedHistory.reviews", { count: a.reviews.length })}</h4>
           {a.reviews.length === 0 && <p className="small muted">{t("importedHistory.noReviews")}</p>}
           {a.reviews.map((r) => (
-            <div key={r.id} className="card card-b" style={{ padding: "10px 12px" }}>
-              <div className="row wrap" style={{ gap: "8px" }}>
+            <div key={r.id} className="card card-b u-padding-10px-sp-3">
+              <div className="row wrap u-gap-sp-2">
                 <span className="b">{r.reviewerName ?? t("importedHistory.unnamedReviewer")}</span>
                 {r.totalScore !== null && <span className="small">{t("importedHistory.totalScore", { score: r.totalScore })}</span>}
                 {r.recommendation && <span className="tag">{r.recommendation}</span>}
                 {r.reviewedOn && <span className="small muted">{formatDate(r.reviewedOn)}</span>}
               </div>
               {r.scores.length > 0 && (
-                <ul className="small" style={{ margin: "6px 0 0", paddingLeft: "18px" }} aria-label={t("importedHistory.criterionScores")}>
+                <ul className="small u-margin-6px-0-0 u-padding-left-18px" aria-label={t("importedHistory.criterionScores")}>
                   {r.scores.map((s) => (
                     <li key={s.criterion}>{s.outOf === null ? t("importedHistory.criterionScore", { criterion: s.criterion, score: s.score }) : t("importedHistory.criterionScoreOutOf", { criterion: s.criterion, score: s.score, outOf: s.outOf })}</li>
                   ))}
                 </ul>
               )}
-              {r.comment && <p className="small" style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>{r.comment}</p>}
+              {r.comment && <p className="small u-margin-6px-0-0 u-white-space-pre-wrap">{r.comment}</p>}
             </div>
           ))}
         </div>
@@ -157,8 +157,8 @@ export function ImportedHistory({ query }: { query: HistoryQuery }) {
   return (
     <section className="card" aria-labelledby={`imported-history-${key}`}>
       <div className="card-h">
-        <div className="col" style={{ gap: "2px" }}>
-          <h3 id={`imported-history-${key}`} className="row" style={{ gap: "6px" }}>
+        <div className="col u-gap-2px">
+          <h3 id={`imported-history-${key}`} className="row u-gap-6px">
             <History className="ic" aria-hidden="true" />
             {t("importedHistory.title")}
           </h3>
@@ -170,12 +170,12 @@ export function ImportedHistory({ query }: { query: HistoryQuery }) {
         </span>
       </div>
       <div className="card-b">
-        <p className="help" style={{ marginTop: 0 }}>
+        <p className="help u-margin-top-0">
           {t("importedHistory.notLive")}
         </p>
       </div>
       {applications.length > 0 && (
-        <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("importedHistory.pastApplicationsScrollable")}>
+        <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("importedHistory.pastApplicationsScrollable")}>
           <table className="tbl" aria-label={t("importedHistory.pastApplications")}>
             <thead>
               <tr>
@@ -196,7 +196,7 @@ export function ImportedHistory({ query }: { query: HistoryQuery }) {
         </div>
       )}
       {reports.length > 0 && (
-        <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("importedHistory.pastReportsScrollable")}>
+        <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("importedHistory.pastReportsScrollable")}>
           <table className="tbl" aria-label={t("importedHistory.pastReports")}>
             <thead>
               <tr>

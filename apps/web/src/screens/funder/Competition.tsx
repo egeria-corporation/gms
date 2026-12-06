@@ -57,24 +57,24 @@ function StagesDialog({ competition, forms, rubrics, onClose, onSaved }: { compe
     <Dialog open onClose={onClose} labelledBy="stages-title" size="lg">
       <div className="hd">
         <div>
-          <h2 id="stages-title" style={{ fontSize: "16px" }}>
+          <h2 className="fs-lg" id="stages-title">
             {t("funderCompetition.editStages")}
           </h2>
-          <p className="small muted" style={{ marginTop: "4px" }}>
+          <p className="small muted u-margin-top-sp-1">
             {t("funderCompetition.mostCompetitionsHaveOne")}
           </p>
         </div>
       </div>
       <div className="bd">
         {save.error !== null && <ErrorBanner error={save.error} title={t("funderCompetition.theStagesCouldNot")} />}
-        <ol style={{ display: "flex", flexDirection: "column", gap: "14px" }} aria-label={t("funderCompetition.stages")}>
+        <ol className="u-display-flex u-flex-direction-column u-gap-14px" aria-label={t("funderCompetition.stages")}>
           {rows.map((s, i) => {
             const n = i + 1;
             const pinned = Object.entries(s.forms);
             const addable = published.filter((f) => !(f.id in s.forms));
             return (
-              <li key={s.rowId} className="card" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 32px", gap: "10px", alignItems: "end" }}>
+              <li key={s.rowId} className="card u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
+                <div className="u-display-grid u-grid-template-columns-d4ef7582 u-gap-10px u-align-items-end">
                   <div className="fld">
                     <label className="lbl" htmlFor={`${s.rowId}-label`}>
                       {t("funderCompetition.stageName", { n })}
@@ -107,9 +107,9 @@ function StagesDialog({ competition, forms, rubrics, onClose, onSaved }: { compe
                     <span className="lbl" id={`${s.rowId}-forms-label`}>
                       {t("funderCompetition.forms")}
                     </span>
-                    <ul aria-labelledby={`${s.rowId}-forms-label`} style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                    <ul className="u-display-flex u-flex-direction-column u-gap-6px" aria-labelledby={`${s.rowId}-forms-label`}>
                       {pinned.map(([id, version]) => (
-                        <li key={id} className="row" style={{ justifyContent: "space-between" }}>
+                        <li key={id} className="row u-justify-content-space-between">
                           <span>
                             {formName(id)} <span className="tag">{t("funderCompetition.v", { version })}</span>
                           </span>
@@ -157,12 +157,12 @@ function StagesDialog({ competition, forms, rubrics, onClose, onSaved }: { compe
                         </option>
                       ))}
                     </select>
-                    <label className="cb" htmlFor={`${s.rowId}-submission`} style={{ marginTop: "6px" }}>
-                      <input type="checkbox" id={`${s.rowId}-submission`} checked={s.requiresSubmission} onChange={(e) => patch(s.rowId, { requiresSubmission: e.target.checked })} style={{ marginTop: "3px" }} />
+                    <label className="cb u-margin-top-6px" htmlFor={`${s.rowId}-submission`}>
+                      <input className="u-margin-top-3px" type="checkbox" id={`${s.rowId}-submission`} checked={s.requiresSubmission} onChange={(e) => patch(s.rowId, { requiresSubmission: e.target.checked })} />
                       <span>{t("funderCompetition.applicantsSubmitFormsIn")}</span>
                     </label>
                     <label className="cb" htmlFor={`${s.rowId}-decision`}>
-                      <input type="checkbox" id={`${s.rowId}-decision`} checked={s.decisionRequired} onChange={(e) => patch(s.rowId, { decisionRequired: e.target.checked })} style={{ marginTop: "3px" }} />
+                      <input className="u-margin-top-3px" type="checkbox" id={`${s.rowId}-decision`} checked={s.decisionRequired} onChange={(e) => patch(s.rowId, { decisionRequired: e.target.checked })} />
                       <span>{t("funderCompetition.reviewersScoreAndA")}</span>
                     </label>
                   </div>
@@ -172,7 +172,7 @@ function StagesDialog({ competition, forms, rubrics, onClose, onSaved }: { compe
             );
           })}
         </ol>
-        <button type="button" className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start" }} onClick={() => setRows((rs) => [...rs, newStage(rs.length + 1, rs[rs.length - 1])])}>
+        <button type="button" className="btn btn-sm btn-secondary u-align-self-flex-start" onClick={() => setRows((rs) => [...rs, newStage(rs.length + 1, rs[rs.length - 1])])}>
           <Plus className="ic" aria-hidden="true" />
           {t("funderCompetition.addStage")}
         </button>
@@ -192,18 +192,18 @@ function StagesDialog({ competition, forms, rubrics, onClose, onSaved }: { compe
 function StageTimeline({ stages }: { stages: Stage[] }) {
   const now = appNow().getTime();
   return (
-    <ol className="stp" aria-label={t("funderCompetition.stageTimeline")} style={{ flexWrap: "wrap", rowGap: "12px" }}>
+    <ol className="stp u-flex-wrap-wrap u-row-gap-sp-3" aria-label={t("funderCompetition.stageTimeline")}>
       {stages.map((s, i) => {
         const done = !!s.closes && Date.parse(s.closes) < now;
         const on = !done && (!s.opens || Date.parse(s.opens) <= now) && (!!s.opens || !!s.closes);
         return (
-          <li key={s.key} style={{ display: "contents" }}>
+          <li className="u-display-contents" key={s.key}>
             {i > 0 && <span className={done || on ? "ln done" : "ln"} aria-hidden="true"></span>}
             <div className={done ? "s done" : on ? "s on" : "s"} aria-current={on ? "step" : undefined}>
               <span className="n">{done ? <Check className="ic ic-sm" role="img" aria-label={t("funderCompetition.closed")} /> : i + 1}</span>
               <div>
                 <div>{s.label}</div>
-                <div className="small muted" style={{ fontWeight: 400 }}>
+                <div className="small muted u-font-weight-400">
                   {s.opens || s.closes ? t("funderCompetition.dateRange", { opens: formatDate(s.opens), closes: formatDate(s.closes) }) : t("funderCompetition.noDatesYet")} · {done ? t("funderCompetition.closed2") : on ? t("funderCompetition.open") : t("funderCompetition.upcoming")}
                 </div>
               </div>
@@ -278,7 +278,7 @@ export default function Competition() {
               meta={
                 <>
                   {opportunity.published ? (
-                    <Link to={publicPath} className="row" style={{ gap: "5px" }}>
+                    <Link to={publicPath} className="row u-gap-5px">
                       <ExternalLink className="ic ic-sm" aria-hidden="true" />
                       {publicPath}
                     </Link>
@@ -353,7 +353,7 @@ export default function Competition() {
 
             {competition && (
               <>
-                <div className="card" style={{ padding: "18px 20px" }}>
+                <div className="card u-padding-18px-sp-5">
                   {competition.stages.length ? <StageTimeline stages={competition.stages} /> : <span className="muted">{t("funderCompetition.noStagesYetEdit")}</span>}
                 </div>
 
@@ -376,13 +376,13 @@ export default function Competition() {
                             <td className="b">{s.label}</td>
                             <td>{s.opens ? formatDate(s.opens) : "—"}</td>
                             <td>{s.closes ? formatDate(s.closes) : "—"}</td>
-                            <td style={{ whiteSpace: "normal" }}>
+                            <td className="u-white-space-normal">
                               {Object.entries(s.forms)
                                 .map(([id, version]) => t("funderCompetition.formVersion", { title: formOf(id)?.title ?? t("funderCompetition.unknownForm"), version }))
                                 .join(", ") || <span className="muted">{t("funderCompetition.noForm")}</span>}
                             </td>
                             <td>{rubricOf(s.rubricId)?.name ?? <span className="muted">{s.decisionRequired ? t("funderCompetition.noneYet") : t("funderCompetition.notScored")}</span>}</td>
-                            <td style={{ whiteSpace: "normal" }}>{i === 0 ? t("funderCompetition.openToEveryEligible") : s.entryFrom.length ? t("funderCompetition.advancedFrom", { stages: formatList(getLocale(), s.entryFrom.map((k) => competition.stages.find((x) => x.key === k)?.label ?? k), "disjunction") }) : t("funderCompetition.advancedFromPrevious")}</td>
+                            <td className="u-white-space-normal">{i === 0 ? t("funderCompetition.openToEveryEligible") : s.entryFrom.length ? t("funderCompetition.advancedFrom", { stages: formatList(getLocale(), s.entryFrom.map((k) => competition.stages.find((x) => x.key === k)?.label ?? k), "disjunction") }) : t("funderCompetition.advancedFromPrevious")}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -390,33 +390,33 @@ export default function Competition() {
                   </div>
                 )}
 
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px" }}>
+                <div className="u-display-grid u-grid-template-columns-minmax-0-2fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                  <div className="u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-sp-4">
                     <section className="card" aria-labelledby="comp-forms-title">
-                      <div className="card-h" style={{ padding: "12px 16px" }}>
-                        <h3 id="comp-forms-title" style={{ fontSize: "14px" }}>
+                      <div className="card-h u-padding-sp-3-sp-4">
+                        <h3 className="fs-md" id="comp-forms-title">
                           {t("funderCompetition.forms")}
                         </h3>
                         <Link to={`${base}/forms`} className="small b">
                           {t("funderCompetition.allForms")}
                         </Link>
                       </div>
-                      <div className="card-b" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px" }}>
+                      <div className="card-b u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px fs-sm">
                         {competition.stages.flatMap((s) =>
                           Object.entries(s.forms).map(([id, version]) => {
                             const f = formOf(id);
                             return (
                               <div key={`${s.key}-${id}`}>
                                 {f && !f.shared ? (
-                                  <Link to={`${base}/forms/${id}/edit`} className="b" style={{ color: "#0D2A43" }}>
+                                  <Link to={`${base}/forms/${id}/edit`} className="b text-ink-900">
                                     {f.title}
                                   </Link>
                                 ) : (
-                                  <span className="b" style={{ color: "#0D2A43" }}>
+                                  <span className="b text-ink-900">
                                     {f?.title ?? t("funderCompetition.unknownForm")}
                                   </span>
                                 )}
-                                <div className="row small muted" style={{ gap: "6px" }}>
+                                <div className="row small muted u-gap-6px">
                                   {t.rich("funderCompetition.vPinned", { version, label: s.label, span: (chunks) => <span className="tag">{chunks}</span> })}
                                   {f && f.version > version ? t(f.status === "draft" ? "funderCompetition.newerDraft" : "funderCompetition.newerAvailable", { version: f.version }) : ""}
                                 </div>
@@ -429,26 +429,26 @@ export default function Competition() {
                     </section>
 
                     <section className="card" aria-labelledby="comp-rubric-title">
-                      <div className="card-h" style={{ padding: "12px 16px" }}>
-                        <h3 id="comp-rubric-title" style={{ fontSize: "14px" }}>
+                      <div className="card-h u-padding-sp-3-sp-4">
+                        <h3 className="fs-md" id="comp-rubric-title">
                           {t("funderCompetition.rubrics")}
                         </h3>
                       </div>
-                      <div className="card-b" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "13px" }}>
+                      <div className="card-b u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-sp-3 fs-sm">
                         {competition.stages.map((s) => {
                           const r = rubricOf(s.rubricId);
                           const total = r?.criteria.reduce((sum, c) => sum + c.weight, 0) ?? 0;
                           return (
-                            <div key={s.key} style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                              <div className="b" style={{ color: "#0D2A43" }}>
+                            <div className="u-display-flex u-flex-direction-column u-gap-6px" key={s.key}>
+                              <div className="b text-ink-900">
                                 {s.label}
-                                <span className="muted" style={{ fontWeight: 400 }}>
+                                <span className="muted u-font-weight-400">
                                   {" "}
                                   · {r ? t("funderCompetition.v5", { name: r.name, version: r.version }) : s.decisionRequired ? t("funderCompetition.noRubricYet") : t("funderCompetition.notScored2")}
                                 </span>
                               </div>
                               {r?.criteria.map((c) => (
-                                <div key={c.key} className="row" style={{ justifyContent: "space-between" }}>
+                                <div key={c.key} className="row u-justify-content-space-between">
                                   <span>{c.label}</span>
                                   <span className="tag">{total ? Math.round((c.weight / total) * 100) : 0}%</span>
                                 </div>
@@ -471,10 +471,10 @@ export default function Competition() {
                     <div className="card-h">
                       <h3 id="launch-title">{t("funderCompetition.launchChecklist")}</h3>
                     </div>
-                    <div className="card-b" style={{ padding: "8px 20px 16px" }}>
+                    <div className="card-b u-padding-sp-2-sp-5-sp-4">
                       {checklist && <ReadinessChecklist checklist={checklist} />}
                     </div>
-                    <div className="card-f" style={{ justifyContent: "space-between" }}>
+                    <div className="card-f u-justify-content-space-between">
                       <span className="small muted">
                         {competition.status === "draft"
                           ? checklist?.ready

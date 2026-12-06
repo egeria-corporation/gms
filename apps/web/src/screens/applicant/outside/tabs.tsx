@@ -20,7 +20,7 @@ import { dollarsOf, METHOD_LABELS, moneyFrom, moneyText } from "./shared.tsx";
 import { t } from "../i18n.ts";
 
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noreferrer noopener" style={{ overflowWrap: "anywhere" }}>
+  <a className="u-overflow-wrap-anywhere" href={href} target="_blank" rel="noreferrer noopener">
     {children} <ExternalLink className="ic ic-sm" aria-hidden="true" />
     <span className="sr"> {t("outsideTabs.opensInANewTab")}</span>
   </a>
@@ -32,18 +32,18 @@ export function SubmissionTab({ detail, record, base, readOnly, onMarkSubmitted 
   const receipt = detail.documents.find((d) => d.id === detail.receiptDocumentId);
   const snapshot = detail.documents.find((d) => d.id === detail.snapshotDocumentId);
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+    <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
       <section className="card" aria-labelledby="osb-where">
         <div className="card-h">
           <div>
-            <h2 id="osb-where" style={{ fontSize: "18px" }}>
+            <h2 className="fs-xl" id="osb-where">
               {t("outsideTabs.whereToSubmit")}
             </h2>
             <p className="small muted">{t("outsideTabs.youSubmitOnTheFundersOwn")}</p>
           </div>
         </div>
         <div className="card-b">
-          <dl className="kv" style={{ fontSize: "15px" }}>
+          <dl className="kv fs-lg">
             <dt>{t("outsideTabs.fundersPortal")}</dt>
             <dd>{detail.portalUrl ? <Ext href={detail.portalUrl}>{detail.portalUrl}</Ext> : <span className="muted">{t("outsideTabs.noPortalLinkYetAddOne")}</span>}</dd>
             <dt>{t("outsideTabs.portalLogin")}</dt>
@@ -71,14 +71,14 @@ export function SubmissionTab({ detail, record, base, readOnly, onMarkSubmitted 
       </section>
       <section className="card" aria-labelledby="osb-state">
         <div className="card-h">
-          <h2 id="osb-state" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="osb-state">
             {t("outsideTabs.submission")}
           </h2>
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
           {detail.submittedAt ? (
             <>
-              <dl className="kv" style={{ fontSize: "15px" }}>
+              <dl className="kv fs-lg">
                 <dt>{t("outsideTabs.submitted")}</dt>
                 <dd>{formatDate(detail.submittedAt)}</dd>
                 <dt>{t("outsideTabs.how")}</dt>
@@ -92,10 +92,10 @@ export function SubmissionTab({ detail, record, base, readOnly, onMarkSubmitted 
                   <DocumentRow doc={snapshot} applicationId={detail.id} note={t("outsideTabs.asSubmitted")} />
                   <SaveToDriveButton kind="outside" id={detail.id} />
                   {detail.snapshotSha256 && (
-                    <p className="small muted row" style={{ gap: "6px", alignItems: "flex-start" }}>
+                    <p className="small muted row u-gap-6px u-align-items-flex-start">
                       <Hash className="ic ic-sm" aria-hidden="true" />
                       <span>
-                        {t("outsideTabs.fingerprintSha256OfTheAs")} <span className="mono" style={{ overflowWrap: "anywhere" }}>{detail.snapshotSha256}</span>
+                        {t("outsideTabs.fingerprintSha256OfTheAs")} <span className="mono u-overflow-wrap-anywhere">{detail.snapshotSha256}</span>
                       </span>
                     </p>
                   )}
@@ -106,7 +106,7 @@ export function SubmissionTab({ detail, record, base, readOnly, onMarkSubmitted 
             <>
               <p>{t("outsideTabs.notSubmittedYet")}</p>
               {!readOnly && canMarkSubmitted(detail.stage) ? (
-                <button type="button" className="btn btn-primary" style={{ alignSelf: "flex-start" }} aria-haspopup="dialog" onClick={onMarkSubmitted}>
+                <button type="button" className="btn btn-primary u-align-self-flex-start" aria-haspopup="dialog" onClick={onMarkSubmitted}>
                   <Send className="ic" aria-hidden="true" />
                   {t("outsideTabs.markAsSubmitted")}
                 </button>
@@ -135,21 +135,21 @@ function FunderNotes({ detail, record, base, onChanged }: { detail: OutsideDetai
     <section className="card" aria-labelledby="ont-funder">
       <div className="card-h">
         <div>
-          <h2 id="ont-funder" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="ont-funder">
             {detail.funderName ? t("outsideTabs.aboutFunder", { funder: detail.funderName }) : t("outsideTabs.aboutThisFunder")}
           </h2>
           <p className="small muted">{t("outsideTabs.keptOnTheFunderRecordSo")}</p>
         </div>
         {record && <SaveNote state={save.state === "saved" && notes === (record.notes ?? "") ? "saved" : "idle"} />}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
         {record ? (
           <>
             <label className="sr" htmlFor="ont-notes">
               {t("outsideTabs.notesAbout", { name: record.name })}
             </label>
-            <textarea id="ont-notes" className="ta" style={{ minHeight: "120px" }} value={notes} onChange={(e) => setNotes(e.target.value)} />
-            <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+            <textarea id="ont-notes" className="ta u-min-height-120px" value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <div className="row u-gap-10px u-flex-wrap-wrap">
               <button type="button" className="btn btn-secondary" disabled={notes === (record.notes ?? "") || save.state === "saving"} title={notes === (record.notes ?? "") ? nothingToSaveLabel() : undefined} onClick={async () => (await save.run()) && onChanged()}>
                 {t("outsideTabs.saveNotes")}
               </button>
@@ -161,7 +161,7 @@ function FunderNotes({ detail, record, base, onChanged }: { detail: OutsideDetai
         ) : (
           <>
             <p className="muted">{detail.funderName ? t("outsideTabs.noRecordFor", { funder: detail.funderName }) : t("outsideTabs.noRecordForThisFunder")}</p>
-            <button type="button" className="btn btn-secondary" style={{ alignSelf: "flex-start" }} disabled={!detail.funderName || create.state === "saving"} onClick={async () => (await create.run()) && onChanged()}>
+            <button type="button" className="btn btn-secondary u-align-self-flex-start" disabled={!detail.funderName || create.state === "saving"} onClick={async () => (await create.run()) && onChanged()}>
               <Plus className="ic" aria-hidden="true" />
               {t("outsideTabs.createAFunderRecord")}
             </button>
@@ -184,17 +184,17 @@ function CustomFields({ detail, readOnly, onChanged }: { detail: OutsideDetail; 
     <section className="card" aria-labelledby="ont-fields">
       <div className="card-h">
         <div>
-          <h2 id="ont-fields" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="ont-fields">
             {t("outsideTabs.yourOwnFields")}
           </h2>
           <p className="small muted">{t("outsideTabs.anythingElseToKeepWithThis")}</p>
         </div>
         <SaveNote state={save.state === "saved" && !dirty ? "saved" : "idle"} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
         {rows.length === 0 && <p className="muted">{t("outsideTabs.noFieldsYet")}</p>}
         {rows.map((r, i) => (
-          <div key={i} className="row" style={{ gap: "8px" }}>
+          <div key={i} className="row u-gap-sp-2">
             <label className="sr" htmlFor={`ocf-k-${i}`}>
               {t("outsideTabs.fieldName", { n: i + 1 })}
             </label>
@@ -212,7 +212,7 @@ function CustomFields({ detail, readOnly, onChanged }: { detail: OutsideDetail; 
         ))}
         {dupes.size > 0 && <span className="err-msg" role="alert">{t("outsideTabs.eachFieldNeedsItsOwnName")}</span>}
         {!readOnly && (
-          <div className="row" style={{ gap: "8px" }}>
+          <div className="row u-gap-sp-2">
             <button type="button" className="btn btn-sm btn-secondary" disabled={rows.length >= 30} onClick={() => setRows([...rows, { k: "", v: "" }])}>
               <Plus className="ic" aria-hidden="true" />
               {t("outsideTabs.addAField")}
@@ -230,8 +230,8 @@ function CustomFields({ detail, readOnly, onChanged }: { detail: OutsideDetail; 
 
 export function NotesTab({ detail, record, base, readOnly, onChanged }: { detail: OutsideDetail; record: FunderRecord | null; base: string; readOnly: boolean; onChanged: () => void }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+      <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
         <FunderNotes key={record?.id ?? "none"} detail={detail} record={record} base={base} onChanged={onChanged} />
         {(detail.decisionNotes || detail.nextCycleOn) && (
           <Notice tone="neu" title={t("outsideTabs.decisionNotes")}>
@@ -291,7 +291,7 @@ export function ActivityTab({ detail, members }: { detail: OutsideDetail; member
     <section className="card" aria-labelledby="oac-h">
       <div className="card-h">
         <div>
-          <h2 id="oac-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="oac-h">
             {t("outsideTabs.activity")}
           </h2>
           <p className="small muted">{t("outsideTabs.whoMovedThisApplicationAndWhen")}</p>
@@ -353,7 +353,7 @@ export function EditDetailsDialog({ app, members, records, onClose, onDone }: { 
   return (
     <Dialog open onClose={onClose} labelledBy="oed-title" size="lg">
       <div className="hd">
-        <h3 id="oed-title" style={{ fontSize: "16px" }}>
+        <h3 className="fs-lg" id="oed-title">
           {t("outsideTabs.editDetails")}
         </h3>
         <button className="iconbtn" type="button" aria-label={t("outsideTabs.close")} onClick={onClose}>
@@ -364,7 +364,7 @@ export function EditDetailsDialog({ app, members, records, onClose, onDone }: { 
         <Field id="oed-t" label={t("outsideTabs.title")} required>
           <input id="oed-t" className="inp" value={title} onChange={(e) => setTitle(e.target.value)} />
         </Field>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
+        <div className="u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-3">
           <Field id="oed-rec" label={t("outsideTabs.funderRecord")}>
             <select id="oed-rec" className="sel" value={recordId} onChange={(e) => setRecordId(e.target.value)}>
               <option value="">{t("outsideTabs.noRecordTypeTheName")}</option>
@@ -397,11 +397,11 @@ export function EditDetailsDialog({ app, members, records, onClose, onDone }: { 
           <div className="fld">
             <span className="lbl">{t("outsideTabs.askByYear")}</span>
             {years.map((y, i) => (
-              <div key={i} className="row" style={{ gap: "6px" }}>
+              <div key={i} className="row u-gap-6px">
                 <label className="sr" htmlFor={`oed-y-${i}`}>
                   {t("outsideTabs.yearN", { n: i + 1 })}
                 </label>
-                <input id={`oed-y-${i}`} className="inp" inputMode="numeric" style={{ maxWidth: "90px" }} value={y.year} onChange={(e) => setYears(years.map((x, j) => (j === i ? { ...x, year: e.target.value } : x)))} />
+                <input id={`oed-y-${i}`} className="inp u-max-width-90px" inputMode="numeric" value={y.year} onChange={(e) => setYears(years.map((x, j) => (j === i ? { ...x, year: e.target.value } : x)))} />
                 <label className="sr" htmlFor={`oed-ya-${i}`}>
                   {t("outsideTabs.askForYear", { n: i + 1 })}
                 </label>
@@ -411,7 +411,7 @@ export function EditDetailsDialog({ app, members, records, onClose, onDone }: { 
                 </button>
               </div>
             ))}
-            <button type="button" className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start" }} onClick={() => setYears([...years, { year: String(new Date().getUTCFullYear() + years.length), amount: "" }])}>
+            <button type="button" className="btn btn-sm btn-secondary u-align-self-flex-start" onClick={() => setYears([...years, { year: String(new Date().getUTCFullYear() + years.length), amount: "" }])}>
               {t("outsideTabs.addAYear")}
             </button>
             {byYear.length > 0 && <span className="help">{t("outsideTabs.totalByYear", { amount: formatMinor(byYear.reduce((s, y) => s + y.amountMinor, 0)) })}</span>}

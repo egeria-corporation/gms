@@ -38,8 +38,8 @@ function Done({ workspaceId }: { workspaceId: string }) {
   if (!d.done)
     return (
       <section className="card" aria-labelledby="gd-title">
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <h1 id="gd-title" style={{ fontSize: "20px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+          <h1 className="fs-2xl" id="gd-title">
             {t("guestReviewerDone.openCount", { count: d.open })}
           </h1>
           <p className="muted">{t("guestReviewerDone.whenEveryReviewAssigned")}</p>
@@ -53,11 +53,11 @@ function Done({ workspaceId }: { workspaceId: string }) {
       </section>
     );
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
       <section className="card" aria-labelledby="gd-title">
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
           <PartyPopper className="ic ic-lg" aria-hidden="true" />
-          <h1 id="gd-title" style={{ fontSize: "22px" }}>
+          <h1 id="gd-title" className="fs-2xl">
             {t("guestReviewerDone.thankYouYourReviews")}
           </h1>
           <p>
@@ -89,8 +89,8 @@ function PanelOffer({ workspaceId, done }: { workspaceId: string; done: GuestDon
     );
   return (
     <section className="card" aria-labelledby="gd-offer">
-      <div className="card-h" style={{ justifyContent: "space-between" }}>
-        <h2 id="gd-offer" style={{ fontSize: "15px" }} className="row">
+      <div className="card-h u-justify-content-space-between">
+        <h2 id="gd-offer" className="row fs-lg">
           <Users className="ic" aria-hidden="true" />
           {t("guestReviewerDone.runAReviewPanel")}
         </h2>
@@ -108,11 +108,11 @@ function PanelOffer({ workspaceId, done }: { workspaceId: string; done: GuestDon
           </button>
         )}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {state === "offer" ? (
           <>
             <p>{t("guestReviewerDone.youJustSawHow", { name: done.funder.name })}</p>
-            <div className="row" style={{ gap: "8px" }}>
+            <div className="row u-gap-sp-2">
               <button
                 type="button"
                 className="btn btn-primary"
@@ -181,7 +181,7 @@ function CreateFunder({ workspaceId, suggestion }: { workspaceId: string; sugges
   }
 
   return (
-    <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "12px" }} aria-label={t("guestReviewerDone.setUpYourFunder")}>
+    <form className="u-display-flex u-flex-direction-column u-gap-sp-3" onSubmit={submit} aria-label={t("guestReviewerDone.setUpYourFunder")}>
       <Field id="gd-name" label={t("guestReviewerDone.organizationName")} required help={suggestion ? t("guestReviewerDone.suggestedFromYourEmail", { domain: suggestion.domain }) : t("guestReviewerDone.theNameFundersAnd")} error={tried && !name.trim() ? t("guestReviewerDone.enterTheName") : problemFor(error, "displayName")}>
         <input id="gd-name" className="inp" value={name} onChange={(e) => setName(e.target.value)} autoComplete="organization" />
       </Field>
@@ -197,7 +197,7 @@ function CreateFunder({ workspaceId, suggestion }: { workspaceId: string; sugges
         />
       </Field>
       {error ? <ErrorBanner error={error} title={t("guestReviewerDone.theWorkspaceWasNot")} /> : null}
-      <div className="row" style={{ gap: "8px" }}>
+      <div className="row u-gap-sp-2">
         <button type="submit" className="btn btn-primary" disabled={busy}>
           {busy ? t("guestReviewerDone.creating") : t("guestReviewerDone.createMyFunderWorkspace")}
         </button>

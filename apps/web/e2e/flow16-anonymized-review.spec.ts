@@ -40,7 +40,7 @@ test("anonymized review", async ({ app: page }) => {
 
   await test.step("the reviewer signs the new policy before anything opens", async () => {
     await page.getByRole("link", { name: "My assignments" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "My assignments" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Hello, Dana" })).toBeVisible();
     await expect(shown(page, "Sign the conflict-of-interest policy first")).toBeVisible();
     await expect(page.getByRole("article").first()).toContainText("Waiting for your signature");
     await page.getByRole("button", { name: "Read and sign…" }).click();

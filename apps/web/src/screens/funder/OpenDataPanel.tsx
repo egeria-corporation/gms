@@ -177,7 +177,7 @@ export function OpenDataPanel() {
   const savedPrefix = d?.settings.threeSixtyGivingPrefix ?? "";
 
   return (
-    <section className="card" aria-labelledby={`${uid}-h`} style={{ marginTop: "20px" }}>
+    <section className="card u-margin-top-sp-5" aria-labelledby={`${uid}-h`}>
       <div className="card-h">
         <h3 id={`${uid}-h`} className="row">
           <Globe className="ic" aria-hidden="true" />
@@ -185,13 +185,13 @@ export function OpenDataPanel() {
         </h3>
         <span className="small muted">{t("openDataPanel.n360givingDataStandardAnd")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-        <p className="small muted" style={{ margin: 0 }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
+        <p className="small muted u-margin-0">
           {t("openDataPanel.shareYourGrantsAs")}
         </p>
 
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "flex-end" }}>
-          <div style={{ minWidth: "200px" }}>
+        <div className="u-display-flex u-gap-sp-3 u-flex-wrap-wrap u-align-items-flex-end">
+          <div className="u-min-width-200px">
             <Field id={`${uid}-period`} label={t("openDataPanel.period")}>
               <select
                 className="sel"
@@ -236,12 +236,12 @@ export function OpenDataPanel() {
                 {t("openDataPanel.untilYouAddYour")}{" "}
                 <a href={d.registerUrl} target="_blank" rel="noreferrer noopener">
                   {t("openDataPanel.howToRegisterAs")}
-                  <ExternalLink className="ic ic-sm" aria-hidden="true" style={{ marginLeft: "4px" }} />
+                  <ExternalLink className="ic ic-sm u-margin-left-sp-1" aria-hidden="true" />
                 </a>
               </Notice>
             )}
 
-            <div role="group" aria-label={t("openDataPanel.whatTheExportHolds")} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px" }}>
+            <div className="u-display-grid u-grid-template-columns-54ac76dd u-gap-sp-3" role="group" aria-label={t("openDataPanel.whatTheExportHolds")}>
               <div className="stat">
                 <span className="stat-l">{t("openDataPanel.willBeExported")}</span>
                 <span className="stat-v">{d.counts.exported}</span>
@@ -267,10 +267,10 @@ export function OpenDataPanel() {
 
             {d.leftOut.length > 0 && (
               <div>
-                <h4 className="lbl" id={`${uid}-out`} style={{ marginBottom: "6px" }}>
+                <h4 className="lbl u-margin-bottom-6px" id={`${uid}-out`}>
                   {t("openDataPanel.leftOutAndWhy")}
                 </h4>
-                <ul aria-labelledby={`${uid}-out`} style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                <ul className="u-list-style-none u-padding-0 u-margin-0 u-display-flex u-flex-wrap-wrap u-gap-sp-2" aria-labelledby={`${uid}-out`}>
                   {d.leftOut.map((r) => (
                     <li key={r.reason}>
                       <span className="bdg bdg-neutral">
@@ -283,7 +283,7 @@ export function OpenDataPanel() {
               </div>
             )}
 
-            <div className="row" style={{ flexWrap: "wrap" }}>
+            <div className="row u-flex-wrap-wrap">
               {FORMATS.map(({ format, label }) => (
                 <button
                   key={format}
@@ -307,10 +307,10 @@ export function OpenDataPanel() {
 
             {d.awards.length > 0 && (
               <details>
-                <summary className="b" style={{ cursor: "pointer" }}>
+                <summary className="b u-cursor-pointer">
                   {t("openDataPanel.awardsInThisPeriod", { inRange: d.counts.inRange })}
                 </summary>
-                <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("openDataPanel.awardsInThisPeriod2")} style={{ marginTop: "10px" }}>
+                <div className="tbl-wrap u-margin-top-10px" tabIndex={0} role="region" aria-label={t("openDataPanel.awardsInThisPeriod2")}>
                   <table className="tbl" aria-label={t("openDataPanel.awardsInThisPeriod3")}>
                     <thead>
                       <tr>
@@ -366,10 +366,10 @@ export function OpenDataPanel() {
             )}
 
             {isAdmin && (
-              <div style={{ borderTop: "1px solid var(--og-gray-200)", paddingTop: "16px", display: "flex", flexDirection: "column", gap: "14px" }}>
+              <div className="u-border-top-1px-solid-og-gray-200 u-padding-top-sp-4 u-display-flex u-flex-direction-column u-gap-14px">
                 <form
-                  className="row"
-                  style={{ alignItems: "flex-start", flexWrap: "wrap", gap: "10px" }}
+                  className="row u-align-items-flex-start u-flex-wrap-wrap u-gap-10px"
+
                   onSubmit={(e) => {
                     e.preventDefault();
                     const value = prefix.trim();
@@ -384,17 +384,17 @@ export function OpenDataPanel() {
                     });
                   }}
                 >
-                  <div style={{ minWidth: "260px", flex: "1 1 260px", maxWidth: "380px" }}>
+                  <div className="u-min-width-260px u-flex-1-1-260px u-max-width-380px">
                     <Field id={`${uid}-prefix`} label={t("openDataPanel.n360givingPublisherPrefix")} help={t("openDataPanel.thePrefix360givingGave")} error={prefixError}>
                       <input className="inp mono" id={`${uid}-prefix`} value={prefix} placeholder={PREFIX_START} onChange={(e) => setPrefix(e.target.value)} autoComplete="off" spellCheck={false} aria-invalid={prefixError ? true : undefined} />
                     </Field>
                   </div>
-                  <button type="submit" className="btn btn-secondary btn-sm" style={{ marginTop: "26px" }} disabled={busy !== null || prefix.trim() === savedPrefix} title={prefix.trim() === savedPrefix ? nothingToSaveLabel() : undefined}>
+                  <button type="submit" className="btn btn-secondary btn-sm u-margin-top-26px" disabled={busy !== null || prefix.trim() === savedPrefix} title={prefix.trim() === savedPrefix ? nothingToSaveLabel() : undefined}>
                     {t("openDataPanel.savePrefix")}
                   </button>
                 </form>
 
-                <div className="row" style={{ gap: "12px", justifyContent: "space-between", alignItems: "flex-start" }}>
+                <div className="row u-gap-sp-3 u-justify-content-space-between u-align-items-flex-start">
                   <div>
                     <div className="b" id={`${uid}-pub`}>
                       {t("openDataPanel.publishMyAwardsAs")}
@@ -422,16 +422,16 @@ export function OpenDataPanel() {
                 </div>
 
                 {d.feedUrl && (
-                  <div className="row" style={{ alignItems: "flex-start", flexWrap: "wrap", gap: "10px" }}>
-                    <div style={{ flex: "1 1 320px" }}>
+                  <div className="row u-align-items-flex-start u-flex-wrap-wrap u-gap-10px">
+                    <div className="u-flex-1-1-320px">
                       <Field id={`${uid}-feed`} label={t("openDataPanel.publicFeedAddress")} help={t("openDataPanel.n360givingJsonUpdatedAs")}>
                         <input className="inp mono" id={`${uid}-feed`} value={d.feedUrl} readOnly />
                       </Field>
                     </div>
                     <button
                       type="button"
-                      className="btn btn-secondary btn-sm"
-                      style={{ marginTop: "26px" }}
+                      className="btn btn-secondary btn-sm u-margin-top-26px"
+
                       onClick={() =>
                         act("copy", async () => {
                           const copied = await copyText(d.feedUrl!);

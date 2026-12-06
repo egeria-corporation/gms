@@ -120,12 +120,12 @@ function ProgramDetail({ program, opportunities, awards, competitions, received,
   const accepted = reports.filter((r) => r.status === "accepted").length;
   return (
     <section className="card" aria-labelledby="program-detail-title">
-      <div className="card-h" style={{ padding: "16px 20px" }}>
+      <div className="card-h u-padding-sp-4-sp-5">
         <div>
-          <h2 id="program-detail-title" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="program-detail-title">
             {program.name}
           </h2>
-          <div className="small muted" style={{ marginTop: "4px" }}>
+          <div className="small muted u-margin-top-sp-1">
             {[
               ...(fundName ? [fundName] : []),
               program.fiscalYear ? t("funderPrograms.fy", { fiscalYear: String(program.fiscalYear) }) : t("funderPrograms.noFiscalYear"),
@@ -135,7 +135,7 @@ function ProgramDetail({ program, opportunities, awards, competitions, received,
             ].join(" · ")}
           </div>
         </div>
-        <div className="row" style={{ gap: "8px" }}>
+        <div className="row u-gap-sp-2">
           <button type="button" className="btn btn-secondary" onClick={onEdit}>
             {t("funderPrograms.editProgram")}
           </button>
@@ -145,8 +145,8 @@ function ProgramDetail({ program, opportunities, awards, competitions, received,
           </Link>
         </div>
       </div>
-      <div className="card-b" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "24px", alignItems: "start" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px", minWidth: "0" }}>
+      <div className="card-b u-display-grid u-grid-template-columns-minmax-0-1-6fr-minmax-0-1fr u-gap-sp-6 u-align-items-start">
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-3 u-min-width-0">
           {program.description && <p>{program.description}</p>}
           <ProgramOwnerField programId={program.id} owner={owner} members={members} onChanged={onOwnerChanged} />
           <h3>{t("funderPrograms.opportunities")}</h3>
@@ -160,7 +160,7 @@ function ProgramDetail({ program, opportunities, awards, competitions, received,
               </EmptyState>
             }
             columns={[
-              { key: "title", header: t("funderPrograms.opportunity"), cell: (o) => <Link to={`${base}/opportunities/${o.id}/edit`} className="b" style={{ color: "#0D2A43" }}>{o.title}</Link>, sort: (o) => o.title },
+              { key: "title", header: t("funderPrograms.opportunity"), cell: (o) => <Link to={`${base}/opportunities/${o.id}/edit`} className="b text-ink-900">{o.title}</Link>, sort: (o) => o.title },
               { key: "status", header: t("funderPrograms.status"), cell: (o) => <StatusBadge kind="opportunity" status={o.status} label={o.published ? undefined : t("funderPrograms.draft")} /> },
               { key: "stage", header: t("funderPrograms.stage"), cell: (o) => { const c = competitionOf(o); return c ? `${c.stages.map((st) => st.label).join(" → ")}${c.status === "open" ? "" : ` · ${statusLook("competition", c.status).label}`}` : t("funderPrograms.noCompetition"); } },
               { key: "apps", header: t("funderPrograms.applications"), numeric: true, cell: (o) => { const c = competitionOf(o); return c ? (received.get(c.id) ?? "—") : "—"; } },
@@ -169,12 +169,12 @@ function ProgramDetail({ program, opportunities, awards, competitions, received,
             ]}
           />
         </div>
-        <div className="card" style={{ background: "#F7FAFA" }}>
-          <div className="card-h" style={{ padding: "12px 16px" }}>
-            <h3 style={{ fontSize: "14px" }}>{t("funderPrograms.programDefaults")}</h3>
+        <div className="card u-bg-hover">
+          <div className="card-h u-padding-sp-3-sp-4">
+            <h3 className="fs-md">{t("funderPrograms.programDefaults")}</h3>
           </div>
-          <div className="card-b" style={{ padding: "14px 16px" }}>
-            <dl className="kv" style={{ gridTemplateColumns: "120px minmax(0, 1fr)" }}>
+          <div className="card-b u-padding-14px-sp-4">
+            <dl className="kv u-grid-template-columns-120px-minmax-0-1fr">
               <dt>{t("funderPrograms.budget2")}</dt>
               <dd>{formatMinor(program.budgetAmountMinor, program.currency)}</dd>
               <dt>{t("funderPrograms.currency")}</dt>
@@ -183,20 +183,20 @@ function ProgramDetail({ program, opportunities, awards, competitions, received,
               <dd>{defaults.reminderPlan?.length ? t("funderPrograms.daysFromTheDue", { days: defaults.reminderPlan.map((d) => (d > 0 ? `+${d}` : String(d))).join(", ") }) : t("funderPrograms.workspaceDefault")}</dd>
             </dl>
           </div>
-          <div className="card-h" style={{ padding: "12px 16px", borderTop: "1px solid var(--og-gray-200)" }}>
-            <h3 style={{ fontSize: "14px" }}>{t("funderPrograms.committedByStatus")}</h3>
+          <div className="card-h u-padding-sp-3-sp-4 u-border-top-1px-solid-og-gray-200">
+            <h3 className="fs-md">{t("funderPrograms.committedByStatus")}</h3>
             <span className={over ? "small b var-neg" : "small muted"}>{formatMinor(committed, program.currency)}</span>
           </div>
-          <div className="card-b" style={{ padding: "14px 16px" }}>
+          <div className="card-b u-padding-14px-sp-4">
             {over && (
-              <div className="bnr bnr-dng" role="status" style={{ marginBottom: "10px" }}>
+              <div className="bnr bnr-dng u-margin-bottom-10px" role="status">
                 <div>
                   <div className="t">{t("funderPrograms.overCommittedBy", { amount: formatMinor(committed - program.budgetAmountMinor!, program.currency) })}</div>
                   <div className="d">{t("funderPrograms.awardsExceedThisPrograms")}</div>
                 </div>
               </div>
             )}
-            <dl className="kv" style={{ gridTemplateColumns: "120px minmax(0, 1fr)" }}>
+            <dl className="kv u-grid-template-columns-120px-minmax-0-1fr">
               {byStatus.map((r) => (
                 <Fragment key={r.status}>
                   <dt>
@@ -254,7 +254,7 @@ export default function Programs() {
   }, [data.status, programId, selected, navigate, base]);
 
   const columns: Column<Program>[] = [
-    { key: "name", header: t("funderPrograms.program"), cell: (p) => <Link to={`${base}/programs/${p.id}`} className="b" style={{ color: "#0D2A43" }}>{p.name}</Link>, sort: (p) => p.name },
+    { key: "name", header: t("funderPrograms.program"), cell: (p) => <Link to={`${base}/programs/${p.id}`} className="b text-ink-900">{p.name}</Link>, sort: (p) => p.name },
     ...(fund.several && !fund.current ? [{ key: "fund", header: t("funderPrograms.fund"), cell: (p: Program) => fund.nameOf(fund.fundOf(p)) ?? "—", sort: (p: Program) => fund.nameOf(fund.fundOf(p)) } satisfies Column<Program>] : []),
     { key: "fy", header: t("funderPrograms.fy2"), cell: (p) => p.fiscalYear ?? "—", sort: (p) => p.fiscalYear },
     { key: "budget", header: t("funderPrograms.budget2"), numeric: true, cell: (p) => formatMinor(p.budgetAmountMinor, p.currency), sort: (p) => p.budgetAmountMinor },

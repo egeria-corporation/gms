@@ -30,7 +30,7 @@ function AddFunderDialog({ base, onClose }: { base: string; onClose: () => void 
       <form onSubmit={submit}>
         <div className="hd">
           <div>
-            <h3 id="addf-title" style={{ fontSize: "16px" }}>
+            <h3 className="fs-lg" id="addf-title">
               {t("outsideFunderRecordsCard.addAFunder")}
             </h3>
             <p className="small muted">{t("outsideFunderRecordsCard.aPrivateRecordForAFunder")}</p>
@@ -84,7 +84,7 @@ export function FunderRecordsCard({ base }: { base: string }) {
     <section className="card" aria-labelledby="frc-h">
       <div className="card-h">
         <div>
-          <h2 id="frc-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="frc-h">
             {t("outsideFunderRecordsCard.yourFunderRecords")}
           </h2>
           <p className="small muted">{t("outsideFunderRecordsCard.everyFunderYouTrackOnThis")}</p>

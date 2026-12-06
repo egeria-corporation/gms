@@ -29,6 +29,8 @@ export interface GrantData {
   destination: PayoutDestination | null;
   budget: BudgetBook;
   requirements: MyRequirement[];
+  /** Applicant-facing stages, when this award came from an application. Null when it did not. */
+  stages: { key: string; label: string; closes: string | null; state: "done" | "current" | "upcoming" }[] | null;
 }
 
 /** Folds the live destination into the payee summary the screens already read. */
@@ -43,9 +45,19 @@ async function loadGrant(api: ApplicantApi, more: ApplicantMoreApi, full: Applic
   const awards = await api.awards();
   const id = awardId ?? awards.find((a) => a.status === "active")?.id ?? awards[0]?.id;
   if (!id) return null;
+  const picked = awards.find((a) => a.id === id);
   // The destination is read live from Passport; a failure there must not hide the grant.
-  const [award, schedule, payee, budget, requirements, destination] = await Promise.all([api.award(id), more.schedule(id), more.payee(), more.budget(id), more.requirements(), full.payoutDestination(id).catch(() => null)]);
-  return { awards, award, schedule, payee: withDestination(payee, destination), destination, budget, requirements: requirements.filter((r) => r.awardId === award.id) };
+  // Stages come from the application status the applicant already sees. A direct award has none.
+  const [award, schedule, payee, budget, requirements, destination, stages] = await Promise.all([
+    api.award(id),
+    more.schedule(id),
+    more.payee(),
+    more.budget(id),
+    more.requirements(),
+    full.payoutDestination(id).catch(() => null),
+    picked?.applicationId ? api.applicationStatus(picked.applicationId).then((s) => s.stages).catch(() => null) : Promise.resolve(null),
+  ]);
+  return { awards, award, schedule, payee: withDestination(payee, destination), destination, budget, requirements: requirements.filter((r) => r.awardId === award.id), stages };
 }
 
 export function useGrant(awardId: string | undefined, workspaceId: string): Query<GrantData | null> {
@@ -214,9 +226,9 @@ export function DestinationCard({ payee, destination = null, orgHref }: { payee:
         <h3>{t("grant.paymentDestination")}</h3>
         <PayeeChip payee={payee} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        <div className="row" style={{ gap: "12px" }}>
-          <span style={{ width: "44px", height: "44px", borderRadius: "10px", background: "var(--og-teal-soft)", color: "var(--og-teal-dark)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+        <div className="row u-gap-sp-3">
+          <span className="u-width-sp-11 u-height-sp-11 u-r-md u-background-og-teal-soft u-color-og-teal-dark u-display-inline-flex u-align-items-center u-justify-content-center">
             <Landmark className="ic ic-md" aria-hidden="true" />
           </span>
           <div>
@@ -227,36 +239,36 @@ export function DestinationCard({ payee, destination = null, orgHref }: { payee:
           </div>
         </div>
         {said ? (
-          <div className={`bnr bnr-${said.tone}`} style={{ padding: "10px 12px" }} role="status">
+          <div className={`bnr bnr-${said.tone} u-padding-10px-sp-3`} role="status">
             <Lock className="ic" aria-hidden="true" />
             <div>
-              <div className="t" style={{ fontSize: "14px" }}>
+              <div className="t fs-md">
                 {said.title}
               </div>
-              <div className="d" style={{ fontSize: "13px" }}>
+              <div className="d fs-sm">
                 {said.detail}
               </div>
             </div>
           </div>
         ) : null}
-        <div className="bnr bnr-neu" style={{ padding: "10px 12px" }}>
+        <div className="bnr bnr-neu u-padding-10px-sp-3">
           <Clock className="ic" aria-hidden="true" />
           <div>
-            <div className="t" style={{ fontSize: "14px" }}>
+            <div className="t fs-md">
               {t("grant.expectingAPayment")}
             </div>
-            <div className="d" style={{ fontSize: "13px" }}>
+            <div className="d fs-sm">
               {t("grant.changesToYourBankAccountTake")}
             </div>
           </div>
         </div>
         {payee.manageUrl ? (
-          <a href={payee.manageUrl} className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+          <a href={payee.manageUrl} className="btn btn-secondary u-align-self-flex-start">
             <ExternalLink className="ic" aria-hidden="true" />
             {t("grant.manageInPassport")}
           </a>
         ) : (
-          <Link to={orgHref} className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+          <Link to={orgHref} className="btn btn-secondary u-align-self-flex-start">
             <ExternalLink className="ic" aria-hidden="true" />
             {t("grant.manageInPassport")}
           </Link>
@@ -334,10 +346,10 @@ export function varianceText(approved: number, actual: number, currency: string)
 export function BudgetTable({ book, compact = false }: { book: BudgetBook; compact?: boolean }) {
   const rows = budgetRows(book);
   const total = rows.reduce((s, r) => ({ approved: s.approved + r.approved, actual: s.actual + r.actual }), { approved: 0, actual: 0 });
-  if (!rows.length) return <p className="small muted" style={{ padding: "16px 20px" }}>{t("grant.yourFunderHasNotSetAn")}</p>;
+  if (!rows.length) return <p className="small muted u-padding-sp-4-sp-5">{t("grant.yourFunderHasNotSetAn")}</p>;
   return (
-    <div className="tbl-wrap" style={{ border: "0", borderRadius: "0" }} tabIndex={0} role="region" aria-label={t("grant.budgetScrollable")}>
-      <table className="tbl bud" style={{ fontSize: "14px" }}>
+    <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("grant.budgetScrollable")}>
+      <table className="tbl bud fs-md">
         <caption className="sr">{t("grant.approvedBudgetAndActualsToDate")}</caption>
         <thead>
           <tr>
@@ -352,7 +364,7 @@ export function BudgetTable({ book, compact = false }: { book: BudgetBook; compa
             const v = varianceText(r.approved, r.actual, book.currency);
             return (
               <tr key={r.category}>
-                <th scope="row" style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, fontSize: "inherit", background: "transparent", color: "inherit", height: "40px" }}>
+                <th className="u-font-weight-400 u-text-transform-none u-letter-spacing-0 u-font-size-inherit bg-clear color-inherit u-height-sp-10" scope="row">
                   {r.category}
                 </th>
                 <td className="num">{formatMinor(r.approved, book.currency)}</td>
@@ -389,8 +401,8 @@ export function ActualsForm({ data, onSaved }: { data: GrantData; onSaved: () =>
   if (!canWrite) return <p className="card-b small muted">{t("access.cannotChangeAward")}</p>;
   return (
     <form
-      className="card-b"
-      style={{ borderTop: "1px solid var(--og-gray-200)", display: "flex", flexDirection: "column", gap: "12px" }}
+      className="card-b u-border-top-1px-solid-og-gray-200 u-display-flex u-flex-direction-column u-gap-sp-3"
+
       aria-label={t("grant.reportActuals")}
       onSubmit={async (e) => {
         e.preventDefault();
@@ -429,7 +441,7 @@ export function ActualsForm({ data, onSaved }: { data: GrantData; onSaved: () =>
         </span>
       )}
       {save.error ? <ErrorBanner error={save.error} title={t("grant.theActualsWereNotSaved")} /> : null}
-      <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+      <div className="row u-gap-10px u-flex-wrap-wrap">
         <button className="btn btn-primary" type="submit" disabled={save.state === "saving"}>
           {t("grant.saveActuals")}
         </button>
@@ -471,14 +483,14 @@ export function AmendmentsCard({ data, onSaved }: { data: GrantData; onSaved: ()
         </div>
       </div>
       {amendments.length > 0 && (
-        <ul className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px", borderBottom: "1px solid var(--og-gray-200)" }}>
+        <ul className="card-b u-display-flex u-flex-direction-column u-gap-sp-2 u-border-bottom-1px-solid-og-gray-200">
           {amendments.map((a) => (
-            <li key={a.id} className="row" style={{ justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
+            <li key={a.id} className="row u-justify-content-space-between u-gap-sp-3 u-flex-wrap-wrap">
               <span>
-                <span className="b" style={{ textTransform: "capitalize" }}>{amendmentType(a.type)}</span>
+                <span className="b u-text-transform-capitalize">{amendmentType(a.type)}</span>
                 <span className="muted"> · {t("grant.requestedOn", { date: formatDate(a.createdAt) })}{a.request?.reason ? ` · ${a.request.reason}` : ""}</span>
               </span>
-              <span className={`bdg ${AMENDMENT_STATUS[a.status] ?? "bdg-neutral"}`} style={{ textTransform: "capitalize" }}>
+              <span className={`bdg ${AMENDMENT_STATUS[a.status] ?? "bdg-neutral"} u-text-transform-capitalize`}>
                 <Clock className="ic" aria-hidden="true" />
                 {amendmentStatus(a.status)}
               </span>
@@ -490,8 +502,8 @@ export function AmendmentsCard({ data, onSaved }: { data: GrantData; onSaved: ()
         <p className="card-b small muted">{t("access.cannotChangeAward")}</p>
       ) : (
       <form
-        className="card-b"
-        style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+        className="card-b u-display-flex u-flex-direction-column u-gap-sp-3"
+
         aria-label={t("grant.requestAnAmendment")}
         onSubmit={async (e) => {
           e.preventDefault();
@@ -519,7 +531,7 @@ export function AmendmentsCard({ data, onSaved }: { data: GrantData; onSaved: ()
           <textarea className="ta" id="am-why" required placeholder={current.hint} value={reason} onChange={(e) => setReason(e.target.value)} />
         </Field>
         {send.error ? <ErrorBanner error={send.error} title={t("grant.theRequestWasNotSent")} /> : null}
-        <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+        <div className="row u-gap-10px u-flex-wrap-wrap">
           <button className="btn btn-primary" type="submit" disabled={!reason.trim() || send.state === "saving"} title={!reason.trim() ? fillRequiredLabel() : undefined}>
             {funder ? t("grant.sendRequestTo", { funder }) : t("grant.sendRequestToYourFunder")}
           </button>

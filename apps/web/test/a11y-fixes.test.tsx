@@ -205,8 +205,18 @@ describe("non-text contrast of the theme (1.4.11, 2.4.7)", () => {
   const app = css("app.css");
   const screens = css("screens.css");
   const tokens = css("tokens.css");
-  const token = (name: string, from = tokens + app) => new RegExp(`${name}:\\s*(#[0-9A-Fa-f]{6})`).exec(from)?.[1];
-  const surfaces = ["--og-white", "--og-gray-50", "--og-gray-100", "--og-teal-soft"].map((t) => token(t)!);
+  const product = css("product.css");
+  const theme = tokens + product + app + screens;
+  /** A custom property's hex, following one `var(--name)` hop so product aliases still resolve. */
+  const token = (name: string, from = theme): string | undefined => {
+    const raw = new RegExp(`${name}:\\s*([^;]+)`).exec(from)?.[1]?.trim();
+    if (!raw) return undefined;
+    const hex = /#[0-9A-Fa-f]{6}/.exec(raw)?.[0];
+    if (hex) return hex;
+    const ref = /var\((--[\w-]+)\)/.exec(raw)?.[1];
+    return ref ? token(ref, from) : undefined;
+  };
+  const surfaces = ["--og-white", "--og-gray-50", "--og-gray-100", "--og-teal-soft", "--canvas", "--surface"].map((t) => token(t)!);
 
   it("form control outlines are 3:1 or more on every surface a field sits on", () => {
     const border = token("--ctl-border")!;
@@ -216,10 +226,18 @@ describe("non-text contrast of the theme (1.4.11, 2.4.7)", () => {
   });
 
   it("the focus ring is 3:1 or more on every light surface, with a white halo for dark ones", () => {
-    expect(screens).toMatch(/\.gms :focus-visible \{ outline: 2px solid var\(--og-teal-dark\); outline-offset: 2px; box-shadow: 0 0 0 2px var\(--og-white\); \}/);
-    for (const bg of surfaces) expect(contrastRatio(token("--og-teal-dark")!, bg)!).toBeGreaterThanOrEqual(3);
+    expect(screens).toMatch(/\.gms :focus-visible \{ outline: var\(--focus-ring\); outline-offset: 2px; box-shadow: var\(--focus-halo\); \}/);
+    expect(product).toMatch(/--focus-ring:\s*2px solid var\(--og-teal-dark\)/);
+    for (const bg of surfaces) expect(contrastRatio(token("--og-teal-dark")!, bg)!, `focus on ${bg}`).toBeGreaterThanOrEqual(3);
     // The brand teal it replaced was not.
     expect(contrastRatio(token("--og-teal")!, "#FFFFFF")!).toBeLessThan(3);
+  });
+
+  it("secondary ink and the control line clear their floors on the canvas", () => {
+    for (const bg of ["--canvas", "--surface"]) {
+      expect(contrastRatio(token("--ink-400")!, token(bg)!)!, `ink-400 on ${bg}`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(token("--line-strong")!, token(bg)!)!, `line-strong on ${bg}`).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("a resolved comment is not faded below text contrast", () => {

@@ -17,9 +17,9 @@ export default function Partners() {
   return (
     <LoopsFrame>
       <title>{t("partners.pageTitle")}</title>
-      <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "20px", paddingTop: "32px", paddingBottom: "48px" }}>
-        <header style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "720px" }}>
-          <h1 style={{ fontSize: "30px", color: "var(--og-navy-dark)" }} className="row">
+      <div className="wrap-c u-display-flex u-flex-direction-column u-gap-sp-5 u-padding-top-sp-8 u-padding-bottom-sp-12">
+        <header className="u-display-flex u-flex-direction-column u-gap-10px u-max-width-720px">
+          <h1 className="row fs-3xl u-color-og-navy-dark">
             <Handshake className="ic ic-lg" aria-hidden="true" />
             {t("partners.title")}
           </h1>
@@ -35,11 +35,11 @@ export default function Partners() {
               </EmptyState>
             </div>
           ) : (
-            <ul aria-label={t("partners.listLabel")} style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
+            <ul className="u-list-style-none u-padding-0 u-margin-0 u-display-grid u-grid-template-columns-d7982f07 u-gap-sp-4" aria-label={t("partners.listLabel")}>
               {query.data.map((p) => (
                 <li key={p.handle} className="card" aria-labelledby={`partner-${p.handle}`}>
-                  <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <h2 id={`partner-${p.handle}`} style={{ fontSize: "17px" }}>
+                  <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
+                    <h2 className="fs-xl" id={`partner-${p.handle}`}>
                       {p.name}
                     </h2>
                     <div>
@@ -57,7 +57,7 @@ export default function Partners() {
                     </dl>
                   </div>
                   <div className="card-f">
-                    <Link to={`/f/${p.handle}`} className="b row" style={{ gap: "6px" }}>
+                    <Link to={`/f/${p.handle}`} className="b row u-gap-6px">
                       {t("partners.publicPage", { name: p.name })}
                       <ExternalLink className="ic ic-sm" aria-hidden="true" />
                     </Link>

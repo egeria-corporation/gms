@@ -71,24 +71,24 @@ export function Counters({ counts, limitKind, limitValue, id }: { counts: TextCo
           ? active ? t("outsideQuestionsTab.counter.charsOf", { count: n, limit: limitValue! }) : t("outsideQuestionsTab.counter.chars", { count: n })
           : active ? t("outsideQuestionsTab.counter.noSpacesOf", { count: n, limit: limitValue! }) : t("outsideQuestionsTab.counter.noSpaces", { count: n });
     return (
-      <span key={kind} className={active ? (over ? "counter over" : "counter b") : "counter"} data-active={active ? "true" : undefined} style={active ? { color: over ? undefined : "var(--og-navy-dark)" } : undefined}>
+      <span key={kind} className={active ? (over ? "counter over" : "counter b text-ink-900") : "counter"} data-active={active ? "true" : undefined}>
         {text}
       </span>
     );
   };
   return (
-    <div className="row" id={id} style={{ gap: "14px", flexWrap: "wrap", justifyContent: "flex-end" }}>
+    <div className="row u-gap-14px u-flex-wrap-wrap u-justify-content-flex-end" id={id}>
       {item("words", counts.words)}
       {item("chars", counts.chars)}
       {item("chars_no_spaces", counts.charsNoSpaces)}
-      <span role="status" aria-live="polite" className="row" style={{ gap: "6px" }}>
+      <span role="status" aria-live="polite" className="row u-gap-6px">
         {over && limitKind && limitValue ? (
-          <span className="counter over row" style={{ gap: "4px" }}>
+          <span className="counter over row u-gap-sp-1">
             <TriangleExclamationPoint className="ic ic-sm" aria-hidden="true" />
             {t("outsideQuestionsTab.overBy", { kind: limitKind, count: countFor(counts, limitKind) - limitValue })}
           </span>
         ) : limitKind && limitValue ? (
-          <span className="counter row" style={{ gap: "4px", color: "var(--s-ok-fg)" }}>
+          <span className="counter row u-gap-sp-1 text-ok">
             <CircleCheck className="ic ic-sm" aria-hidden="true" />
             {t("outsideQuestionsTab.withinTheLimit")}
           </span>
@@ -117,14 +117,14 @@ function QuestionForm({ initial, onSave, onCancel, saving, submitLabel }: { init
     onSave({ prompt: prompt.trim(), guidance: guidance.trim() || null, phase, section: section.trim() || null, limitKind: limitKind || null, limitValue: limitKind ? value : null, required });
   };
   return (
-    <form onSubmit={submit} className="card" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "12px" }} aria-label={initial ? t("outsideQuestionsTab.editQuestion") : t("outsideQuestionsTab.newQuestion")}>
+    <form onSubmit={submit} className="card u-padding-18px-sp-5 u-display-flex u-flex-direction-column u-gap-sp-3" aria-label={initial ? t("outsideQuestionsTab.editQuestion") : t("outsideQuestionsTab.newQuestion")}>
       <Field id={`qf-prompt-${key}`} label={t("outsideQuestionsTab.question")} required>
-        <textarea id={`qf-prompt-${key}`} className="ta" style={{ minHeight: "64px" }} value={prompt} onChange={(e) => setPrompt(e.target.value)} />
+        <textarea id={`qf-prompt-${key}`} className="ta u-min-height-sp-16" value={prompt} onChange={(e) => setPrompt(e.target.value)} />
       </Field>
       <Field id={`qf-guidance-${key}`} label={t("outsideQuestionsTab.guidance")} help={t("outsideQuestionsTab.anythingTheFunderSaysAboutHow")}>
-        <textarea id={`qf-guidance-${key}`} className="ta" style={{ minHeight: "48px" }} value={guidance} onChange={(e) => setGuidance(e.target.value)} />
+        <textarea id={`qf-guidance-${key}`} className="ta u-min-height-sp-12" value={guidance} onChange={(e) => setGuidance(e.target.value)} />
       </Field>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "12px" }}>
+      <div className="u-display-grid u-grid-template-columns-repeat-4-minmax-0-1fr u-gap-sp-3">
         <Field id={`qf-phase-${key}`} label={t("outsideQuestionsTab.part")}>
           <select id={`qf-phase-${key}`} className="sel" value={phase} onChange={(e) => setPhase(e.target.value as QuestionPhase)}>
             {(Object.keys(PHASE_LABELS) as QuestionPhase[]).map((p) => (
@@ -150,11 +150,11 @@ function QuestionForm({ initial, onSave, onCancel, saving, submitLabel }: { init
           <input id={`qf-limit-${key}`} className="inp" inputMode="numeric" disabled={!limitKind} value={limitValue} onChange={(e) => setLimitValue(e.target.value)} />
         </Field>
       </div>
-      <label className="row" style={{ gap: "8px", fontSize: "14px" }}>
+      <label className="row u-gap-sp-2 fs-md">
         <input type="checkbox" checked={required} onChange={(e) => setRequired(e.target.checked)} />
         {t("outsideQuestionsTab.theFunderRequiresAnAnswer")}
       </label>
-      <div className="row" style={{ gap: "8px", justifyContent: "flex-end" }}>
+      <div className="row u-gap-sp-2 u-justify-content-flex-end">
         <button type="button" className="btn btn-secondary" onClick={onCancel}>
           {t("outsideQuestionsTab.cancel")}
         </button>
@@ -206,7 +206,7 @@ export function PasteQuestionsDialog({
     <Dialog open onClose={onClose} labelledBy="paste-q-title" size="lg">
       <div className="hd">
         <div>
-          <h3 id="paste-q-title" style={{ fontSize: "16px" }}>
+          <h3 className="fs-lg" id="paste-q-title">
             {t("outsideQuestionsTab.pasteTheFundersQuestions")}
           </h3>
           <p className="small muted">
@@ -246,18 +246,18 @@ export function PasteQuestionsDialog({
           />
         ) : !proposed ? (
           <Field id="paste-q-text" label={t("outsideQuestionsTab.questions")}>
-            <textarea id="paste-q-text" className="ta" style={{ minHeight: "220px" }} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("outsideQuestionsTab.n1DescribeTheNeedYourProject")} />
+            <textarea id="paste-q-text" className="ta u-min-height-220px" value={text} onChange={(e) => setText(e.target.value)} placeholder={t("outsideQuestionsTab.n1DescribeTheNeedYourProject")} />
           </Field>
         ) : proposed.length === 0 && docs.length === 0 ? (
           <Notice tone="neu" title={t("outsideQuestionsTab.noQuestionsWereFoundInThat")}>
             {t("outsideQuestionsTab.goBackAndPasteTheQuestions")}
           </Notice>
         ) : (
-          <ol aria-label={t("outsideQuestionsTab.proposedQuestions")} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <ol className="u-display-flex u-flex-direction-column u-gap-sp-3" aria-label={t("outsideQuestionsTab.proposedQuestions")}>
             {proposed.map((q, i) => (
-              <li key={i} className="card" style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: "8px", opacity: q.keep ? 1 : 0.6 }}>
-                <div className="row" style={{ justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
-                  <label className="row small b" style={{ gap: "6px" }}>
+              <li key={i} className={["card u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-sp-2", q.keep ? "u-opacity-1" : "u-opacity-0-6"].filter(Boolean).join(" ")}>
+                <div className="row u-justify-content-space-between u-gap-sp-2 u-flex-wrap-wrap">
+                  <label className="row small b u-gap-6px">
                     <input type="checkbox" checked={q.keep} onChange={(e) => update(i, { keep: e.target.checked })} />
                     {t("outsideQuestionsTab.keepQuestion", { n: i + 1 })}
                   </label>
@@ -269,15 +269,15 @@ export function PasteQuestionsDialog({
                 <label className="sr" htmlFor={`pq-${i}`}>
                   {t("outsideQuestionsTab.questionN", { n: i + 1 })}
                 </label>
-                <textarea id={`pq-${i}`} className="ta" style={{ minHeight: "48px" }} value={q.prompt} onChange={(e) => update(i, { prompt: e.target.value })} />
-                <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+                <textarea id={`pq-${i}`} className="ta u-min-height-sp-12" value={q.prompt} onChange={(e) => update(i, { prompt: e.target.value })} />
+                <div className="row u-gap-sp-2 u-flex-wrap-wrap">
                   <label className="sr" htmlFor={`pq-kind-${i}`}>
                     {t("outsideQuestionsTab.limitFor", { n: i + 1 })}
                   </label>
                   <select
                     id={`pq-kind-${i}`}
-                    className="sel"
-                    style={{ maxWidth: "220px" }}
+                    className="sel u-max-width-220px"
+
                     value={q.limitKind ?? ""}
                     onChange={(e) => {
                       const v = e.target.value as LimitKind | "";
@@ -296,13 +296,13 @@ export function PasteQuestionsDialog({
                       <label className="sr" htmlFor={`pq-val-${i}`}>
                         {t("outsideQuestionsTab.limitAmountFor", { n: i + 1 })}
                       </label>
-                      <input id={`pq-val-${i}`} className="inp" inputMode="numeric" style={{ maxWidth: "120px" }} value={q.limitValue ?? ""} onChange={(e) => update(i, { limitValue: Number.parseInt(e.target.value.replace(/,/g, ""), 10) || 0 })} />
+                      <input id={`pq-val-${i}`} className="inp u-max-width-120px" inputMode="numeric" value={q.limitValue ?? ""} onChange={(e) => update(i, { limitValue: Number.parseInt(e.target.value.replace(/,/g, ""), 10) || 0 })} />
                     </>
                   )}
                   <label className="sr" htmlFor={`pq-phase-${i}`}>
                     {t("outsideQuestionsTab.partFor", { n: i + 1 })}
                   </label>
-                  <select id={`pq-phase-${i}`} className="sel" style={{ maxWidth: "200px" }} value={q.phase} onChange={(e) => update(i, { phase: e.target.value as QuestionPhase })}>
+                  <select id={`pq-phase-${i}`} className="sel u-max-width-200px" value={q.phase} onChange={(e) => update(i, { phase: e.target.value as QuestionPhase })}>
                     {(Object.keys(PHASE_LABELS) as QuestionPhase[]).map((p) => (
                       <option key={p} value={p}>
                         {PHASE_LABELS[p]}
@@ -316,12 +316,12 @@ export function PasteQuestionsDialog({
         )}
         {proposed && kept && <p className="small muted">{t("outsideQuestionsTab.guidelinesKept", { name: kept })}</p>}
         {proposed && docs.length > 0 && (
-          <fieldset className="card" style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: "6px", margin: 0 }}>
-            <legend className="small b" style={{ padding: "0 4px" }}>
+          <fieldset className="card u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-6px u-margin-0">
+            <legend className="small b u-padding-0-sp-1">
               {t("outsideQuestionsTab.documentsTheFunderAsksFor")}
             </legend>
             {docs.map((d, i) => (
-              <label key={d.label} className="row small" style={{ gap: "8px" }}>
+              <label key={d.label} className="row small u-gap-sp-2">
                 <input type="checkbox" checked={d.keep} onChange={(e) => setDocs(docs.map((x, j) => (j === i ? { ...x, keep: e.target.checked } : x)))} />
                 {d.label}
               </label>
@@ -404,7 +404,7 @@ function LibraryDialog({ answers, question, onInsert, onClose, busy, error }: { 
     <Dialog open onClose={onClose} labelledBy="olib-title">
       <div className="hd">
         <div>
-          <h3 id="olib-title" style={{ fontSize: "16px" }}>
+          <h3 className="fs-lg" id="olib-title">
             {t("outsideQuestionsTab.insertFromAnswerLibrary")}
           </h3>
           <p className="small muted">{t("outsideQuestionsTab.theLibraryTextReplacesTheAnswer")}</p>
@@ -432,7 +432,7 @@ function LibraryDialog({ answers, question, onInsert, onClose, busy, error }: { 
           </select>
         </Field>
         {answer && (
-          <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+          <div className="row u-gap-sp-2 u-flex-wrap-wrap">
             <StaleBadge lastVerifiedAt={answer.lastVerifiedAt} />
           </div>
         )}
@@ -449,7 +449,7 @@ function LibraryDialog({ answers, question, onInsert, onClose, busy, error }: { 
           </Field>
         )}
         {choice && (
-          <p className="small" style={{ maxHeight: "160px", overflow: "auto", whiteSpace: "pre-wrap" }}>
+          <p className="small u-max-height-160px u-overflow-auto u-white-space-pre-wrap">
             {choice.text}
           </p>
         )}
@@ -473,7 +473,7 @@ function FactDialog({ org, onInsert, onClose }: { org: MyOrganization | null; on
     <Dialog open onClose={onClose} labelledBy="ofact-title">
       <div className="hd">
         <div>
-          <h3 id="ofact-title" style={{ fontSize: "16px" }}>
+          <h3 className="fs-lg" id="ofact-title">
             {t("outsideQuestionsTab.insertAFactAboutYourOrganization")}
           </h3>
           <p className="small muted">{t("outsideQuestionsTab.theFactGoesInWhereYour")}</p>
@@ -488,12 +488,12 @@ function FactDialog({ org, onInsert, onClose }: { org: MyOrganization | null; on
             {t("outsideQuestionsTab.addYourOrganizationsDetailsUnderOrganization")}
           </Notice>
         ) : (
-          <ul aria-label={t("outsideQuestionsTab.organizationFacts")} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          <ul className="u-display-flex u-flex-direction-column u-gap-sp-2" aria-label={t("outsideQuestionsTab.organizationFacts")}>
             {facts.map((f) => (
-              <li key={f.key} className="row" style={{ gap: "12px", justifyContent: "space-between", padding: "8px 0", borderTop: "1px solid var(--og-gray-100)" }}>
-                <div className="grow" style={{ minWidth: 0 }}>
+              <li key={f.key} className="row u-gap-sp-3 u-justify-content-space-between u-padding-sp-2-0 u-border-top-1px-solid-og-gray-100">
+                <div className="grow u-min-width-0">
                   <div className="small b">{f.label}</div>
-                  <div style={{ fontSize: "14px", overflowWrap: "anywhere" }}>{f.value}</div>
+                  <div className="fs-md u-overflow-wrap-anywhere">{f.value}</div>
                   <div className="small muted">{f.from}</div>
                 </div>
                 <button type="button" className="btn btn-sm btn-secondary" aria-label={t("outsideQuestionsTab.insertLabel", { label: f.label })} onClick={() => onInsert(f.value)}>
@@ -547,7 +547,7 @@ function HistoryDialog({ question, onUse, onClose, nameOf }: { question: Outside
     <Dialog open onClose={onClose} labelledBy="ohist-title" size="lg">
       <div className="hd">
         <div>
-          <h3 id="ohist-title" style={{ fontSize: "16px" }}>
+          <h3 className="fs-lg" id="ohist-title">
             {t("outsideQuestionsTab.earlierVersions")}
           </h3>
           <p className="small muted">{question.prompt}</p>
@@ -556,21 +556,21 @@ function HistoryDialog({ question, onUse, onClose, nameOf }: { question: Outside
           <X className="ic ic-md" aria-hidden="true" />
         </button>
       </div>
-      <div className="bd" style={{ maxHeight: "60vh", overflow: "auto" }}>
+      <div className="bd u-max-height-60vh u-overflow-auto">
         <Loaded query={history} label={t("outsideQuestionsTab.loadingVersions")}>
           {(versions) => (
-            <ol aria-label={t("outsideQuestionsTab.versions")} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            <ol className="u-display-flex u-flex-direction-column u-gap-sp-3" aria-label={t("outsideQuestionsTab.versions")}>
               {versions.map((v: OutsideAnswer) => (
-                <li key={v.id} className="card" style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                  <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+                <li key={v.id} className="card u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-sp-2">
+                  <div className="row u-gap-sp-2 u-flex-wrap-wrap">
                     <span className="b">{t("outsideQuestionsTab.versionN", { version: String(v.version) })}</span>
                     {provenanceTag(v.provenance)}
                     <span className="small muted">
                       {nameOf(v.createdBy)} · {timeAgo(v.createdAt)}
                     </span>
                   </div>
-                  <p style={{ whiteSpace: "pre-wrap", fontSize: "14px" }}>{v.body || <span className="muted">{t("outsideQuestionsTab.empty")}</span>}</p>
-                  <div className="row" style={{ gap: "8px" }}>
+                  <p className="u-white-space-pre-wrap fs-md">{v.body || <span className="muted">{t("outsideQuestionsTab.empty")}</span>}</p>
+                  <div className="row u-gap-sp-2">
                     <button type="button" className="btn btn-sm btn-secondary" onClick={() => onUse(v.body)}>
                       {t("outsideQuestionsTab.putThisVersionInTheEditor")}
                     </button>
@@ -600,14 +600,14 @@ function FitToLimit({ question, answers, onUse, onClose }: { question: OutsideQu
   return (
     <section className="assist" aria-labelledby={`fit-${question.id}`}>
       <div className="hd">
-        <Sparkles className="ic" aria-hidden="true" style={{ color: "var(--s-agent-fg)" }} />
+        <Sparkles className="ic u-c-agent" aria-hidden="true" />
         <h3 id={`fit-${question.id}`}>{t("outsideQuestionsTab.fitToLimit")}</h3>
         <span className="draft-mark">{t("outsideQuestionsTab.draftReviewBeforeUse")}</span>
-        <button className="iconbtn" type="button" aria-label={t("outsideQuestionsTab.closeFitToLimit")} onClick={onClose} style={{ marginLeft: "auto" }}>
+        <button className="iconbtn u-margin-left-auto" type="button" aria-label={t("outsideQuestionsTab.closeFitToLimit")} onClick={onClose}>
           <X className="ic" aria-hidden="true" />
         </button>
       </div>
-      <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "14px" }}>
+      <div className="u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px fs-md">
         <p>{maxWords ? t("outsideQuestionsTab.fitIntroWords", { words: maxWords }) : t("outsideQuestionsTab.fitIntro")}</p>
         <Field id={`fit-answer-${question.id}`} label={t("outsideQuestionsTab.libraryAnswer")}>
           <select id={`fit-answer-${question.id}`} className="sel" value={answerId} onChange={(e) => setAnswerId(e.target.value)}>
@@ -620,8 +620,8 @@ function FitToLimit({ question, answers, onUse, onClose }: { question: OutsideQu
         </Field>
         <button
           type="button"
-          className="btn btn-sm btn-secondary"
-          style={{ alignSelf: "flex-start" }}
+          className="btn btn-sm btn-secondary u-align-self-flex-start"
+
           disabled={spent || !answerId || adapt.state === "saving"}
           onClick={async () => {
             const r = await adapt.run(answerId, { question: question.prompt, ...(maxWords ? { maxWords } : {}) });
@@ -636,10 +636,10 @@ function FitToLimit({ question, answers, onUse, onClose }: { question: OutsideQu
         {spent ? <QuotaSpentNote resetsAt={quota?.resetsAt} /> : null}
         {adapt.error ? <ErrorBanner error={adapt.error} title={t("outsideQuestionsTab.theAssistantCouldNotDraftThis")} /> : null}
         {draft ? (
-          <div role="status" style={{ border: "1px dashed var(--s-agent-fg)", borderRadius: "8px", padding: "10px 12px", background: "var(--s-agent-bg)", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <p style={{ whiteSpace: "pre-wrap" }}>{draft.text}</p>
+          <div className="u-border-1px-dashed-s-agent-fg u-r-sm u-padding-10px-sp-3 u-bg-agent u-display-flex u-flex-direction-column u-gap-sp-2" role="status">
+            <p className="u-white-space-pre-wrap">{draft.text}</p>
             <Counters counts={countText(draft.text)} limitKind={question.limitKind} limitValue={question.limitValue} />
-            <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+            <div className="row u-gap-sp-2 u-flex-wrap-wrap">
               <button type="button" className="btn btn-sm btn-primary" onClick={() => onUse(draft.text)}>
                 {t("outsideQuestionsTab.putTheDraftInTheEditor")}
               </button>
@@ -773,22 +773,22 @@ export function QuestionCard({
 
   return (
     <article className="card" aria-labelledby={headId}>
-      <div className="card-h" style={{ alignItems: "flex-start" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 }}>
+      <div className="card-h u-align-items-flex-start">
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-1 u-min-width-0">
           <span className="small muted">
             {t("outsideQuestionsTab.questionN", { n })} · {PHASE_LABELS[q.phase]}
             {q.section ? ` · ${q.section}` : ""}
             {q.required ? "" : ` · ${t("outsideQuestionsTab.optional")}`}
           </span>
-          <h3 id={headId} style={{ fontSize: "16px", overflowWrap: "anywhere" }}>
+          <h3 className="fs-lg u-overflow-wrap-anywhere" id={headId}>
             {q.prompt}
           </h3>
           {q.guidance && <p className="small muted">{q.guidance}</p>}
         </div>
         <StatusBadge kind="outsideQuestion" status={q.status} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-        <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
+        <div className="row u-gap-10px u-flex-wrap-wrap">
           <span className="tag">{t("outsideQuestionsTab.limitTag", { limit: limitPhrase(q.limitKind, q.limitValue) })}</span>
           {cowriter ? (
             <span className="tag">{q.assigneeUserId && q.assigneeUserId === myId ? t("outsideQuestionsTab.assignedToYou") : q.assigneeUserId ? t("outsideQuestionsTab.assignedToATeammate") : t("outsideQuestionsTab.noOneAssigned")}</span>
@@ -799,8 +799,8 @@ export function QuestionCard({
               </label>
               <InvitePicker
                 id={`oq-assignee-${q.id}`}
-                className="sel"
-                style={{ maxWidth: "220px", height: "30px" }}
+                className="sel u-max-width-220px u-height-30px"
+
                 disabled={readOnly}
                 value={q.assigneeUserId ?? ""}
                 onInvite={() => onInvite?.(q.id)}
@@ -823,8 +823,8 @@ export function QuestionCard({
           </label>
           <select
             id={`oq-status-${q.id}`}
-            className="sel"
-            style={{ maxWidth: "180px", height: "30px" }}
+            className="sel u-max-width-180px u-height-30px"
+
             disabled={readOnly || (q.status === "approved" && !canApprove)}
             value={q.status}
             aria-describedby={canApprove ? undefined : `oq-approve-${q.id}`}
@@ -843,7 +843,7 @@ export function QuestionCard({
             </span>
           )}
           {!readOnly && !cowriter && (
-            <span className="row" style={{ gap: "4px", marginLeft: "auto" }}>
+            <span className="row u-gap-sp-1 u-margin-left-auto">
               <button type="button" className="btn btn-sm btn-ghost" onClick={() => setEditing(true)} aria-label={t("outsideQuestionsTab.editQuestionN", { n })}>
                 <Pencil className="ic" aria-hidden="true" />
                 {t("outsideQuestionsTab.edit")}
@@ -872,8 +872,8 @@ export function QuestionCard({
         <textarea
           ref={area}
           id={`oq-answer-${q.id}`}
-          className={isOverLimit(counts, q.limitKind, q.limitValue) ? "ta err" : "ta"}
-          style={{ minHeight: "140px" }}
+          className={[isOverLimit(counts, q.limitKind, q.limitValue) ? "ta err" : "ta", "u-min-height-140px"].filter(Boolean).join(" ")}
+
           readOnly={readOnly}
           value={draft}
           aria-describedby={`oq-counts-${q.id}`}
@@ -882,7 +882,7 @@ export function QuestionCard({
           onBlur={(e) => (cursor.current = e.currentTarget.selectionStart)}
         />
         <Counters id={`oq-counts-${q.id}`} counts={counts} limitKind={q.limitKind} limitValue={q.limitValue} />
-        <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+        <div className="row u-gap-sp-2 u-flex-wrap-wrap">
           {!readOnly && (
             <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || put.state === "saving"} title={!dirty ? nothingToSaveLabel() : undefined} onClick={() => void save()}>
               {put.state === "saving" ? t("outsideQuestionsTab.saving") : t("outsideQuestionsTab.saveAnswer")}
@@ -926,7 +926,7 @@ export function QuestionCard({
               {t("outsideQuestionsTab.versionHistory", { version: String(q.answer.version) })}
             </button>
           )}
-          <span className="row" style={{ gap: "8px", marginLeft: "auto" }}>
+          <span className="row u-gap-sp-2 u-margin-left-auto">
             {dirty ? <span className="small muted">{fromAi ? t("outsideQuestionsTab.unsavedAiDraft") : t("outsideQuestionsTab.unsavedChanges")}</span> : q.answer ? provenanceTag(q.answer.provenance) : null}
             <SaveNote state={put.state === "saved" && !dirty ? "saved" : "idle"} savedText={t("outsideQuestionsTab.savedAsVersion", { version: String(q.answer?.version ?? 1) })} />
           </span>
@@ -1033,11 +1033,11 @@ export function QuestionsTab({ detail, members, answers, org, readOnly, onChange
 
   return (
     <>
-      <div className="row" style={{ gap: "8px", flexWrap: "wrap", justifyContent: "space-between" }}>
+      <div className="row u-gap-sp-2 u-flex-wrap-wrap u-justify-content-space-between">
         <span className="small muted">
           {t("outsideQuestionsTab.questionCount", { count: questions.length })} · {t("outsideQuestionsTab.approvedCount", { count: approved })}
         </span>
-        <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+        <div className="row u-gap-sp-2 u-flex-wrap-wrap">
           {!setupLocked && (
             <>
               <button type="button" className="btn btn-sm btn-primary" aria-haspopup="dialog" onClick={() => setPasting(true)}>
@@ -1052,11 +1052,11 @@ export function QuestionsTab({ detail, members, answers, org, readOnly, onChange
           )}
           {questions.length > 0 && <CopyButton value={plainText(questions)} what={t("outsideQuestionsTab.allAsPlainText")} label={t("outsideQuestionsTab.copyAllAsPlainText")} className="btn btn-sm btn-secondary" />}
           {questions.length > 0 && (
-            <span className="row" style={{ gap: "4px" }}>
+            <span className="row u-gap-sp-1">
               <label className="sr" htmlFor="oq-export">
                 {t("outsideQuestionsTab.downloadFormat")}
               </label>
-              <select id="oq-export" className="sel" style={{ height: "30px", width: "auto" }} defaultValue="" onChange={(e) => {
+              <select id="oq-export" className="sel u-height-30px u-width-auto" defaultValue="" onChange={(e) => {
                 const v = e.target.value as "txt" | "md" | "pdf" | "";
                 e.target.value = "";
                 if (v) void exp.run(v);

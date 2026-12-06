@@ -47,10 +47,10 @@ export function ApprovalCard({ approval, base, onResolved, onOpen, subjects }: {
     <article className="apr" aria-label={t("funderApprovals.approvalRequest", { approvalTitle: approvalTitle(approval) })}>
       <div className="hd">
         <Bot className="ic" aria-hidden="true" />
-        {t.rich("funderApprovals.agentRequestsApproval", { agent: approval.requestedBy.clientId ?? t("funderApprovals.anAgent"), timeAgo: timeAgo(approval.createdAt), span: (chunks) => <span style={{ marginLeft: "auto", fontWeight: 400, color: "#3C2380" }}>{chunks}</span> })}
+        {t.rich("funderApprovals.agentRequestsApproval", { agent: approval.requestedBy.clientId ?? t("funderApprovals.anAgent"), timeAgo: timeAgo(approval.createdAt), span: (chunks) => <span className="u-margin-left-auto u-font-weight-400 u-c-agent-ink">{chunks}</span> })}
       </div>
       <div className="bd">
-        <div className="b" style={{ fontSize: "15px", color: "#0D2A43" }}>
+        <div className="b fs-lg text-ink-900">
           {approvalTitle(approval)}
         </div>
         <dl className="kv">
@@ -72,7 +72,7 @@ export function ApprovalCard({ approval, base, onResolved, onOpen, subjects }: {
                   const subject = subjects?.get(id);
                   const label = subject && (subject.name || subject.title) ? `${subject.name}${subject.name && subject.title ? " · " : ""}${subject.title}` : t("funderApprovals.openApplication");
                   return (
-                    <span key={id} style={{ display: "block" }}>
+                    <span key={id} className="u-display-block">
                       <Link to={`${base}/applications/${id}`}>{label}</Link>
                       {subject?.mean != null && <span className="small muted"> · {t("funderApprovals.meanScore", { score: String(subject.mean) })}</span>}
                     </span>
@@ -88,7 +88,7 @@ export function ApprovalCard({ approval, base, onResolved, onOpen, subjects }: {
           )}
         </dl>
         <div className="impact">
-          <TriangleExclamationPoint className="ic" aria-hidden="true" style={{ color: "#7A4A00" }} />
+          <TriangleExclamationPoint className="ic text-warn" aria-hidden="true" />
           {impactOf(approval)}
         </div>
         <label className="sr" htmlFor={`note-${approval.id}`}>
@@ -107,7 +107,7 @@ export function ApprovalCard({ approval, base, onResolved, onOpen, subjects }: {
           {t("funderApprovals.reject")}
         </button>
         {onOpen && (
-          <button type="button" className="btn btn-ghost" style={{ marginLeft: "auto" }} onClick={onOpen}>
+          <button type="button" className="btn btn-ghost u-margin-left-auto" onClick={onOpen}>
             {t("funderApprovals.requestDetail")}
           </button>
         )}
@@ -153,8 +153,8 @@ export default function Approvals() {
           {all.status === "loading" && <Loading label={t("funderApprovals.loadingApprovals")} />}
           {all.status === "error" && <ErrorBanner error={all.error} onRetry={all.reload} />}
           {all.status === "ready" && (
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-              <section className="col" style={{ gap: "16px" }} aria-label={t("funderApprovals.pending2")}>
+            <div className="u-display-grid u-grid-template-columns-minmax-0-1-2fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+              <section className="col u-gap-sp-4" aria-label={t("funderApprovals.pending2")}>
                 {pending.length === 0 && (
                   <div className="card">
                     <EmptyState icon={Bot} title={t("funderApprovals.noAgentRequests")}>
@@ -180,8 +180,8 @@ export default function Approvals() {
                       const look = RESOLVED_LOOK[a.status] ?? RESOLVED_LOOK.rejected!;
                       const Icon = look.icon;
                       return (
-                        <li key={a.id} style={{ padding: "12px 20px", borderBottom: "1px solid #EEF3F3", display: "flex", flexDirection: "column", gap: "4px" }}>
-                          <div className="row" style={{ justifyContent: "space-between", gap: "8px" }}>
+                        <li className="u-padding-sp-3-sp-5 u-border-bottom-1px-solid-surface-sunk u-display-flex u-flex-direction-column u-gap-sp-1" key={a.id}>
+                          <div className="row u-justify-content-space-between u-gap-sp-2">
                             <span className="b">{approvalTitle(a)}</span>
                             <span className={`bdg bdg-${look.tone}`}>
                               <Icon className="ic" aria-hidden="true" />
@@ -197,7 +197,7 @@ export default function Approvals() {
                               </span>
                             )}
                           </div>
-                          <div className="row small" style={{ gap: "12px" }}>
+                          <div className="row small u-gap-sp-3">
                             <span className="muted">{t("funderApprovals.requested", { dateTime: dateTime(a.createdAt) })}</span>
                             <button type="button" className="btn btn-sm btn-ghost" onClick={() => setOpened(a.id)} aria-label={t("funderApprovals.requestDetail2", { approvalTitle: approvalTitle(a) })}>
                               {t("funderApprovals.requestDetail")}

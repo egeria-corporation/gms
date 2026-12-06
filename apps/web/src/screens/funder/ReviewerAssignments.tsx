@@ -6,7 +6,7 @@
 // application shows as a code ("Applicant A-1042"), never by who applied.
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { Ban, Bell, ChartColumn, ChevronDown, ClipboardCheck, EyeOff, Signature, Star } from "lucide-react";
+import { Ban, Bell, ChartColumn, ChevronDown, ClipboardCheck, EyeOff, Lock, Signature, Star } from "lucide-react";
 import { initialsOf, type MeWorkspace, type Workspace } from "../../api/client.ts";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { ReviewAssignment } from "../../api/funder.ts";
@@ -67,7 +67,7 @@ export function ReviewerFrame({ tab, title, children }: { tab: "assignments" | "
             <span className="role">{t("reviewerAssignments.reviewer")}</span>
             <ChevronDown className="ic" aria-hidden="true" />
           </Link>
-          <div className="row" style={{ marginLeft: "auto", gap: "4px" }}>
+          <div className="row u-margin-left-auto u-gap-sp-1">
             <Link to="/notifications" className="iconbtn" aria-label={t("reviewerAssignments.notifications")}>
               <Bell className="ic ic-md" aria-hidden="true" />
             </Link>
@@ -79,8 +79,8 @@ export function ReviewerFrame({ tab, title, children }: { tab: "assignments" | "
             )}
           </div>
         </header>
-        <nav aria-label={t("reviewerAssignments.reviewerPortal2")} style={{ background: "#fff", borderBottom: "1px solid #D6DEDE", padding: "0 32px" }}>
-          <div className="tabs" style={{ borderBottom: 0 }}>
+        <nav aria-label={t("reviewerAssignments.reviewerPortal2")} className="subnav">
+          <div className="tabs u-border-bottom-0">
             <Link to="/review/assignments" className={tab === "assignments" ? "tab on" : "tab"} aria-current={tab === "assignments" ? "page" : undefined}>
               <ClipboardCheck className="ic" aria-hidden="true" />
               {t("reviewerAssignments.myAssignments")}
@@ -91,7 +91,7 @@ export function ReviewerFrame({ tab, title, children }: { tab: "assignments" | "
             </span>
           </div>
         </nav>
-        <main className="main" style={{ maxWidth: "1120px", width: "100%", margin: "0 auto" }}>
+        <main className="main u-max-width-1120px u-width-100 u-margin-0-auto">
           {(meState.status === "loading" || workspace.status === "loading") && <Loading label={t("reviewerAssignments.openingTheReviewerPortal")} />}
           {workspace.status === "error" && <ErrorBanner error={workspace.error} onRetry={workspace.reload} />}
           {meState.status === "ready" && !membership && (
@@ -116,7 +116,7 @@ function CoiDialog({ assignment, onClose, onDeclared }: { assignment: ReviewAssi
     <Dialog open onClose={onClose} labelledBy="coi-title">
       <div className="hd">
         <div>
-          <h3 id="coi-title" style={{ fontSize: "16px" }}>
+          <h3 id="coi-title" className="fs-lg">
             {t("reviewerAssignments.conflictOfInterestDeclaration")}
           </h3>
           <p className="small muted">{assignmentName(assignment)}</p>
@@ -145,7 +145,7 @@ function CoiDialog({ assignment, onClose, onDeclared }: { assignment: ReviewAssi
         )}
       </div>
       <div className="ft">
-        <button type="button" className="btn btn-danger" style={{ marginRight: "auto" }} onClick={() => setConflict((c) => !c)}>
+        <button type="button" className="btn btn-danger u-margin-right-auto" onClick={() => setConflict((c) => !c)}>
           <Ban className="ic" aria-hidden="true" />
           {conflict ? t("reviewerAssignments.back") : t("reviewerAssignments.iHaveAConflict")}
         </button>
@@ -194,18 +194,21 @@ function AssignmentList() {
       <div className="ph">
         <div>
           <div className="title">
-            <h1>{t("reviewerAssignments.myAssignments")}</h1>
+            <h1>{t("reviewerAssignments.hello", { name: workspace.member.name.trim().split(/\s+/)[0] || workspace.member.name })}</h1>
           </div>
           <div className="meta">
             <span>{t("reviewerAssignments.signedInAs", { email })}</span>
             <span>·</span>
-            <span>
-              {t("reviewerAssignments.assignmentCount", { count: rows.length })}
-            </span>
+            <span>{t("reviewerAssignments.progressLabel", { done: count("submitted"), total: rows.length })}</span>
+          </div>
+          <div className="mtr u-margin-top-sp-2 u-max-width-280px" aria-hidden="true">
+            <div className="track">
+              <div className="fill" style={{ width: rows.length ? `${Math.round((count("submitted") / rows.length) * 100)}%` : "0%" }} />
+            </div>
           </div>
         </div>
         <div className="actions">
-          <span className="row small muted" style={{ gap: "6px" }}>
+          <span className="row small muted u-gap-6px">
             <ChartColumn className="ic" aria-hidden="true" />
             {t("reviewerAssignments.submittedInProgressNot", { count: count("submitted"), count2: count("in_progress"), count3: count("assigned") + count("coi_declared"), count4: count("recused") })}
           </span>
@@ -237,37 +240,30 @@ function AssignmentList() {
           </button>
         </div>
       ))}
-      <div className="bnr bnr-neu">
-        <EyeOff className="ic" aria-hidden="true" />
-        <div>
-          <div className="t">{t("reviewerAssignments.whatYouCanSee")}</div>
-          <div className="d">
-            {anonymized
-              ? t("reviewerAssignments.someOfYourApplications")
-              : t("reviewerAssignments.applicantContactDetailsAnd")}
-          </div>
-        </div>
-      </div>
+      <p className="row text-ink-500">
+        <Lock className="ic" aria-hidden="true" />
+        {anonymized ? t("reviewerAssignments.someOfYourApplications") : t("reviewerAssignments.applicantContactDetailsAnd")}
+      </p>
       {rows.length === 0 && (
         <EmptyState icon={ClipboardCheck} title={t("reviewerAssignments.nothingAssignedYet")}>
           {t("reviewerAssignments.assignmentsAppearHereWhen")}
         </EmptyState>
       )}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px" }}>
+      <div className="grid-2">
         {rows.map((a) => {
           const look = ASSIGNMENT_LOOK[a.status];
           const open = () => (a.status === "assigned" ? setDeclaring(a) : navigate(`/review/score/${a.id}`));
           return (
-            <article key={a.id} className="card" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "10px" }}>
-              <div className="row" style={{ justifyContent: "space-between", gap: "8px" }}>
-                <h2 style={{ fontSize: "16px" }}>{a.policyRequired ? t("reviewerAssignments.waitingForYourSignature") : assignmentName(a)}</h2>
+            <article key={a.id} className="card u-padding-18px-sp-5 u-display-flex u-flex-direction-column u-gap-10px">
+              <div className="row u-justify-content-space-between u-gap-sp-2">
+                <h2 className="fs-lg">{a.policyRequired ? t("reviewerAssignments.waitingForYourSignature") : assignmentName(a)}</h2>
                 <span className={`bdg bdg-${look.tone}`}>
                   <ClipboardCheck className="ic" aria-hidden="true" />
                   {look.label}
                 </span>
               </div>
               {a.anonymized && (
-                <div className="row small" style={{ gap: "6px" }}>
+                <div className="row small u-gap-6px">
                   <span className="bdg bdg-info">
                     <EyeOff className="ic" aria-hidden="true" />
                     {t("reviewerAssignments.anonymizedReview")}
@@ -285,7 +281,7 @@ function AssignmentList() {
               ) : a.status === "recused" ? (
                 <span className="small muted">{t("reviewerAssignments.youAreRecusedFrom")}</span>
               ) : (
-                <button type="button" className="btn btn-secondary" style={{ alignSelf: "flex-start" }} aria-haspopup={a.status === "assigned" ? "dialog" : undefined} onClick={open}>
+                <button type="button" className="btn btn-secondary u-align-self-flex-start" aria-haspopup={a.status === "assigned" ? "dialog" : undefined} onClick={open}>
                   {a.status === "assigned" ? t("reviewerAssignments.declareConflictsAndOpen") : a.status === "submitted" ? t("reviewerAssignments.viewMyReview") : t("reviewerAssignments.continueScoring")}
                 </button>
               )}

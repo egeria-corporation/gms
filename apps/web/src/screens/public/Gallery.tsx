@@ -34,7 +34,7 @@ function ModeratorLink() {
   }, [api, sessionState.status]);
   if (!moderator) return null;
   return (
-    <Link to="/gallery/moderation" className="btn btn-secondary btn-sm" style={{ alignSelf: "flex-start" }}>
+    <Link to="/gallery/moderation" className="btn btn-secondary btn-sm u-align-self-flex-start">
       <ShieldCheck className="ic" aria-hidden="true" />
       {tr("gallery.reviewSharedTemplates")}
     </Link>
@@ -64,21 +64,21 @@ export default function Gallery() {
       <title>{tr("gallery.templateGalleryOpengrantsGms")}</title>
       <meta name="description" content={tr("gallery.freeReadyToUseGrant")} />
       <GalleryFrame>
-        <section style={{ background: "var(--grad-hero)", paddingTop: "40px", paddingBottom: "32px" }}>
-          <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-            <span className="og-eyebrow" style={{ color: "var(--og-teal-dark)" }}>
+        <section className="u-bg-hero u-padding-top-sp-10 u-padding-bottom-sp-8">
+          <div className="wrap-c u-display-flex u-flex-direction-column u-gap-14px">
+            <span className="og-eyebrow u-color-og-teal-dark">
               <LayoutTemplate className="ic" aria-hidden="true" />
               {tr("gallery.templateGallery")}
             </span>
-            <h1 style={{ fontSize: "36px", maxWidth: "760px", color: "var(--og-navy-dark)" }}>{tr("gallery.readyToUseTemplatesFor")}</h1>
-            <p style={{ fontSize: "17px", maxWidth: "720px", lineHeight: 1.6 }}>
+            <h1 className="fs-4xl u-max-width-760px u-color-og-navy-dark">{tr("gallery.readyToUseTemplatesFor")}</h1>
+            <p className="fs-xl u-max-width-720px u-line-height-1-6">
               {tr("gallery.applicationFormsScoringRubricsReport", { name: LICENCE.name })}
             </p>
             <ModeratorLink />
           </div>
         </section>
 
-        <div className="wrap-c" style={{ display: "flex", flexDirection: "column", gap: "18px", paddingTop: "24px", paddingBottom: "48px" }}>
+        <div className="wrap-c u-display-flex u-flex-direction-column u-gap-18px u-padding-top-sp-6 u-padding-bottom-sp-12">
           <form
             role="search"
             aria-label={tr("gallery.findATemplate")}
@@ -91,7 +91,7 @@ export default function Gallery() {
             <label className="sr" htmlFor="gallery-q">
               {tr("gallery.searchTemplates")}
             </label>
-            <span className="search" style={{ flex: "1 1 280px", maxWidth: "420px" }}>
+            <span className="search u-flex-1-1-280px u-max-width-420px">
               <Search className="ic" aria-hidden="true" />
               <input id="gallery-q" type="search" placeholder={tr("gallery.searchTemplates")} value={text} onChange={(e) => setText(e.target.value)} />
             </span>
@@ -101,7 +101,7 @@ export default function Gallery() {
             <label className="sr" htmlFor="gallery-tag">
               {tr("gallery.tag")}
             </label>
-            <select id="gallery-tag" className="sel" style={{ width: "auto" }} value={tag} onChange={(e) => update("tag", e.target.value || undefined)}>
+            <select id="gallery-tag" className="sel u-width-auto" value={tag} onChange={(e) => update("tag", e.target.value || undefined)}>
               <option value="">{tr("gallery.anyTag")}</option>
               {vocabulary && (
                 <>
@@ -153,22 +153,22 @@ export default function Gallery() {
                   {tr("gallery.tryFewerWordsOrAnother")}
                 </EmptyState>
               ) : (
-                <ul aria-label={tr("gallery.templates2")} style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "16px" }}>
+                <ul className="u-list-style-none u-padding-0 u-margin-0 u-display-grid u-grid-template-columns-8a983299 u-gap-sp-4" aria-label={tr("gallery.templates2")}>
                   {list.data.items.map((item) => (
-                    <li key={item.slug} className="card" style={{ display: "flex", flexDirection: "column" }}>
-                      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px", flex: 1 }}>
+                    <li key={item.slug} className="card u-display-flex u-flex-direction-column">
+                      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px u-flex-1">
                         <KindBadge kind={item.kind} />
-                        <h2 style={{ fontSize: "17px", margin: 0 }}>
+                        <h2 className="fs-xl u-margin-0">
                           <Link to={`/templates/${item.slug}`}>{item.title}</Link>
                         </h2>
-                        <p className="small" style={{ lineHeight: 1.55, margin: 0 }}>
+                        <p className="small u-line-height-1-55 u-margin-0">
                           {item.summary}
                         </p>
                         <TagList tags={item.tags} />
                       </div>
-                      <div className="card-f" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
+                      <div className="card-f u-justify-content-space-between u-flex-wrap-wrap">
                         <AuthorLine author={item.author} />
-                        <span className="row small muted" style={{ gap: "4px" }}>
+                        <span className="row small muted u-gap-sp-1">
                           <Users className="ic ic-sm" aria-hidden="true" />
                           {tr("gallery.used", { count: item.usesCount })}
                         </span>

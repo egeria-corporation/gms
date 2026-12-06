@@ -44,6 +44,18 @@ export async function switchWorkspace(page: Page, name: string): Promise<void> {
 
 export const dialog = (page: Page, name: string | RegExp): Locator => page.getByRole("dialog", { name });
 
+/** Closes a celebration dialog when this page opened one. Pages that never celebrate return immediately. */
+export async function dismissMoment(page: Page): Promise<void> {
+  const moment = page.locator(".moment");
+  try {
+    await moment.waitFor({ state: "visible", timeout: 2000 });
+  } catch {
+    return;
+  }
+  await page.keyboard.press("Escape");
+  await expect(moment).toHaveCount(0);
+}
+
 /**
  * Text on the page, never the screen reader's copy of it. A banner that appears after an action is
  * also spoken through the page's live region (#gms-announcer, src/lib/announce.ts), which holds the

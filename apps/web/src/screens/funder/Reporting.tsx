@@ -12,6 +12,7 @@ import type { Requirement, Submission } from "../../api/funderMoney.ts";
 import type { FormInput, FormSummary } from "../../api/types.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
+import { useToast } from "../../components/Toast.tsx";
 import { ReasonDialog } from "../../components/payments.tsx";
 import { RequirementsCalendar, type CalendarItem } from "../../components/RequirementsCalendar.tsx";
 import { FunderShell } from "../../components/shells.tsx";
@@ -95,7 +96,7 @@ function ReportBody({ submission }: { submission: Submission }) {
     return (
       <dl className="kv">
         {Object.entries(first.response).map(([k, v]) => (
-          <div key={k} style={{ display: "contents" }}>
+          <div className="u-display-contents" key={k}>
             <dt>{k}</dt>
             <dd>{typeof v === "string" ? v : JSON.stringify(v)}</dd>
           </div>
@@ -107,6 +108,7 @@ function ReportBody({ submission }: { submission: Submission }) {
 }
 
 function Review({ id, releases, onChanged }: { id: string; releases: boolean; onChanged: (note: string) => void }) {
+  const toast = useToast();
   const sub = useApiQuery((api) => api.getSubmission(id), [id]);
   const accept = useApiMutation((api) => api.acceptSubmission(id));
   const send = useApiMutation((api, note: string) => api.returnSubmission(id, note));
@@ -119,7 +121,7 @@ function Review({ id, releases, onChanged }: { id: string; releases: boolean; on
     <section className="card" aria-labelledby="review-h">
       <div className="card-h">
         <div>
-          <h2 id="review-h" style={{ fontSize: "18px" }}>
+          <h2 className="fs-xl" id="review-h">
             {s.requirement?.title ?? t("funderReporting.report")}
           </h2>
           <p className="small muted">
@@ -137,21 +139,25 @@ function Review({ id, releases, onChanged }: { id: string; releases: boolean; on
           <StatusBadge kind="submission" status={s.status} />
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {(accept.error !== null || send.error !== null) && <ErrorBanner error={accept.error ?? send.error} />}
         {s.shared && <Notice title={t("funderReporting.sharedForReference")}>{t("funderReporting.theGranteeChoseTo")}</Notice>}
         {s.reviewNote && <Notice tone="neu" title={t("funderReporting.reviewNote")}>{s.reviewNote}</Notice>}
         <ReportBody submission={s} />
       </div>
       {open && (
-        <div className="card-f" style={{ flexWrap: "wrap" }}>
+        <div className="card-f u-flex-wrap-wrap">
           <button
             type="button"
             className="btn btn-primary"
             disabled={accept.state === "saving"}
             onClick={async () => {
               const out = await accept.run();
-              if (out) onChanged(out.trancheDue ? t("funderReporting.done.acceptedTranche") : t("funderReporting.done.accepted"));
+              if (out) {
+                const note = out.trancheDue ? t("funderReporting.done.acceptedTranche") : t("funderReporting.done.accepted");
+                onChanged(note);
+                toast({ message: t("funderReporting.done.accepted"), voice: out.trancheDue ? t("funderReporting.acceptingMakesTheNext") : t("funderReporting.acceptingClosesThisRequirement") });
+              }
             }}
           >
             <CircleCheck className="ic" aria-hidden="true" />
@@ -293,11 +299,11 @@ export default function Reporting() {
                 ]}
               />
               <TabPanel idPrefix="reporting" tab="due" active={tab}>
-                <div style={{ display: "grid", gridTemplateColumns: "400px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                  <div className="col" style={{ gap: "16px" }}>
+                <div className="u-display-grid u-grid-template-columns-400px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                  <div className="col u-gap-sp-4">
                     <RequirementsCalendar items={calendarItems} today={now} selectedDay={day} onSelectDay={setDay} />
                     {overdue.length > 0 && (
-                      <section className="card" id="overdue" style={{ borderColor: "var(--s-dng-bd)" }} aria-labelledby="overdue-h">
+                      <section className="card u-border-color-s-dng-bd" id="overdue" aria-labelledby="overdue-h">
                         <div className="card-h">
                           <h3 id="overdue-h">{t("funderReporting.overdue2")}</h3>
                           <span className="bdg bdg-dng">
@@ -305,7 +311,7 @@ export default function Reporting() {
                             {overdue.length}
                           </span>
                         </div>
-                        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "13px" }}>
+                        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3 fs-sm">
                           {overdue.map((r) => (
                             <div key={r.id}>
                               <div className="b">
@@ -317,7 +323,7 @@ export default function Reporting() {
                               </div>
                             </div>
                           ))}
-                          <div className="row wrap" style={{ gap: "8px" }}>
+                          <div className="row wrap u-gap-sp-2">
                             <button type="button" className="btn btn-primary btn-sm" disabled={remind.state === "saving"} onClick={remindAll}>
                               <Mail className="ic ic-sm" aria-hidden="true" />
                               {t("funderReporting.sendReminderTo", { count: overdue.length, name: nameOf(overdue[0]!) })}
@@ -339,9 +345,9 @@ export default function Reporting() {
                         </Link>
                       </div>
                       {reportForms.length ? (
-                        <ul style={{ display: "flex", flexDirection: "column" }}>
+                        <ul className="u-display-flex u-flex-direction-column">
                           {reportForms.map((f) => (
-                            <li key={f.id} style={{ padding: "10px 20px", borderBottom: "1px solid var(--og-gray-100)", display: "flex", justifyContent: "space-between", gap: "8px", fontSize: "13px" }}>
+                            <li className="u-padding-10px-sp-5 u-border-bottom-1px-solid-og-gray-100 u-display-flex u-justify-content-space-between u-gap-sp-2 fs-sm" key={f.id}>
                               <div>
                                 <div className="b">{f.title}</div>
                                 <div className="small muted">
@@ -367,9 +373,9 @@ export default function Reporting() {
                       )}
                     </section>
                   </div>
-                  <div className="col" style={{ gap: "12px" }}>
+                  <div className="col u-gap-sp-3">
                     {day && (
-                      <div className="row small" style={{ gap: "8px" }}>
+                      <div className="row small u-gap-sp-2">
                         <span className="muted">
                           {t("funderReporting.showingWhatIsDue", { date: formatDate(day), count: shown.length })}
                         </span>
@@ -448,7 +454,7 @@ export default function Reporting() {
                 </div>
               </TabPanel>
               <TabPanel idPrefix="reporting" tab="received" active={tab}>
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 1.3fr)", gap: "20px", alignItems: "start" }}>
+                <div className="u-display-grid u-grid-template-columns-3502fe6e u-gap-sp-5 u-align-items-start">
                   <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("funderReporting.reportsReceivedScrollable")}>
                     <table className="tbl" aria-label={t("funderReporting.reportsReceived")}>
                       <thead>
@@ -463,7 +469,7 @@ export default function Reporting() {
                           <tr key={s.id} className={selected === s.id ? "sel" : undefined}>
                             <td>
                               <div className="ent">
-                                <button type="button" className="btn btn-ghost btn-sm nm" style={{ justifyContent: "flex-start", padding: 0, height: "auto" }} onClick={() => go({ submission: s.id })} aria-current={selected === s.id ? "true" : undefined}>
+                                <button type="button" className="btn btn-ghost btn-sm nm u-justify-content-flex-start u-padding-0 u-height-auto" onClick={() => go({ submission: s.id })} aria-current={selected === s.id ? "true" : undefined}>
                                   {s.requirement?.title ?? t("funderReporting.report")}
                                 </button>
                                 <span className="sub small muted">

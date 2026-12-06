@@ -22,25 +22,18 @@ export default function ComponentsB() {
     <>
       <title>{"Component additions B"}</title>
       <main
-        className="gms"
-        style={{
-          minHeight: "100vh",
-          background: "#FFFFFF",
-          padding: "40px 48px 56px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "28px",
-        }}
+        className="gms u-min-height-100vh u-bg-surface u-padding-sp-10-sp-12-sp-14 u-display-flex u-flex-direction-column u-gap-sp-7"
+
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "900px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-2 u-max-width-900px">
           <span className="eyebrow">OpenGrants GMS · Component additions</span>
-          <h1 style={{ fontSize: "28px" }}>Component Additions B</h1>
-          <p style={{ fontSize: "15px", color: "#4A5C5A" }}>
+          <h1 className="fs-3xl">Component Additions B</h1>
+          <p className="fs-lg text-ink-500">
             Review, decision, money and agent components. Score card, ranking row and allocator meter are the panel’s working surface;
             timeline, thread and document card are shared across both workspaces; signature modal and approval card are the two human gates.
           </p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.6fr)", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1-6fr u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <div>
@@ -50,13 +43,13 @@ export default function ComponentsB() {
                 </p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
               <div className="spec">
                 <span className="cap">Numeric · slider + input</span>
                 <div className="score">
                   <div className="hd">
                     <div>
-                      <h4 style={{ fontSize: "14px" }}>Community need</h4>
+                      <h4 className="fs-md">Community need</h4>
                       <div className="guide">
                         How clearly is the need described and evidenced for the population served? 5 = specific local data and a credible
                         source; 1 = general claims only.
@@ -73,16 +66,16 @@ export default function ComponentsB() {
                     <span className="small muted">/ 5</span>
                   </div>
                   <div className="fld">
-                    <label className="lbl" htmlFor="sc-need-c" style={{ fontSize: "12px" }}>
+                    <label className="lbl fs-xs" htmlFor="sc-need-c">
                       Comment
-                      <span className="muted" style={{ fontWeight: 400 }}>
+                      <span className="muted u-font-weight-400">
                         · visible to the panel
                       </span>
                     </label>
                     <textarea
-                      className="ta"
+                      className="ta u-min-height-sp-16 fs-sm"
                       id="sc-need-c"
-                      style={{ minHeight: "64px", fontSize: "13px" }}
+
                       defaultValue="Cites the 2026 county health assessment and the 38-family pilot. Strong."
                     />
                   </div>
@@ -93,7 +86,7 @@ export default function ComponentsB() {
                 <div className="score">
                   <div className="hd">
                     <div>
-                      <h4 style={{ fontSize: "14px" }}>Organizational capacity</h4>
+                      <h4 className="fs-md">Organizational capacity</h4>
                       <div className="guide">Can the organization deliver at this scale within the grant period?</div>
                     </div>
                     <span className="w">Weight 20%</span>
@@ -105,16 +98,16 @@ export default function ComponentsB() {
                     <button>Exceptional</button>
                   </div>
                   <div className="fld">
-                    <label className="lbl" htmlFor="sc-cap-c" style={{ fontSize: "12px" }}>
+                    <label className="lbl fs-xs" htmlFor="sc-cap-c">
                       Comment
                     </label>
-                    <textarea className="ta" id="sc-cap-c" style={{ minHeight: "48px", fontSize: "13px" }} placeholder="Optional" />
+                    <textarea className="ta u-min-height-sp-12 fs-sm" id="sc-cap-c" placeholder="Optional" />
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-6">
             <div className="card">
               <div className="card-h">
                 <div>
@@ -125,7 +118,7 @@ export default function ComponentsB() {
                   </p>
                 </div>
               </div>
-              <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Component table, scrollable" style={{ border: "0", borderRadius: "0" }}>
+              <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label="Component table, scrollable">
                 <table className="tbl">
                   <thead>
                     <tr>
@@ -157,15 +150,15 @@ export default function ComponentsB() {
                       <td className="b">4.6</td>
                       <td>4.5</td>
                       <td>
-                        <span className="row" style={{ gap: "4px" }}>
+                        <span className="row u-gap-sp-1">
                           0.4
                         </span>
                       </td>
                       <td className="num">3</td>
                       <td className="num">
                         <input
-                          className="inp"
-                          style={{ width: "110px", textAlign: "right", height: "32px" }}
+                          className="inp u-width-110px u-text-align-right u-height-sp-8"
+
                           defaultValue="$70,000"
                           aria-label="Allocation for Lakeside Senior Center"
                         />
@@ -201,8 +194,8 @@ export default function ComponentsB() {
                       <td className="num">3</td>
                       <td className="num">
                         <input
-                          className="inp"
-                          style={{ width: "110px", textAlign: "right", height: "32px" }}
+                          className="inp u-width-110px u-text-align-right u-height-sp-8"
+
                           defaultValue="$150,000"
                           aria-label="Allocation for Alder Creek Family Services"
                         />
@@ -236,7 +229,7 @@ export default function ComponentsB() {
                       <td className="b">3.9</td>
                       <td>3.5</td>
                       <td>
-                        <span className="row" style={{ gap: "4px", color: "#7A4A00", fontWeight: 700 }}>
+                        <span className="row u-gap-sp-1 text-warn u-fw-700">
                           <TriangleExclamationPoint className="ic ic-sm" aria-hidden="true" />
                           1.8
                         </span>
@@ -244,8 +237,8 @@ export default function ComponentsB() {
                       <td className="num">2</td>
                       <td className="num">
                         <input
-                          className="inp"
-                          style={{ width: "110px", textAlign: "right", height: "32px" }}
+                          className="inp u-width-110px u-text-align-right u-height-sp-8"
+
                           defaultValue="$0"
                           aria-label="Allocation for Bayview Youth Collective"
                         />
@@ -276,7 +269,7 @@ export default function ComponentsB() {
                   </p>
                 </div>
               </div>
-              <div className="card-b" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "20px" }}>
+              <div className="card-b u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-sp-5">
                 <div className="spec">
                   <span className="cap">Normal</span>
                   <div className="mtr">
@@ -289,8 +282,8 @@ export default function ComponentsB() {
                       </span>
                     </div>
                     <div className="track">
-                      <div className="fill" style={{ width: "0%" }}></div>
-                      <div className="fill pend" style={{ width: "18%" }}></div>
+                      <div className="fill u-width-0"></div>
+                      <div className="fill pend u-width-18"></div>
                     </div>
                     <div className="lbls">
                       <span>
@@ -314,8 +307,8 @@ export default function ComponentsB() {
                       </span>
                     </div>
                     <div className="track">
-                      <div className="fill" style={{ width: "74%" }}></div>
-                      <div className="fill pend" style={{ width: "22%" }}></div>
+                      <div className="fill u-width-74"></div>
+                      <div className="fill pend u-width-22"></div>
                     </div>
                     <div className="lbls">
                       <span>
@@ -335,11 +328,11 @@ export default function ComponentsB() {
                         Available <b>$1,200,000</b>
                       </span>
                       <span>
-                        Allocated + pending <b style={{ color: "#9B1C1C" }}>$1,265,000</b>
+                        Allocated + pending <b className="text-dng">$1,265,000</b>
                       </span>
                     </div>
                     <div className="track">
-                      <div className="fill" style={{ width: "100%" }}></div>
+                      <div className="fill u-width-100"></div>
                     </div>
                     <div className="over-msg">
                       <TriangleExclamationPoint className="ic ic-sm" aria-hidden="true" />
@@ -351,7 +344,7 @@ export default function ComponentsB() {
             </div>
           </div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <div>
@@ -368,7 +361,7 @@ export default function ComponentsB() {
                   <div>
                     <div className="what">Tranche 1 settled · $75,000</div>
                     <div className="who">
-                      <span className="cap" style={{ color: "#4A5C5A" }}>
+                      <span className="cap text-ink-500">
                         System
                       </span>
                       · May 27, 2027 · Passport id<span className="mono">dsb_01J3…</span>
@@ -382,7 +375,7 @@ export default function ComponentsB() {
                   <div>
                     <div className="what">Disbursement initiated (ACH)</div>
                     <div className="who">
-                      <span className="cap" style={{ color: "#1E4F8F" }}>
+                      <span className="cap u-c-info">
                         Passport
                       </span>
                       · May 25, 2027
@@ -413,7 +406,7 @@ export default function ComponentsB() {
                   <div>
                     <div className="what">Readiness check run</div>
                     <div className="who">
-                      <span className="cap" style={{ color: "#4B2E9E" }}>
+                      <span className="cap u-c-agent">
                         Agent
                       </span>
                       Riverbend Triage Agent (via Claude) · May 25, 2027 · read-only tool
@@ -443,8 +436,8 @@ export default function ComponentsB() {
                 </p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-              <div className="seg" role="group" aria-label="Thread filter" style={{ alignSelf: "flex-start" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+              <div className="seg u-align-self-flex-start" role="group" aria-label="Thread filter">
                 <button className="on">All</button>
                 <button>Shared</button>
                 <button>
@@ -492,12 +485,12 @@ export default function ComponentsB() {
               </div>
               <div className="composer">
                 <textarea
-                  className="ta grow"
-                  style={{ minHeight: "56px" }}
+                  className="ta grow u-min-height-sp-14"
+
                   aria-label="Write a message"
                   placeholder="Write to Alder Creek…"
                 />
-                <div className="col" style={{ gap: "6px" }}>
+                <div className="col u-gap-6px">
                   <button className="btn btn-sm btn-primary">Send shared</button>
                   <button className="btn btn-sm btn-secondary">
                     <Lock className="ic ic-sm" aria-hidden="true" />
@@ -514,7 +507,7 @@ export default function ComponentsB() {
                 <p className="small muted">Attachments. File type, name, size, source, hash tooltip, preview.</p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
               <div className="spec">
                 <span className="cap">Uploaded</span>
                 <div className="doc">
@@ -524,7 +517,7 @@ export default function ComponentsB() {
                     <div className="mt">
                       <span>286 KB</span>
                       <span>·</span>
-                      <span className="row" style={{ gap: "4px" }}>
+                      <span className="row u-gap-sp-1">
                         <Upload className="ic ic-sm" aria-hidden="true" />
                         Uploaded by JR
                       </span>
@@ -570,7 +563,7 @@ export default function ComponentsB() {
                     <div className="mt">
                       <span>88 KB</span>
                       <span>·</span>
-                      <span className="row" style={{ gap: "4px" }}>
+                      <span className="row u-gap-sp-1">
                         <Cloud className="ic ic-sm" aria-hidden="true" />
                         Drive · snapshot Apr 9
                       </span>
@@ -587,10 +580,10 @@ export default function ComponentsB() {
                 <span className="cap">Hash tooltip</span>
                 <div className="tip" role="tooltip">
                   <div className="b">sha256</div>
-                  <div className="mono" style={{ color: "#C2F0ED", wordBreak: "break-all" }}>
+                  <div className="mono u-color-teal-200 u-word-break-break-all">
                     3f9a0c4d7e21b8f6a9d3c5e7f1a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f6c21e
                   </div>
-                  <div style={{ marginTop: "6px" }}>
+                  <div className="u-margin-top-6px">
                     Recorded at upload; the same hash is in the application snapshot and the audit ledger.
                   </div>
                 </div>
@@ -598,7 +591,7 @@ export default function ComponentsB() {
             </div>
           </div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr)", gap: "24px" }}>
+        <div className="u-display-grid u-grid-template-columns-07338d6f u-gap-sp-6">
           <div className="card">
             <div className="card-h">
               <div>
@@ -609,11 +602,11 @@ export default function ComponentsB() {
               </div>
             </div>
             <div className="card-b">
-              <div className="mdl" style={{ width: "auto", boxShadow: "none", border: "1px solid #D6DEDE" }}>
+              <div className="mdl u-width-auto u-box-shadow-none u-border-1px-solid-line">
                 <div className="hd">
                   <div>
-                    <h3 style={{ fontSize: "16px" }}>Sign the grant agreement</h3>
-                    <p className="small muted" style={{ marginTop: "4px" }}>
+                    <h3 className="fs-lg">Sign the grant agreement</h3>
+                    <p className="small muted u-margin-top-sp-1">
                       Riverbend Community Foundation → Alder Creek Family Services · $150,000 · Jul 1, 2027 – Jun 30, 2028
                     </p>
                   </div>
@@ -622,21 +615,9 @@ export default function ComponentsB() {
                   </button>
                 </div>
                 <div className="bd">
-                  <div
-                    style={{
-                      border: "1px solid #D6DEDE",
-                      borderRadius: "8px",
-                      background: "#F7FAFA",
-                      padding: "14px 16px",
-                      fontSize: "12px",
-                      lineHeight: 1.6,
-                      color: "#4A5C5A",
-                      maxHeight: "120px",
-                      overflow: "hidden",
-                      position: "relative",
-                    }}
+                  <div className="u-border-1px-solid-line u-r-sm u-bg-hover u-padding-14px-sp-4 fs-xs u-line-height-1-6 text-ink-500 u-max-height-120px u-overflow-hidden u-position-relative"
                   >
-                    <div className="b" style={{ color: "#0D2A43", fontSize: "13px" }}>
+                    <div className="b text-ink-900 fs-sm">
                       Grant Agreement — Community Health Grants 2027
                     </div>
                     1. Purpose. The Foundation awards the Grantee $150,000 for Mobile Health Navigation for Rural Families, to be used
@@ -644,18 +625,10 @@ export default function ComponentsB() {
                     <br />
                     2. Payment. Funds are disbursed in three tranches according to the schedule in Exhibit A, to the Grantee’s verified
                     payment destination on record in OpenGrants Passport…
-                    <div
-                      style={{
-                        position: "absolute",
-                        left: "0",
-                        right: "0",
-                        bottom: "0",
-                        height: "40px",
-                        background: "linear-gradient(180deg, rgba(247,250,250,0), #F7FAFA)",
-                      }}
+                    <div className="u-position-absolute u-left-0 u-right-0 u-bottom-0 u-height-sp-10 u-background-ff0240a8"
                     ></div>
                   </div>
-                  <div className="row" style={{ justifyContent: "space-between", fontSize: "12px" }}>
+                  <div className="row u-justify-content-space-between fs-xs">
                     <span className="mono muted">Document sha256 9d2c…41af · 6 pages</span>
                     <Link to="/preview/pdf/agreement" className="small b">
                       Open full document
@@ -669,28 +642,28 @@ export default function ComponentsB() {
                   </div>
                   <label className="cb" htmlFor="sig-att">
                     <span className="c" id="sig-att" role="checkbox" aria-checked="false" aria-labelledby="sig-att-l" tabIndex={0}></span>
-                    <span id="sig-att-l" style={{ fontSize: "13px" }}>
+                    <span className="fs-sm" id="sig-att-l">
                       I am Maria Santos, Executive Director, authorized to sign for Alder Creek Family Services, and I agree to the terms of
                       this agreement.
                     </span>
                   </label>
-                  <div style={{ fontSize: "12px", color: "#4A5C5A", display: "flex", flexDirection: "column", gap: "4px" }}>
-                    <span className="b" style={{ color: "#1E2D2B" }}>
+                  <div className="fs-xs text-ink-500 u-display-flex u-flex-direction-column u-gap-sp-1">
+                    <span className="b text-ink-700">
                       What is recorded with your signature
                     </span>
-                    <span className="row" style={{ gap: "6px" }}>
+                    <span className="row u-gap-6px">
                       <Check className="ic ic-sm" aria-hidden="true" />
                       Typed name and role
                     </span>
-                    <span className="row" style={{ gap: "6px" }}>
+                    <span className="row u-gap-6px">
                       <Check className="ic ic-sm" aria-hidden="true" />
                       Date and time (UTC)
                     </span>
-                    <span className="row" style={{ gap: "6px" }}>
+                    <span className="row u-gap-6px">
                       <Check className="ic ic-sm" aria-hidden="true" />
                       IP address of this session
                     </span>
-                    <span className="row" style={{ gap: "6px" }}>
+                    <span className="row u-gap-6px">
                       <Check className="ic ic-sm" aria-hidden="true" />
                       Document hash 9d2c…41af
                     </span>
@@ -713,19 +686,19 @@ export default function ComponentsB() {
                 <p className="small muted">Human gate for agent actions. Pending and resolved states.</p>
               </div>
             </div>
-            <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
               <div className="spec">
                 <span className="cap">Pending</span>
                 <div className="apr">
                   <div className="hd">
                     <Bot className="ic" aria-hidden="true" />
                     Riverbend Triage Agent
-                    <span className="muted" style={{ fontWeight: 400, color: "#4B2E9E" }}>
+                    <span className="muted u-font-weight-400 u-c-agent">
                       via Claude · 2 min ago
                     </span>
                   </div>
                   <div className="bd">
-                    <div className="b" style={{ fontSize: "14px", color: "#0D2A43" }}>
+                    <div className="b fs-md text-ink-900">
                       Decline 14 LOI applications that fail eligibility
                     </div>
                     <dl className="kv">
@@ -741,7 +714,7 @@ export default function ComponentsB() {
                       <dd>Standard decline</dd>
                     </dl>
                     <div className="impact">
-                      <TriangleExclamationPoint className="ic" aria-hidden="true" style={{ color: "#7A4A00" }} />
+                      <TriangleExclamationPoint className="ic text-warn" aria-hidden="true" />
                       Will send 14 letters and set 14 statuses to Declined
                     </div>
                   </div>
@@ -750,7 +723,7 @@ export default function ComponentsB() {
                       Approve
                     </Link>
                     <button className="btn btn-danger">Reject</button>
-                    <Link to="/w/riverbend/approvals" className="btn btn-ghost" style={{ marginLeft: "auto" }}>
+                    <Link to="/w/riverbend/approvals" className="btn btn-ghost u-margin-left-auto">
                       Open
                       <ChevronRight className="ic" aria-hidden="true" />
                     </Link>
@@ -759,22 +732,22 @@ export default function ComponentsB() {
               </div>
               <div className="spec">
                 <span className="cap">Resolved</span>
-                <div className="apr" style={{ borderColor: "#D6DEDE" }}>
-                  <div className="hd" style={{ background: "#EEF3F3", color: "#4A5C5A" }}>
+                <div className="apr u-border-color-line">
+                  <div className="hd u-bg-sunk text-ink-500">
                     <Bot className="ic" aria-hidden="true" />
-                    Riverbend Triage Agent<span style={{ fontWeight: 400 }}>via Claude · Mar 2</span>
-                    <span className="bdg bdg-ok" style={{ marginLeft: "auto" }}>
+                    Riverbend Triage Agent<span className="u-font-weight-400">via Claude · Mar 2</span>
+                    <span className="bdg bdg-ok u-margin-left-auto">
                       <Check className="ic" aria-hidden="true" />
                       Approved
                     </span>
                   </div>
                   <div className="bd">
-                    <div className="b" style={{ fontSize: "14px", color: "#0D2A43" }}>
+                    <div className="b fs-md text-ink-900">
                       Tag 22 applications “rural” from geography field
                     </div>
                     <div className="attrib">
                       Approved by
-                      <span className="b" style={{ color: "#1E2D2B" }}>
+                      <span className="b text-ink-700">
                         Dana Ortiz
                       </span>
                       · Mar 2, 2027 at 3:41 PM PT · 22 tags applied
@@ -784,7 +757,7 @@ export default function ComponentsB() {
               </div>
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-6">
             <div className="card">
               <div className="card-h">
                 <div>
@@ -792,7 +765,7 @@ export default function ComponentsB() {
                   <p className="small muted">On any record an agent touched. Who, through what, when, and which human decided.</p>
                 </div>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
                 <div className="spec">
                   <span className="cap">Proposed · awaiting approval</span>
                   <span className="attrib">
@@ -813,7 +786,7 @@ export default function ComponentsB() {
                   <span className="attrib">
                     <Bot className="ic" aria-hidden="true" />
                     Proposed by<span className="ag">Riverbend Triage Agent (via Claude)</span>· Feb 18 ·
-                    <span style={{ color: "#9B1C1C", fontWeight: 700 }}>rejected by Marcus Lee</span>· “Wait for the audited financials”
+                    <span className="text-dng u-fw-700">rejected by Marcus Lee</span>· “Wait for the audited financials”
                   </span>
                 </div>
               </div>
@@ -825,8 +798,8 @@ export default function ComponentsB() {
                   <p className="small muted">Every list. No illustration; one sentence, one primary action, one secondary link.</p>
                 </div>
               </div>
-              <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div className="empty" style={{ border: "1px solid #D6DEDE", borderRadius: "8px", padding: "28px 20px" }}>
+              <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
+                <div className="empty u-border-1px-solid-line u-r-sm u-padding-sp-7-sp-5">
                   <Bot className="ic" aria-hidden="true" />
                   <h3>No agent requests</h3>
                   <p>Connected agents have not proposed anything that needs a human decision.</p>
@@ -839,7 +812,7 @@ export default function ComponentsB() {
                     </Link>
                   </div>
                 </div>
-                <div className="empty" style={{ border: "1px solid #D6DEDE", borderRadius: "8px", padding: "28px 20px" }}>
+                <div className="empty u-border-1px-solid-line u-r-sm u-padding-sp-7-sp-5">
                   <BookOpen className="ic" aria-hidden="true" />
                   <h3>Your answer library is empty</h3>
                   <p>Save answers once and reuse them across applications and reports.</p>

@@ -3,6 +3,7 @@
 // committed money by program, open tasks, agent requests awaiting approval, and payee alerts
 // (holds, destination changes, level drops) as Passport reports them. A published opportunity that
 // is not taking applications sits in Needs attention, with a way to start, not in the checklist.
+import { useState } from "react";
 import { useAppConfig } from "../../api/launchHooks.ts";
 import { Link } from "react-router";
 import { Bot, Briefcase, CirclePause, ClipboardCheck, Eye, Gavel, Info } from "lucide-react";
@@ -11,7 +12,7 @@ import type { Task } from "../../api/funder.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { DigestPrompt } from "../../components/DigestPrompt.tsx";
-import { EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
+import { AnimatedNumber, EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
@@ -22,7 +23,7 @@ import { useFundFilter } from "../../components/FundSwitcher.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
 
-const STAGE_COLORS = ["#4A5C5A", "#145450", "#2470B3", "#1E4F8F"];
+const STAGE_TONE = ["t0", "t1", "t2", "t3"] as const;
 const OPEN = ["submitted", "screening", "under_review", "revision_requested", "interview", "recommended"];
 
 export default function Dashboard() {
@@ -67,6 +68,21 @@ export default function Dashboard() {
   // Published opportunities applicants can find but cannot apply to yet.
   const notTaking = fundOpportunities && competitions.data ? fundOpportunities.filter((o) => publishedNotTaking(o, competitions.data!)) : [];
   const today = appNow();
+  const [showNext, setShowNext] = useState(false);
+  const hello = today.getHours() < 12 ? t("funderDashboard.goodMorning") : today.getHours() < 18 ? t("funderDashboard.goodAfternoon") : t("funderDashboard.goodEvening");
+  // Dated work first, then whatever has been waiting longest. An accepted award has no
+  // waiting-since time on the payload, so it sorts after anything with a date.
+  const next = [
+    ...(tasks.data ?? []).map((task) => ({ id: `task-${task.id}`, title: task.title, kind: "task" as const, task, deadline: task.dueAt ? Date.parse(task.dueAt) : Number.POSITIVE_INFINITY, waited: Date.parse(task.createdAt) })),
+    ...(approvals.data ?? []).map((approval) => ({ id: `apr-${approval.id}`, title: approval.description || approval.tool, kind: "approval" as const, task: undefined, deadline: Number.POSITIVE_INFINITY, waited: Date.parse(approval.createdAt) })),
+    ...(fundAwards?.filter((award) => award.status === "accepted") ?? []).map((award) => ({ id: `awd-${award.id}`, title: award.title, kind: "award" as const, href: `${base}/awards/${award.id}/agreement`, task: undefined, deadline: Number.POSITIVE_INFINITY, waited: Number.POSITIVE_INFINITY })),
+  ].sort((a, b) => {
+    const dated = Number.isFinite(a.deadline) !== Number.isFinite(b.deadline) ? (Number.isFinite(a.deadline) ? -1 : 1) : 0;
+    if (dated) return dated;
+    if (a.deadline !== b.deadline) return a.deadline - b.deadline;
+    return a.waited - b.waited;
+  });
+  const nextRows = showNext ? next : next.slice(0, 3);
   const subjects = approvalSubjects(apps.data?.items ?? [], assignments.data ?? []);
 
   return (
@@ -76,7 +92,7 @@ export default function Dashboard() {
         <main className="main">
           <PageHeader
             crumbs={[{ label: ws.name, to: base }, { label: t("funderDashboard.dashboard2") }]}
-            title={t("funderDashboard.dashboard2")}
+            title={t("funderDashboard.helloName", { hello, name: ws.member.name.trim().split(/\s+/)[0] || ws.member.name })}
             meta={
               <>
                 <span>{today.toLocaleDateString(intlLocale(), { weekday: "long", month: "short", day: "numeric", year: "numeric" })}</span>
@@ -102,7 +118,7 @@ export default function Dashboard() {
               )
             }
           />
-          <DigestPrompt workspaceId={ws.id} digest="funder_activity" settingsTo="/notifications" />
+          {!firstRun && <p className="text-ink-700">{t("funderDashboard.todaySentence", { open, reviews: reviewsOpen.length, sign: toCountersign })}</p>}
 
           {firstRun ? (
             <div className="card">
@@ -120,43 +136,45 @@ export default function Dashboard() {
             </div>
           ) : (
             <>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "16px" }}>
-                <Link to={`${base}/applications`} className="stat" style={{ textDecoration: "none" }}>
-                  <span className="stat-l">{t("funderDashboard.openApplications")}</span>
-                  <span className="stat-v">{apps.status === "ready" ? open : "—"}</span>
-                  <span className="stat-d">
-                    <Eye className="ic ic-sm" aria-hidden="true" />
-                    {t("funderDashboard.underReviewNeedScreening", { under_review: counts.under_review ?? 0, submitted: counts.submitted ?? 0 })}
-                  </span>
-                </Link>
-                <Link to={`${base}/reviews/assign`} className="stat" style={{ textDecoration: "none" }}>
-                  <span className="stat-l">{t("funderDashboard.reviewsOutstanding")}</span>
-                  <span className="stat-v">{assignments.status === "ready" ? reviewsOpen.length : "—"}</span>
-                  <span className="stat-d">
-                    <ClipboardCheck className="ic ic-sm" aria-hidden="true" />
-                    {t("funderDashboard.reviewers", { size: new Set(reviewsOpen.map((a) => a.reviewerUserId)).size })}
-                  </span>
-                </Link>
-                <Link to={`${base}/awards`} className="stat" style={{ textDecoration: "none" }}>
-                  <span className="stat-l">{t("funderDashboard.agreementsToCountersign")}</span>
-                  <span className="stat-v">{awards.status === "ready" ? toCountersign : "—"}</span>
-                  <span className="stat-d">
-                    <Gavel className="ic ic-sm" aria-hidden="true" />
-                    {t("funderDashboard.awards", { count: fundAwards?.length ?? 0 })}
-                  </span>
-                </Link>
-                <Link to={`${base}/approvals`} className="stat" style={{ textDecoration: "none" }}>
-                  <span className="stat-l">{t("funderDashboard.agentRequests")}</span>
-                  <span className="stat-v">{approvals.status === "ready" ? approvals.data.length : "—"}</span>
-                  <span className="stat-d">
-                    <Bot className="ic ic-sm" aria-hidden="true" />
-                    {t("funderDashboard.awaitingAPerson")}
-                  </span>
-                </Link>
-              </div>
+              <section className="card" aria-labelledby="next-h">
+                <div className="card-h">
+                  <h2 id="next-h" className="fs-xl">{t("funderDashboard.yourNextThree")}</h2>
+                  {next.length > 3 && !showNext && (
+                    <button type="button" className="btn btn-ghost" onClick={() => setShowNext(true)}>
+                      {t("funderDashboard.seeAll")}
+                    </button>
+                  )}
+                </div>
+                {nextRows.length === 0 ? (
+                  <div className="card-b muted">{t("funderDashboard.nothingNext")}</div>
+                ) : (
+                  <ul>
+                    {nextRows.map((row) => (
+                      <li key={row.id} className="row hairline pad-row">
+                        <span className="grow">{row.title}</span>
+                        {row.kind === "task" && row.task && (
+                          <button type="button" className="btn btn-sm btn-secondary" onClick={async () => (await done.run(row.task!)) && tasks.reload()}>
+                            {t("funderDashboard.markDone")}
+                          </button>
+                        )}
+                        {row.kind === "approval" && (
+                          <Link to={`${base}/approvals`} className="btn btn-sm btn-secondary">
+                            {t("funderDashboard.reviewRequest")}
+                          </Link>
+                        )}
+                        {row.kind === "award" && row.href && (
+                          <Link to={row.href} className="btn btn-sm btn-secondary">
+                            {t("funderDashboard.countersignAgreement")}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
 
-              <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                <div className="col" style={{ gap: "20px" }}>
+<div className="grid-main-side">
+                  <div className="stack-20">
                   <section className="card" aria-labelledby="pipeline-h">
                     <div className="card-h">
                       <h3 id="pipeline-h">{t("funderDashboard.pipeline")}</h3>
@@ -164,7 +182,7 @@ export default function Dashboard() {
                         {t("funderDashboard.allApplications")}
                       </Link>
                     </div>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-18px">
                       {(competitions.status === "loading" || apps.status === "loading") && <Loading label={t("funderDashboard.loadingThePipeline")} />}
                       {apps.status === "error" && <ErrorBanner error={apps.error} onRetry={apps.reload} />}
                       {fundCompetitions?.length === 0 && <p className="muted">{fund.current ? t("funderDashboard.noCompetitionsInYet", { name: fund.current.name }) : t("funderDashboard.noCompetitionsYetOpen")}</p>}
@@ -172,9 +190,9 @@ export default function Dashboard() {
                         const mine = fundApps?.filter((a) => a.competitionId === c.id) ?? [];
                         const decided = mine.filter((a) => ["accepted", "declined", "waitlisted"].includes(a.status)).length;
                         return (
-                          <div key={c.id} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                            <div className="row" style={{ justifyContent: "space-between" }}>
-                              <Link to={`${base}/competitions/${c.id}`} className="b" style={{ color: "#0D2A43" }}>
+                          <div key={c.id} className="stack-8">
+                            <div className="between">
+                              <Link to={`${base}/competitions/${c.id}`} className="b text-ink-900">
                                 {c.title}
                               </Link>
                               <span className="small muted">{t("funderDashboard.received", { count: mine.length })}</span>
@@ -183,16 +201,16 @@ export default function Dashboard() {
                               {c.stages.map((s, i) => {
                                 const n = mine.filter((a) => a.stage === s.key && !["accepted", "declined", "waitlisted"].includes(a.status)).length;
                                 return (
-                                  <Link key={s.key} to={`${base}/applications?stage=${encodeURIComponent(s.key)}`} style={{ flex: Math.max(n, 1), background: STAGE_COLORS[i % STAGE_COLORS.length] }} title={t("funderDashboard.stageCount", { label: s.label, n })}>
+                                  <Link key={s.key} to={`${base}/applications?stage=${encodeURIComponent(s.key)}`} className={STAGE_TONE[i % STAGE_TONE.length]} style={{ flex: Math.max(n, 1) }} title={t("funderDashboard.stageCount", { label: s.label, n })}>
                                     {s.label} {n}
                                   </Link>
                                 );
                               })}
-                              <Link to={`${base}/competitions/${c.id}/panel`} style={{ flex: Math.max(decided, 1), background: "#D6DEDE", color: "#1E2D2B" }} title={t("funderDashboard.decided", { decided })}>
+                              <Link to={`${base}/competitions/${c.id}/panel`} className="decided" style={{ flex: Math.max(decided, 1) }} title={t("funderDashboard.decided", { decided })}>
                                 {t("funderDashboard.decided2", { decided })}
                               </Link>
                             </div>
-                            <div className="row small muted" style={{ gap: "14px", flexWrap: "wrap" }}>
+                            <div className="row small muted u-gap-14px u-flex-wrap-wrap">
                               {c.stages.map((s) => (
                                 <span key={s.key}>
                                   {t("funderDashboard.closes", { label: s.label, date: formatDate(s.closes) })}
@@ -205,6 +223,41 @@ export default function Dashboard() {
                     </div>
                   </section>
 
+                  <div className="grid-4">
+                    <Link to={`${base}/applications`} className="stat">
+                      <span className="stat-l">{t("funderDashboard.openApplications")}</span>
+                      <span className="stat-v">{apps.status === "ready" ? <AnimatedNumber value={open} /> : "—"}</span>
+                      <span className="stat-d">
+                        <Eye className="ic ic-sm" aria-hidden="true" />
+                        {t("funderDashboard.underReviewNeedScreening", { under_review: counts.under_review ?? 0, submitted: counts.submitted ?? 0 })}
+                      </span>
+                    </Link>
+                    <Link to={`${base}/reviews/assign`} className="stat">
+                      <span className="stat-l">{t("funderDashboard.reviewsOutstanding")}</span>
+                      <span className="stat-v">{assignments.status === "ready" ? <AnimatedNumber value={reviewsOpen.length} /> : "—"}</span>
+                      <span className="stat-d">
+                        <ClipboardCheck className="ic ic-sm" aria-hidden="true" />
+                        {t("funderDashboard.reviewers", { size: new Set(reviewsOpen.map((a) => a.reviewerUserId)).size })}
+                      </span>
+                    </Link>
+                    <Link to={`${base}/awards`} className="stat">
+                      <span className="stat-l">{t("funderDashboard.agreementsToCountersign")}</span>
+                      <span className="stat-v">{awards.status === "ready" ? <AnimatedNumber value={toCountersign} /> : "—"}</span>
+                      <span className="stat-d">
+                        <Gavel className="ic ic-sm" aria-hidden="true" />
+                        {t("funderDashboard.awards", { count: fundAwards?.length ?? 0 })}
+                      </span>
+                    </Link>
+                    <Link to={`${base}/approvals`} className="stat">
+                      <span className="stat-l">{t("funderDashboard.agentRequests")}</span>
+                      <span className="stat-v">{approvals.status === "ready" ? <AnimatedNumber value={approvals.data.length} /> : "—"}</span>
+                      <span className="stat-d">
+                        <Bot className="ic ic-sm" aria-hidden="true" />
+                        {t("funderDashboard.awaitingAPerson")}
+                      </span>
+                    </Link>
+                  </div>
+
                   <section className="card" aria-labelledby="programs-h">
                     <div className="card-h">
                       <h3 id="programs-h">{t("funderDashboard.committedVsPaidBy")}</h3>
@@ -212,7 +265,7 @@ export default function Dashboard() {
                         {t("funderDashboard.analytics")}
                       </Link>
                     </div>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
                       {(portfolio.status === "ready" ? portfolio.data.programs : []).filter((p) => !inFund || (p.programId !== null && inFund.programIds.has(p.programId))).map((p) => {
                         const committed = p.committedMinor;
                         const paid = p.paidMinor;
@@ -220,7 +273,7 @@ export default function Dashboard() {
                         const pct = (n: number) => (budget ? `${Math.min(100, (n / budget) * 100)}%` : "0%");
                         return (
                           <div key={p.programId} className="bar-h">
-                            <Link to={`${base}/programs/${p.programId}`} className="b" style={{ color: "#0D2A43" }}>
+                            <Link to={`${base}/programs/${p.programId}`} className="b text-ink-900">
                               {p.name}
                             </Link>
                             <div className="trk" role="img" aria-label={t("funderDashboard.committedPaidOf", { amount: formatMinor(committed), amount2: formatMinor(paid), amount3: formatMinor(budget) })}>
@@ -233,7 +286,7 @@ export default function Dashboard() {
                           </div>
                         );
                       })}
-                      <div className="row small muted" style={{ gap: "14px" }}>
+                      <div className="row small muted u-gap-14px">
                         <span>{t("funderDashboard.darkPaidFromPassport")}</span>
                         <span>{t("funderDashboard.lightCommittedNotYet")}</span>
                       </div>
@@ -247,7 +300,7 @@ export default function Dashboard() {
                       </div>
                       <ul>
                         {notTaking.map((o) => (
-                          <li key={`open-${o.id}`} className="row" style={{ gap: "12px", padding: "10px 20px", borderBottom: "1px solid var(--border-1)" }}>
+                          <li key={`open-${o.id}`} className="row u-gap-sp-3 u-padding-10px-sp-5 u-border-bottom-1px-solid-border-1">
                             <CirclePause className="ic" aria-hidden="true" />
                             <span className="grow">{o.title}</span>
                             <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="btn btn-sm btn-secondary" aria-label={t("funderDashboard.startTakingApplicationsFor", { title: o.title })}>
@@ -271,16 +324,16 @@ export default function Dashboard() {
                       {tasks.data?.map((task) => {
                         const overdue = task.dueAt !== null && Date.parse(task.dueAt) < today.getTime();
                         return (
-                          <li key={task.id} className="row" style={{ gap: "12px", padding: "10px 20px", borderBottom: "1px solid #EEF3F3" }}>
+                          <li key={task.id} className="row hairline pad-row u-gap-sp-3">
                             <input type="checkbox" aria-label={t("funderDashboard.done", { title: task.title })} checked={false} onChange={async () => (await done.run(task)) && tasks.reload()} />
                             {task.subjectType === "application" && task.subjectId ? (
-                              <Link to={`${base}/applications/${task.subjectId}`} className="grow" style={{ color: "#1E2D2B" }}>
+                              <Link to={`${base}/applications/${task.subjectId}`} className="grow text-ink-700">
                                 {task.title}
                               </Link>
                             ) : (
                               <span className="grow">{task.title}</span>
                             )}
-                            {task.dueAt && <span className={overdue ? "small b" : "small muted"} style={overdue ? { color: "#9B1C1C" } : undefined}>{overdue ? t("funderDashboard.overdue") : ""}{formatDate(task.dueAt)}</span>}
+                            {task.dueAt && <span className={overdue ? "small b text-dng" : "small muted"}>{overdue ? t("funderDashboard.overdue") : ""}{formatDate(task.dueAt)}</span>}
                           </li>
                         );
                       })}
@@ -288,7 +341,7 @@ export default function Dashboard() {
                   </section>
                 </div>
 
-                <div className="col" style={{ gap: "20px" }}>
+                <div className="stack-20">
                   <section className="card" aria-labelledby="approvals-h">
                     <div className="card-h">
                       <h3 id="approvals-h">{t("funderDashboard.approvals")}</h3>
@@ -296,7 +349,7 @@ export default function Dashboard() {
                         {t("funderDashboard.allApprovals")}
                       </Link>
                     </div>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
                       {approvals.status === "error" && <ErrorBanner error={approvals.error} onRetry={approvals.reload} />}
                       {approvals.data?.length === 0 && <p className="muted small">{t("funderDashboard.noAgentRequestsAre")}</p>}
                       {approvals.data?.slice(0, 2).map((a) => (
@@ -321,7 +374,7 @@ export default function Dashboard() {
                         {t("funderDashboard.payments")}
                       </Link>
                     </div>
-                    <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                    <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                       {alerts.status === "error" && <ErrorBanner error={alerts.error} onRetry={alerts.reload} />}
                       {alerts.data?.slice(0, 4).map((al, i) => (
                         <div key={`${al.kind}-${i}`} className={`bnr ${al.tone === "danger" ? "bnr-dng" : al.tone === "warn" ? "bnr-warn" : "bnr-neu"}`} role="status">
@@ -343,15 +396,16 @@ export default function Dashboard() {
 
                   <section className="card" aria-labelledby="activity-h">
                     <div className="card-h">
-                      <h3 id="activity-h">{t("funderDashboard.recentActivity")}</h3>
+                      <h3 id="activity-h">{t("funderDashboard.aroundTheFoundation")}</h3>
                       <Link to={`${base}/payments/ledger`} className="small b">
                         {t("funderDashboard.ledger")}
                       </Link>
                     </div>
-                    <div className="card-b">
+                    <div className="card-b stack-12">
+                      <DigestPrompt workspaceId={ws.id} digest="funder_activity" settingsTo="/notifications" />
                       {activity.status === "loading" && <Loading label={t("funderDashboard.loadingActivity")} />}
                       {activity.status === "error" && <ErrorBanner error={activity.error} onRetry={activity.reload} />}
-                      {activity.data && <ActivityTimeline events={activity.data.items.slice(0, 6)} personName={(id) => person(id)?.name} when={(iso) => timeAgo(iso)} empty={t("funderDashboard.activityEmpty")} />}
+                      {activity.data && <ActivityTimeline events={activity.data.items.slice(0, 6)} personName={(id) => person(id)?.name} personInitials={(id) => person(id)?.initials} when={(iso) => timeAgo(iso)} empty={t("funderDashboard.activityEmpty")} />}
                     </div>
                   </section>
                 </div>

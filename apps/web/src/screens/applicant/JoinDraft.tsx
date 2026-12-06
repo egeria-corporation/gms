@@ -50,7 +50,7 @@ export default function JoinDraft() {
   }, [api, token, navigate, reloadMe]);
 
   return (
-    <div className="gms gms-frame" style={{ alignItems: "center", justifyContent: "center" }}>
+    <div className="gms gms-frame u-align-items-center u-justify-content-center">
       <title>{t("joinDraft.joinAnApplicationOpengrantsGms")}</title>
       {state.status === "joining" ? (
         <div className="empty" role="status" aria-busy="true">

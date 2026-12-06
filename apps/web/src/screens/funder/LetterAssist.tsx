@@ -40,7 +40,7 @@ export function LetterAssistant({ templateId, templateName }: { templateId: stri
   return (
     <section className="assist" aria-labelledby="letter-assist-h">
       <div className="hd">
-        <Sparkles className="ic" aria-hidden="true" style={{ color: "var(--s-agent-fg)" }} />
+        <Sparkles className="ic u-c-agent" aria-hidden="true" />
         <h4 id="letter-assist-h">{t("letterAssist.assistant")}</h4>
         <span className="draft-mark">{t("letterAssist.draftReviewBeforeUse")}</span>
         {quota && (
@@ -49,10 +49,10 @@ export function LetterAssistant({ templateId, templateName }: { templateId: stri
           </span>
         )}
       </div>
-      <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "13px" }}>
+      <div className="u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-sp-3 fs-sm">
         <p className="muted small">{t("letterAssist.draftsALetterFrom", { templateName })}</p>
-        <div className="row wrap" style={{ gap: "12px", alignItems: "flex-end" }}>
-          <div className="fld" style={{ flex: "0 1 200px" }}>
+        <div className="row wrap u-gap-sp-3 u-align-items-flex-end">
+          <div className="fld u-flex-0-1-200px">
             <label className="lbl" htmlFor="letter-assist-purpose">
               {t("letterAssist.purpose")}
             </label>
@@ -64,7 +64,7 @@ export function LetterAssistant({ templateId, templateName }: { templateId: stri
               ))}
             </select>
           </div>
-          <div className="fld" style={{ flex: "1 1 220px" }}>
+          <div className="fld u-flex-1-1-220px">
             <label className="lbl" htmlFor="letter-assist-tone">
               {t("letterAssist.toneOptional")}
             </label>
@@ -85,21 +85,21 @@ export function LetterAssistant({ templateId, templateName }: { templateId: stri
         {spent && <QuotaSpentNote resetsAt={quota?.resetsAt} />}
         {write.error !== null && <ErrorBanner error={write.error} title={t("letterAssist.theAssistantCouldNot")} />}
         {draft && (
-          <div role="group" aria-label={t("letterAssist.letterDraft")} style={{ border: "1px dashed var(--s-agent-fg)", borderRadius: "8px", padding: "14px 16px", background: "var(--s-agent-bg)", display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}>
+          <div className="u-border-1px-dashed-s-agent-fg u-r-sm u-padding-14px-sp-4 u-bg-agent u-display-flex u-flex-direction-column u-gap-sp-2 fs-md" role="group" aria-label={t("letterAssist.letterDraft")}>
             <span className="attrib">
               <Bot className="ic" aria-hidden="true" />
               {t.rich("letterAssist.draftByGmsAssistant", { span: (chunks) => <span className="ag">{chunks}</span> })}
             </span>
             {draft.subject && <div className="b">{draft.subject}</div>}
-            <div style={{ whiteSpace: "pre-wrap" }}>{draft.body}</div>
+            <div className="u-white-space-pre-wrap">{draft.body}</div>
             {draft.cautions.length > 0 && (
-              <ul className="small muted" aria-label={t("letterAssist.cautions")} style={{ paddingLeft: "18px" }}>
+              <ul className="small muted u-padding-left-18px" aria-label={t("letterAssist.cautions")}>
                 {draft.cautions.map((c) => (
                   <li key={c}>{c}</li>
                 ))}
               </ul>
             )}
-            <div className="row wrap" style={{ gap: "10px" }}>
+            <div className="row wrap u-gap-10px">
               <CopyButton value={draft.subject ? `${draft.subject}\n\n${draft.body}` : draft.body} what={t("letterAssist.theDraft")} label={t("letterAssist.copyDraft")} className="btn btn-sm btn-primary" />
               <button type="button" className="btn btn-sm btn-secondary" onClick={() => setDraft(null)}>
                 {t("letterAssist.discard")}

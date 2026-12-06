@@ -7,55 +7,34 @@ export default function ApprovalFlow() {
     <>
       <title>{"Approval flow — agent proposes, human approves"}</title>
       <main
-        className="gms"
-        style={{
-          minHeight: "100vh",
-          background: "#FFFFFF",
-          padding: "40px 48px 48px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "24px",
-        }}
+        className="gms u-min-height-100vh u-bg-surface u-padding-sp-10-sp-12-sp-12 u-display-flex u-flex-direction-column u-gap-sp-6"
+
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "980px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-2 u-max-width-980px">
           <span className="eyebrow">S1 · Shared pattern</span>
-          <h1 style={{ fontSize: "26px" }}>Approval flow: agent proposes → human approves → resolved</h1>
-          <p style={{ fontSize: "15px", color: "#4A5C5A" }}>
+          <h1 className="fs-3xl">Approval flow: agent proposes → human approves → resolved</h1>
+          <p className="fs-lg text-ink-500">
             An agent connected over MCP can read applications and propose actions. A gated action (here, declining 14 LOIs that fail the
             service-area rule) never changes state by itself: it becomes an approval request with its exact inputs and a preview. A named
             person approves; the result carries both names forever.
           </p>
         </div>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr)",
-            gap: "12px",
-            alignItems: "start",
-          }}
+        <div className="u-display-grid u-grid-template-columns-a25e2d7e u-gap-sp-3 u-align-items-start"
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div className="row" style={{ gap: "10px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-10px">
+            <div className="row u-gap-10px">
               <span className="av av-sm av-a" aria-hidden="true">
                 1
               </span>
-              <span className="b" style={{ fontSize: "15px", color: "#0D2A43" }}>
+              <span className="b fs-lg text-ink-900">
                 Agent proposes
               </span>
               <span className="small muted">F6 Applications</span>
             </div>
-            <div className="card" style={{ overflow: "hidden" }}>
-              <div
-                style={{
-                  padding: "10px 14px",
-                  borderBottom: "1px solid #D6DEDE",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  flexWrap: "wrap",
-                }}
+            <div className="card u-overflow-hidden">
+              <div className="u-padding-10px-14px u-border-bottom-1px-solid-line u-display-flex u-align-items-center u-gap-sp-2 u-flex-wrap-wrap"
               >
-                <span className="fchip on" style={{ height: "26px" }}>
+                <span className="fchip on u-height-26px">
                   View:<span className="v">Agent proposals</span>
                 </span>
                 <span className="small muted">14 rows</span>
@@ -92,7 +71,7 @@ export default function ApprovalFlow() {
                       </div>
                     </td>
                     <td>
-                      <span className="row" style={{ gap: "4px", color: "#9B1C1C", fontWeight: 700 }}>
+                      <span className="row u-gap-sp-1 text-dng u-fw-700">
                         <CircleX className="ic" aria-hidden="true" />
                         Fail
                       </span>
@@ -121,7 +100,7 @@ export default function ApprovalFlow() {
                       </div>
                     </td>
                     <td>
-                      <span className="row" style={{ gap: "4px", color: "#9B1C1C", fontWeight: 700 }}>
+                      <span className="row u-gap-sp-1 text-dng u-fw-700">
                         <CircleX className="ic" aria-hidden="true" />
                         Fail
                       </span>
@@ -150,7 +129,7 @@ export default function ApprovalFlow() {
                       </div>
                     </td>
                     <td>
-                      <span className="row" style={{ gap: "4px", color: "#9B1C1C", fontWeight: 700 }}>
+                      <span className="row u-gap-sp-1 text-dng u-fw-700">
                         <CircleX className="ic" aria-hidden="true" />
                         Fail
                       </span>
@@ -179,7 +158,7 @@ export default function ApprovalFlow() {
                       </div>
                     </td>
                     <td>
-                      <span className="row" style={{ gap: "4px", color: "#9B1C1C", fontWeight: 700 }}>
+                      <span className="row u-gap-sp-1 text-dng u-fw-700">
                         <CircleX className="ic" aria-hidden="true" />
                         Fail
                       </span>
@@ -187,9 +166,9 @@ export default function ApprovalFlow() {
                   </tr>
                 </tbody>
               </table>
-              <div style={{ padding: "10px 14px", borderTop: "1px solid #D6DEDE", fontSize: "12px", color: "#4A5C5A" }}>
+              <div className="u-padding-10px-14px u-border-top-1px-solid-line fs-xs text-ink-500">
                 … 10 more proposed rows · nothing has changed yet. The rail shows{" "}
-                <span className="b" style={{ color: "#4B2E9E" }}>
+                <span className="b u-c-agent">
                   Approvals · 1
                 </span>
                 .
@@ -200,15 +179,15 @@ export default function ApprovalFlow() {
               <span className="mono">service_area ∉ Riverbend County</span>. Gated by the “Send letters” human gate (F17).
             </p>
           </div>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", paddingTop: "180px", color: "#4A5C5A" }}>
+          <div className="u-display-flex u-align-items-center u-justify-content-center u-padding-top-180px text-ink-500">
             <ArrowRight className="ic ic-lg" aria-hidden="true" />
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div className="row" style={{ gap: "10px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-10px">
+            <div className="row u-gap-10px">
               <span className="av av-sm av-a" aria-hidden="true">
                 2
               </span>
-              <span className="b" style={{ fontSize: "15px", color: "#0D2A43" }}>
+              <span className="b fs-lg text-ink-900">
                 Approval request
               </span>
               <span className="small muted">F18 Approvals · also on F1</span>
@@ -217,19 +196,19 @@ export default function ApprovalFlow() {
               <div className="hd">
                 <Bot className="ic" aria-hidden="true" />
                 Riverbend Triage Agent (via Claude)
-                <span className="muted" style={{ marginLeft: "auto", fontWeight: 500, color: "#4B2E9E" }}>
+                <span className="muted u-margin-left-auto u-font-weight-500 u-c-agent">
                   #a-1042 · 2 min ago
                 </span>
               </div>
               <div className="bd">
-                <div className="row" style={{ gap: "8px" }}>
+                <div className="row u-gap-sp-2">
                   <span className="bdg bdg-warn">
                     <Clock className="ic" aria-hidden="true" />
                     Pending
                   </span>
                   <span className="small muted">Expires in 7 days · requested as Dana Ortiz's agent</span>
                 </div>
-                <dl className="kv" style={{ gridTemplateColumns: "110px minmax(0, 1fr)" }}>
+                <dl className="kv u-grid-template-columns-110px-minmax-0-1fr">
                   <dt>Action</dt>
                   <dd className="b">Decline 14 applications and send “Standard decline”</dd>
                   <dt>Competition</dt>
@@ -245,11 +224,11 @@ export default function ApprovalFlow() {
                   </dd>
                 </dl>
                 <div className="impact">
-                  <TriangleExclamationPoint className="ic" aria-hidden="true" style={{ color: "#7A4A00" }} />
+                  <TriangleExclamationPoint className="ic text-warn" aria-hidden="true" />
                   Will send 14 letters and set 14 applications to Declined
                 </div>
                 <div className="fld">
-                  <label className="lbl" htmlFor="apr-note" style={{ fontSize: "12px" }}>
+                  <label className="lbl fs-xs" htmlFor="apr-note">
                     Note (optional, recorded with the decision)
                   </label>
                   <input className="inp" id="apr-note" placeholder="e.g. Checked Blue Heron's address against Passport first" />
@@ -260,7 +239,7 @@ export default function ApprovalFlow() {
                   Approve
                 </Link>
                 <button className="btn btn-danger">Reject…</button>
-                <Link to="/w/riverbend/approvals" className="btn btn-ghost" style={{ marginLeft: "auto" }}>
+                <Link to="/w/riverbend/approvals" className="btn btn-ghost u-margin-left-auto">
                   Open
                 </Link>
               </div>
@@ -270,15 +249,15 @@ export default function ApprovalFlow() {
               stale and must be re-proposed.
             </p>
           </div>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", paddingTop: "180px", color: "#4A5C5A" }}>
+          <div className="u-display-flex u-align-items-center u-justify-content-center u-padding-top-180px text-ink-500">
             <ArrowRight className="ic ic-lg" aria-hidden="true" />
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div className="row" style={{ gap: "10px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-10px">
+            <div className="row u-gap-10px">
               <span className="av av-sm av-a" aria-hidden="true">
                 3
               </span>
-              <span className="b" style={{ fontSize: "15px", color: "#0D2A43" }}>
+              <span className="b fs-lg text-ink-900">
                 Resolved in F6
               </span>
               <span className="small muted">attribution stays on every row</span>
@@ -293,7 +272,7 @@ export default function ApprovalFlow() {
                 </div>
               </div>
             </div>
-            <div className="card" style={{ overflow: "hidden" }}>
+            <div className="card u-overflow-hidden">
               <table className="tbl tbl-compact mini">
                 <thead>
                   <tr>
@@ -320,7 +299,7 @@ export default function ApprovalFlow() {
                       </span>
                     </td>
                     <td>
-                      <span className="row" style={{ gap: "4px", color: "#9B1C1C", fontWeight: 700 }}>
+                      <span className="row u-gap-sp-1 text-dng u-fw-700">
                         <CircleX className="ic" aria-hidden="true" />
                         Fail
                       </span>
@@ -343,7 +322,7 @@ export default function ApprovalFlow() {
                       </span>
                     </td>
                     <td>
-                      <span className="row" style={{ gap: "4px", color: "#9B1C1C", fontWeight: 700 }}>
+                      <span className="row u-gap-sp-1 text-dng u-fw-700">
                         <CircleX className="ic" aria-hidden="true" />
                         Fail
                       </span>
@@ -366,7 +345,7 @@ export default function ApprovalFlow() {
                       </span>
                     </td>
                     <td>
-                      <span className="row" style={{ gap: "4px", color: "#9B1C1C", fontWeight: 700 }}>
+                      <span className="row u-gap-sp-1 text-dng u-fw-700">
                         <CircleX className="ic" aria-hidden="true" />
                         Fail
                       </span>
@@ -389,7 +368,7 @@ export default function ApprovalFlow() {
                       </span>
                     </td>
                     <td>
-                      <span className="row" style={{ gap: "4px", color: "#9B1C1C", fontWeight: 700 }}>
+                      <span className="row u-gap-sp-1 text-dng u-fw-700">
                         <CircleX className="ic" aria-hidden="true" />
                         Fail
                       </span>
@@ -397,7 +376,7 @@ export default function ApprovalFlow() {
                   </tr>
                 </tbody>
               </table>
-              <div style={{ padding: "10px 14px", borderTop: "1px solid #D6DEDE", fontSize: "12px", color: "#4A5C5A" }}>
+              <div className="u-padding-10px-14px u-border-top-1px-solid-line fs-xs text-ink-500">
                 Each application's Activity tab shows the proposal, the approval and the letter as three timeline entries.
               </div>
             </div>
@@ -408,17 +387,11 @@ export default function ApprovalFlow() {
           </div>
         </div>
         <div
-          className="card"
-          style={{
-            padding: "16px 20px",
-            display: "grid",
-            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-            gap: "20px",
-            background: "#F7FAFA",
-          }}
+          className="card u-padding-sp-4-sp-5 u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-sp-5 u-bg-hover"
+
         >
           <div>
-            <div className="b" style={{ color: "#0D2A43" }}>
+            <div className="b text-ink-900">
               Where the pieces live
             </div>
             <p className="small muted">
@@ -427,7 +400,7 @@ export default function ApprovalFlow() {
             </p>
           </div>
           <div>
-            <div className="b" style={{ color: "#0D2A43" }}>
+            <div className="b text-ink-900">
               What an agent can never do
             </div>
             <p className="small muted">
@@ -436,7 +409,7 @@ export default function ApprovalFlow() {
             </p>
           </div>
           <div>
-            <div className="b" style={{ color: "#0D2A43" }}>
+            <div className="b text-ink-900">
               Reject path
             </div>
             <p className="small muted">

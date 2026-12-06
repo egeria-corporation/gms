@@ -106,13 +106,13 @@ export function InviteDialog({ draft, title, part, remainingToday, onClose, onSe
   const out = remainingToday !== null && remainingToday <= 0;
   return (
     <Dialog open onClose={onClose} labelledBy="inv-draft-title">
-      <form onSubmit={onSubmit} style={{ display: "contents" }}>
+      <form className="u-display-contents" onSubmit={onSubmit}>
         <div className="hd">
           <div>
-            <h3 id="inv-draft-title" style={{ fontSize: "16px" }}>
+            <h3 className="fs-lg" id="inv-draft-title">
               {t("inviteDraft.inviteSomeoneToHelpWriteThis")}
             </h3>
-            <p className="small muted" style={{ overflowWrap: "anywhere" }}>
+            <p className="small muted u-overflow-wrap-anywhere">
               {title}
               {part ? ` · ${part}` : ""}
             </p>
@@ -125,7 +125,7 @@ export function InviteDialog({ draft, title, part, remainingToday, onClose, onSe
           <Field id="inv-draft-email" label={t("inviteDraft.theirEmailAddress")} required error={problemFor(send.error, "email")} help={t("inviteDraft.typeTheAddressYourselfNothingIs")}>
             <input id="inv-draft-email" className="inp" type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </Field>
-          <ul className="small" style={{ listStyle: "disc", paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "4px" }} aria-label={t("inviteDraft.whatHappens")}>
+          <ul className="small u-list-style-disc u-padding-left-18px u-display-flex u-flex-direction-column u-gap-sp-1" aria-label={t("inviteDraft.whatHappens")}>
             <li>{t("inviteDraft.theyJoinYourWorkspaceAsA")}</li>
             {part ? <li>{t("inviteDraft.assignedOnAccept", { part })}</li> : null}
             <li>{t("inviteDraft.weSendOneEmailWhenYou")}</li>
@@ -162,7 +162,7 @@ export function InviteSentNote({ sent, onDone }: { sent: DraftInvitation; onDone
         <div className="d">
           {sent.emailed ? t("inviteDraft.linkWorksUntil", { date: formatDate(sent.expiresAt) }) : t("inviteDraft.theEmailCouldNotBeSent")}
           {!sent.emailed && sent.acceptUrl ? (
-            <code className="mono" style={{ display: "block", overflowWrap: "anywhere", marginTop: "4px" }}>
+            <code className="mono u-display-block u-overflow-wrap-anywhere u-margin-top-sp-1">
               {sent.acceptUrl}
             </code>
           ) : null}

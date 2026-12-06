@@ -73,13 +73,13 @@ function LinkCard({ settings, workspaceId, onSaved }: { settings: Settings; work
   return (
     <section className="card" aria-labelledby="partner-link">
       <div className="card-h">
-        <h2 id="partner-link" style={{ fontSize: "15px" }} className="row">
+        <h2 id="partner-link" className="row fs-lg">
           <Link2 className="ic" aria-hidden="true" />
           {t("partnerSettings.link.title")}
         </h2>
         {link && <span className="small muted">{t("partnerSettings.link.joined", { count: link.joined })}</span>}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         <p className="small muted">{t("partnerSettings.link.intro")}</p>
         {error !== null && <ErrorBanner error={error} />}
         {!link ? (
@@ -92,12 +92,12 @@ function LinkCard({ settings, workspaceId, onSaved }: { settings: Settings; work
         ) : (
           <>
             <Field id="partner-link-url" label={t("partnerSettings.link.url")} help={t("partnerSettings.link.urlHelp")}>
-              <div className="row" style={{ gap: "8px" }}>
-                <input id="partner-link-url" className="inp mono" readOnly value={link.url} style={{ flex: 1 }} />
+              <div className="row u-gap-sp-2">
+                <input id="partner-link-url" className="inp mono u-flex-1" readOnly value={link.url} />
                 <CopyButton value={link.url} what={t("partnerSettings.link.url")} />
               </div>
             </Field>
-            <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+            <div className="row u-gap-sp-2 u-flex-wrap-wrap">
               <Link to={`/join/${link.token}`} className="btn btn-secondary">
                 {t("partnerSettings.link.open")}
               </Link>
@@ -110,14 +110,14 @@ function LinkCard({ settings, workspaceId, onSaved }: { settings: Settings; work
                 {t("partnerSettings.link.turnOff")}
               </button>
             </div>
-            <form onSubmit={submitLogo} noValidate style={{ display: "flex", flexDirection: "column", gap: "12px", borderTop: "1px solid var(--og-gray-200)", paddingTop: "14px" }} aria-labelledby="partner-logo">
-              <h3 id="partner-logo" style={{ fontSize: "14px" }}>
+            <form className="u-display-flex u-flex-direction-column u-gap-sp-3 u-border-top-1px-solid-og-gray-200 u-padding-top-14px" onSubmit={submitLogo} noValidate aria-labelledby="partner-logo">
+              <h3 className="fs-md" id="partner-logo">
                 {t("partnerSettings.logo.title")}
               </h3>
               {upload.error !== null && <ErrorBanner error={upload.error} title={t("partnerSettings.logo.notSaved")} />}
               {link.logo && (
-                <div className="row" style={{ gap: "12px", alignItems: "center" }}>
-                  <img src={link.logo.url} alt={link.logo.alt} style={{ maxHeight: "56px", maxWidth: "200px", width: "auto", objectFit: "contain", border: "1px solid var(--og-gray-200)", borderRadius: "6px", padding: "4px", background: "var(--og-white)" }} />
+                <div className="row u-gap-sp-3 u-align-items-center">
+                  <img className="u-max-height-sp-14 u-max-width-200px u-width-auto u-object-fit-contain u-border-1px-solid-og-gray-200 u-r-sm u-padding-sp-1 u-background-og-white" src={link.logo.url} alt={link.logo.alt} />
                   <button type="button" className="btn btn-sm btn-secondary" disabled={busy || !settings.canChange} onClick={async () => done(await removeLogo.run())}>
                     <Trash2 className="ic" aria-hidden="true" />
                     {t("partnerSettings.logo.remove")}
@@ -160,13 +160,13 @@ function DirectoryCard({ settings, workspaceId, onSaved }: { settings: Settings;
   return (
     <section className="card" aria-labelledby="partner-directory">
       <div className="card-h">
-        <h2 id="partner-directory" style={{ fontSize: "15px" }} className="row">
+        <h2 id="partner-directory" className="row fs-lg">
           <Handshake className="ic" aria-hidden="true" />
           {t("partnerSettings.listing.title")}
         </h2>
         {listing && <ListingStatus status={listing.status} />}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         <p className="small muted">{t.rich("partnerSettings.listing.intro", { link: (chunks) => <Link to="/partners">{chunks}</Link> })}</p>
         {(ask.error ?? withdraw.error) !== null && <ErrorBanner error={ask.error ?? withdraw.error} />}
         {listing?.status === "pending" && <Notice tone="info" title={t("partnerSettings.listing.pendingNote", { date: formatDate(listing.submittedAt) })} />}
@@ -184,7 +184,7 @@ function DirectoryCard({ settings, workspaceId, onSaved }: { settings: Settings;
             </button>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <form className="u-display-flex u-flex-direction-column u-gap-sp-3" onSubmit={submit} noValidate>
             <Field id="partner-region" label={t("partnerSettings.listing.region")} required help={t("partnerSettings.listing.regionHelp")} error={problemFor(ask.error, "region")}>
               <input id="partner-region" className="inp" value={region} maxLength={100} onChange={(e) => setRegion(e.target.value)} />
             </Field>
@@ -214,14 +214,14 @@ export default function PartnerSettings() {
       <title>{t("partnerSettings.pageTitle", { name: ws.name })}</title>
       <main className="main">
         <PageHeader crumbs={[{ label: ws.name, to: base }, { label: t("partnerSettings.settings") }, { label: t("partnerSettings.title") }]} title={t("partnerSettings.settings")} />
-        <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+        <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
           <SettingsNav base={base} active="partners" />
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
             <section className="card" aria-labelledby="partner-intro">
-              <div className="card-b row" style={{ gap: "12px", alignItems: "flex-start" }}>
+              <div className="card-b row u-gap-sp-3 u-align-items-flex-start">
                 <Handshake className="ic ic-md" aria-hidden="true" />
                 <div>
-                  <h2 id="partner-intro" style={{ fontSize: "16px" }}>
+                  <h2 className="fs-lg" id="partner-intro">
                     {t("partnerSettings.title")}
                   </h2>
                   <p className="small muted">{t("partnerSettings.intro")}</p>
@@ -238,7 +238,7 @@ export default function PartnerSettings() {
             )}
             {s && s.eligible && (
               <>
-                <p className="small muted row" style={{ gap: "6px" }}>
+                <p className="small muted row u-gap-6px">
                   <Info className="ic ic-sm" aria-hidden="true" />
                   {t("partnerSettings.fundsShown", { funds: formatList(t.locale, s.funds.map((f) => f.name)) })}
                 </p>

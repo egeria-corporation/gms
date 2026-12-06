@@ -13,7 +13,7 @@ test("an applicant finds a listing, starts an outside application and saves an a
   await page.context().addCookies([{ name: "gms_lang", value: "es", url: test.info().project.use.baseURL ?? "http://localhost:5179" }]);
   await start(page, "/w/alder-creek");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
-  await expect(page.getByRole("heading", { name: "Solicitudes activas" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lo que sigue" })).toBeVisible();
 
   await test.step("Find funding: an OpenGrants listing, its details, then start the application", async () => {
     await railLink(page, "Buscar financiamiento").click();

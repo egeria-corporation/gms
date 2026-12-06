@@ -110,14 +110,14 @@ function NextThirtyDays({ rows, now }: { rows: TrancheRow[]; now: Date }) {
           <p className="muted small">{t("paymentsCenter.nothingIsScheduledIn")}</p>
         </div>
       )}
-      <ul style={{ display: "flex", flexDirection: "column" }}>
+      <ul className="u-display-flex u-flex-direction-column">
         {upcoming.map((r, i) => (
-          <li key={r.id} style={{ display: "flex", justifyContent: "space-between", gap: "10px", padding: "10px 20px", borderBottom: i < upcoming.length - 1 ? "1px solid var(--og-gray-100)" : undefined, fontSize: "13px" }}>
+          <li className={["u-display-flex u-justify-content-space-between u-gap-10px u-padding-10px-sp-5 fs-sm", i < upcoming.length - 1 ? "u-border-bottom-1px-solid-og-gray-100" : ""].filter(Boolean).join(" ")} key={r.id}>
             <div>
               <div className="b">
                 {r.dueAt ? formatDate(r.dueAt) : t("paymentsCenter.whenItsConditionIs")} · {r.recipient?.name ?? t("paymentsCenter.grantee")}
               </div>
-              <div className="small" style={r.status === "held" ? { color: "var(--s-warn-fg)" } : { color: "var(--og-gray-600)" }}>
+              <div className={r.status === "held" ? "small text-warn" : "small text-ink-500"}>
                 {t("paymentsCenter.tranche", { seq: r.seq, waitsOn: waitsOn(r) })}
               </div>
             </div>
@@ -125,7 +125,7 @@ function NextThirtyDays({ rows, now }: { rows: TrancheRow[]; now: Date }) {
           </li>
         ))}
       </ul>
-      <div className="card-f" style={{ justifyContent: "space-between" }}>
+      <div className="card-f u-justify-content-space-between">
         <span className="small muted">{t("paymentsCenter.totalInWindow")}</span>
         <span className="b">{formatMinor(total)}</span>
       </div>
@@ -140,9 +140,9 @@ function ReadinessExplained() {
       <div className="card-h">
         <h3 id="explained-h">{t("paymentsCenter.readinessExplained")}</h3>
       </div>
-      <div className="card-b" style={{ paddingTop: "8px" }}>
+      <div className="card-b u-padding-top-sp-2">
         <div className="rc">
-          <div className="rc-row rc-pass" style={{ borderTop: 0 }}>
+          <div className="rc-row rc-pass u-border-top-0">
             <CircleCheck className="ic" aria-hidden="true" />
             <div>
               <div className="l">{t("paymentsCenter.pass")}</div>
@@ -167,7 +167,7 @@ function ReadinessExplained() {
             <span></span>
           </div>
         </div>
-        <div className="divider" style={{ margin: "10px 0" }}></div>
+        <div className="divider u-margin-10px-0"></div>
         <p className="small muted">{t("paymentsCenter.sevenChecksRunPer")}</p>
       </div>
     </section>
@@ -189,7 +189,7 @@ function DueItem({ item, row, base, onChanged }: { item: PaymentsCenterItem; row
   return (
     <section className="card" aria-labelledby={`due-${tr.id}`}>
       <div className="card-h">
-        <div className="col" style={{ gap: "4px" }}>
+        <div className="col u-gap-sp-1">
           <div className="row wrap">
             <h3 id={`due-${tr.id}`}>{name}</h3>
             <VerificationBadge verification={row?.recipient?.verification} level={row?.recipient?.verificationLevel} />
@@ -201,14 +201,14 @@ function DueItem({ item, row, base, onChanged }: { item: PaymentsCenterItem; row
             {tr.dueAt ? t("paymentsCenter.due2", { date: formatDate(tr.dueAt) }) : ""}
           </p>
         </div>
-        <div className="col" style={{ alignItems: "flex-end", gap: "4px" }}>
-          <span className="stat-v" style={{ fontSize: "22px" }}>
+        <div className="col u-align-items-flex-end u-gap-sp-1">
+          <span className="stat-v fs-2xl">
             {formatMinor(tr.amountMinor, tr.currency)}
           </span>
           <span className="small muted userback-block">{t("paymentsCenter.to2", { destinationLabel: destinationLabel(item.destination) })}</span>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {item.banner && <HoldBanner banner={item.banner} action={<Link to={`${base}/awards/${item.award.id}/payments`}>{t("paymentsCenter.openTranche")}</Link>} />}
         <ReadinessChecklist checklist={checklistOf(item)} title={t("paymentsCenter.readiness")} />
       </div>
@@ -299,7 +299,7 @@ function MatchDialog({ txn, rows, onClose, onDone }: { txn: BankTransaction; row
             </select>
           </Field>
           <Field id="match-last4" label={t("paymentsCenter.destinationLastFourDigits")} required help={t("paymentsCenter.fromYourBanksRecord")}>
-            <input className="inp userback-block" id="match-last4" inputMode="numeric" maxLength={4} value={last4} onChange={(e) => setLast4(e.target.value.replace(/\D/g, "").slice(0, 4))} style={{ maxWidth: "160px" }} required />
+            <input className="inp userback-block u-max-width-160px" id="match-last4" inputMode="numeric" maxLength={4} value={last4} onChange={(e) => setLast4(e.target.value.replace(/\D/g, "").slice(0, 4))} required />
           </Field>
         </div>
         <div className="ft">
@@ -347,12 +347,12 @@ function Alerts({ alerts, base }: { alerts: PaymentAlert[]; base: string }) {
   const grouped = new Set(groups.flatMap((g) => g.kinds));
   const other = alerts.filter((a) => !grouped.has(a.kind));
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-14px">
       {groups.map((g) => {
         const rows = alerts.filter((a) => g.kinds.includes(a.kind));
         return (
-          <div key={g.title} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            <h3 style={{ fontSize: "13px" }}>
+          <div className="u-display-flex u-flex-direction-column u-gap-sp-2" key={g.title}>
+            <h3 className="fs-sm">
               {g.title} <span className="muted">· {rows.length}</span>
             </h3>
             {rows.length ? <AlertRows alerts={rows} base={base} /> : <p className="muted small">{g.empty}</p>}
@@ -360,8 +360,8 @@ function Alerts({ alerts, base }: { alerts: PaymentAlert[]; base: string }) {
         );
       })}
       {other.length > 0 && (
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <h3 style={{ fontSize: "13px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
+          <h3 className="fs-sm">
             {t.rich("paymentsCenter.paymentsNeedingAttention", { count: other.length, span: (chunks) => <span className="muted">{chunks}</span> })}
           </h3>
           <AlertRows alerts={other} base={base} />
@@ -396,15 +396,15 @@ function Reconcile({ unmatched, matched, rows, feed, base, onMatch }: { unmatche
     );
   }
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+    <div className="u-display-grid u-grid-template-columns-minmax-0-1-6fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
       <section className="card" aria-labelledby="mercury-h">
         <div className="card-h">
-          <h2 id="mercury-h" style={{ fontSize: "16px" }}>
+          <h2 className="fs-lg" id="mercury-h">
             {t("paymentsCenter.mercuryOutboundTransactions")}
           </h2>
           <span className="small muted">{feed.lastSyncAt ? t("paymentsCenter.readOnlySynced", { date: dateTime(feed.lastSyncAt) }) : t("paymentsCenter.readOnly")}</span>
         </div>
-        <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("paymentsCenter.mercuryOutboundTransactionsScrollable")}>
+        <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("paymentsCenter.mercuryOutboundTransactionsScrollable")}>
           <table className="tbl" aria-label={t("paymentsCenter.mercuryOutboundTransactions")}>
             <thead>
               <tr>
@@ -474,10 +474,10 @@ function Reconcile({ unmatched, matched, rows, feed, base, onMatch }: { unmatche
         <div className="card-h">
           <h3 id="unmatched-h">{t("paymentsCenter.unmatchedTranches", { count: waiting.length })}</h3>
         </div>
-        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
           {!waiting.length && <p className="muted small">{t("paymentsCenter.everyTrancheThatIs")}</p>}
           {waiting.map((r) => (
-            <div key={r.id} className="row" style={{ justifyContent: "space-between", gap: "10px" }}>
+            <div key={r.id} className="row u-justify-content-space-between u-gap-10px">
               <div>
                 <Link to={`${base}/awards/${r.awardId}/payments`} className="b">
                   {r.recipient?.name ?? t("paymentsCenter.grantee")}
@@ -508,7 +508,7 @@ function PaymentsLedger({ events, personName }: { events: LedgerEvent[]; personN
     <section className="card" aria-labelledby="ledger-h">
       <div className="card-h">
         <div>
-          <h2 id="ledger-h" style={{ fontSize: "16px" }}>
+          <h2 className="fs-lg" id="ledger-h">
             {t("paymentsCenter.paymentsLedger")}
           </h2>
           <p className="small muted">{t("paymentsCenter.everyReleaseHoldExternal")}</p>
@@ -607,8 +607,8 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
               {d.link.linked && unreachable && <HoldBanner banner={{ cause: "passport_unavailable", tone: "neutral", title: t("paymentsCenter.passportCantBeReached"), detail: t("paymentsCenter.unreachable.detail"), clears: t("paymentsCenter.unreachable.clears") }} />}
 
               {view === "due" && (
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.9fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <div className="u-display-grid u-grid-template-columns-minmax-0-1-9fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                  <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
                     {!d.center.items.length && (
                       <div className="card">
                         <EmptyState icon={CircleCheck} title={t("paymentsCenter.nothingIsDue")}>
@@ -625,7 +625,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                         : t("paymentsCenter.paymentsAreRecordedOne")}
                     </p>
                   </div>
-                  <aside style={{ display: "flex", flexDirection: "column", gap: "16px" }} aria-label={t("paymentsCenter.upcomingPaymentsAndHow")}>
+                  <aside className="u-display-flex u-flex-direction-column u-gap-sp-4" aria-label={t("paymentsCenter.upcomingPaymentsAndHow")}>
                     <NextThirtyDays rows={d.rows} now={appNow()} />
                     <ReadinessExplained />
                   </aside>
@@ -636,14 +636,14 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
               {view === "ledger" && <PaymentsLedger events={d.ledger} personName={(id) => person(id)?.name} />}
 
               {view === "in-flight" && (
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <div className="u-display-grid u-grid-template-columns-minmax-0-1-4fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                  <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
                     <section className="card" aria-labelledby="flight-h">
                       <div className="card-h">
-                        <h2 id="flight-h" style={{ fontSize: "16px" }}>
+                        <h2 className="fs-lg" id="flight-h">
                           {t("paymentsCenter.inFlight")}
                         </h2>
-                        <div className="row" style={{ gap: "10px" }}>
+                        <div className="row u-gap-10px">
                           <span className="small muted">{t("paymentsCenter.withPassport", { count: flying.length })}</span>
                           <button type="button" className="btn btn-sm btn-secondary" aria-busy={refreshed.busy || undefined} onClick={() => { refreshed.start(); page.reload(); }}>
                             <RefreshCw className={refreshed.busy ? "ic spin" : "ic"} aria-hidden="true" />
@@ -652,7 +652,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                           {refreshed.note && <span className="small muted">{refreshed.note}</span>}
                         </div>
                       </div>
-                      <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("paymentsCenter.paymentsInFlightScrollable")}>
+                      <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("paymentsCenter.paymentsInFlightScrollable")}>
                         <table className="tbl" aria-label={t("paymentsCenter.paymentsInFlight")}>
                           <thead>
                             <tr>
@@ -692,11 +692,11 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                     </section>
                     <section className="card" aria-labelledby="settled-h">
                       <div className="card-h">
-                        <h2 id="settled-h" style={{ fontSize: "16px" }}>
+                        <h2 className="fs-lg" id="settled-h">
                           {t("paymentsCenter.settled")}
                         </h2>
                       </div>
-                      <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("paymentsCenter.settledPaymentsScrollable")}>
+                      <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("paymentsCenter.settledPaymentsScrollable")}>
                         <table className="tbl" aria-label={t("paymentsCenter.settledPayments")}>
                           <thead>
                             <tr>
@@ -733,10 +733,10 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                       </div>
                     </section>
                   </div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                  <div className="u-display-flex u-flex-direction-column u-gap-sp-4">
                     <section className="card" aria-labelledby="alerts-h">
                       <div className="card-h">
-                        <h2 id="alerts-h" style={{ fontSize: "16px" }}>
+                        <h2 className="fs-lg" id="alerts-h">
                           {t("paymentsCenter.alerts")}
                         </h2>
                         <span className="small muted">{d.alerts.length}</span>
@@ -747,12 +747,12 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                     </section>
                     <section className="card" aria-labelledby="bank-h">
                       <div className="card-h">
-                        <h2 id="bank-h" style={{ fontSize: "16px" }}>
+                        <h2 className="fs-lg" id="bank-h">
                           {t("paymentsCenter.bankTransactionsToMatch")}
                         </h2>
                         <span className="small muted">{t("paymentsCenter.readOnlyFromMercury")}</span>
                       </div>
-                      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                         {!d.bank.length && <p className="muted small">{t("paymentsCenter.noUnmatchedOutboundTransactions")}</p>}
                         {d.bank.map((b) => (
                           <div key={b.id} className="doc">

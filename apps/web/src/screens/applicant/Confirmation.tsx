@@ -2,6 +2,8 @@
 // Shown right after a submission: what was sent, what was attached from Passport, what happens next.
 import { Link, useParams } from "react-router";
 import { Check, Mail } from "lucide-react";
+import { toJourney, JourneyTimeline } from "../../components/JourneyTimeline.tsx";
+import { Moment } from "../../components/Moment.tsx";
 import type { ApplicantApi } from "../../api/applicant.ts";
 import { useApplicantQuery } from "../../api/applicantHooks.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
@@ -30,8 +32,8 @@ export default function Confirmation() {
     <>
       <title>{t("confirmation.pageTitle", { workspace: ws.name })}</title>
       <ApplicantShell active="Applications">
-        <main className="main" style={{ alignItems: "center" }}>
-          <div className="crumbs" style={{ alignSelf: "flex-start" }}>
+        <main className="main u-align-items-center">
+          <div className="crumbs u-align-self-flex-start">
             <Link to={base}>{t("confirmation.dashboard")}</Link>
             <span>›</span>
             <Link to={`${base}/applications`}>{t("confirmation.applications")}</Link>
@@ -45,28 +47,28 @@ export default function Confirmation() {
                   <Link to={`${base}/applications/${app.id}/edit`}>{t("confirmation.continueEditing")}</Link>
                 </Notice>
               ) : (
-                <div className="card" style={{ width: "100%", maxWidth: "760px", padding: "40px 44px", display: "flex", flexDirection: "column", gap: "22px", alignItems: "center", textAlign: "center", marginTop: "24px" }}>
-                  <span style={{ width: "64px", height: "64px", borderRadius: "50%", background: "var(--s-ok-bg)", color: "var(--s-ok-fg)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <div className="card u-width-100 u-max-width-760px u-padding-sp-10-sp-11 u-display-flex u-flex-direction-column u-gap-22px u-align-items-center u-text-align-center u-margin-top-sp-6">
+                  <span className="u-width-sp-16 u-height-sp-16 u-r-full u-background-s-ok-bg text-ok u-display-inline-flex u-align-items-center u-justify-content-center">
                     <Check className="ic ic-xl" aria-hidden="true" />
                   </span>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
+                  <div className="u-display-flex u-flex-direction-column u-gap-sp-2 u-align-items-center">
                     <FunderChip name={summary?.funder.name} accent={accentOf(summary?.funder.brand)} />
-                    <h1 style={{ fontSize: "26px" }}>{summary?.funder.name ? t("confirmation.submittedTo", { funder: summary.funder.name }) : t("confirmation.submittedToTheFunder")}</h1>
+                    <h1 className="fs-3xl">{summary?.funder.name ? t("confirmation.submittedTo", { funder: summary.funder.name }) : t("confirmation.submittedToTheFunder")}</h1>
                     <p className="muted">{[app.title, summary?.opportunity.title, summary?.stage.label].filter(Boolean).join(" · ")}</p>
                   </div>
-                  <dl className="kv" style={{ gridTemplateColumns: "160px minmax(0, 1fr)", textAlign: "left", width: "100%", maxWidth: "520px", fontSize: "15px" }}>
+                  <dl className="kv u-grid-template-columns-160px-minmax-0-1fr u-text-align-left u-width-100 u-max-width-520px fs-lg">
                     <dt>{t("confirmation.submitted")}</dt>
                     <dd>{formatDate(app.submittedAt)}</dd>
                     <dt>{t("confirmation.applicationId")}</dt>
                     <dd>
-                      <span className="mono" style={{ fontSize: "14px" }}>
+                      <span className="mono fs-md">
                         {app.id}
                       </span>
                     </dd>
                     {app.verificationLevel ? (
                       <>
                         <dt>{t("confirmation.attachedFromPassport")}</dt>
-                        <dd className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+                        <dd className="row u-gap-sp-2 u-flex-wrap-wrap">
                           <LevelBadge level={app.verificationLevel} />
                           <span>{t("confirmation.attestationPayeeStatusBankNameAnd")}</span>
                         </dd>
@@ -74,7 +76,7 @@ export default function Confirmation() {
                     ) : (
                       <>
                         <dt>{t("confirmation.verification")}</dt>
-                        <dd className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+                        <dd className="row u-gap-sp-2 u-flex-wrap-wrap">
                           <VerificationBadge verification={{ source: "self_declared", level: null }} />
                           <span>{t("confirmation.theFunderSeesTheDetailsYou")}</span>
                         </dd>
@@ -87,22 +89,20 @@ export default function Confirmation() {
                       </>
                     )}
                   </dl>
-                  <div style={{ width: "100%", maxWidth: "640px", display: "flex", flexDirection: "column", gap: "10px", textAlign: "left" }}>
+                  <Moment
+                    id={`submitted:${app.id}`}
+                    openWhen
+                    title={summary?.funder.name ? t("moment.withFunder", { funder: summary.funder.name }) : t("moment.withTheFunder")}
+                    closeLabel={t("moment.close")}
+                    nextLabel={t("confirmation.whatHappensNext")}
+                    next={toJourney(status.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))}
+                  />
+                  <div className="u-width-100 u-max-width-640px u-display-flex u-flex-direction-column u-gap-10px u-text-align-left">
                     <span className="eyebrow">{t("confirmation.whatHappensNext")}</span>
-                    <div className="stp" role="group" aria-label={t("confirmation.competitionStages")} style={{ flexWrap: "wrap", rowGap: "8px" }}>
-                      {status.stages.map((s, i) => (
-                        <span key={s.key} style={{ display: "contents" }}>
-                          {i > 0 && <span className={s.state === "upcoming" ? "ln" : "ln done"}></span>}
-                          <div className={s.state === "done" ? "s done" : s.state === "current" ? "s on" : "s"}>
-                            <span className="n">{s.state === "done" ? <Check className="ic ic-sm" aria-hidden="true" /> : i + 1}</span>
-                            {s.label}
-                          </div>
-                        </span>
-                      ))}
-                    </div>
+                    <JourneyTimeline stages={toJourney(status.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))} />
                     <p className="small muted">{summary?.funder.name ? t("confirmation.nextSteps", { funder: summary.funder.name }) : t("confirmation.nextStepsTheFunder")}</p>
                   </div>
-                  <div className="row" style={{ gap: "12px", marginTop: "6px", flexWrap: "wrap", justifyContent: "center" }}>
+                  <div className="row u-gap-sp-3 u-margin-top-6px u-flex-wrap-wrap u-justify-content-center">
                     <Link to={`${base}/applications/${app.id}`} className="btn btn-primary btn-lg">
                       {t("confirmation.viewStatus")}
                     </Link>
@@ -110,7 +110,7 @@ export default function Confirmation() {
                       {t("confirmation.backToDashboard")}
                     </Link>
                   </div>
-                  <p className="notice" style={{ justifyContent: "center" }}>
+                  <p className="notice u-justify-content-center">
                     <Mail className="ic" aria-hidden="true" />
                     {t("confirmation.anAcknowledgmentIsSentToYour")}
                   </p>

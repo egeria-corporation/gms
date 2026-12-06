@@ -28,13 +28,13 @@ function LinkCard() {
   return (
     <section className="card" aria-labelledby="ca-link-h">
       <div className="card-h">
-        <h3 id="ca-link-h" className="row" style={{ gap: "8px" }}>
+        <h3 id="ca-link-h" className="row u-gap-sp-2">
           <BellRing className="ic" aria-hidden="true" />
           {t("connectedApps.title")}
         </h3>
       </div>
       <div className="card-b">
-        <p className="small" style={{ marginTop: 0 }}>
+        <p className="small u-margin-top-0">
           {t("connectedApps.linkCard")}
         </p>
         <Link to={`/w/${ws.handle}/settings/apps`} className="btn btn-sm btn-secondary">

@@ -69,12 +69,12 @@ function InviteForm({ onInvited }: { onInvited: (email: string) => void }) {
   return (
     <form className="card" onSubmit={onSubmit} aria-labelledby="inv-h">
       <div className="card-h">
-        <h2 id="inv-h" style={{ fontSize: "18px" }}>
+        <h2 className="fs-xl" id="inv-h">
           {t("teamAccess.inviteSomeone")}
         </h2>
         <SaveNote state={invite.state} savedText={t("teamAccess.invitationSent")} />
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {invite.error && !problemFor(invite.error, "email") ? <ErrorBanner error={invite.error} /> : null}
         <Field id="inv-email" label={t("teamAccess.email")} required error={problemFor(invite.error, "email")}>
           <input className="inp" id="inv-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="off" />
@@ -98,7 +98,7 @@ function InviteForm({ onInvited }: { onInvited: (email: string) => void }) {
             <input className="inp" id="inv-days" inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value.replace(/\D/g, ""))} />
           </Field>
         )}
-        <button className="btn btn-primary" type="submit" disabled={invite.state === "saving" || !email.trim()} title={!email.trim() ? fillRequiredLabel() : undefined} style={{ alignSelf: "flex-start" }}>
+        <button className="btn btn-primary u-align-self-flex-start" type="submit" disabled={invite.state === "saving" || !email.trim()} title={!email.trim() ? fillRequiredLabel() : undefined}>
           <UserPlus className="ic" aria-hidden="true" />
           {t("teamAccess.sendInvitation")}
         </button>
@@ -127,7 +127,7 @@ export default function TeamAccess() {
     header: t("teamAccess.col.person"),
     sort: (m) => m.name ?? m.email ?? "",
     cell: (m) => (
-      <span className="row" style={{ gap: "8px" }}>
+      <span className="row u-gap-sp-2">
         <Avatar name={m.name ?? m.email ?? "?"} size="sm" />
         <span className="nm">{m.name ?? m.email ?? t("teamAccess.member")}</span>
       </span>
@@ -143,7 +143,7 @@ export default function TeamAccess() {
     header: t("teamAccess.col.mfa"),
     cell: (m) =>
       m.mfaEnrolledAt ? (
-        <span className="row" style={{ gap: "5px", color: "var(--s-ok-fg)", fontWeight: 700 }}>
+        <span className="row u-gap-5px text-ok u-fw-700">
           <ShieldCheck className="ic" aria-hidden="true" />
           {t("teamAccess.enrolled")}
         </span>
@@ -182,7 +182,7 @@ export default function TeamAccess() {
       key: "scopes",
       header: t("teamAccess.col.scopes"),
       cell: (c) => (
-        <span className="row wrap" style={{ gap: "4px", whiteSpace: "normal" }}>
+        <span className="row wrap u-gap-sp-1 u-white-space-normal">
           {c.scopes.map((sc) => (
             <span key={sc} className="tag">
               {sc}
@@ -258,9 +258,9 @@ export default function TeamAccess() {
                   />
 
                   <TabPanel idPrefix="team" tab="members" active={tab}>
-                    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                      <section aria-labelledby="team-h" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                        <h2 id="team-h" style={{ fontSize: "18px" }}>
+                    <div className="u-display-grid u-grid-template-columns-minmax-0-1-6fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                      <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="team-h">
+                        <h2 className="fs-xl" id="team-h">
                           {t("teamAccess.members")}
                         </h2>
                         <DataTable label={t("teamAccess.teamMembers")} columns={memberColumns} rows={staff} rowKey={(m) => m.userId} empty={<EmptyState icon={UserPlus} title={t("teamAccess.justYouSoFar")} />} />
@@ -270,9 +270,9 @@ export default function TeamAccess() {
                   </TabPanel>
 
                   <TabPanel idPrefix="team" tab="consultants" active={tab}>
-                    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                      <section aria-labelledby="cons-h" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                        <h2 id="cons-h" style={{ fontSize: "18px" }}>
+                    <div className="u-display-grid u-grid-template-columns-minmax-0-1-6fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                      <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="cons-h">
+                        <h2 className="fs-xl" id="cons-h">
                           {t("teamAccess.consultants")}
                         </h2>
                         <p className="small muted">{t("teamAccess.outsideHelpSeesOnlyTheApplications")}</p>
@@ -296,7 +296,7 @@ export default function TeamAccess() {
                     <section className="card" aria-labelledby="access-h">
                       <div className="card-h">
                         <div>
-                          <h2 id="access-h" style={{ fontSize: "18px" }}>
+                          <h2 className="fs-xl" id="access-h">
                             {t("teamAccess.fundersWithAccess")}
                           </h2>
                           <p className="small muted">{t("teamAccess.fundersThatCanReadTheRecord")}</p>
@@ -310,8 +310,8 @@ export default function TeamAccess() {
                       {consents.length === 0 ? (
                         <div className="card-b muted">{t("teamAccess.noFunderHasAccessYetSubmitting")}</div>
                       ) : (
-                        <div className="tbl-wrap" style={{ border: "0", borderRadius: "0" }} tabIndex={0} role="region" aria-label={t("teamAccess.fundersWithAccessScrollable")}>
-                          <table className="tbl" style={{ fontSize: "14px" }}>
+                        <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("teamAccess.fundersWithAccessScrollable")}>
+                          <table className="tbl fs-md">
                             <caption className="sr">{t("teamAccess.fundersThatCanReadYourPassport")}</caption>
                             <thead>
                               <tr>
@@ -326,12 +326,12 @@ export default function TeamAccess() {
                             </thead>
                             <tbody>
                               {consents.map((c) => (
-                                <tr key={c.id} style={{ opacity: c.revokedAt ? 0.7 : 1 }}>
+                                <tr className={[c.revokedAt ? "u-opacity-0-7" : "u-opacity-1"].filter(Boolean).join(" ")} key={c.id}>
                                   <td>
                                     <FunderChip name={c.funder.name} />
                                   </td>
-                                  <td style={{ whiteSpace: "normal" }}>{canRead(c)}</td>
-                                  <td style={{ whiteSpace: "normal" }}>{BASIS[c.basis]}</td>
+                                  <td className="u-white-space-normal">{canRead(c)}</td>
+                                  <td className="u-white-space-normal">{BASIS[c.basis]}</td>
                                   <td>{formatDate(c.grantedAt)}</td>
                                   <td>
                                     {c.revokedAt ? (
@@ -354,10 +354,10 @@ export default function TeamAccess() {
                   </TabPanel>
 
                   <TabPanel idPrefix="team" tab="agents" active={tab}>
-                    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                        <section aria-labelledby="agents-h" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                          <h2 id="agents-h" style={{ fontSize: "18px" }}>
+                    <div className="u-display-grid u-grid-template-columns-minmax-0-1-6fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+                      <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
+                        <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="agents-h">
+                          <h2 className="fs-xl" id="agents-h">
                             {t("teamAccess.agents")}
                           </h2>
                           {!access.admin && <p className="small muted">{t("access.adminDisconnects")}</p>}
@@ -377,14 +377,14 @@ export default function TeamAccess() {
                         <section className="card" aria-labelledby="agent-h">
                           <div className="card-h">
                             <div>
-                              <h2 id="agent-h" style={{ fontSize: "18px" }}>
+                              <h2 className="fs-xl" id="agent-h">
                                 {t("teamAccess.agentRequests")}
                               </h2>
                               <p className="small muted">{t("teamAccess.agentsCanDraftAndFillSubmitting")}</p>
                             </div>
                             {pending.length > 0 && <span className="bdg bdg-agent">{t("teamAccess.waitingCount", { count: pending.length })}</span>}
                           </div>
-                          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                          <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
                             {decide.error ? <ErrorBanner error={decide.error} /> : null}
                             {approvals.length === 0 && <p className="muted">{t("teamAccess.nothingIsWaitingForApproval")}</p>}
                             {approvals.map((a) => (
@@ -392,7 +392,7 @@ export default function TeamAccess() {
                                 <div className="hd">
                                   <Bot className="ic" aria-hidden="true" />
                                   <span>{a.requestedBy.clientId ?? t("teamAccess.connectedAgent")}</span>
-                                  <span style={{ marginLeft: "auto", fontWeight: 400 }}>{timeAgo(a.createdAt)}</span>
+                                  <span className="u-margin-left-auto u-font-weight-400">{timeAgo(a.createdAt)}</span>
                                 </div>
                                 <div className="bd">
                                   <div>
@@ -441,10 +441,10 @@ export default function TeamAccess() {
                         <div className="card-h">
                           <h3 id="let-agent-h">{t("teamAccess.letYourAgentApply")}</h3>
                         </div>
-                        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                        <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                           <p>{t("teamAccess.anAgentCanFindFundingStart")}</p>
                           <p className="help">{t("teamAccess.submittingAnApplicationAcceptingAnAward")}</p>
-                          <Link to="/agents" className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+                          <Link to="/agents" className="btn btn-secondary u-align-self-flex-start">
                             {t("teamAccess.howAgentsConnect")}
                           </Link>
                         </div>
@@ -454,7 +454,7 @@ export default function TeamAccess() {
 
                   <Dialog open={!!revoking} onClose={() => setRevoking(null)} labelledBy="rv-title">
                     <div className="hd">
-                      <h3 id="rv-title" style={{ fontSize: "16px" }}>
+                      <h3 className="fs-lg" id="rv-title">
                         {revoking?.funder.name ? t("teamAccess.removeAccessQ", { funder: revoking.funder.name }) : t("teamAccess.removeAccessQThisFunder")}
                       </h3>
                       <button className="iconbtn" type="button" aria-label={t("teamAccess.close")} onClick={() => setRevoking(null)}>

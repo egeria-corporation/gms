@@ -40,6 +40,7 @@ import type { Verification } from "../api/types.ts";
 import type { InvitationStatus } from "../api/directAwards.ts";
 import type { AgreementStatus, ApplicationStatus, AwardStatus, RequirementStatus, SubmissionStatus, TrancheStatus } from "@gms/workflow";
 
+import { useEffect, useRef, useState } from "react";
 import { translator, type Key } from "../i18n/index.tsx";
 
 const t = translator("shared");
@@ -185,9 +186,29 @@ export function statusLook(kind: StatusKind, status: string): StatusLook {
 }
 
 export function StatusBadge({ kind, status, large = false, label }: { kind: StatusKind; status: string; large?: boolean; label?: string }) {
+  const shown = useRef(status);
+  const [leaving, setLeaving] = useState<string | null>(null);
+  useEffect(() => {
+    if (shown.current === status) return;
+    const previous = shown.current;
+    shown.current = status;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setLeaving(previous);
+    const id = window.setTimeout(() => setLeaving(null), 200);
+    return () => window.clearTimeout(id);
+  }, [status]);
+  return (
+    <span className="bdg-swap">
+      {leaving && <BadgeFace kind={kind} status={leaving} large={large} className="is-out" />}
+      <BadgeFace kind={kind} status={status} large={large} label={label} className={leaving ? "is-in" : ""} />
+    </span>
+  );
+}
+
+function BadgeFace({ kind, status, large, label, className }: { kind: StatusKind; status: string; large: boolean; label?: string; className: string }) {
   const { icon: Icon, label: text, tone } = statusLook(kind, status);
   return (
-    <span className={`bdg bdg-${tone}${large ? " bdg-lg" : ""}`}>
+    <span className={`bdg bdg-${tone}${large ? " bdg-lg" : ""} ${className}`}>
       <Icon className="ic" aria-hidden="true" />
       {label ?? text}
     </span>

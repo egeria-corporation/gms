@@ -11,78 +11,38 @@ export default function EmailAck() {
     <>
       <title>{t("emailAck.emailApplicationReceived")}</title>
       <div
-        className="gms email"
+        className="gms email u-width-640px u-min-height-100vh u-margin-0-auto u-display-flex u-flex-direction-column"
         style={
-          {
-            "--tenant": "#1F6F8B",
-            "--on-tenant": "#FFFFFF",
-            width: "640px",
-            minHeight: "100vh",
-            margin: "0 auto",
-            display: "flex",
-            flexDirection: "column",
-          } as CSSProperties
+          { "--tenant": "var(--tenant-default)", "--on-tenant": "var(--surface)" } as CSSProperties
         }
       >
-        <div
-          style={{
-            padding: "14px 28px",
-            background: "#F7FAFA",
-            borderBottom: "1px solid #D6DEDE",
-            fontSize: "13px",
-            color: "#4A5C5A",
-            display: "flex",
-            flexDirection: "column",
-            gap: "4px",
-          }}
+        <div className="u-padding-14px-sp-7 u-bg-hover u-border-bottom-1px-solid-line fs-sm text-ink-500 u-display-flex u-flex-direction-column u-gap-sp-1"
         >
           <div>
-            {t.rich("emailAck.subjectWeReceivedYourApplication", { span: (chunks) => <span className="b" style={{ color: "#1E2D2B" }}>{chunks}</span> })}
+            {t.rich("emailAck.subjectWeReceivedYourApplication", { span: (chunks) => <span className="b text-ink-700">{chunks}</span> })}
           </div>
           <div>
-            {t.rich("emailAck.toMariaSantosMariaAldercreekfs", { span: (chunks) => <span className="b" style={{ color: "#1E2D2B" }}>{chunks}</span>, span2: (chunks) => <span className="b" style={{ color: "#1E2D2B" }}>{chunks}</span> })}
+            {t.rich("emailAck.toMariaSantosMariaAldercreekfs", { span: (chunks) => <span className="b text-ink-700">{chunks}</span>, span2: (chunks) => <span className="b text-ink-700">{chunks}</span> })}
           </div>
         </div>
         <div className="hd">
-          {t.rich("emailAck.rcfRiverbendCommunityFoundation", { span: (chunks) => <span
-            style={{
-              width: "36px",
-              height: "36px",
-              borderRadius: "8px",
-              // Outlined in the header's own text color: a translucent white plate failed contrast (as .pub-hd .mark).
-              background: "transparent",
-              border: "1.5px solid currentColor",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "12px",
-              letterSpacing: ".04em",
-            }}
+          {t.rich("emailAck.rcfRiverbendCommunityFoundation", { span: (chunks) => <span className="u-width-sp-9 u-height-sp-9 u-r-sm bg-clear u-border-1-5px-solid-currentcolor u-display-inline-flex u-align-items-center u-justify-content-center fs-xs u-letter-spacing-04em"
           >{chunks}</span> })}
         </div>
         <div className="bd">
-          <h2 style={{ fontSize: "20px" }}>{t("emailAck.weReceivedYourApplication")}</h2>
+          <h2 className="fs-2xl">{t("emailAck.weReceivedYourApplication")}</h2>
           <p>{t("emailAck.helloMaria")}</p>
           <p>
             {t.rich("emailAck.alderCreekFamilyServicesSubmitted", { span: (chunks) => <span className="b">{chunks}</span>, span2: (chunks) => <span className="b">{chunks}</span> })}
           </p>
           <div
-            className="card"
-            style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "8px", background: "#F7FAFA" }}
+            className="card u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-sp-2 u-bg-hover"
+
           >
-            <div className="b" style={{ fontSize: "14px", color: "#0D2A43" }}>
+            <div className="b fs-md text-ink-900">
               {t("emailAck.whatHappensNext")}
             </div>
-            <ol
-              style={{
-                listStyle: "decimal",
-                paddingLeft: "20px",
-                fontSize: "14px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "4px",
-                color: "#1E2D2B",
-              }}
+            <ol className="u-list-style-decimal u-padding-left-sp-5 fs-md u-display-flex u-flex-direction-column u-gap-sp-1 text-ink-700"
             >
               <li>{t("emailAck.screeningForEligibilityAndCompleteness")}</li>
               <li>{t("emailAck.reviewByTheCommunityHealth")}</li>
@@ -98,7 +58,7 @@ export default function EmailAck() {
             {t("emailAck.viewApplicationStatus")}
             <ArrowRight className="ic" aria-hidden="true" />
           </Link>
-          <div className="doc" style={{ marginTop: "4px" }}>
+          <div className="doc u-margin-top-sp-1">
             <span className="ft ft-pdf">PDF</span>
             <div className="grow">
               <div className="nm">{t("emailAck.applicationSnapshotApp01hzx4Pdf")}</div>
@@ -120,11 +80,11 @@ export default function EmailAck() {
               </div>
             </div>
           </div>
-          <p style={{ fontSize: "14px", color: "#4A5C5A" }}>
+          <p className="fs-md text-ink-500">
             {t("emailAck.questionsReplyToThisEmail")}
           </p>
         </div>
-        <div className="ft" style={{ marginTop: "auto" }}>
+        <div className="ft u-margin-top-auto">
           <span>{t("emailAck.sentByOpengrantsGmsOn")}</span>
           <span>
             {t.rich("emailAck.manageNotificationsGmsOpengrantsIo", { link: (chunks) => <Link to="/notifications">{chunks}</Link> })}

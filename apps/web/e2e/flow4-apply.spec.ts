@@ -2,7 +2,7 @@
 // Flow 4 — Applicant: apply. Opportunity page → Apply → sign in → onboarding →
 // find funding → start → editor (prefilled fields, assign the budget to a consultant, insert from
 // the library, validation) → submit → confirmation → status.
-import { expect, start, test } from "./helpers.ts";
+import { dismissMoment, expect, start, test } from "./helpers.ts";
 
 test("applicant applies", async ({ app: page }) => {
   await start(page, "/workspaces");
@@ -84,14 +84,16 @@ test("applicant applies", async ({ app: page }) => {
   });
 
   await test.step("submit: the readiness check, then confirmation", async () => {
-    await page.getByRole("button", { name: "Submit…" }).click();
+    await page.getByRole("button", { name: "Review and submit" }).click();
     const ready = page.getByRole("dialog", { name: "Ready to submit?" });
     // An unknown eligibility rule never blocks: a program officer reviews it.
     await expect(ready.getByRole("status")).toContainText("2 of 3 checks pass · 1 unknown");
     await expect(ready).toContainText("Level L3 and your attestation are attached at submission");
     await ready.getByRole("button", { name: "Submit application" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Submitted to Riverbend Community Foundation" })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "It's with Riverbend Community Foundation." })).toBeVisible();
     await expect(page.locator("main")).toContainText(/L3\s*attestation\s*·\s*payee status \(bank name and last four digits only\)/);
+    await dismissMoment(page);
   });
 
   await test.step("the status page shows where it stands", async () => {

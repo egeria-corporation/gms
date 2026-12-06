@@ -11,84 +11,53 @@ export default function EmailPaymentSent() {
     <>
       <title>{t("emailPaymentSent.emailPaymentSent")}</title>
       <div
-        className="gms email"
+        className="gms email u-width-640px u-min-height-100vh u-margin-0-auto u-display-flex u-flex-direction-column"
         style={
-          {
-            "--tenant": "#1F6F8B",
-            "--on-tenant": "#FFFFFF",
-            width: "640px",
-            minHeight: "100vh",
-            margin: "0 auto",
-            display: "flex",
-            flexDirection: "column",
-          } as CSSProperties
+          { "--tenant": "var(--tenant-default)", "--on-tenant": "var(--surface)" } as CSSProperties
         }
       >
-        <div
-          style={{
-            padding: "14px 28px",
-            background: "#F7FAFA",
-            borderBottom: "1px solid #D6DEDE",
-            fontSize: "13px",
-            color: "#4A5C5A",
-            display: "flex",
-            flexDirection: "column",
-            gap: "4px",
-          }}
+        <div className="u-padding-14px-sp-7 u-bg-hover u-border-bottom-1px-solid-line fs-sm text-ink-500 u-display-flex u-flex-direction-column u-gap-sp-1"
         >
           <div>
-            {t.rich("emailPaymentSent.subjectPaymentSent75000", { span: (chunks) => <span className="b" style={{ color: "#1E2D2B" }}>{chunks}</span> })}
+            {t.rich("emailPaymentSent.subjectPaymentSent75000", { span: (chunks) => <span className="b text-ink-700">{chunks}</span> })}
           </div>
           <div>
-            {t.rich("emailPaymentSent.toAlderCreekFamilyServices", { span: (chunks) => <span className="b" style={{ color: "#1E2D2B" }}>{chunks}</span>, span2: (chunks) => <span className="b" style={{ color: "#1E2D2B" }}>{chunks}</span> })}
+            {t.rich("emailPaymentSent.toAlderCreekFamilyServices", { span: (chunks) => <span className="b text-ink-700">{chunks}</span>, span2: (chunks) => <span className="b text-ink-700">{chunks}</span> })}
           </div>
         </div>
         <div className="hd">
-          {t.rich("emailPaymentSent.rcfRiverbendCommunityFoundation", { span: (chunks) => <span
-            style={{
-              width: "36px",
-              height: "36px",
-              borderRadius: "8px",
-              // Outlined in the header's own text color: a translucent white plate failed contrast (as .pub-hd .mark).
-              background: "transparent",
-              border: "1.5px solid currentColor",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "12px",
-              letterSpacing: ".04em",
-            }}
+          {t.rich("emailPaymentSent.rcfRiverbendCommunityFoundation", { span: (chunks) => <span className="u-width-sp-9 u-height-sp-9 u-r-sm bg-clear u-border-1-5px-solid-currentcolor u-display-inline-flex u-align-items-center u-justify-content-center fs-xs u-letter-spacing-04em"
           >{chunks}</span> })}
         </div>
         <div className="bd">
-          <div className="row" style={{ gap: "8px" }}>
+          <div className="row u-gap-sp-2">
             <span className="bdg bdg-info bdg-lg">
               <Send className="ic" aria-hidden="true" />
               {t("emailPaymentSent.paymentInitiated")}
             </span>
             <span className="small muted">{t("emailPaymentSent.grantAwd01j2q7Tranche1")}</span>
           </div>
-          <h2 style={{ fontSize: "20px" }}>{t("emailPaymentSent.n75000IsOnIts")}</h2>
+          <h2 className="fs-2xl">{t("emailPaymentSent.n75000IsOnIts")}</h2>
           <p>{t("emailPaymentSent.helloAlderCreekTeam")}</p>
           <p>
             {t.rich("emailPaymentSent.riverbendCommunityFoundationReleasedThe", { span: (chunks) => <span className="b">{chunks}</span> })}
           </p>
-          <div className="amounts" style={{ fontSize: "14px" }}>
+          <div className="amounts fs-md">
             <div>
               <div className="small muted b">{t("emailPaymentSent.amount")}</div>
-              <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "22px", color: "#0D2A43" }}>$75,000</div>
+              <div className="u-font-family-font-display u-fw-700 fs-2xl text-ink-900">$75,000</div>
               <div className="small muted">{t("emailPaymentSent.tranche1Of3On")}</div>
             </div>
             <div>
               <div className="small muted b">{t("emailPaymentSent.sent")}</div>
-              <div className="b" style={{ marginTop: "4px" }}>
+              <div className="b u-margin-top-sp-1">
                 {t("emailPaymentSent.may252027Ach")}
               </div>
               <div className="small muted">{t("emailPaymentSent.expectedToSettleTheSame")}</div>
             </div>
             <div>
               <div className="small muted b">{t("emailPaymentSent.destination")}</div>
-              <div className="b" style={{ marginTop: "4px" }}>
+              <div className="b u-margin-top-sp-1">
                 {t("emailPaymentSent.riverCityCreditUnion4821")}
               </div>
               <div className="small muted">{t("emailPaymentSent.verifiedInPassportLevelL3")}</div>
@@ -110,11 +79,11 @@ export default function EmailPaymentSent() {
             {t("emailPaymentSent.viewPayment")}
             <ArrowRight className="ic" aria-hidden="true" />
           </Link>
-          <p style={{ fontSize: "13px", color: "#4A5C5A" }}>
+          <p className="fs-sm text-ink-500">
             {t("emailPaymentSent.passportDisbursementIdPay01j3k9")}
           </p>
         </div>
-        <div className="ft" style={{ marginTop: "auto" }}>
+        <div className="ft u-margin-top-auto">
           <span>{t("emailPaymentSent.sentByOpengrantsGmsOn")}</span>
           <span>
             {t.rich("emailPaymentSent.manageNotificationsGmsOpengrantsIo", { link: (chunks) => <Link to="/notifications">{chunks}</Link> })}

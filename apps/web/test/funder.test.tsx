@@ -45,7 +45,7 @@ describe("dashboard", () => {
     expect(await screen.findByText("Harbor Light Shelter · destination change pending")).toBeInTheDocument();
     expect(await screen.findByRole("checkbox", { name: /Done: Countersign the Alder Creek agreement/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ledger" })).toHaveAttribute("href", "/w/riverbend/payments/ledger");
-    const header = screen.getByRole("heading", { level: 1, name: "Dashboard" }).closest(".ph") as HTMLElement;
+    const header = screen.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening), Dana/ }).closest(".ph") as HTMLElement;
     expect(within(header).getByRole("link", { name: "New opportunity" })).toHaveClass("btn-primary");
     expect(within(header).queryByRole("link", { name: "Programs" })).not.toBeInTheDocument();
     expect(header.textContent).toMatch(/\d+ open competitions?/);
@@ -257,6 +257,8 @@ describe("panel", () => {
     // Committing is final, so it is confirmed first.
     await userEvent.click(within(await screen.findByRole("dialog", { name: /Commit \d+ decisions?\?/ })).getByRole("button", { name: "Commit decisions" }));
     expect(await screen.findByText("1 decision committed")).toBeInTheDocument();
+    const published = await screen.findByRole("dialog", { name: "The decisions are in." }).catch(() => null);
+    if (published) await userEvent.keyboard("{Escape}");
     await userEvent.click(screen.getByRole("link", { name: "Open award for Harbor Light Shelter" }));
     expect(await screen.findByRole("heading", { level: 2, name: "Shelter Health Liaison" })).toBeInTheDocument();
     expect(await services.api.listAwards()).toHaveLength(2);

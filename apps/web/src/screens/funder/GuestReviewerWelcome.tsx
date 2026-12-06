@@ -31,7 +31,7 @@ export function GuestFrame({ title, funder, children }: { title: string; funder:
             <span className="role">{t("guestReviewerWelcome.guestReviewer")}</span>
           </span>
           {me && (
-            <div className="row" style={{ marginLeft: "auto" }}>
+            <div className="row u-margin-left-auto">
               <Link to="/account/agents" className="av av-t">
                 <span aria-hidden="true">{initialsOf(me.email)}</span>
                 <span className="sr">{t("guestReviewerWelcome.account", { email: me.email })}</span>
@@ -39,7 +39,7 @@ export function GuestFrame({ title, funder, children }: { title: string; funder:
             </div>
           )}
         </header>
-        <main className="main" style={{ maxWidth: "760px", width: "100%", margin: "0 auto" }}>
+        <main className="main u-max-width-760px u-width-100 u-margin-0-auto">
           {children}
         </main>
       </div>
@@ -87,17 +87,17 @@ function Welcome({ workspaceId }: { workspaceId: string }) {
   const comp = w.competitions[0];
   return (
     <section className="card" aria-labelledby="gw-title">
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-18px">
         <div>
           <span className="eyebrow">{t("guestReviewerWelcome.youAreReviewingFor", { name: w.funder.name })}</span>
-          <h1 id="gw-title" style={{ fontSize: "22px", marginTop: "4px" }}>
+          <h1 className="fs-2xl u-margin-top-sp-1" id="gw-title">
             {t("guestReviewerWelcome.welcomeThankYouFor")}
           </h1>
-          <p className="muted" style={{ marginTop: "6px" }}>
+          <p className="muted u-margin-top-6px">
             {t("guestReviewerWelcome.youAreAGuest")}
           </p>
         </div>
-        <dl className="kv" style={{ fontSize: "14px" }}>
+        <dl className="kv fs-md">
           <dt>{t("guestReviewerWelcome.funder")}</dt>
           <dd>{w.funder.name}</dd>
           <dt>{t("guestReviewerWelcome.competition")}</dt>
@@ -107,7 +107,7 @@ function Welcome({ workspaceId }: { workspaceId: string }) {
             {w.submitted > 0 ? t("guestReviewerWelcome.assignedSubmitted", { assigned: w.assigned, submitted: w.submitted }) : t("guestReviewerWelcome.assignedToYou", { assigned: w.assigned })}
           </dd>
           <dt>{t("guestReviewerWelcome.due")}</dt>
-          <dd className="row" style={{ gap: "6px" }}>
+          <dd className="row u-gap-6px">
             <CalendarClock className="ic ic-sm" aria-hidden="true" />
             {w.dueAt ? formatDate(w.dueAt) : t("guestReviewerWelcome.noDueDateSet")}
           </dd>
@@ -123,7 +123,7 @@ function Welcome({ workspaceId }: { workspaceId: string }) {
           </div>
         </div>
         {w.done ? (
-          <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+          <div className="row u-gap-10px u-flex-wrap-wrap">
             <span className="bdg bdg-ok">
               <CircleCheck className="ic" aria-hidden="true" />
               {t("guestReviewerWelcome.allReviewsSubmitted", { submitted: w.submitted })}

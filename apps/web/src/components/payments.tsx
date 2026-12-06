@@ -116,7 +116,7 @@ export function ReleaseDialog({ readiness, awardTitle, recipientName, onClose, o
             <dd>{tr("payments.opengrantsPassportFeesPaidBy")}</dd>
           </dl>
           <Field id="release-rail" label={tr("payments.rail")} help={tr("payments.autoLetsPassportChooseInstant")}>
-            <select className="sel" id="release-rail" value={rail} onChange={(e) => setRail(e.target.value as typeof rail)} style={{ maxWidth: "240px" }}>
+            <select className="sel u-max-width-240px" id="release-rail" value={rail} onChange={(e) => setRail(e.target.value as typeof rail)}>
               <option value="auto">{tr("payments.auto")}</option>
               <option value="standard">{tr("payments.standard")}</option>
               <option value="instant">{tr("payments.instant")}</option>
@@ -134,7 +134,7 @@ export function ReleaseDialog({ readiness, awardTitle, recipientName, onClose, o
         </div>
         <div className="ft">
           {blocked && (
-            <span className="err-msg" style={{ marginRight: "auto" }}>
+            <span className="err-msg u-margin-right-auto">
               <Ban className="ic" aria-hidden="true" />
               {blocked}
             </span>

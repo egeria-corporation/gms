@@ -64,7 +64,7 @@ export function SecretOnce({ title, label, value, extra, onClose }: { title: str
         {extra}
         <Field id="secret-value" label={label}>
           <div className="row">
-            <input className="inp mono" id="secret-value" value={value} readOnly style={{ fontSize: "12px" }} />
+            <input className="inp mono fs-xs" id="secret-value" value={value} readOnly />
             <CopyButton value={value} what={label.toLowerCase()} />
           </div>
         </Field>
@@ -93,7 +93,7 @@ function ConnectedAgents() {
           <p className="small muted">{t("settingsMcp.anAgentActsAs")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {list.status === "loading" && <Loading label={t("settingsMcp.loadingConnectedAgents")} />}
         {(list.status === "error" || revoke.error !== null) && <ErrorBanner error={list.error ?? revoke.error} onRetry={list.reload} />}
         {list.data?.map((c) => (
@@ -101,15 +101,15 @@ function ConnectedAgents() {
             <div className="hd">
               <Bot className="ic" aria-hidden="true" />
               <span>{c.clientName ?? c.clientId}</span>
-              <span className="small" style={{ fontWeight: 400 }}>
+              <span className="small u-font-weight-400">
                 {c.mine ? t("settingsMcp.connectedByYou") : t("settingsMcp.connectedBy", { name: person(c.userId)?.name ?? t("settingsMcp.aTeammate") })}
               </span>
-              <span className="small" style={{ marginLeft: "auto", fontWeight: 400 }}>
+              <span className="small u-margin-left-auto u-font-weight-400">
                 {c.lastUsedAt ? t("settingsMcp.lastUsed", { timeAgo: timeAgo(c.lastUsedAt) }) : t("settingsMcp.neverUsed")}
               </span>
             </div>
             <div className="bd">
-              <div className="row wrap" style={{ gap: "4px" }}>
+              <div className="row wrap u-gap-sp-1">
                 {c.scopes.map((s) => (
                   <span key={s} className="tag">
                     {s}
@@ -138,7 +138,7 @@ function ServerTools({ server, onSaved }: { server: McpServer; onSaved: () => vo
   const current = allowed ?? server.allowedTools;
   const toggle = (item: RemoteTool) => setAllowed(current.includes(item.name) ? current.filter((n) => n !== item.name) : [...current, item.name]);
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-2">
       {tools.status === "loading" && <Loading label={t("settingsMcp.listingTools")} />}
       {(tools.status === "error" || save.error !== null) && <ErrorBanner error={tools.error ?? save.error} />}
       {tools.data?.map((item) => (
@@ -154,8 +154,8 @@ function ServerTools({ server, onSaved }: { server: McpServer; onSaved: () => vo
       {allowed !== null && (
         <button
           type="button"
-          className="btn btn-sm btn-primary"
-          style={{ alignSelf: "flex-start" }}
+          className="btn btn-sm btn-primary u-align-self-flex-start"
+
           disabled={save.state === "saving"}
           onClick={async () => {
             if (await save.run(allowed)) {
@@ -219,12 +219,12 @@ function McpServers() {
           <p className="small muted">{t("settingsMcp.sourcesTheAssistantMay")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {list.status === "loading" && <Loading label={t("settingsMcp.loadingServers")} />}
         {(list.status === "error" || remove.error !== null) && <ErrorBanner error={list.error ?? remove.error} onRetry={list.reload} />}
         {list.data?.map((s) => (
           <div key={s.id} className="cmt">
-            <div className="row wrap" style={{ justifyContent: "space-between" }}>
+            <div className="row wrap u-justify-content-space-between">
               <div>
                 <div className="b">{s.name}</div>
                 <div className="small muted mono">{s.url}</div>
@@ -244,8 +244,8 @@ function McpServers() {
         ))}
         {list.data && !list.data.length && <p className="muted small">{t("settingsMcp.noServersRegistered")}</p>}
         <form
-          className="col"
-          style={{ gap: "12px" }}
+          className="col u-gap-sp-3"
+
           onSubmit={async (e) => {
             e.preventDefault();
             const out = await register.run();
@@ -264,13 +264,13 @@ function McpServers() {
               <input className="inp" id="srv-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("settingsMcp.eGStateGrants")} />
             </Field>
             <Field id="srv-url" label={t("settingsMcp.serverUrl")} required>
-              <input className="inp mono" id="srv-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={URL_EXAMPLE.mcp} style={{ fontSize: "12px" }} />
+              <input className="inp mono fs-xs" id="srv-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={URL_EXAMPLE.mcp} />
             </Field>
           </div>
           <Field id="srv-auth" label={t("settingsMcp.authorizationHeaderOptional")} help={t("settingsMcp.storedEncryptedAndNever")}>
             <input className="inp" id="srv-auth" type="password" autoComplete="off" value={auth} onChange={(e) => setAuth(e.target.value)} />
           </Field>
-          <button type="submit" className="btn btn-secondary" style={{ alignSelf: "flex-start" }} disabled={!name.trim() || !url.trim() || register.state === "saving"} title={!name.trim() || !url.trim() ? fillRequiredLabel() : undefined}>
+          <button type="submit" className="btn btn-secondary u-align-self-flex-start" disabled={!name.trim() || !url.trim() || register.state === "saving"} title={!name.trim() || !url.trim() ? fillRequiredLabel() : undefined}>
             <Plus className="ic" aria-hidden="true" />
             {t("settingsMcp.registerServer")}
           </button>
@@ -306,7 +306,7 @@ function Connectors() {
       <div className="card-h">
         <h3 id="integrations-h">{t("settingsMcp.integrations")}</h3>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-4">
         {mercuryOff ? (
           <Notice tone="neu" title={t("settingsMcp.mercuryReconciliationIsNot")}>
             {t("settingsMcp.itNeedsToBe")}
@@ -317,7 +317,7 @@ function Connectors() {
         {(page.status === "error" || connect.error !== null || sync.error !== null || disconnect.error !== null) && <ErrorBanner error={page.error ?? connect.error ?? sync.error ?? disconnect.error} onRetry={page.reload} />}
         {mercury && (
           <div className="cmt">
-            <div className="row wrap" style={{ justifyContent: "space-between" }}>
+            <div className="row wrap u-justify-content-space-between">
               <div>
                 <div className="b">{t("settingsMcp.mercuryReadOnlyReconciliation")}</div>
                 <div className="small muted">{t("settingsMcp.listsOutboundTransactionsSo")}</div>
@@ -348,7 +348,7 @@ function Connectors() {
                   }
                 }}
               >
-                <input className="inp" type="password" autoComplete="off" aria-label={t("settingsMcp.mercuryReadOnlyApi")} placeholder={t("settingsMcp.readOnlyApiToken")} value={token} onChange={(e) => setToken(e.target.value)} style={{ maxWidth: "320px" }} />
+                <input className="inp u-max-width-320px" type="password" autoComplete="off" aria-label={t("settingsMcp.mercuryReadOnlyApi")} placeholder={t("settingsMcp.readOnlyApiToken")} value={token} onChange={(e) => setToken(e.target.value)} />
                 <button type="submit" className="btn btn-secondary" disabled={token.trim().length < 8 || connect.state === "saving"} title={token.trim().length < 8 ? fillRequiredLabel() : undefined}>
                   {t("settingsMcp.connectMercury")}
                 </button>
@@ -387,7 +387,7 @@ function ApiClients() {
           <ErrorBanner error={list.error ?? revoke.error} onRetry={list.reload} />
         </div>
       )}
-      <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("settingsMcp.apiClientsScrollable")}>
+      <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("settingsMcp.apiClientsScrollable")}>
         <table className="tbl" aria-label={t("settingsMcp.apiClients")}>
           <thead>
             <tr>
@@ -403,7 +403,7 @@ function ApiClients() {
               <tr key={c.id}>
                 <td className="b">{c.name}</td>
                 <td>
-                  <div className="row wrap" style={{ gap: "4px" }}>
+                  <div className="row wrap u-gap-sp-1">
                     {c.scopes.map((s) => (
                       <span key={s} className="tag">
                         {s}
@@ -435,8 +435,8 @@ function ApiClients() {
         </table>
       </div>
       <form
-        className="card-b col"
-        style={{ gap: "12px", borderTop: "1px solid var(--og-gray-200)" }}
+        className="card-b col u-gap-sp-3 u-border-top-1px-solid-og-gray-200"
+
         onSubmit={async (e) => {
           e.preventDefault();
           const out = await create.run();
@@ -450,20 +450,20 @@ function ApiClients() {
       >
         {create.error !== null && <ErrorBanner error={create.error} />}
         <Field id="client-name" label={t("settingsMcp.newClientName")} required>
-          <input className="inp" id="client-name" value={name} onChange={(e) => setName(e.target.value)} style={{ maxWidth: "360px" }} />
+          <input className="inp u-max-width-360px" id="client-name" value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
-        <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+        <fieldset className="u-border-0 u-padding-0 u-margin-0">
           <legend className="lbl">{t("settingsMcp.scopes")}</legend>
-          <div className="row wrap" style={{ gap: "6px 14px", marginTop: "6px" }}>
+          <div className="row wrap u-gap-6px-14px u-margin-top-6px">
             {CLIENT_SCOPES.map((s) => (
-              <label key={s} className="cb" style={{ fontSize: "12px" }}>
+              <label key={s} className="cb fs-xs">
                 <input type="checkbox" checked={scopes.includes(s)} onChange={() => setScopes((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]))} />
                 <span className="mono">{s}</span>
               </label>
             ))}
           </div>
         </fieldset>
-        <button type="submit" className="btn btn-primary" style={{ alignSelf: "flex-start" }} disabled={!name.trim() || !scopes.length || create.state === "saving"} title={!name.trim() || !scopes.length ? fillRequiredLabel() : undefined}>
+        <button type="submit" className="btn btn-primary u-align-self-flex-start" disabled={!name.trim() || !scopes.length || create.state === "saving"} title={!name.trim() || !scopes.length ? fillRequiredLabel() : undefined}>
           <KeyRound className="ic" aria-hidden="true" />
           {t("settingsMcp.createClient")}
         </button>
@@ -538,12 +538,12 @@ function Webhooks() {
           <p className="small muted">{t("settingsMcp.signedWithHmacSha256")}</p>
         </div>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {list.status === "loading" && <Loading label={t("settingsMcp.loadingWebhooks")} />}
         {(list.status === "error" || remove.error !== null) && <ErrorBanner error={list.error ?? remove.error} onRetry={list.reload} />}
         {list.data?.map((h) => (
           <div key={h.id} className="cmt">
-            <div className="row wrap" style={{ justifyContent: "space-between" }}>
+            <div className="row wrap u-justify-content-space-between">
               <div>
                 <div className="b mono">{h.url}</div>
                 <div className="small muted">{h.events.length ? h.events.join(", ") : t("settingsMcp.allEvents")}</div>
@@ -562,8 +562,8 @@ function Webhooks() {
         ))}
         {list.data && !list.data.length && <p className="muted small">{t("settingsMcp.noWebhooks")}</p>}
         <form
-          className="col"
-          style={{ gap: "12px" }}
+          className="col u-gap-sp-3"
+
           onSubmit={async (e) => {
             e.preventDefault();
             const out = await create.run();
@@ -577,20 +577,20 @@ function Webhooks() {
         >
           {create.error !== null && <ErrorBanner error={create.error} />}
           <Field id="hook-url" label={t("settingsMcp.endpointUrl")} required>
-            <input className="inp mono" id="hook-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={URL_EXAMPLE.any} style={{ fontSize: "12px", maxWidth: "480px" }} />
+            <input className="inp mono fs-xs u-max-width-480px" id="hook-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={URL_EXAMPLE.any} />
           </Field>
-          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+          <fieldset className="u-border-0 u-padding-0 u-margin-0">
             <legend className="lbl">{t("settingsMcp.eventsNoneSelectedSends")}</legend>
-            <div className="row wrap" style={{ gap: "6px 14px", marginTop: "6px" }}>
+            <div className="row wrap u-gap-6px-14px u-margin-top-6px">
               {WEBHOOK_EVENTS.map((ev) => (
-                <label key={ev} className="cb" style={{ fontSize: "12px" }}>
+                <label key={ev} className="cb fs-xs">
                   <input type="checkbox" checked={events.includes(ev)} onChange={() => setEvents((cur) => (cur.includes(ev) ? cur.filter((x) => x !== ev) : [...cur, ev]))} />
                   <span className="mono">{ev}</span>
                 </label>
               ))}
             </div>
           </fieldset>
-          <button type="submit" className="btn btn-secondary" style={{ alignSelf: "flex-start" }} disabled={!url.trim() || create.state === "saving"} title={!url.trim() ? fillRequiredLabel() : undefined}>
+          <button type="submit" className="btn btn-secondary u-align-self-flex-start" disabled={!url.trim() || create.state === "saving"} title={!url.trim() ? fillRequiredLabel() : undefined}>
             <WebhookIcon className="ic" aria-hidden="true" />
             {t("settingsMcp.addWebhook")}
           </button>
@@ -622,7 +622,7 @@ function Team({ workspaceId }: { workspaceId: string }) {
           <ErrorBanner error={list.error ?? change.error} onRetry={list.reload} />
         </div>
       )}
-      <div className="tbl-wrap" style={{ border: 0, borderRadius: 0 }} tabIndex={0} role="region" aria-label={t("settingsMcp.teamMembersScrollable")}>
+      <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("settingsMcp.teamMembersScrollable")}>
         <table className="tbl" aria-label={t("settingsMcp.teamMembers")}>
           <thead>
             <tr>
@@ -643,7 +643,7 @@ function Team({ workspaceId }: { workspaceId: string }) {
                     </div>
                   </td>
                   <td>
-                    <select className="sel" aria-label={t("settingsMcp.roleFor", { label })} value={m.role} disabled={change.state === "saving"} onChange={async (e) => (await change.run(m.userId, e.target.value)) && list.reload()} style={{ height: "30px", maxWidth: "200px" }}>
+                    <select className="sel u-height-30px u-max-width-200px" aria-label={t("settingsMcp.roleFor", { label })} value={m.role} disabled={change.state === "saving"} onChange={async (e) => (await change.run(m.userId, e.target.value)) && list.reload()}>
                       {[...new Set([...FUNDER_ROLES, m.role])].map((r) => (
                         <option key={r} value={r}>
                           {roleTitle(r)}
@@ -659,8 +659,8 @@ function Team({ workspaceId }: { workspaceId: string }) {
         </table>
       </div>
       <form
-        className="card-f"
-        style={{ flexWrap: "wrap" }}
+        className="card-f u-flex-wrap-wrap"
+
         onSubmit={async (e) => {
           e.preventDefault();
           const out = await invite.run();
@@ -670,8 +670,8 @@ function Team({ workspaceId }: { workspaceId: string }) {
           }
         }}
       >
-        <input className="inp" type="email" aria-label={t("settingsMcp.emailToInvite")} placeholder={t("settingsMcp.nameOrganizationOrg")} value={email} onChange={(e) => setEmail(e.target.value)} style={{ maxWidth: "280px" }} />
-        <select className="sel" aria-label={t("settingsMcp.roleForTheInvitation")} value={role} onChange={(e) => setRole(e.target.value)} style={{ maxWidth: "180px" }}>
+        <input className="inp u-max-width-280px" type="email" aria-label={t("settingsMcp.emailToInvite")} placeholder={t("settingsMcp.nameOrganizationOrg")} value={email} onChange={(e) => setEmail(e.target.value)} />
+        <select className="sel u-max-width-180px" aria-label={t("settingsMcp.roleForTheInvitation")} value={role} onChange={(e) => setRole(e.target.value)}>
           {FUNDER_ROLES.map((r) => (
             <option key={r} value={r}>
               {roleTitle(r)}
@@ -711,14 +711,14 @@ function Ledger() {
         </div>
         <div className="row">
           <select
-            className="sel"
+            className="sel u-height-30px u-width-170px"
             aria-label={t("settingsMcp.filterBySubject")}
             value={subjectType}
             onChange={(e) => {
               setSubjectType(e.target.value);
               setPage(1);
             }}
-            style={{ height: "30px", width: "170px" }}
+
           >
             <option value="">{t("settingsMcp.allSubjects")}</option>
             {SUBJECTS.map((s) => (
@@ -793,17 +793,17 @@ function ConnectAgent({ workspaceName }: { workspaceName: string }) {
         <h3 id="connect-h">{t("settingsMcp.connectAnAgent")}</h3>
         <span className="tag">{t("settingsMcp.mcpStreamableHttp")}</span>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         <div className="fld">
           <label className="lbl" htmlFor="mcp-url">
             {t("settingsMcp.serverUrl")}
           </label>
-          <div className="row" style={{ gap: "8px" }}>
-            <input className="inp mono" id="mcp-url" value={mcpUrl} readOnly style={{ fontSize: "12px" }} />
+          <div className="row u-gap-sp-2">
+            <input className="inp mono fs-xs" id="mcp-url" value={mcpUrl} readOnly />
             <CopyButton value={mcpUrl} what={t("settingsMcp.copyWhat.serverUrl")} onCopied={() => setCopied(true)} />
           </div>
         </div>
-        <ol className="stp-v" style={{ gap: "0" }}>
+        <ol className="stp-v u-gap-0">
           <li className={stepOne ? "s done" : "s on"}>
             <span className="n">{stepOne ? <Check className="ic ic-sm" aria-hidden="true" /> : 1}</span>
             <div>
@@ -826,7 +826,7 @@ function ConnectAgent({ workspaceName }: { workspaceName: string }) {
             </div>
           </li>
         </ol>
-        <div className="row wrap" style={{ gap: "12px" }}>
+        <div className="row wrap u-gap-sp-3">
           <Link to="/agents" className="btn btn-primary">
             {t("settingsMcp.howAgentsConnect")}
             <ArrowRight className="ic" aria-hidden="true" />
@@ -858,10 +858,10 @@ export default function SettingsMcp() {
       <FunderShell active="Settings">
         <main className="main">
           <PageHeader crumbs={[{ label: ws.name, to: base }, { label: t("settingsMcp.settings") }, { label: t("settingsMcp.agentsMcp") }]} title={t("settingsMcp.settings")} meta={<span>{t("settingsMcp.workspaceAdministrationChangesAre")}</span>} />
-          <div style={{ display: "grid", gridTemplateColumns: "220px minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-            <div className="col stick-side" style={{ gap: "12px" }}>
+          <div className="u-display-grid u-grid-template-columns-220px-minmax-0-1fr u-gap-sp-5 u-align-items-start">
+            <div className="col stick-side u-gap-sp-3">
               <SettingsNav base={base} active="mcp" />
-              <nav className="card snav" style={{ padding: "8px" }} aria-label={t("settingsMcp.onThisPage")}>
+              <nav className="card snav u-padding-sp-2" aria-label={t("settingsMcp.onThisPage")}>
                 {[
                   ["agents", t("settingsMcp.nav.agents")],
                   ["connect", t("settingsMcp.nav.connect")],
@@ -883,9 +883,9 @@ export default function SettingsMcp() {
                 {t("settingsMcp.pendingApprovals")}
               </Link>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+            <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
               <ConnectedAgents />
-              <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
+              <div className="u-display-grid u-grid-template-columns-minmax-0-1fr-minmax-0-1fr u-gap-sp-5 u-align-items-start">
                 <ConnectAgent workspaceName={ws.name} />
                 <div id="gates">
                   <HumanGates />

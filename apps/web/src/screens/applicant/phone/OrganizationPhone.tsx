@@ -44,8 +44,8 @@ const BASIS: Record<string, string> = {
 
 function Row({ label, value, source, last = false }: { label: string; value: string | null; source: string; last?: boolean }) {
   return (
-    <div style={{ padding: "12px 16px", ...(last ? {} : { borderBottom: "1px solid var(--og-gray-100)" }), display: "flex", flexDirection: "column", gap: "4px" }}>
-      <dt className="row small muted" style={{ gap: "8px", flexWrap: "wrap" }}>
+    <div className="u-padding-sp-3-sp-4 u-display-flex u-flex-direction-column u-gap-sp-1" style={{ ...(last ? {} : { borderBottom: "1px solid var(--og-gray-100)" }) }}>
+      <dt className="row small muted u-gap-sp-2 u-flex-wrap-wrap">
         {label}
         {value !== null && (
           <span className="prov prov-passport">
@@ -54,7 +54,7 @@ function Row({ label, value, source, last = false }: { label: string; value: str
           </span>
         )}
       </dt>
-      <dd style={{ margin: "0", fontSize: "16px", wordBreak: "break-word" }}>{value ?? <span className="muted">{t("organizationPhone.notSet")}</span>}</dd>
+      <dd className="u-margin-0 fs-lg u-word-break-break-word">{value ?? <span className="muted">{t("organizationPhone.notSet")}</span>}</dd>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export default function OrganizationPhone() {
     <>
       <title>{t("organization.pageTitle", { workspace: ws.name })}</title>
       <PhoneShell title={t("organizationPhone.organization")} active="Organization">
-        <main className="main" style={{ flex: 1 }}>
+        <main className="main u-flex-1">
           <Loaded query={query} label={t("organizationPhone.loadingYourPassportRecord")}>
             {({ org, readiness, consents }) => {
               const o = org.organization as unknown as Json | null;
@@ -85,14 +85,14 @@ export default function OrganizationPhone() {
               const total = readiness.checks.length || 1;
               return (
                 <>
-                  <div className="card" style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                    <div className="row" style={{ gap: "12px", alignItems: "flex-start" }}>
+                  <div className="card u-padding-sp-4 u-display-flex u-flex-direction-column u-gap-sp-3">
+                    <div className="row u-gap-sp-3 u-align-items-flex-start">
                       <span className="av av-xl av-t" aria-hidden="true">
                         {initialsOf(org.displayName)}
                       </span>
-                      <div className="grow" style={{ minWidth: "0" }}>
-                        <h2 style={{ fontSize: "20px", lineHeight: 1.25 }}>{org.displayName}</h2>
-                        <div className="row wrap" style={{ gap: "6px", marginTop: "6px" }}>
+                      <div className="grow u-min-width-0">
+                        <h2 className="fs-2xl u-line-height-1-25">{org.displayName}</h2>
+                        <div className="row wrap u-gap-6px u-margin-top-6px">
                           <LevelBadge level={org.level} />
                           {payee?.state === "pass" && (
                             <span className="pay pay-active">
@@ -141,8 +141,8 @@ export default function OrganizationPhone() {
                   )}
 
                   <section className="card" aria-labelledby="prof-h">
-                    <div className="card-h" style={{ padding: "14px 16px" }}>
-                      <h3 id="prof-h" style={{ fontSize: "16px" }}>
+                    <div className="card-h u-padding-14px-sp-4">
+                      <h3 className="fs-lg" id="prof-h">
                         {t("organizationPhone.profile")}
                       </h3>
                       {org.editUrl && (
@@ -151,7 +151,7 @@ export default function OrganizationPhone() {
                         </a>
                       )}
                     </div>
-                    <dl style={{ margin: "0", display: "flex", flexDirection: "column" }}>
+                    <dl className="u-margin-0 u-display-flex u-flex-direction-column">
                       <Row label={t("organizationPhone.legalName")} value={text(at(o, "name")) ?? org.displayName} source={t("organization.fromPassport")} />
                       <Row label={t("organizationPhone.taxStatus")} value={subsection ? irsSubsection(subsection) : null} source={src("/commonApp/irs/subsection")} />
                       <Row label="EIN" value={text(at(o, "identifiers.org:us:ein.id"))} source={t("organization.fromPassport")} />
@@ -163,8 +163,8 @@ export default function OrganizationPhone() {
                   </section>
 
                   <section className="card" aria-labelledby="payee-h">
-                    <div className="card-h" style={{ padding: "14px 16px" }}>
-                      <h3 id="payee-h" style={{ fontSize: "16px" }}>
+                    <div className="card-h u-padding-14px-sp-4">
+                      <h3 className="fs-lg" id="payee-h">
                         {t("organizationPhone.payeeStatus")}
                       </h3>
                       {payee?.state === "pass" ? (
@@ -179,23 +179,23 @@ export default function OrganizationPhone() {
                         </span>
                       )}
                     </div>
-                    <div className="card-b" style={{ padding: "12px 16px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                      <div className="row" style={{ gap: "10px" }}>
-                        <Landmark className="ic ic-md" aria-hidden="true" style={{ color: "var(--og-teal-dark)" }} />
+                    <div className="card-b u-padding-sp-3-sp-4-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
+                      <div className="row u-gap-10px">
+                        <Landmark className="ic ic-md u-color-og-teal-dark" aria-hidden="true" />
                         <div>
-                          <div className="b" style={{ fontSize: "15px" }}>
+                          <div className="b fs-lg">
                             {payee?.reason ?? t("organizationPhone.verifyAPayoutDestinationInPassport")}
                           </div>
                           <div className="small muted">{t("organizationPhone.theDestinationItselfIsShownAnd")}</div>
                         </div>
                       </div>
-                      <div className="bnr bnr-neu" style={{ padding: "10px 12px" }}>
+                      <div className="bnr bnr-neu u-padding-10px-sp-3">
                         <Clock className="ic" aria-hidden="true" />
                         <div>
-                          <div className="t" style={{ fontSize: "14px" }}>
+                          <div className="t fs-md">
                             {t("organizationPhone.changeControl")}
                           </div>
-                          <div className="d" style={{ fontSize: "13px" }}>
+                          <div className="d fs-sm">
                             {t("organizationPhone.destinationChangesAreMadeInPassport")}
                           </div>
                         </div>
@@ -209,13 +209,13 @@ export default function OrganizationPhone() {
                   </section>
 
                   <section className="card" aria-labelledby="ready-h">
-                    <div className="card-h" style={{ padding: "14px 16px" }}>
-                      <h3 id="ready-h" style={{ fontSize: "16px" }}>
+                    <div className="card-h u-padding-14px-sp-4">
+                      <h3 className="fs-lg" id="ready-h">
                         {t("organizationPhone.readiness")}
                       </h3>
                       <span className="small muted">{org.syncedAt ? t("organizationPhone.syncedOn", { date: formatDate(org.syncedAt) }) : t("organizationPhone.notSynced")}</span>
                     </div>
-                    <ul className="rc" style={{ padding: "4px 16px 12px", fontSize: "15px" }}>
+                    <ul className="rc u-padding-sp-1-sp-4-sp-3 fs-lg">
                       {readiness.checks.map((c, i) => {
                         const look = STATE[c.state];
                         return (
@@ -233,8 +233,8 @@ export default function OrganizationPhone() {
                   </section>
 
                   <section className="card" aria-labelledby="access-h">
-                    <div className="card-h" style={{ padding: "14px 16px" }}>
-                      <h3 id="access-h" style={{ fontSize: "16px" }}>
+                    <div className="card-h u-padding-14px-sp-4">
+                      <h3 className="fs-lg" id="access-h">
                         {t("organizationPhone.whoHasAccess")}
                       </h3>
                       <Link to={`${base}/team`} className="small b">
@@ -242,15 +242,17 @@ export default function OrganizationPhone() {
                       </Link>
                     </div>
                     {active.length === 0 ? (
-                      <p className="small muted" style={{ padding: "12px 16px 16px" }}>
+                      <p className="small muted u-padding-sp-3-sp-4-sp-4">
                         {t("organizationPhone.noFunderCanReadYourRecord")}
                       </p>
                     ) : (
-                      <ul style={{ display: "flex", flexDirection: "column" }}>
+                      <ul className="u-display-flex u-flex-direction-column">
                         {active.map((c, i) => (
-                          <li key={c.id} className="row" style={{ padding: "12px 16px", gap: "12px", minHeight: "56px", ...(i < active.length - 1 ? { borderBottom: "1px solid var(--og-gray-100)" } : {}) }}>
+                          <li key={c.id} className="row u-padding-sp-3-sp-4 u-gap-sp-3 u-min-height-sp-14" style={{
+            ...(i < active.length - 1 ? { borderBottom: "1px solid var(--og-gray-100)" } : {}),
+          }}>
                             <div className="grow">
-                              <div className="b" style={{ fontSize: "15px" }}>
+                              <div className="b fs-lg">
                                 {c.funder.name ?? t("organizationPhone.funder")}
                               </div>
                               <div className="small muted">

@@ -8,59 +8,26 @@ export default function PdfCloseout() {
   return (
     <>
       <title>{t("pdfCloseout.pdfCloseoutSummary")}</title>
-      <div className="gms print" style={{ width: "816px", minHeight: "100vh", padding: "56px 72px 48px", gap: "14px" }}>
+      <div className="gms print u-width-816px u-min-height-100vh u-padding-sp-14-sp-18-sp-12 u-gap-14px">
         <div
-          className="row"
-          style={{
-            justifyContent: "space-between",
-            fontSize: "10.5px",
-            color: "#4A5C5A",
-            letterSpacing: ".04em",
-            textTransform: "uppercase",
-            fontWeight: 700,
-            borderBottom: "1px solid #D6DEDE",
-            paddingBottom: "8px",
-          }}
+          className="row u-justify-content-space-between fs-xs text-ink-500 u-letter-spacing-04em u-text-transform-uppercase u-fw-700 u-border-bottom-1px-solid-line u-padding-bottom-sp-2"
+
         >
           <span>{t("pdfCloseout.riverbendCommunityFoundationCommunityHealth")}</span>
           <span>{t("pdfCloseout.closeoutSummary")}</span>
         </div>
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", marginTop: "8px" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <h1 style={{ fontSize: "22px" }}>{t("pdfCloseout.closeoutSummary2")}</h1>
-            <div style={{ fontSize: "13px", color: "#4A5C5A" }}>{t("pdfCloseout.harborLightShelterShelterHealth")}</div>
+        <div className="u-display-flex u-align-items-flex-start u-justify-content-space-between u-gap-sp-4 u-margin-top-sp-2">
+          <div className="u-display-flex u-flex-direction-column u-gap-6px">
+            <h1 className="fs-2xl">{t("pdfCloseout.closeoutSummary2")}</h1>
+            <div className="fs-sm text-ink-500">{t("pdfCloseout.harborLightShelterShelterHealth")}</div>
           </div>
-          <div
-            style={{
-              border: "2px solid #1E2D2B",
-              color: "#1E2D2B",
-              borderRadius: "6px",
-              padding: "8px 12px",
-              fontFamily: "var(--font-display)",
-              fontWeight: 700,
-              fontSize: "12px",
-              letterSpacing: ".06em",
-              textTransform: "uppercase",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-            }}
+          <div className="u-border-2px-solid-ink-700 text-ink-700 u-r-sm u-padding-sp-2-sp-3 u-font-family-font-display u-fw-700 fs-xs u-letter-spacing-06em u-text-transform-uppercase u-display-flex u-align-items-center u-gap-6px"
           >
             <CircleCheck className="ic" aria-hidden="true" />
             {t("pdfCloseout.completedAug122027")}
           </div>
         </div>
-        <div
-          style={{
-            border: "1px solid #D6DEDE",
-            borderRadius: "6px",
-            padding: "12px 14px",
-            display: "grid",
-            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-            gap: "6px 24px",
-            fontSize: "11.5px",
-            background: "#F7FAFA",
-          }}
+        <div className="u-border-1px-solid-line u-r-sm u-padding-sp-3-14px u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-6px-sp-6 fs-xs u-bg-hover"
         >
           <div>
             <span className="muted">{t("pdfCloseout.awarded")}</span> · <span className="b">$95,000</span>
@@ -82,7 +49,7 @@ export default function PdfCloseout() {
           </div>
         </div>
         <div className="sec-h">{t("pdfCloseout.closeoutChecklist")}</div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div className="u-display-flex u-flex-direction-column">
           <div className="ck-row">
             <CircleCheck className="ic" aria-hidden="true" />
             <div>
@@ -119,7 +86,7 @@ export default function PdfCloseout() {
             </div>
             <span className="muted">{t("pdfCloseout.aug12")}</span>
           </div>
-          <div className="ck-row" style={{ borderBottom: "0" }}>
+          <div className="ck-row u-border-bottom-0">
             <CircleCheck className="ic" aria-hidden="true" />
             <div>
               <div className="b">{t("pdfCloseout.awardMarkedCompleted")}</div>
@@ -129,7 +96,7 @@ export default function PdfCloseout() {
           </div>
         </div>
         <div className="sec-h">{t("pdfCloseout.budgetApprovedVsActual")}</div>
-        <table className="tbl bud" style={{ fontSize: "12px" }}>
+        <table className="tbl bud fs-xs">
           <thead>
             <tr>
               <th>{t("pdfCloseout.category")}</th>
@@ -180,7 +147,7 @@ export default function PdfCloseout() {
           </tfoot>
         </table>
         <div className="sec-h">{t("pdfCloseout.outcomesReported")}</div>
-        <table className="tbl" style={{ fontSize: "12px" }}>
+        <table className="tbl fs-xs">
           <thead>
             <tr>
               <th>{t("pdfCloseout.measure")}</th>
@@ -211,8 +178,7 @@ export default function PdfCloseout() {
           </tbody>
         </table>
         <div className="sec-h">{t("pdfCloseout.documents")}</div>
-        <ul
-          style={{ fontSize: "12px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "4px 16px", color: "#1E2D2B" }}
+        <ul className="fs-xs u-display-grid u-grid-template-columns-repeat-2-minmax-0-1fr u-gap-sp-1-sp-4 text-ink-700"
         >
           <li>{t("pdfCloseout.executedAgreementAgr01hq221")}</li>
           <li>{t("pdfCloseout.interimReportAcceptedJan20")}</li>
@@ -221,19 +187,12 @@ export default function PdfCloseout() {
           <li>{t("pdfCloseout.paymentRecordsPay01hq221")}</li>
           <li>{t("pdfCloseout.closeoutSummaryThisDocument")}</li>
         </ul>
-        <p style={{ fontSize: "12px", color: "#4A5C5A" }}>
+        <p className="fs-xs text-ink-500">
           {t("pdfCloseout.closedByDanaOrtizProgram")}
         </p>
         <div
-          className="row"
-          style={{
-            justifyContent: "space-between",
-            marginTop: "auto",
-            paddingTop: "12px",
-            borderTop: "1px solid #D6DEDE",
-            fontSize: "10.5px",
-            color: "#4A5C5A",
-          }}
+          className="row u-justify-content-space-between u-margin-top-auto u-padding-top-sp-3 u-border-top-1px-solid-line fs-xs text-ink-500"
+
         >
           <span>{t("pdfCloseout.generatedByOpengrantsGmsAug")}</span>
           <span>{t("pdfCloseout.page1Of1")}</span>

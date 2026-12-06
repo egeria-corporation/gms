@@ -64,7 +64,7 @@ export default function FunderAwards() {
         hero={
           <div className="mission">
             <h1>{t("funderAwards.grantsAwardedBy", { name: funder.name })}</h1>
-            <p className="sub" style={{ color: "var(--on-tenant)" }}>
+            <p className="sub text-on-tenant">
               {awards.length === 0 ? t("funderAwards.noGrantsAreListedYet") : years.length > 1
                   ? t("funderAwards.listedYears", { count: awards.length, from: String(years[years.length - 1]), to: String(years[0]) })
                   : years.length
@@ -72,7 +72,7 @@ export default function FunderAwards() {
                     : t("funderAwards.listedCount", { count: awards.length })}
             </p>
             {fromPassport && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px", opacity: ".9" }}>
+              <span className="u-display-inline-flex u-align-items-center u-gap-6px fs-md u-opacity-9">
                 <ShieldCheck className="ic" aria-hidden="true" />
                 {t("funderAwards.claimedInOpengrantsPassport")}
               </span>
@@ -80,10 +80,10 @@ export default function FunderAwards() {
           </div>
         }
       >
-        <div className="wrap-c" style={{ display: "flex", flexDirection: "column" }}>
+        <div className="wrap-c u-display-flex u-flex-direction-column">
           {!fromPassport && <UnverifiedFunderBanner name={funder.name} />}
           {awards.length === 0 ? (
-            <div className="card empty" style={{ minHeight: "200px", justifyContent: "center" }}>
+            <div className="card empty u-min-height-200px u-justify-content-center">
               <AwardIcon className="ic" aria-hidden="true" />
               <h3>{t("funderAwards.noGrantsListedYet")}</h3>
               <p>{t("funderAwards.listsItsGrantsHereOnce", { name: funder.name })}</p>
@@ -94,7 +94,7 @@ export default function FunderAwards() {
           ) : (
             <>
               {years.length > 1 && (
-                <div style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "14px", flexWrap: "wrap", marginBottom: "8px" }}>
+                <div className="u-display-flex u-align-items-center u-gap-sp-3 fs-md u-flex-wrap-wrap u-margin-bottom-sp-2">
                   <span className="seg" role="group" aria-label={t("funderAwards.year")}>
                     <button type="button" className={year === "all" ? "on" : undefined} aria-pressed={year === "all"} onClick={() => setYear("all")}>
                       {t("funderAwards.allYears")}
@@ -110,16 +110,16 @@ export default function FunderAwards() {
               {shown.map((y) => (
                 <section key={y} aria-labelledby={`awards-${y}`}>
                   <span className="eyebrow">{t("funderAwards.awardedIn")}</span>
-                  <h2 id={`awards-${y}`} style={{ marginTop: "6px" }}>
+                  <h2 className="u-margin-top-6px" id={`awards-${y}`}>
                     {y}
                   </h2>
                   {byProgram(awards.filter((a) => a.year === y)).map(([group, rows]) => {
                     const program = group || t("funderAwards.otherGrants");
                     return (
-                    <div key={program} style={{ marginBottom: "20px" }}>
-                      <h3 style={{ fontSize: "17px", marginBottom: "10px" }}>{program}</h3>
+                    <div className="u-margin-bottom-sp-5" key={program}>
+                      <h3 className="fs-xl u-margin-bottom-10px">{program}</h3>
                       <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("funderAwards.scrollable", { program, y: String(y) })}>
-                        <table className="tbl" style={{ fontSize: "15px" }}>
+                        <table className="tbl fs-lg">
                           <caption className="sr">
                             {t("funderAwards.grantsAwardedIn", { y: String(y), program })}
                           </caption>
@@ -141,10 +141,10 @@ export default function FunderAwards() {
                             {rows.map((a) => (
                               <tr key={a.slug}>
                                 <td className="b">{a.recipient.name}</td>
-                                <td style={{ whiteSpace: "normal" }}>{a.purpose}</td>
+                                <td className="u-white-space-normal">{a.purpose}</td>
                                 {amountsShown && <td className="num">{a.amount ? formatMoney(a.amount) : "—"}</td>}
                                 <td>
-                                  <Link to={`/f/${funder.handle}/awards/${a.slug}`} aria-label={t("funderAwards.viewTheGrantTo", { name: a.recipient.name })} style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 700 }}>
+                                  <Link className="u-display-inline-flex u-align-items-center u-gap-sp-1 u-fw-700" to={`/f/${funder.handle}/awards/${a.slug}`} aria-label={t("funderAwards.viewTheGrantTo", { name: a.recipient.name })}>
                                     {t("funderAwards.view")} <ArrowRight className="ic" aria-hidden="true" />
                                   </Link>
                                 </td>

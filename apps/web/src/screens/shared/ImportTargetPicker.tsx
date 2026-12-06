@@ -32,16 +32,16 @@ const OPTIONS: { target: FunderTarget; icon: ReactNode; title: () => string; hin
 
 export function ImportTargetPicker({ target, onChange }: { target: FunderTarget; onChange: (t: FunderTarget) => void }) {
   return (
-    <fieldset style={{ border: 0, padding: 0, margin: "0 0 6px", display: "flex", flexDirection: "column", gap: "8px" }}>
-      <legend className="lbl" style={{ marginBottom: "6px" }}>
+    <fieldset className="u-border-0 u-padding-0 u-margin-0-0-6px u-display-flex u-flex-direction-column u-gap-sp-2">
+      <legend className="lbl u-margin-bottom-6px">
         {tr("importWizard.target.legend")}
       </legend>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "8px" }}>
+      <div className="u-display-grid u-grid-template-columns-60548870 u-gap-sp-2">
         {OPTIONS.map((o) => (
-          <label key={o.target} className="card" style={{ display: "flex", gap: "10px", padding: "10px 12px", cursor: "pointer", alignItems: "flex-start", borderColor: target === o.target ? "var(--og-teal-dark)" : undefined }}>
-            <input type="radio" name="import-target" value={o.target} checked={target === o.target} onChange={() => onChange(o.target)} style={{ marginTop: "3px" }} />
-            <span style={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
-              <span className="row" style={{ gap: "8px", fontWeight: 700 }}>
+          <label key={o.target} className={["card u-display-flex u-gap-10px u-padding-10px-sp-3 u-cursor-pointer u-align-items-flex-start", target === o.target ? "u-border-color-og-teal-dark" : ""].filter(Boolean).join(" ")}>
+            <input className="u-margin-top-3px" type="radio" name="import-target" value={o.target} checked={target === o.target} onChange={() => onChange(o.target)} />
+            <span className="u-display-flex u-flex-direction-column u-gap-sp-1 u-flex-1">
+              <span className="row u-gap-sp-2 u-fw-700">
                 {o.icon}
                 {o.title()}
               </span>
@@ -50,7 +50,7 @@ export function ImportTargetPicker({ target, onChange }: { target: FunderTarget;
           </label>
         ))}
       </div>
-      <p className="help" style={{ margin: 0 }}>
+      <p className="help u-margin-0">
         {tr("importWizard.target.order")}
       </p>
     </fieldset>

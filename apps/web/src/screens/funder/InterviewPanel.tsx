@@ -42,7 +42,7 @@ function OfferDialog({ applicationId, onClose, onDone }: { applicationId: string
           {offer.error !== null && <ErrorBanner error={offer.error} />}
           <p>{t("interviewPanel.theApplicantSeesThese")}</p>
           {slots.map((value, i) => (
-            <div className="row" key={i} style={{ alignItems: "flex-end" }}>
+            <div className="row u-align-items-flex-end" key={i}>
               <div className="grow">
                 <Field id={`slot-${i}`} label={t("interviewPanel.time", { i: i + 1 })}>
                   <input id={`slot-${i}`} className="inp" type="datetime-local" value={value} onChange={(e) => setSlots((all) => all.map((s, n) => (n === i ? e.target.value : s)))} />
@@ -56,7 +56,7 @@ function OfferDialog({ applicationId, onClose, onDone }: { applicationId: string
             </div>
           ))}
           {slots.length < 10 && (
-            <button type="button" className="btn btn-sm btn-ghost" style={{ alignSelf: "flex-start" }} onClick={() => setSlots((all) => [...all, ""])}>
+            <button type="button" className="btn btn-sm btn-ghost u-align-self-flex-start" onClick={() => setSlots((all) => [...all, ""])}>
               <Plus className="ic" aria-hidden="true" />
               {t("interviewPanel.addAnotherTime")}
             </button>
@@ -104,7 +104,7 @@ export function InterviewCard({ applicationId, canOffer }: { applicationId: stri
           </span>
         ) : null}
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
         {interview.status === "error" && <ErrorBanner error={interview.error} onRetry={interview.reload} />}
         {confirmed?.slot && (
           <p>
@@ -114,7 +114,7 @@ export function InterviewCard({ applicationId, canOffer }: { applicationId: stri
         {proposed && !confirmed?.slot && (
           <>
             <p className="small muted">{t("interviewPanel.offeredWaitingForThe", { date: formatDate(proposed.at) })}</p>
-            <ul className="col" style={{ gap: "4px" }}>
+            <ul className="col u-gap-sp-1">
               {proposed.slots.map((s) => (
                 <li key={s} className="row">
                   <Calendar className="ic" aria-hidden="true" />
@@ -127,7 +127,7 @@ export function InterviewCard({ applicationId, canOffer }: { applicationId: stri
         {!proposed && <p className="small muted">{t("interviewPanel.noInterviewTimesHave")}</p>}
         {proposed?.location && <p className="small muted">{proposed.location}</p>}
         {canOffer && (
-          <button type="button" className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start" }} onClick={() => setOffering(true)}>
+          <button type="button" className="btn btn-sm btn-secondary u-align-self-flex-start" onClick={() => setOffering(true)}>
             <CalendarPlus className="ic" aria-hidden="true" />
             {proposed ? t("interviewPanel.offerDifferentTimes") : t("interviewPanel.offerInterviewTimes")}
           </button>

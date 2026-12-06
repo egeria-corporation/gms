@@ -75,7 +75,7 @@ function ShareDialog({ source, name, onClose }: { source: GallerySource; name: s
       <div className="hd">
         <h2 id="share-gallery-title">{sent ? t("shareToGallery.sentForReview") : t("shareToGallery.shareToTheGallery", { name })}</h2>
       </div>
-      <div className="bd" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="bd u-display-flex u-flex-direction-column u-gap-14px">
         {sent ? (
           <>
             <Notice tone="ok" title={t("shareToGallery.aModeratorWillReview")}>
@@ -94,15 +94,15 @@ function ShareDialog({ source, name, onClose }: { source: GallerySource; name: s
                   {t("shareToGallery.theGalleryGetsA", { kind: shown.kind, version: shown.source.version })}
                 </p>
                 <section aria-labelledby="share-taken-out">
-                  <h3 id="share-taken-out" style={{ fontSize: "14px" }}>
+                  <h3 className="fs-md" id="share-taken-out">
                     {t("shareToGallery.whatWeTookOut")}
                   </h3>
                   <StrippedList stripped={shown.stripped} />
-                  <p className="small muted" style={{ marginTop: "6px" }}>
+                  <p className="small muted u-margin-top-6px">
                     {t("shareToGallery.emailAddressesPhoneNumbers", { placeholder: shown.placeholder })} {shown.names.join(", ") || t("shareToGallery.none")}.
                   </p>
                 </section>
-                <div className="fld-row" style={{ alignItems: "flex-end" }}>
+                <div className="fld-row u-align-items-flex-end">
                   <Field id="share-extra" label={t("shareToGallery.otherNamesToReplace")} help={t("shareToGallery.separateWithCommasA")}>
                     <input className="inp" id="share-extra" value={extra} onChange={(e) => setExtra(e.target.value)} />
                   </Field>
@@ -112,7 +112,7 @@ function ShareDialog({ source, name, onClose }: { source: GallerySource; name: s
                 </div>
                 <details>
                   <summary className="b">{t("shareToGallery.seeExactlyWhatWill")}</summary>
-                  <div style={{ marginTop: "12px" }}>
+                  <div className="u-margin-top-sp-3">
                     <SnapshotPreview snapshot={shown.snapshot} />
                   </div>
                 </details>
@@ -123,9 +123,9 @@ function ShareDialog({ source, name, onClose }: { source: GallerySource; name: s
                   <textarea className="ta" id="share-summary" value={summary} onChange={(e) => setSummary(e.target.value)} maxLength={1000} />
                 </Field>
                 {TAG_GROUPS.map((g) => (
-                  <fieldset key={g.key} style={{ border: 0, padding: 0, margin: 0 }}>
+                  <fieldset className="u-border-0 u-padding-0 u-margin-0" key={g.key}>
                     <legend className="lbl">{g.label}</legend>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px", marginTop: "6px" }}>
+                    <div className="u-display-flex u-flex-wrap-wrap u-gap-6px-sp-4 u-margin-top-6px">
                       {g.values.map((v) => (
                         <label key={v} className="cb">
                           <input type="checkbox" checked={tags[g.key].includes(v)} onChange={() => toggle(g.key, v)} />
@@ -202,15 +202,15 @@ export function GallerySubmissionsPanel() {
           {t("shareToGallery.templateGallery")}
         </Link>
       </div>
-      <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {list.status === "loading" && <Loading label={t("shareToGallery.loadingWhatYouShared")} />}
         {list.status === "error" && <ErrorBanner error={list.error} onRetry={list.reload} />}
         {withdraw.error !== null && <ErrorBanner error={withdraw.error} title={t("shareToGallery.itCouldNotBe2")} />}
         {list.status === "ready" && (
-          <ul aria-label={t("shareToGallery.sharedToTheGallery")} style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
+          <ul className="u-list-style-none u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-sp-3" aria-label={t("shareToGallery.sharedToTheGallery")}>
             {list.data.map((s) => (
-              <li key={s.id} style={{ display: "flex", flexDirection: "column", gap: "4px", borderBottom: "1px solid var(--og-gray-200)", paddingBottom: "10px" }}>
-                <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+              <li className="u-display-flex u-flex-direction-column u-gap-sp-1 u-border-bottom-1px-solid-og-gray-200 u-padding-bottom-10px" key={s.id}>
+                <div className="row u-gap-10px u-flex-wrap-wrap">
                   <span className="b">{s.title}</span>
                   <span className="tag">{kindLabel(s.kind)}</span>
                   <SubmissionBadge status={s.status} />

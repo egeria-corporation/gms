@@ -14,7 +14,7 @@ export function SwitchFrame({ title, children }: { title: string; children: Reac
   return (
     <>
       <title>{title}</title>
-      <div className="gms pub" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+      <div className="gms pub u-display-flex u-flex-direction-column u-min-height-100vh">
         <header className="landing-hd">
           <div className="wrap-c bar">
             <Link to="/" className="landing-logo">
@@ -32,17 +32,17 @@ export function SwitchFrame({ title, children }: { title: string; children: Reac
           </div>
         </header>
         <main>{children}</main>
-        <footer className="pub-foot" style={{ marginTop: "auto" }}>
-          <div className="wrap-c" style={{ flexDirection: "column", alignItems: "flex-start", gap: "12px" }}>
-            <p data-testid="switch-note" style={{ margin: 0 }}>
+        <footer className="pub-foot u-margin-top-auto">
+          <div className="wrap-c u-flex-direction-column u-align-items-flex-start u-gap-sp-3">
+            <p className="u-margin-0" data-testid="switch-note">
               {t.rich("switchFrame.writeToHelloAgentsOpengrants", { TRADEMARK_NOTE: switchText().trademarkNote, link: (chunks) => <a href="mailto:hello@agents.opengrants.io">{chunks}</a> })}
             </p>
-            <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", width: "100%", justifyContent: "space-between" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <img src="/brand/opengrants-icon-color.png" alt="" style={{ width: "20px", height: "20px" }} />
+            <div className="u-display-flex u-gap-18px u-flex-wrap-wrap u-width-100 u-justify-content-space-between">
+              <div className="u-display-flex u-align-items-center u-gap-10px">
+                <img className="u-width-sp-5 u-height-sp-5" src="/brand/opengrants-icon-color.png" alt="" />
                 <span>{t("switchFrame.opengrantsGmsGmsOpengrantsIo")}</span>
               </div>
-              <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+              <div className="u-display-flex u-gap-18px u-flex-wrap-wrap">
                 <Link to="/">{t("switchFrame.home")}</Link>
                 <Link to="/switch">{t("switchFrame.switching")}</Link>
                 <a href="https://commongrants.org">

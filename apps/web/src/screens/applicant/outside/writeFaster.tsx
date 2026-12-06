@@ -46,10 +46,10 @@ export function StaleBadge({ lastVerifiedAt, compact = false }: { lastVerifiedAt
 /** "[placeholders]" marked so the person sees what the material did not say. */
 export function DraftText({ text }: { text: string }) {
   return (
-    <p style={{ whiteSpace: "pre-wrap" }}>
+    <p className="u-white-space-pre-wrap">
       {splitUnknowns(text).map((p, i) =>
         p.unknown ? (
-          <mark key={i} className="ins" style={{ background: "var(--s-warn-bg)", color: "var(--s-warn-fg)", fontWeight: 700 }}>
+          <mark key={i} className="ins u-background-s-warn-bg text-warn u-fw-700">
             {p.text}
           </mark>
         ) : (
@@ -94,21 +94,21 @@ export function DraftPanel({
   return (
     <section className="assist" aria-labelledby={headId}>
       <div className="hd">
-        <Sparkles className="ic" aria-hidden="true" style={{ color: "var(--s-agent-fg)" }} />
+        <Sparkles className="ic u-c-agent" aria-hidden="true" />
         <h3 id={headId}>{t("outsideWriteFaster.aiDraft")}</h3>
         <span className="draft-mark">{t("outsideWriteFaster.draftReviewBeforeUse")}</span>
         {quotaLine(status.quota) && <span className="quota">{quotaLine(status.quota)}</span>}
-        <button className="iconbtn" type="button" aria-label={t("outsideWriteFaster.closeTheAiDraft")} onClick={onClose} style={{ marginLeft: quotaLine(status.quota) ? undefined : "auto" }}>
+        <button className={["iconbtn", quotaLine(status.quota) ? "" : "u-margin-left-auto"].filter(Boolean).join(" ")} type="button" aria-label={t("outsideWriteFaster.closeTheAiDraft")} onClick={onClose}>
           <X className="ic" aria-hidden="true" />
         </button>
       </div>
-      <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "14px" }}>
+      <div className="u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px fs-md">
         <p>{t("outsideWriteFaster.theAssistantWritesFromYourAnswer")}</p>
         {!draft && (
           <button
             type="button"
-            className="btn btn-sm btn-secondary"
-            style={{ alignSelf: "flex-start" }}
+            className="btn btn-sm btn-secondary u-align-self-flex-start"
+
             disabled={spent || write.state === "saving"}
             onClick={async () => {
               const d = await write.run();
@@ -123,7 +123,7 @@ export function DraftPanel({
         {spent ? <QuotaSpentNote resetsAt={status.quota?.resetsAt} /> : null}
         {write.error ? <ErrorBanner error={write.error} title={t("outsideWriteFaster.theAssistantCouldNotWriteA")} /> : null}
         {draft && (
-          <div role="status" aria-label={t("outsideWriteFaster.theDraft")} style={{ border: "1px dashed var(--s-agent-fg)", borderRadius: "8px", padding: "10px 12px", background: "var(--s-agent-bg)", display: "flex", flexDirection: "column", gap: "10px" }}>
+          <div className="u-border-1px-dashed-s-agent-fg u-r-sm u-padding-10px-sp-3 u-bg-agent u-display-flex u-flex-direction-column u-gap-10px" role="status" aria-label={t("outsideWriteFaster.theDraft")}>
             <DraftText text={draft.draft} />
             <span className="small muted">
               {t("outsideWriteFaster.counts", { words: countText(draft.draft).words, chars: countText(draft.draft).chars })}
@@ -132,9 +132,9 @@ export function DraftPanel({
             <div className="small">
               <span className="b">{t("outsideWriteFaster.drawnFrom")} </span>
               {used.length ? (
-                <ul aria-label={t("outsideWriteFaster.libraryAnswersUsed")} style={{ display: "inline-flex", gap: "8px", flexWrap: "wrap", listStyle: "none", padding: 0, margin: 0 }}>
+                <ul className="u-display-inline-flex u-gap-sp-2 u-flex-wrap-wrap u-list-style-none u-padding-0 u-margin-0" aria-label={t("outsideWriteFaster.libraryAnswersUsed")}>
                   {used.map((a) => (
-                    <li key={a.id} className="row" style={{ gap: "6px" }}>
+                    <li key={a.id} className="row u-gap-6px">
                       <span className="prov prov-library">
                         <BookOpen className="ic" aria-hidden="true" />
                         {a.title}
@@ -155,7 +155,7 @@ export function DraftPanel({
             )}
             {draft.staleFlags.length > 0 && (
               <Notice tone="warn" title={t("outsideWriteFaster.checkTheseFigures")}>
-                <ul style={{ margin: 0, paddingLeft: "18px" }}>
+                <ul className="u-margin-0 u-padding-left-18px">
                   {draft.staleFlags.map((f, i) => (
                     <li key={i}>
                       {f.lastVerifiedAt
@@ -166,7 +166,7 @@ export function DraftPanel({
                 </ul>
               </Notice>
             )}
-            <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+            <div className="row u-gap-sp-2 u-flex-wrap-wrap">
               <button type="button" className="btn btn-sm btn-primary" disabled={accepting} onClick={() => onAccept(draft.draft)}>
                 {accepting ? t("outsideWriteFaster.saving") : t("outsideWriteFaster.acceptTheDraft")}
               </button>
@@ -212,20 +212,20 @@ export function CommentsPanel({ applicationId, question, n, members, readOnly }:
   const add = useWKMutation((api, text: string) => api.addComment(question.id, text));
   const nameOf = (id: string | null) => members.find((m) => m.userId === id)?.name ?? t("outsideWriteFaster.aTeammate");
   return (
-    <section aria-label={t("outsideWriteFaster.commentsOnQuestion", { n })} style={{ borderTop: "1px solid var(--og-gray-100)", paddingTop: "10px", display: "flex", flexDirection: "column", gap: "8px" }}>
+    <section className="u-border-top-1px-solid-og-gray-100 u-padding-top-10px u-display-flex u-flex-direction-column u-gap-sp-2" aria-label={t("outsideWriteFaster.commentsOnQuestion", { n })}>
       <Loaded query={list} label={t("outsideWriteFaster.loadingComments")}>
         {(comments) =>
           comments.length === 0 ? (
             <p className="small muted">{t("outsideWriteFaster.noCommentsYetOnlyYourTeam")}</p>
           ) : (
-            <ul aria-label={t("outsideWriteFaster.comments")} style={{ display: "flex", flexDirection: "column", gap: "6px", listStyle: "none", padding: 0, margin: 0 }}>
+            <ul className="u-display-flex u-flex-direction-column u-gap-6px u-list-style-none u-padding-0 u-margin-0" aria-label={t("outsideWriteFaster.comments")}>
               {comments.map((c) => (
                 <li key={c.id} className="cmt">
                   <div className="hd">
                     <span className="who">{nameOf(c.authorUserId)}</span>
                     <span>{timeAgo(c.createdAt)}</span>
                   </div>
-                  <div className="bd" style={{ whiteSpace: "pre-wrap" }}>
+                  <div className="bd u-white-space-pre-wrap">
                     {c.body}
                   </div>
                 </li>
@@ -249,7 +249,7 @@ export function CommentsPanel({ applicationId, question, n, members, readOnly }:
           <label className="sr" htmlFor={`cmt-${question.id}`}>
             {t("outsideWriteFaster.commentOnQuestion", { n })}
           </label>
-          <textarea id={`cmt-${question.id}`} className="ta grow" style={{ minHeight: "40px" }} placeholder={t("outsideWriteFaster.addACommentForYourTeam")} value={body} onChange={(e) => setBody(e.target.value)} />
+          <textarea id={`cmt-${question.id}`} className="ta grow u-min-height-sp-10" placeholder={t("outsideWriteFaster.addACommentForYourTeam")} value={body} onChange={(e) => setBody(e.target.value)} />
           <button type="submit" className="btn btn-sm btn-secondary" disabled={!body.trim() || add.state === "saving"}>
             <Send className="ic" aria-hidden="true" />
             {add.state === "saving" ? t("outsideWriteFaster.posting") : t("outsideWriteFaster.post")}
@@ -280,7 +280,7 @@ export function ReuseDialog({ question, obligationId, onInsert, onClose, busy, e
     <Dialog open onClose={onClose} labelledBy="reuse-title" size="lg">
       <div className="hd">
         <div>
-          <h3 id="reuse-title" style={{ fontSize: "16px" }}>
+          <h3 className="fs-lg" id="reuse-title">
             {t("outsideWriteFaster.reuseFromAnEarlierReport")}
           </h3>
           <p className="small muted">{question.prompt}</p>
@@ -289,10 +289,10 @@ export function ReuseDialog({ question, obligationId, onInsert, onClose, busy, e
           <X className="ic ic-md" aria-hidden="true" />
         </button>
       </div>
-      <div className="bd" style={{ maxHeight: "60vh", overflow: "auto" }}>
+      <div className="bd u-max-height-60vh u-overflow-auto">
         <form
-          className="row"
-          style={{ gap: "8px" }}
+          className="row u-gap-sp-2"
+
           onSubmit={(e) => {
             e.preventDefault();
             setSearch(q);
@@ -311,17 +311,17 @@ export function ReuseDialog({ question, obligationId, onInsert, onClose, busy, e
             rows.length === 0 ? (
               <p className="muted">{search ? t("outsideWriteFaster.noPriorMatch") : t("outsideWriteFaster.noPriorYet")}</p>
             ) : (
-              <ol aria-label={t("outsideWriteFaster.earlierReportAnswers")} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <ol className="u-display-flex u-flex-direction-column u-gap-10px" aria-label={t("outsideWriteFaster.earlierReportAnswers")}>
                 {rows.map((r) => (
-                  <li key={r.answerId} className="card" style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <li key={r.answerId} className="card u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-6px">
                     <span className="small muted">
                       {[r.applicationTitle, r.funderName].filter(Boolean).join(" · ")}
                       {r.obligationTitle ? ` · ${r.obligationTitle}` : ""}
                       {r.submittedAt ? ` · ${t("outsideWriteFaster.submittedOn", { date: formatDate(r.submittedAt) })}` : ""}
                     </span>
                     <span className="b">{r.prompt}</span>
-                    <p style={{ whiteSpace: "pre-wrap", fontSize: "14px" }}>{r.body}</p>
-                    <button type="button" className="btn btn-sm btn-secondary" style={{ alignSelf: "flex-start" }} disabled={busy} onClick={() => onInsert(r)} aria-label={t("outsideWriteFaster.useAnswerTo", { prompt: r.prompt })}>
+                    <p className="u-white-space-pre-wrap fs-md">{r.body}</p>
+                    <button type="button" className="btn btn-sm btn-secondary u-align-self-flex-start" disabled={busy} onClick={() => onInsert(r)} aria-label={t("outsideWriteFaster.useAnswerTo", { prompt: r.prompt })}>
                       {t("outsideWriteFaster.useThisAnswer")}
                     </button>
                   </li>

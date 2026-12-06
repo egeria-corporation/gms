@@ -12,10 +12,10 @@ import { translator } from "../i18n/index.tsx";
 
 const t = translator("shared");
 /** A funder's name with its accent dot. The accent is the funder's own brand color, from the API. */
-export function FunderChip({ name, accent, short = false, style }: { name: string | null | undefined; accent?: string | null | undefined; short?: boolean; style?: CSSProperties }) {
+export function FunderChip({ name, accent, short = false, style, className }: { name: string | null | undefined; accent?: string | null | undefined; short?: boolean; style?: CSSProperties; className?: string }) {
   const label = name ?? "Funder";
   return (
-    <span className="chip" style={{ ...(accent ? ({ "--tenant": accent } as CSSProperties) : {}), ...style }}>
+    <span className={className ? `chip ${className}` : "chip"} style={{ ...(accent ? ({ "--tenant": accent } as CSSProperties) : {}), ...style }}>
       <span className="tdot" aria-hidden="true"></span>
       {short ? label.split(" ").slice(0, 2).join(" ").replace(/ (Community|County)$/, "") : label}
     </span>

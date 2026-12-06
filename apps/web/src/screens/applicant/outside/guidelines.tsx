@@ -28,7 +28,7 @@ export function GuidelinesReader({ applicationId, assist, onRead }: { applicatio
   const spent = quotaSpent(assist.quota);
   const tooLong = text.length > GUIDELINES_MAX_CHARS;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+    <div className="u-display-flex u-flex-direction-column u-gap-sp-3">
       <Field
         id="gl-text"
         label={t("outsideGuidelines.theFundersGuidelines")}
@@ -38,11 +38,11 @@ export function GuidelinesReader({ applicationId, assist, onRead }: { applicatio
           </span>
         }
       >
-        <textarea id="gl-text" className={tooLong ? "ta err" : "ta"} style={{ minHeight: "180px" }} disabled={!!file} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("outsideGuidelines.pasteTheRequestForProposalsThe")} />
+        <textarea id="gl-text" className={[tooLong ? "ta err" : "ta", "u-min-height-180px"].filter(Boolean).join(" ")} disabled={!!file} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("outsideGuidelines.pasteTheRequestForProposalsThe")} />
       </Field>
-      <div className="row" style={{ gap: "10px", flexWrap: "wrap" }}>
+      <div className="row u-gap-10px u-flex-wrap-wrap">
         <span className="small muted">{t("outsideGuidelines.orUploadThem")}</span>
-        <label className="btn btn-sm btn-secondary" style={{ cursor: "pointer" }}>
+        <label className="btn btn-sm btn-secondary u-cursor-pointer">
           <FileUp className="ic" aria-hidden="true" />
           {file ? t("outsideGuidelines.chooseAnotherFile") : t("outsideGuidelines.uploadAPdfOrTextFile")}
           <input
@@ -62,7 +62,7 @@ export function GuidelinesReader({ applicationId, assist, onRead }: { applicatio
           />
         </label>
         {file && (
-          <span className="row small" style={{ gap: "6px" }}>
+          <span className="row small u-gap-6px">
             <span className="b">{file.name}</span>
             <button type="button" className="btn btn-sm btn-ghost" onClick={() => setFile(null)}>
               {t("outsideGuidelines.remove")}
@@ -75,16 +75,16 @@ export function GuidelinesReader({ applicationId, assist, onRead }: { applicatio
           {problem}
         </p>
       )}
-      <p className="small muted row" style={{ gap: "6px", alignItems: "flex-start" }}>
-        <Lock className="ic ic-sm" aria-hidden="true" style={{ marginTop: "2px" }} />
+      <p className="small muted row u-gap-6px u-align-items-flex-start">
+        <Lock className="ic ic-sm u-margin-top-2px" aria-hidden="true" />
         <span>{t("outsideGuidelines.onlyTheGuidelinesYouPasteOr")}</span>
       </p>
       {spent ? <QuotaSpentNote resetsAt={assist.quota?.resetsAt} /> : null}
       {read.error ? <ErrorBanner error={read.error} title={t("outsideGuidelines.theGuidelinesCouldNotBeRead")} /> : null}
       <button
         type="button"
-        className="btn btn-primary"
-        style={{ alignSelf: "flex-start" }}
+        className="btn btn-primary u-align-self-flex-start"
+
         disabled={spent || read.state === "saving" || (!file && (!text.trim() || tooLong))}
         onClick={async () => {
           const r = await read.run();

@@ -32,8 +32,8 @@ export function ProgramOwnerField({ programId, owner, members, onChanged }: { pr
       <div className="row wrap">
         <select
           id={id}
-          className="sel"
-          style={{ maxWidth: "260px" }}
+          className="sel u-max-width-260px"
+
           value={owner?.userId ?? ""}
           disabled={save.state === "saving"}
           onChange={async (e) => {
@@ -67,16 +67,16 @@ export function ProgramOutcomes({ programId, reportsTotal, reportsAccepted, base
   const totals = outcomes.data?.totals ?? [];
   return (
     <>
-      <div className="card-h" style={{ padding: "12px 16px", borderTop: "1px solid var(--og-gray-200)" }}>
-        <h3 style={{ fontSize: "14px" }}>{t("programExtras.outcomesRollup")}</h3>
+      <div className="card-h u-padding-sp-3-sp-4 u-border-top-1px-solid-og-gray-200">
+        <h3 className="fs-md">{t("programExtras.outcomesRollup")}</h3>
         <span className="small muted">
           {t("programExtras.ofReportsAccepted", { reportsAccepted, reportsTotal })}
         </span>
       </div>
-      <div className="card-b" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
         {outcomes.status === "error" && <ErrorBanner error={outcomes.error} onRetry={outcomes.reload} />}
         {totals.length > 0 && (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "12px" }}>
+          <div className="u-display-grid u-grid-template-columns-4de5ecba u-gap-sp-3">
             {totals.map((item) => (
               <div className="stat" key={item.key}>
                 <span className="stat-l">{t("programExtras.reported", { label: item.label })}</span>
@@ -122,20 +122,20 @@ export function BudgetCategoriesEditor({ programId }: { programId: string }) {
 
   return (
     <>
-      <div className="card-h" style={{ padding: "12px 16px", borderTop: "1px solid var(--og-gray-200)" }}>
-        <h3 style={{ fontSize: "14px" }}>{t("programExtras.budgetCategories")}</h3>
+      <div className="card-h u-padding-sp-3-sp-4 u-border-top-1px-solid-og-gray-200">
+        <h3 className="fs-md">{t("programExtras.budgetCategories")}</h3>
         <SaveNote state={save.state} />
       </div>
-      <div className="card-b" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="card-b u-padding-14px-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
         {saved.status === "error" && <ErrorBanner error={saved.error} onRetry={saved.reload} />}
         {save.error !== null && <ErrorBanner error={save.error} />}
         {categories.length === 0 && saved.status === "ready" && <p className="small muted">{t("programExtras.noCategoriesYetBudgets")}</p>}
         {categories.length > 0 && (
-          <ul className="row wrap" aria-label={t("programExtras.budgetCategories")} style={{ gap: "6px" }}>
+          <ul className="row wrap u-gap-6px" aria-label={t("programExtras.budgetCategories")}>
             {categories.map((c) => (
               <li key={c} className="chip">
                 {c}
-                <button type="button" className="iconbtn" style={{ width: "24px", height: "24px" }} aria-label={t("programExtras.remove", { c })} disabled={save.state === "saving"} onClick={() => put(categories.filter((x) => x !== c))}>
+                <button type="button" className="iconbtn u-width-sp-6 u-height-sp-6" aria-label={t("programExtras.remove", { c })} disabled={save.state === "saving"} onClick={() => put(categories.filter((x) => x !== c))}>
                   <X className="ic ic-sm" aria-hidden="true" />
                 </button>
               </li>
@@ -152,7 +152,7 @@ export function BudgetCategoriesEditor({ programId }: { programId: string }) {
           <label className="sr" htmlFor={`cat-${programId}`}>
             {t("programExtras.newBudgetCategory")}
           </label>
-          <input id={`cat-${programId}`} className="inp" style={{ maxWidth: "220px" }} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t("programExtras.eGPersonnel")} />
+          <input id={`cat-${programId}`} className="inp u-max-width-220px" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t("programExtras.eGPersonnel")} />
           <button type="submit" className="btn btn-sm btn-secondary" disabled={!draft.trim() || save.state === "saving"} title={!draft.trim() ? fillRequiredLabel() : undefined}>
             <Plus className="ic" aria-hidden="true" />
             {t("programExtras.add")}

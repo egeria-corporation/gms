@@ -38,7 +38,7 @@ export function SendToFunderDialog({ applicationId, onClose }: { applicationId: 
     <Dialog open onClose={onClose} labelledBy="stf-title" size="lg">
       <div className="hd">
         <div>
-          <h3 id="stf-title" style={{ fontSize: "16px" }}>
+          <h3 className="fs-lg" id="stf-title">
             {t("outsideSendToFunder.sendToTheFunder")}
           </h3>
           <p className="small muted">{t("outsideSendToFunder.aCleanPackageForAFunder")}</p>
@@ -73,29 +73,29 @@ function PackageBody({ pkg, applicationId, onChanged, onClose }: { pkg: SendPack
   const footer = useSendPackageMutation((api, on: boolean) => api.setFooter(on));
   return (
     <>
-      <div className="bd" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="bd u-display-flex u-flex-direction-column u-gap-sp-4">
         {blocked && (
           <div className="bnr bnr-warn" role="alert">
             <TriangleExclamationPoint className="ic" aria-hidden="true" />
             <div>
               <div className="b">{t("outsideSendToFunder.thisPackageCannotBeMadeYet")}</div>
-              <ul style={{ margin: "4px 0 0", paddingLeft: "18px" }}>
+              <ul className="u-margin-sp-1-0-0 u-padding-left-18px">
                 {pkg.blocked.map((b) => (
                   <li key={b.questionId}>{b.message}</li>
                 ))}
               </ul>
-              <p className="small" style={{ marginTop: "4px" }}>
+              <p className="small u-margin-top-sp-1">
                 {t("outsideSendToFunder.bankCardAndIdentityNumbersNever")}
               </p>
             </div>
           </div>
         )}
         <section aria-labelledby="stf-contents">
-          <h4 id="stf-contents" style={{ fontSize: "14px", marginBottom: "6px" }}>
+          <h4 className="fs-md u-margin-bottom-6px" id="stf-contents">
             {t("outsideSendToFunder.whatThePackageHolds")}
           </h4>
-          <ul aria-label={t("outsideSendToFunder.filesInThePackage")} style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px" }}>
-            <li className="row" style={{ gap: "8px" }}>
+          <ul className="u-list-style-none u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-6px fs-md" aria-label={t("outsideSendToFunder.filesInThePackage")}>
+            <li className="row u-gap-sp-2">
               <FileText className="ic ic-sm" aria-hidden="true" />
               <span>
                 <span className="b">{pkg.files.pdf}</span>
@@ -103,7 +103,7 @@ function PackageBody({ pkg, applicationId, onChanged, onClose }: { pkg: SendPack
               </span>
             </li>
             {pkg.attachments.map((f) => (
-              <li key={f.documentId} className="row" style={{ gap: "8px" }}>
+              <li key={f.documentId} className="row u-gap-sp-2">
                 <FileArchive className="ic ic-sm" aria-hidden="true" />
                 <span>
                   {f.name}
@@ -114,7 +114,7 @@ function PackageBody({ pkg, applicationId, onChanged, onClose }: { pkg: SendPack
                 </span>
               </li>
             ))}
-            <li className="row" style={{ gap: "8px" }}>
+            <li className="row u-gap-sp-2">
               <FileText className="ic ic-sm" aria-hidden="true" />
               <span>
                 {ANSWERS_FILE}
@@ -123,27 +123,27 @@ function PackageBody({ pkg, applicationId, onChanged, onClose }: { pkg: SendPack
             </li>
           </ul>
           {unanswered > 0 && (
-            <p className="small muted" style={{ marginTop: "6px" }}>
+            <p className="small muted u-margin-top-6px">
               {t("outsideSendToFunder.unanswered", { count: unanswered })}
             </p>
           )}
-          <p className="small muted" style={{ marginTop: "6px" }}>
+          <p className="small muted u-margin-top-6px">
             {t("outsideSendToFunder.onlyFilesAttachedToThisApplication")}
           </p>
           {pkg.notIncluded.map((n) => (
-            <p key={n.documentId} className="small" style={{ marginTop: "6px" }}>
+            <p key={n.documentId} className="small u-margin-top-6px">
               {t.rich("outsideSendToFunder.notIncluded", { name: n.name, b: (chunks) => <span className="b">{chunks}</span> })} {n.message}
             </p>
           ))}
         </section>
 
         <section aria-labelledby="stf-footer">
-          <h4 id="stf-footer" style={{ fontSize: "14px", marginBottom: "6px" }}>
+          <h4 className="fs-md u-margin-bottom-6px" id="stf-footer">
             {t("outsideSendToFunder.footerLine")}
           </h4>
           <p className="small">{pkg.footer.shown ? t("outsideSendToFunder.footerShown", { text: pkg.footer.text }) : t("outsideSendToFunder.packagesFromThisWorkspaceCarryNo")}</p>
           {pkg.footer.canChange && (
-            <label className="row small" style={{ gap: "8px", marginTop: "6px" }}>
+            <label className="row small u-gap-sp-2 u-margin-top-6px">
               <input
                 type="checkbox"
                 checked={pkg.footer.shown}
@@ -159,10 +159,10 @@ function PackageBody({ pkg, applicationId, onChanged, onClose }: { pkg: SendPack
         </section>
 
         <section aria-labelledby="stf-download">
-          <h4 id="stf-download" style={{ fontSize: "14px", marginBottom: "6px" }}>
+          <h4 className="fs-md u-margin-bottom-6px" id="stf-download">
             {t("outsideSendToFunder.download")}
           </h4>
-          <div className="row" style={{ gap: "8px", flexWrap: "wrap" }}>
+          <div className="row u-gap-sp-2 u-flex-wrap-wrap">
             <button type="button" className="btn btn-secondary" disabled={blocked || download.state === "saving"} onClick={() => download.run("pdf")}>
               <Download className="ic" aria-hidden="true" />
               {t("outsideSendToFunder.downloadPdf")}
@@ -204,7 +204,7 @@ function EmailSection({ pkg, applicationId, blocked, onSent }: { pkg: SendPackag
   const canEmail = applicantAccess(useWorkspace("applicant").member.role).draft;
   return (
     <section aria-labelledby="stf-email">
-      <h4 id="stf-email" style={{ fontSize: "14px", marginBottom: "6px" }}>
+      <h4 className="fs-md u-margin-bottom-6px" id="stf-email">
         {t("outsideSendToFunder.emailItToTheFunder")}
       </h4>
       {sent ? (
@@ -218,18 +218,18 @@ function EmailSection({ pkg, applicationId, blocked, onSent }: { pkg: SendPackag
           {pkg.email.reason}
         </Notice>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div className="u-display-flex u-flex-direction-column u-gap-10px">
           <p className="small muted">{t("outsideSendToFunder.emailIntro", { perDay: pkg.email.perDay, remaining: pkg.email.remainingToday })}</p>
           <Field id="stf-to" label={t("outsideSendToFunder.funderContactsEmail")} required error={problemFor(look.error ?? send.error, "to")}>
             <input id="stf-to" type="email" className="inp" autoComplete="off" value={to} disabled={blocked} onChange={(e) => edit(() => setTo(e.target.value))} />
           </Field>
           <Field id="stf-msg" label={t("outsideSendToFunder.message")} help={t("outsideSendToFunder.aFewWordsAboveThePackage")}>
-            <textarea id="stf-msg" className="ta" style={{ minHeight: "64px" }} value={message} maxLength={2000} disabled={blocked} onChange={(e) => edit(() => setMessage(e.target.value))} />
+            <textarea id="stf-msg" className="ta u-min-height-sp-16" value={message} maxLength={2000} disabled={blocked} onChange={(e) => edit(() => setMessage(e.target.value))} />
           </Field>
           {preview && <EmailPreview p={preview} />}
           {look.error ? <ErrorBanner error={look.error} title={t("outsideSendToFunder.thePreviewCouldNotBeMade")} /> : null}
           {send.error ? <ErrorBanner error={send.error} title={t("outsideSendToFunder.theEmailWasNotSent")} /> : null}
-          <div className="row" style={{ gap: "8px" }}>
+          <div className="row u-gap-sp-2">
             {preview ? (
               <button
                 type="button"
@@ -269,8 +269,8 @@ function EmailSection({ pkg, applicationId, blocked, onSent }: { pkg: SendPackag
 
 function EmailPreview({ p }: { p: PackageEmailPreview }) {
   return (
-    <section aria-label={t("outsideSendToFunder.theEmailThatWillBeSent")} style={{ border: "1px solid var(--og-gray-200)", borderRadius: "8px", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "8px", background: "var(--og-gray-50)" }}>
-      <dl className="kv" style={{ fontSize: "14px", overflowWrap: "anywhere" }}>
+    <section className="u-border-1px-solid-og-gray-200 u-r-sm u-padding-sp-3-14px u-display-flex u-flex-direction-column u-gap-sp-2 u-background-og-gray-50" aria-label={t("outsideSendToFunder.theEmailThatWillBeSent")}>
+      <dl className="kv fs-md u-overflow-wrap-anywhere">
         <dt>{t("outsideSendToFunder.from")}</dt>
         <dd>{p.from}</dd>
         <dt>{t("outsideSendToFunder.to")}</dt>
@@ -281,17 +281,17 @@ function EmailPreview({ p }: { p: PackageEmailPreview }) {
         <dd>{p.subject}</dd>
         <dt>{t("outsideSendToFunder.attached")}</dt>
         <dd>
-          <ul style={{ margin: 0, paddingLeft: "18px" }}>
+          <ul className="u-margin-0 u-padding-left-18px">
             {p.attachments.map((a) => (
               <li key={a.filename}>{a.filename}</li>
             ))}
           </ul>
         </dd>
       </dl>
-      <pre className="small" style={{ whiteSpace: "pre-wrap", margin: 0, fontFamily: "inherit" }}>
+      <pre className="small u-white-space-pre-wrap u-margin-0 u-font-family-inherit">
         {p.text}
       </pre>
-      <p className="small muted row" style={{ gap: "6px" }}>
+      <p className="small muted row u-gap-6px">
         <CircleCheck className="ic ic-sm" aria-hidden="true" />
         {t("outsideSendToFunder.thisIsExactlyWhatWillBe")}
       </p>
