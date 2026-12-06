@@ -10,6 +10,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { BadgeCheck, CircleDashed, ExternalLink, IdCard, Pencil, ShieldCheck } from "lucide-react";
+import { LevelBadge } from "../../components/status.tsx";
 import { forgetReferral, pendingReferral, type FunderSeenField, type ReusableProfile } from "../../api/loops.ts";
 import { useLoopsApi, useLoopsQuery } from "../../api/loopsHooks.ts";
 import { usePassportFlags } from "../../api/launchHooks.ts";
@@ -106,7 +107,7 @@ function Links({ profile }: { profile: ReusableProfile }) {
   );
 }
 
-export function YourProfilePanel({ compact = false }: { compact?: boolean }) {
+export function YourProfilePanel({ compact = false, variant = "full" }: { compact?: boolean; variant?: "full" | "side" | "disclosure" }) {
   useApplicantText();
   const ws = useWorkspace("applicant");
   usePendingClaim(ws.id, (ws.member.role ?? "admin") === "admin");
@@ -114,6 +115,31 @@ export function YourProfilePanel({ compact = false }: { compact?: boolean }) {
   if (query.status === "loading") return null;
   if (query.status === "error") return compact ? null : <ErrorBanner error={query.error} onRetry={query.reload} title={t("yourProfile.notLoaded")} />;
   const p = query.data;
+  if (variant === "disclosure") {
+    return (
+      <details>
+        <summary className="b small">{t("yourProfile.seeWhatFundersSee")}</summary>
+        <div className="stack-12" style={{ marginTop: "10px" }}>
+          <Fields profile={p} />
+          <Links profile={p} />
+        </div>
+      </details>
+    );
+  }
+  if (variant === "side") {
+    const name = p.fields.find((f) => f.key === "legalName")?.value || ws.name;
+    return (
+      <section className="card" aria-label={t("yourProfile.title")}>
+        <div className="card-b stack-8">
+          <h2 id="your-profile-side" className="fs-lg">{name}</h2>
+          <p className="small muted">{t("yourProfile.reused")}</p>
+          <ProfileSource profile={p} />
+          {p.verified && p.level ? <LevelBadge level={p.level} /> : null}
+          <Links profile={p} />
+        </div>
+      </section>
+    );
+  }
   if (compact)
     return (
       <section className="card" aria-labelledby="your-profile-compact">

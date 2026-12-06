@@ -43,7 +43,7 @@ test("review to award", async ({ app: page }) => {
   await test.step("score an assignment as a reviewer", async () => {
     await page.getByRole("link", { name: "My assignments" }).click();
     const mine = page.getByRole("article").filter({ hasText: "Healthy Homes Visits" });
-    await mine.getByRole("button", { name: "Declare conflicts and open" }).click();
+    await mine.getByRole("button", { name: "Start review" }).click();
     const coi = page.getByRole("dialog", { name: "Conflict of interest declaration" });
     await expect(coi.getByRole("button", { name: "Declare no conflict and open" })).toBeDisabled();
     for (const box of await coi.getByRole("checkbox").all()) await box.check();

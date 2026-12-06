@@ -125,15 +125,24 @@ function detailOf(data: Record<string, unknown>): string | null {
   return parts.length ? parts.join(" · ") : null;
 }
 
+/** A quote only when the ledger row already carries one. Nothing is invented. */
+function noteOf(data: Record<string, unknown>): string | null {
+  const note = data.note ?? data.quote;
+  return typeof note === "string" && note.trim() ? note.trim() : null;
+}
+
 export function ActivityTimeline({
   events,
   personName,
+  personInitials,
   when,
   empty = t("activityTimeline.nothingRecordedYet"),
   compact = true,
 }: {
   events: LedgerEvent[];
   personName: (userId: string) => string | undefined;
+  /** Initials for a person. Members have no portrait, so the avatar is their initials. */
+  personInitials?: (userId: string) => string | undefined;
   /** How to show a timestamp (relative on a dashboard, absolute in an audit view). */
   when: (iso: string) => string;
   empty?: string;
@@ -146,15 +155,19 @@ export function ActivityTimeline({
         const actor = actorOf(e.actor, personName);
         const Icon = ICONS[actor.kind];
         const detail = detailOf(e.data ?? {});
+        const note = noteOf(e.data ?? {});
+        const userId = /user:([^/]+)/.exec(e.actor ?? "")?.[1];
+        const initials = actor.kind === "person" && userId ? personInitials?.(userId) : undefined;
         return (
           <div key={e.id} className={`tl-i ${CLASSES[actor.kind]}`.trim()}>
-            <span className="dot">
-              <Icon className="ic" aria-hidden="true" />
+            <span className="dot" aria-hidden="true">
+              {initials ? initials : <Icon className="ic" />}
             </span>
             <div>
               <div className="what">
                 {t("activityTimeline.entry", { who: actor.name, what: describeEvent(e.eventType) })}
               </div>
+              {note && <p className="voice fs-sm">{note}</p>}
               <div className="who">
                 {detail && (
                   <>

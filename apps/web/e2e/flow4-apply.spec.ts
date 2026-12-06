@@ -84,7 +84,7 @@ test("applicant applies", async ({ app: page }) => {
   });
 
   await test.step("submit: the readiness check, then confirmation", async () => {
-    await page.getByRole("button", { name: "Submit…" }).click();
+    await page.getByRole("button", { name: "Review and submit" }).click();
     const ready = page.getByRole("dialog", { name: "Ready to submit?" });
     // An unknown eligibility rule never blocks: a program officer reviews it.
     await expect(ready.getByRole("status")).toContainText("2 of 3 checks pass · 1 unknown");

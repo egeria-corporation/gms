@@ -81,14 +81,9 @@ export function OpportunityCard({ handle, opp }: { handle: string; opp: PublicOp
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginTop: "6px" }}>
         {opp.acceptingApplications === true ? (
-          <>
-            <Link to={to} className="btn btn-tenant" aria-label={tr("funderPage.applyTo", { title: opp.title })}>
-              {tr("funderPage.apply")} <ArrowRight className="ic" aria-hidden="true" />
-            </Link>
-            <Link to={to} className="b fs-md" aria-label={tr("funderPage.detailsOf", { title: opp.title })}>
-              {tr("funderPage.details")}
-            </Link>
-          </>
+          <Link to={to} className="btn btn-tenant" aria-label={tr("funderPage.applyTo", { title: opp.title })}>
+            {tr("funderPage.apply")} <ArrowRight className="ic" aria-hidden="true" />
+          </Link>
         ) : (
           // Open, but no competition is taking applications yet (or an older server): no Apply.
           <Link to={to} className="btn btn-secondary" aria-label={tr("funderPage.viewDetailsOf", { title: opp.title })}>
@@ -141,8 +136,9 @@ export default function FunderPage() {
           </>
         }
         hero={
-          <div className="mission">
+          <div className="mission funder-hero">
             <h1>{funder.name}</h1>
+            <span className="og-accent" aria-hidden="true"><span /><span /><span /></span>
             {funder.workspaceName && <p className="small text-on-tenant">{tr("funderPage.workspaceName", { workspaceName: funder.workspaceName })}</p>}
             {funder.mission && (
               <p className="sub text-on-tenant">

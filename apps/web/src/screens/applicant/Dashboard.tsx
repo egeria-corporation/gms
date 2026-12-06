@@ -191,14 +191,14 @@ const CONDITION: Record<string, () => string> = {
 };
 export const conditionLabel = (type: unknown): string => CONDITION[String(type)]?.() ?? "";
 
-export function Payments({ awards, base, phone }: { awards: AwardDetail[]; base: string; phone: boolean }) {
+export function Payments({ awards, base, phone, heading }: { awards: AwardDetail[]; base: string; phone: boolean; heading?: string }) {
   const rows = awards.flatMap((w) => w.tranches.map((tr) => ({ w, tr })));
   if (!rows.length) return null;
   return (
     <section className="card" aria-labelledby="pay-h">
       <div className="card-h">
         <h2 id="pay-h" className="fs-xl">
-          {t("dashboard.payments")}
+          {heading ?? t("dashboard.payments")}
         </h2>
         <Link to={`${base}/grants/${rows[0]!.w.id}`} className="small b">
           {t("dashboard.openGrant")}
@@ -409,70 +409,72 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <YourProfilePanel />
           <Loaded query={query} label={t("dashboard.loadingYourDashboard")}>
             {(d) => {
               const nothing = !d.applications.length && !d.awards.length;
+              const reports = d.awards.flatMap((w) => w.requirements.filter((r) => !["accepted", "waived"].includes(r.status)).map((r) => ({ w, r })));
               return (
                 <>
-                  <ReadinessCard readiness={d.readiness} base={base} />
                   {d.missing.length > 0 && (
                     <Notice tone="neu" title={t("dashboard.missing", { parts: formatList(t.locale, d.missing.map(missingPart)) })}>
                       {t("dashboard.theRestOfTheDashboardIs")}
                     </Notice>
                   )}
-                  {nothing && d.missing.length === 0 ? (
-                    <div className="card">
-                      <EmptyState
-                        icon={Search}
-                        title={t("dashboard.noApplicationsOrGrantsYet")}
-                        actions={
-                          <>
-                            <Link to={`${base}/find`} className="btn btn-primary">
-                              {t("dashboard.findFunding")}
-                            </Link>
-                            <Link to={`${base}/organization`} className="small b">
-                              {t("dashboard.reviewYourOrganizationProfile")}
-                            </Link>
-                          </>
-                        }
-                      >
-                        {d.readiness.linked
-                          ? t("dashboard.yourPassportRecordIsReadyFind")
-                          : t("dashboard.findAnOpportunityYouAreEligible")}
-                      </EmptyState>
+                  <div className="grid-main-side">
+                    <div className="stack-20">
+                      {nothing && d.missing.length === 0 ? (
+                        <div className="card">
+                          <EmptyState
+                            icon={Search}
+                            title={t("dashboard.noApplicationsOrGrantsYet")}
+                            actions={
+                              <>
+                                <Link to={`${base}/find`} className="btn btn-primary">
+                                  {t("dashboard.findFunding")}
+                                </Link>
+                                <Link to={`${base}/organization`} className="small b">
+                                  {t("dashboard.reviewYourOrganizationProfile")}
+                                </Link>
+                              </>
+                            }
+                          >
+                            {d.readiness.linked
+                              ? t("dashboard.yourPassportRecordIsReadyFind")
+                              : t("dashboard.findAnOpportunityYouAreEligible")}
+                          </EmptyState>
+                        </div>
+                      ) : (
+                        <>
+                          <section className="card" aria-labelledby="next-h">
+                            <div className="card-h">
+                              <h2 id="next-h" className="fs-xl">{t("dashboard.nextUp")}</h2>
+                              <Link to={`${base}/applications`} className="small b">{t("dashboard.viewAll")}</Link>
+                            </div>
+                            <div className="card-b stack-12">
+                              {d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} />)}
+                              {reports.map(({ w, r }) => (
+                                <Link key={r.id} to={`${base}/reports?r=${encodeURIComponent(r.id)}`} className="card link-card pad-row stack-4">
+                                  <span className="b">{r.title}</span>
+                                  <span className="small muted">{w.title} · {t("dashboard.dueOn", { date: formatDate(r.dueAt) })}</span>
+                                </Link>
+                              ))}
+                              {!d.applications.length && !reports.length && <p className="muted">{t("dashboard.nothingNext")}</p>}
+                            </div>
+                          </section>
+                          <Payments awards={d.awards} base={base} phone={phone} heading={t("dashboard.yourGrants")} />
+                          <p className="small muted">
+                            <Link to={`${base}/find`}>{t("dashboard.fundingYouSaved")}</Link>
+                          </p>
+                        </>
+                      )}
                     </div>
-                  ) : (
-                    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                        <section className="card" aria-labelledby="apps-h">
-                          <div className="card-h">
-                            <h2 id="apps-h" className="fs-xl">
-                              {t("dashboard.activeApplications")}
-                            </h2>
-                            <Link to={`${base}/applications`} className="small b">
-                              {t("dashboard.viewAll")}
-                            </Link>
-                          </div>
-                          <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                            {d.applications.length ? (
-                              d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} />)
-                            ) : (
-                              <p className="muted">
-                                {t("dashboard.nothingInProgress")} <Link to={`${base}/find`}>{t("dashboard.findFunding")}</Link>
-                              </p>
-                            )}
-                          </div>
-                        </section>
-                        <Payments awards={d.awards} base={base} phone={phone} />
-                      </div>
-                      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                        <ReportsDue awards={d.awards} base={base} />
-                        <Messages threads={d.threads} applications={d.applications} base={base} />
-                        <Tasks tasks={d.tasks} applications={d.applications} base={base} />
-                      </div>
+                    <div className="stack-20">
+                      <YourProfilePanel variant="side" />
+                      <ReadinessCard readiness={d.readiness} base={base} />
+                      <Messages threads={d.threads} applications={d.applications} base={base} />
+                      <Tasks tasks={d.tasks} applications={d.applications} base={base} />
                     </div>
-                  )}
+                  </div>
                 </>
               );
             }}

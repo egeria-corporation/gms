@@ -44,7 +44,7 @@ describe("the funder rail in Spanish", () => {
       const memberships = MOCK_MEMBERSHIPS.map((m) => (m.handle === "riverbend" ? { ...m, role: "reviewer", requiresMfa: false } : m));
       open("/w/riverbend", createMockServices({ session: demoSession(), memberships }));
       const nav = await screen.findByRole("navigation", { name: "Espacio de trabajo del financiador" });
-      expect(within(nav).getByRole("link", { name: "Panel principal" })).toHaveAttribute("aria-current", "page");
+      expect(within(nav).getByRole("link", { name: "Hoy" })).toHaveAttribute("aria-current", "page");
       expect(within(nav).getByRole("link", { name: "Solicitudes" })).toBeInTheDocument();
       expect(within(nav).queryByRole("link", { name: "Pagos" })).toBeNull();
       expect(within(nav).queryByRole("link", { name: "Configuración" })).toBeNull();

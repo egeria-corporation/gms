@@ -57,7 +57,7 @@ function Done({ workspaceId }: { workspaceId: string }) {
       <section className="card" aria-labelledby="gd-title">
         <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
           <PartyPopper className="ic ic-lg" aria-hidden="true" />
-          <h1 id="gd-title" style={{ fontSize: "22px" }}>
+          <h1 id="gd-title" className="fs-2xl">
             {t("guestReviewerDone.thankYouYourReviews")}
           </h1>
           <p>

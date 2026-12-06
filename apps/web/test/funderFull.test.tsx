@@ -42,7 +42,7 @@ describe("activity", () => {
 
   it("shows recent activity on the dashboard from the ledger", async () => {
     open("/w/riverbend", await riverbend());
-    const activity = within(await waitFor(() => card("Recent activity")));
+    const activity = within(await waitFor(() => card("Around the foundation")));
     expect(await activity.findByText(/Passport put a payment on hold/)).toBeInTheDocument();
     expect(activity.getByText(/claude-mcp \(for .+\) proposed decisions/)).toBeInTheDocument();
   });

@@ -16,6 +16,9 @@ import { AiSummaryPanel } from "./ApplicationPanels.tsx";
 import { formatDateAs } from "../../lib/format.ts";
 import { t, useFunderMessages } from "./i18n.ts";
 
+/** A rough minute each, used only where this screen already has a criterion count. */
+const MINUTES_PER_QUESTION = 4;
+
 type ScoreValue = number | string;
 interface Entry {
   value?: ScoreValue;
@@ -160,6 +163,12 @@ function Scoring({ assignmentId }: { assignmentId: string }) {
               <>
                 <span>·</span>
                 <span>{t("reviewerScoring.due", { date: formatDateAs(d.dueAt, "short") })}</span>
+              </>
+            )}
+            {criteria.length > 0 && (
+              <>
+                <span>·</span>
+                <span>{t("reviewerScoring.aboutMinutes", { minutes: criteria.length * MINUTES_PER_QUESTION })}</span>
               </>
             )}
           </div>

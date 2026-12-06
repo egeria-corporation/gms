@@ -34,7 +34,7 @@ html, .phone-scroll, .gms-frame > .shell { overflow-anchor: none; }
   .gms .main, .gms-applicant .main { padding: 16px; gap: 16px; }
   /* Multi-column page grids stack; wide tables scroll inside their wrapper. */
   .gms .main [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
-  .fld-row, .elig, .band, .diff .cols, .grid-2, .grid-3, .grid-4, .grid-main-side { grid-template-columns: minmax(0, 1fr); }
+  .fld-row, .elig, .band, .diff .cols, .grid-2, .grid-3, .grid-4, .grid-main-side, .editor-grid { grid-template-columns: minmax(0, 1fr); }
   .rail { flex-basis: 100%; }
   .mdl, .mdl-lg { width: calc(100% - 24px); }
 }

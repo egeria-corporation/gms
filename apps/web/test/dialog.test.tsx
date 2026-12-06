@@ -134,7 +134,7 @@ describe("submit dialog", () => {
     const dialog = await screen.findByRole("dialog", { name: "Ready to submit?" });
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Submit…" }));
+    await userEvent.click(screen.getByRole("button", { name: "Review and submit" }));
     expect(screen.getByRole("dialog", { name: "Ready to submit?" })).toBeInTheDocument();
   });
 });
@@ -142,7 +142,7 @@ describe("submit dialog", () => {
 describe("conflict-of-interest dialog", () => {
   it("gates scoring behind all three declarations", async () => {
     open("/review/assignments");
-    await userEvent.click(await screen.findByRole("button", { name: "Declare conflicts and open" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Start review" }));
     const dialog = screen.getByRole("dialog", { name: /Conflict of interest declaration/ });
     const go = within(dialog).getByRole("button", { name: "Declare no conflict and open" });
     const boxes = within(dialog).getAllByRole("checkbox");
