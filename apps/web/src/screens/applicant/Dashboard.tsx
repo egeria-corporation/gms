@@ -67,7 +67,7 @@ function ReadinessCard({ readiness, base }: { readiness: ApplicantReadiness; bas
     <section className="card" aria-labelledby="ready-h">
       <div className="card-h">
         <div className="row" style={{ gap: "10px" }}>
-          <h2 id="ready-h" style={{ fontSize: "18px" }}>
+          <h2 id="ready-h" className="fs-xl">
             {readiness.linked ? t("dashboard.passportReadiness") : t("dashboard.readiness")}
           </h2>
           {readiness.linked ? <LevelBadge level={readiness.level} /> : <VerificationBadge verification={{ source: "self_declared", level: null }} />}
@@ -146,22 +146,22 @@ function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
   return (
     <Link
       to={`${base}/applications/${app.id}${editable ? "/edit" : ""}`}
-      className="card"
-      style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: "8px", textDecoration: "none", color: "inherit" }}
+      className="card link-card"
+      style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: "8px" }}
     >
       <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "8px" }}>
         <FunderChip name={app.funder.name} accent={accentOf(app.funder.brand)} />
         <StatusBadge kind="application" status={app.status} />
       </div>
-      <h3 style={{ fontSize: "17px" }}>{app.title}</h3>
-      <div className="row" style={{ gap: "14px", flexWrap: "wrap", fontSize: "14px", color: "var(--og-gray-600)" }}>
+      <h3 className="fs-xl">{app.title}</h3>
+      <div className="row fs-md text-ink-500" style={{ gap: "14px", flexWrap: "wrap" }}>
         {app.opportunity.title && <span>{app.opportunity.title}</span>}
         <span>·</span>
         <span>{t("dashboard.stage", { stage: app.stage.label })}</span>
         {closes && (
           <>
             <span>·</span>
-            <span className="b" style={closes.urgent ? { color: "var(--s-warn-fg)" } : undefined}>
+            <span className={closes.urgent ? "b text-warn" : "b"}>
               {closes.text}
             </span>
           </>
@@ -197,7 +197,7 @@ export function Payments({ awards, base, phone }: { awards: AwardDetail[]; base:
   return (
     <section className="card" aria-labelledby="pay-h">
       <div className="card-h">
-        <h2 id="pay-h" style={{ fontSize: "18px" }}>
+        <h2 id="pay-h" className="fs-xl">
           {t("dashboard.payments")}
         </h2>
         <Link to={`${base}/grants/${rows[0]!.w.id}`} className="small b">
@@ -207,9 +207,9 @@ export function Payments({ awards, base, phone }: { awards: AwardDetail[]; base:
       {phone ? (
         <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           {rows.map(({ w, tr }) => (
-            <Link key={tr.id} to={`${base}/grants/${w.id}`} style={{ display: "flex", flexDirection: "column", gap: "6px", textDecoration: "none", color: "inherit" }}>
+            <Link key={tr.id} to={`${base}/grants/${w.id}`} className="link-card" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
               <div className="row" style={{ justifyContent: "space-between", gap: "8px" }}>
-                <span className="b" style={{ fontSize: "15px" }}>
+                <span className="b fs-lg">
                   {w.funder.name} · {t("dashboard.trancheOf", { seq: tr.seq, total: w.tranches.length })}
                 </span>
                 <span className="b num">{formatMinor(tr.amountMinor, tr.currency)}</span>
@@ -222,8 +222,8 @@ export function Payments({ awards, base, phone }: { awards: AwardDetail[]; base:
           ))}
         </div>
       ) : (
-        <div className="tbl-wrap" style={{ border: "0", borderRadius: "0" }} tabIndex={0} role="region" aria-label={t("dashboard.tableScrollable")}>
-          <table className="tbl" style={{ fontSize: "14px" }}>
+        <div className="tbl-wrap bare" tabIndex={0} role="region" aria-label={t("dashboard.tableScrollable")}>
+          <table className="tbl fs-md">
             <thead>
               <tr>
                 <th>{t("dashboard.funder")}</th>
@@ -264,7 +264,7 @@ export function ReportsDue({ awards, base }: { awards: AwardDetail[]; base: stri
   return (
     <section className="card" aria-labelledby="rep-h">
       <div className="card-h">
-        <h2 id="rep-h" style={{ fontSize: "18px" }}>
+        <h2 id="rep-h" className="fs-xl">
           {t("dashboard.reportsDue")}
         </h2>
         <Link to={`${base}/reports`} className="small b">
@@ -284,7 +284,7 @@ export function ReportsDue({ awards, base }: { awards: AwardDetail[]; base: stri
                   {r.title} · {w.title}
                 </Link>
                 <div className="small muted">
-                  <FunderChip name={w.funder.name} accent={accentOf(w.funder.brand)} short style={{ height: "20px", fontSize: "11px" }} /> · {t("dashboard.dueOn", { date: formatDate(r.dueAt) })}
+                  <FunderChip name={w.funder.name} accent={accentOf(w.funder.brand)} short style={{ height: "20px" }} /> · {t("dashboard.dueOn", { date: formatDate(r.dueAt) })}
                   {tranche ? ` · ${t("dashboard.releasesTranche", { seq: tranche.seq })}` : ""}
                 </div>
               </div>
@@ -306,7 +306,7 @@ export function Messages({ threads, applications, base }: { threads: Thread[]; a
   return (
     <section className="card" aria-labelledby="msg-h">
       <div className="card-h">
-        <h2 id="msg-h" style={{ fontSize: "18px" }}>
+        <h2 id="msg-h" className="fs-xl">
           {t("dashboard.messages")}
         </h2>
         <Link to={`${base}/applications/app_${latest[0]!.thread.subjectId}`} className="small b">
@@ -338,7 +338,7 @@ export function Tasks({ tasks, applications, base }: { tasks: Task[]; applicatio
   return (
     <section className="card" aria-labelledby="task-h">
       <div className="card-h">
-        <h2 id="task-h" style={{ fontSize: "18px" }}>
+        <h2 id="task-h" className="fs-xl">
           {t("dashboard.tasks")}
         </h2>
         <span className="small muted">{t("dashboard.openCount", { count: tasks.length })}</span>
@@ -447,7 +447,7 @@ export default function Dashboard() {
                       <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                         <section className="card" aria-labelledby="apps-h">
                           <div className="card-h">
-                            <h2 id="apps-h" style={{ fontSize: "18px" }}>
+                            <h2 id="apps-h" className="fs-xl">
                               {t("dashboard.activeApplications")}
                             </h2>
                             <Link to={`${base}/applications`} className="small b">

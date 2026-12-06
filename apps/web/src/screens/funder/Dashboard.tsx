@@ -21,7 +21,7 @@ import { useFundFilter } from "../../components/FundSwitcher.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
 
-const STAGE_COLORS = ["#4A5C5A", "#145450", "#2470B3", "#1E4F8F"];
+const STAGE_TONE = ["t0", "t1", "t2", "t3"] as const;
 const OPEN = ["submitted", "screening", "under_review", "revision_requested", "interview", "recommended"];
 
 export default function Dashboard() {
@@ -117,7 +117,7 @@ export default function Dashboard() {
             </div>
           ) : (
             <>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "16px" }}>
+              <div className="grid-4">
                 <Link to={`${base}/applications`} className="stat" style={{ textDecoration: "none" }}>
                   <span className="stat-l">{t("funderDashboard.openApplications")}</span>
                   <span className="stat-v">{apps.status === "ready" ? open : "—"}</span>
@@ -152,8 +152,8 @@ export default function Dashboard() {
                 </Link>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)", gap: "20px", alignItems: "start" }}>
-                <div className="col" style={{ gap: "20px" }}>
+<div className="grid-main-side">
+                  <div className="stack-20">
                   <section className="card" aria-labelledby="pipeline-h">
                     <div className="card-h">
                       <h3 id="pipeline-h">{t("funderDashboard.pipeline")}</h3>
@@ -169,9 +169,9 @@ export default function Dashboard() {
                         const mine = fundApps?.filter((a) => a.competitionId === c.id) ?? [];
                         const decided = mine.filter((a) => ["accepted", "declined", "waitlisted"].includes(a.status)).length;
                         return (
-                          <div key={c.id} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                            <div className="row" style={{ justifyContent: "space-between" }}>
-                              <Link to={`${base}/competitions/${c.id}`} className="b" style={{ color: "#0D2A43" }}>
+                          <div key={c.id} className="stack-8">
+                            <div className="between">
+                              <Link to={`${base}/competitions/${c.id}`} className="b text-ink-900">
                                 {c.title}
                               </Link>
                               <span className="small muted">{t("funderDashboard.received", { count: mine.length })}</span>
@@ -180,12 +180,12 @@ export default function Dashboard() {
                               {c.stages.map((s, i) => {
                                 const n = mine.filter((a) => a.stage === s.key && !["accepted", "declined", "waitlisted"].includes(a.status)).length;
                                 return (
-                                  <Link key={s.key} to={`${base}/applications?stage=${encodeURIComponent(s.key)}`} style={{ flex: Math.max(n, 1), background: STAGE_COLORS[i % STAGE_COLORS.length] }} title={t("funderDashboard.stageCount", { label: s.label, n })}>
+                                  <Link key={s.key} to={`${base}/applications?stage=${encodeURIComponent(s.key)}`} className={STAGE_TONE[i % STAGE_TONE.length]} style={{ flex: Math.max(n, 1) }} title={t("funderDashboard.stageCount", { label: s.label, n })}>
                                     {s.label} {n}
                                   </Link>
                                 );
                               })}
-                              <Link to={`${base}/competitions/${c.id}/panel`} style={{ flex: Math.max(decided, 1), background: "#D6DEDE", color: "#1E2D2B" }} title={t("funderDashboard.decided", { decided })}>
+                              <Link to={`${base}/competitions/${c.id}/panel`} className="decided" style={{ flex: Math.max(decided, 1) }} title={t("funderDashboard.decided", { decided })}>
                                 {t("funderDashboard.decided2", { decided })}
                               </Link>
                             </div>
@@ -218,7 +218,7 @@ export default function Dashboard() {
                         const pct = (n: number) => (budget ? `${Math.min(100, (n / budget) * 100)}%` : "0%");
                         return (
                           <div key={p.id} className="bar-h">
-                            <Link to={`${base}/programs/${p.id}`} className="b" style={{ color: "#0D2A43" }}>
+                            <Link to={`${base}/programs/${p.id}`} className="b text-ink-900">
                               {p.name}
                             </Link>
                             <div className="trk" role="img" aria-label={t("funderDashboard.committedPaidOf", { amount: formatMinor(committed), amount2: formatMinor(paid), amount3: formatMinor(budget) })}>
@@ -250,7 +250,7 @@ export default function Dashboard() {
                       {notTaking.map((o) => (
                         <li key={`open-${o.id}`} className="row" style={{ gap: "12px", padding: "10px 20px", borderBottom: "1px solid var(--border-1)" }}>
                           <CirclePause className="ic" aria-hidden="true" />
-                          <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="grow" style={{ color: "var(--fg-2)" }}>
+                          <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="grow text-ink-500">
                             {t("funderDashboard.openApplicationsFor", { title: o.title })}
                           </Link>
                           <span className="small muted">{t("funderDashboard.publishedNotTakingApplications")}</span>
@@ -259,16 +259,16 @@ export default function Dashboard() {
                       {tasks.data?.map((task) => {
                         const overdue = task.dueAt !== null && Date.parse(task.dueAt) < today.getTime();
                         return (
-                          <li key={task.id} className="row" style={{ gap: "12px", padding: "10px 20px", borderBottom: "1px solid #EEF3F3" }}>
+                          <li key={task.id} className="row hairline pad-row" style={{ gap: "12px" }}>
                             <input type="checkbox" aria-label={t("funderDashboard.done", { title: task.title })} checked={false} onChange={async () => (await done.run(task)) && tasks.reload()} />
                             {task.subjectType === "application" && task.subjectId ? (
-                              <Link to={`${base}/applications/${task.subjectId}`} className="grow" style={{ color: "#1E2D2B" }}>
+                              <Link to={`${base}/applications/${task.subjectId}`} className="grow text-ink-700">
                                 {task.title}
                               </Link>
                             ) : (
                               <span className="grow">{task.title}</span>
                             )}
-                            {task.dueAt && <span className={overdue ? "small b" : "small muted"} style={overdue ? { color: "#9B1C1C" } : undefined}>{overdue ? t("funderDashboard.overdue") : ""}{formatDate(task.dueAt)}</span>}
+                            {task.dueAt && <span className={overdue ? "small b text-dng" : "small muted"}>{overdue ? t("funderDashboard.overdue") : ""}{formatDate(task.dueAt)}</span>}
                           </li>
                         );
                       })}
@@ -276,7 +276,7 @@ export default function Dashboard() {
                   </section>
                 </div>
 
-                <div className="col" style={{ gap: "20px" }}>
+                <div className="stack-20">
                   <section className="card" aria-labelledby="approvals-h">
                     <div className="card-h">
                       <h3 id="approvals-h">{t("funderDashboard.approvals")}</h3>

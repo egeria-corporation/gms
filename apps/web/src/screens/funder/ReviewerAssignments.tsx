@@ -79,7 +79,7 @@ export function ReviewerFrame({ tab, title, children }: { tab: "assignments" | "
             )}
           </div>
         </header>
-        <nav aria-label={t("reviewerAssignments.reviewerPortal2")} style={{ background: "#fff", borderBottom: "1px solid #D6DEDE", padding: "0 32px" }}>
+        <nav aria-label={t("reviewerAssignments.reviewerPortal2")} className="subnav">
           <div className="tabs" style={{ borderBottom: 0 }}>
             <Link to="/review/assignments" className={tab === "assignments" ? "tab on" : "tab"} aria-current={tab === "assignments" ? "page" : undefined}>
               <ClipboardCheck className="ic" aria-hidden="true" />
@@ -116,7 +116,7 @@ function CoiDialog({ assignment, onClose, onDeclared }: { assignment: ReviewAssi
     <Dialog open onClose={onClose} labelledBy="coi-title">
       <div className="hd">
         <div>
-          <h3 id="coi-title" style={{ fontSize: "16px" }}>
+          <h3 id="coi-title" className="fs-lg">
             {t("reviewerAssignments.conflictOfInterestDeclaration")}
           </h3>
           <p className="small muted">{assignmentName(assignment)}</p>
@@ -253,14 +253,14 @@ function AssignmentList() {
           {t("reviewerAssignments.assignmentsAppearHereWhen")}
         </EmptyState>
       )}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px" }}>
+      <div className="grid-2">
         {rows.map((a) => {
           const look = ASSIGNMENT_LOOK[a.status];
           const open = () => (a.status === "assigned" ? setDeclaring(a) : navigate(`/review/score/${a.id}`));
           return (
             <article key={a.id} className="card" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div className="row" style={{ justifyContent: "space-between", gap: "8px" }}>
-                <h2 style={{ fontSize: "16px" }}>{a.policyRequired ? t("reviewerAssignments.waitingForYourSignature") : assignmentName(a)}</h2>
+                <h2 className="fs-lg">{a.policyRequired ? t("reviewerAssignments.waitingForYourSignature") : assignmentName(a)}</h2>
                 <span className={`bdg bdg-${look.tone}`}>
                   <ClipboardCheck className="ic" aria-hidden="true" />
                   {look.label}

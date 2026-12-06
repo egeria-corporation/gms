@@ -337,7 +337,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
       <div className="card" style={{ padding: "14px 20px", display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
         <FunderChip name={summary?.funder.name} accent={accentOf(summary?.funder.brand)} />
         <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-          {phone ? <h2 style={{ fontSize: "20px" }}>{app.title}</h2> : <h1 style={{ fontSize: "20px" }}>{app.title}</h1>}
+          {phone ? <h2 className="fs-2xl">{app.title}</h2> : <h1 className="fs-2xl">{app.title}</h1>}
           <div className="row small muted" style={{ gap: "10px", flexWrap: "wrap" }}>
             {summary?.opportunity.title && <span>{summary.opportunity.title}</span>}
             <span>·</span>
@@ -345,7 +345,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
             {closes && (
               <>
                 <span>·</span>
-                <span className="b" style={closes.urgent ? { color: "var(--s-warn-fg)" } : undefined}>
+                <span className={closes.urgent ? "b text-warn" : "b"}>
                   {closes.text}
                 </span>
               </>
@@ -408,7 +408,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
             const st = sectionState(sec, active.response, errors);
             const Icon = SEC_ICON[st.state];
             return (
-              <a key={sec.label} href={`#${slug(sec.label)}`} className="fchip" style={{ height: "36px", flex: "none", textDecoration: "none", ...(st.state === "done" ? { color: "var(--s-ok-fg)" } : {}) }}>
+              <a key={sec.label} href={`#${slug(sec.label)}`} className={st.state === "done" ? "fchip text-ok" : "fchip"} style={{ height: "36px", flex: "none", textDecoration: "none" }}>
                 <Icon className="ic ic-sm" aria-hidden="true" />
                 <InLang s={sec.shown} />
               </a>
@@ -614,7 +614,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           {phone && (
             <>
               <div className="grab" aria-hidden="true"></div>
-              <button type="button" className="row" aria-expanded={sheetOpen} aria-controls="ed-sheet" style={{ width: "100%", minHeight: "44px", padding: "0 16px", border: 0, background: "transparent", font: "inherit", fontWeight: 700, color: "var(--og-navy-dark)", justifyContent: "space-between", cursor: "pointer" }} onClick={() => setSheetOpen(!sheetOpen)}>
+              <button type="button" className="row sheet-toggle" aria-expanded={sheetOpen} aria-controls="ed-sheet" onClick={() => setSheetOpen(!sheetOpen)}>
                 <span>
                   {stageErrors.length ? t("editor.sheetToFix", { count: stageErrors.length, comments: openComments.length }) : t("editor.sheetNothingToFix", { comments: openComments.length })}
                 </span>
@@ -622,7 +622,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               </button>
             </>
           )}
-          <div id="ed-sheet" className="card" style={phone ? { border: 0, borderRadius: 0, display: sheetOpen ? undefined : "none" } : undefined}>
+          <div id="ed-sheet" className={phone ? "card flush" : "card"} style={phone ? { display: sheetOpen ? undefined : "none" } : undefined}>
             <div style={{ padding: "0 12px" }}>
               <Tabs<PanelTab>
                 label={t("editor.applicationPanel")}
@@ -639,7 +639,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
             <div className="card-b" style={{ padding: "16px" }}>
               <TabPanel idPrefix="ed" tab="validation" active={tab}>
                 {errors.length === 0 ? (
-                  <div className="row" style={{ gap: "8px", color: "var(--s-ok-fg)", fontWeight: 700 }}>
+                  <div className="row text-ok" style={{ gap: "8px", fontWeight: 700 }}>
                     <CircleCheck className="ic" aria-hidden="true" />
                     {t("editor.nothingLeftToFixInThis")}
                   </div>
@@ -686,12 +686,12 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                   {t("editor.eligibilityPreview")}
                 </div>
                 {eligibility ? (
-                  <ul style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px" }}>
+                  <ul className="fs-md" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                     {eligibility.results.map((r, i) => {
                       const Icon = r.outcome === "pass" ? CircleCheck : r.outcome === "fail" ? CircleX : CircleDashed;
-                      const color = r.outcome === "pass" ? "var(--s-ok-fg)" : r.outcome === "fail" ? "var(--s-dng-fg)" : "var(--og-gray-600)";
+                      const tone = r.outcome === "pass" ? "text-ok" : r.outcome === "fail" ? "text-dng" : "text-ink-500";
                       return (
-                        <li key={i} className="row" style={{ gap: "6px", color, alignItems: "flex-start" }} title={explainResult(r)}>
+                        <li key={i} className={`row ${tone}`} style={{ gap: "6px", alignItems: "flex-start" }} title={explainResult(r)}>
                           <Icon className="ic" role="img" aria-label={r.outcome === "pass" ? t("editor.passes") : r.outcome === "fail" ? t("editor.doesNotPass") : t("editor.couldNotBeChecked")} style={{ marginTop: "3px" }} />
                           {r.label} <SelfReportedTag result={r} />
                         </li>
@@ -705,10 +705,10 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                   <div className="bnr bnr-info" style={{ marginTop: "12px" }}>
                     <ShieldCheck className="ic" aria-hidden="true" />
                     <div>
-                      <div className="t" style={{ fontSize: "14px" }}>
+                      <div className="t fs-md">
                         {t("editor.levelWillBeAttached", { level: data.readiness?.level ?? "—" })}
                       </div>
-                      <div className="d" style={{ fontSize: "13px" }}>
+                      <div className="d">
                         {t("editor.yourAttestationAndPayeeStatusTravel")}
                       </div>
                     </div>
@@ -739,13 +739,12 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                   {sections.map((s) => (
                     <div className="fld" key={s.label}>
-                      <label className="lbl" htmlFor={`own-${slug(s.label)}`} style={{ fontSize: "13px" }}>
+                      <label className="lbl fs-sm" htmlFor={`own-${slug(s.label)}`}>
                         {s.label}
                       </label>
                       <InvitePicker
-                        className="sel"
+                        className="sel control"
                         id={`own-${slug(s.label)}`}
-                        style={{ height: "36px", fontSize: "14px" }}
                         value={formOwners[s.label] ?? ""}
                         disabled={consultant || readOnly}
                         onInvite={() => setInviting({ section: s.label })}
@@ -792,7 +791,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
       <Dialog open={submitOpen} onClose={() => setSubmitOpen(false)} labelledBy="submit-title" size="lg">
         <div className="hd">
           <div>
-            <h2 id="submit-title" style={{ fontSize: "20px" }}>
+            <h2 id="submit-title" className="fs-2xl">
               {t("editor.readyToSubmit")}
             </h2>
             <p className="small muted" style={{ marginTop: "4px" }}>
@@ -914,7 +913,7 @@ function CommentsPanel({ comments, def, onAdd, onResolve, readOnly = false }: { 
         <label className="sr" htmlFor="cmt-field">
           {t("editor.fieldThisCommentIsAbout")}
         </label>
-        <select className="sel" id="cmt-field" style={{ height: "36px", fontSize: "14px" }} value={field} onChange={(e) => setField(e.target.value)}>
+        <select className="sel control" id="cmt-field" value={field} onChange={(e) => setField(e.target.value)}>
           <option value="">{t("editor.wholeApplication")}</option>
           {fields.map(([k]) => {
             const label = fieldLabelShown(def, `/${k}`);
@@ -946,7 +945,7 @@ function InsertAnswer({ answers, fields, onInsert, onClose }: { answers: Answer[
     <>
       <div className="hd">
         <div>
-          <h3 id="lib-title" style={{ fontSize: "16px" }}>
+          <h3 id="lib-title" className="fs-lg">
             {t("editor.insertFromAnswerLibrary")}
           </h3>
           <p className="small muted">{t("editor.theTextReplacesWhatIsIn")}</p>

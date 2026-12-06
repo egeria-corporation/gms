@@ -201,7 +201,7 @@ export default function Applications() {
   const select = (k: FilterKey, label: string, options: [string, string][]) => (
     <label className={params.get(k) ? "fchip on" : "fchip"}>
       {label}:
-      <select aria-label={label} value={params.get(k) ?? ""} onChange={(e) => set({ [k]: e.target.value || null })} style={{ border: 0, background: "transparent", font: "inherit", color: "inherit", fontWeight: 700 }}>
+      <select aria-label={label} value={params.get(k) ?? ""} onChange={(e) => set({ [k]: e.target.value || null })}>
         <option value="">{t("funderApplications.any")}</option>
         {options.map(([v, l]) => (
           <option key={v} value={v}>
@@ -216,7 +216,7 @@ export default function Applications() {
     const on = sortBy === k;
     return (
       <th className={numeric ? "num" : undefined} aria-sort={on ? (sortOrder === "asc" ? "ascending" : "descending") : "none"}>
-        <button type="button" className="row" style={{ gap: "4px", border: 0, background: "transparent", font: "inherit", color: "inherit", cursor: "pointer", padding: 0, textTransform: "inherit", letterSpacing: "inherit", fontWeight: 700 }} onClick={() => set({ sort: k, order: on && sortOrder === "asc" ? "desc" : "asc" })}>
+        <button type="button" className="th-sort" onClick={() => set({ sort: k, order: on && sortOrder === "asc" ? "desc" : "asc" })}>
           {label}
           {on && (sortOrder === "asc" ? <ArrowUp className="ic ic-sm" aria-hidden="true" /> : <ArrowDown className="ic ic-sm" aria-hidden="true" />)}
         </button>
@@ -295,7 +295,7 @@ export default function Applications() {
               <Link to={`${base}/reviews/assign`} className="btn">
                 {t("funderApplications.assignReviewers")}
               </Link>
-              <button type="button" className="iconbtn" style={{ marginLeft: "auto", color: "#fff" }} aria-label={t("funderApplications.clearSelection")} onClick={() => setSelected([])}>
+              <button type="button" className="iconbtn" aria-label={t("funderApplications.clearSelection")} onClick={() => setSelected([])}>
                 <X className="ic" aria-hidden="true" />
               </button>
             </div>
@@ -351,7 +351,7 @@ export default function Applications() {
                             </div>
                           </td>
                           <td style={{ whiteSpace: "normal" }}>
-                            <Link to={to} style={{ color: "#1E2D2B" }}>
+                            <Link to={to} className="text-ink-700">
                               {r.title}
                             </Link>
                             {proposal && (

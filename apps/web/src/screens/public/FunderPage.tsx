@@ -71,7 +71,7 @@ export function OpportunityCard({ handle, opp }: { handle: string; opp: PublicOp
           </>
         )}
       </div>
-      <p style={{ fontSize: "15px", color: "#4A5C5A" }}>{opp.description}</p>
+      <p className="fs-lg text-ink-500">{opp.description}</p>
       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
         {opp.acceptedApplicantTypes.map((t) => (
           <span className="tag" key={t}>
@@ -85,7 +85,7 @@ export function OpportunityCard({ handle, opp }: { handle: string; opp: PublicOp
             <Link to={to} className="btn btn-tenant" aria-label={tr("funderPage.applyTo", { title: opp.title })}>
               {tr("funderPage.apply")} <ArrowRight className="ic" aria-hidden="true" />
             </Link>
-            <Link to={to} style={{ fontSize: "14px", fontWeight: 700 }} aria-label={tr("funderPage.detailsOf", { title: opp.title })}>
+            <Link to={to} className="b fs-md" aria-label={tr("funderPage.detailsOf", { title: opp.title })}>
               {tr("funderPage.details")}
             </Link>
           </>
@@ -143,13 +143,13 @@ export default function FunderPage() {
         hero={
           <div className="mission">
             <h1>{funder.name}</h1>
-            {funder.workspaceName && <p className="small" style={{ color: "var(--on-tenant)" }}>{tr("funderPage.workspaceName", { workspaceName: funder.workspaceName })}</p>}
+            {funder.workspaceName && <p className="small text-on-tenant">{tr("funderPage.workspaceName", { workspaceName: funder.workspaceName })}</p>}
             {funder.mission && (
-              <p className="sub" style={{ color: "var(--on-tenant)" }}>
+              <p className="sub text-on-tenant">
                 {funder.mission}
               </p>
             )}
-            <div style={{ display: "flex", alignItems: "center", gap: "18px", fontSize: "14px", flexWrap: "wrap", marginTop: "4px" }}>
+            <div className="fs-md" style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap", marginTop: "4px" }}>
               {funder.website &&
                 (fromPassport ? (
                   <a href={funder.website} rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
@@ -169,7 +169,7 @@ export default function FunderPage() {
                   {tr("funderPage.claimedInOpengrantsPassport")}
                 </span>
               ) : (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", opacity: ".9", fontSize: "13px" }}>
+                <span className="fs-sm" style={{ display: "inline-flex", alignItems: "center", gap: "6px", opacity: ".9" }}>
                   <ShieldOff className="ic" aria-hidden="true" />
                   {tr("funderPage.thisFunderSOrganizationIs")}
                 </span>
@@ -186,7 +186,7 @@ export default function FunderPage() {
                 <span className="eyebrow">{tr("funderPage.acceptingApplications")}</span>
                 <h2 style={{ marginBottom: "0", marginTop: "6px" }}>{tr("funderPage.openOpportunities2")}</h2>
               </div>
-              <span className="muted" style={{ fontSize: "14px" }}>
+              <span className="muted fs-md">
                 {tr("funderPage.open", { length: open.length })}
               </span>
             </div>
@@ -197,16 +197,16 @@ export default function FunderPage() {
                   .map((f) => (
                     <section key={f.key} aria-labelledby={`fund-${f.key}`}>
                       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", marginBottom: "12px" }}>
-                        <h3 id={`fund-${f.key}`} style={{ fontSize: "20px" }}>
+                        <h3 id={`fund-${f.key}`} className="fs-2xl">
                           {f.title}
                         </h3>
                         {f.slug && (
-                          <Link to={`/f/${funder.handle}/${f.slug}`} style={{ fontSize: "14px", fontWeight: 700 }} aria-label={tr("funderPage.allOf", { title: f.title })}>
+                          <Link to={`/f/${funder.handle}/${f.slug}`} className="b fs-md" aria-label={tr("funderPage.allOf", { title: f.title })}>
                             {tr("funderPage.fundPage")} <ArrowRight className="ic ic-sm" aria-hidden="true" />
                           </Link>
                         )}
                       </div>
-                      {f.description && <p style={{ fontSize: "15px", color: "var(--og-gray-600)", marginBottom: "12px" }}>{f.description}</p>}
+                      {f.description && <p className="fs-lg text-ink-500" style={{ marginBottom: "12px" }}>{f.description}</p>}
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))", gap: "20px" }}>
                         {f.open.map((o) => (
                           <OpportunityCard key={o.id} handle={funder.handle} opp={o} />
@@ -252,10 +252,10 @@ export default function FunderPage() {
                   <div className="card" key={o.id} style={{ padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", flexWrap: "wrap" }}>
                     <div style={{ display: "flex", flexDirection: "column", gap: "4px", maxWidth: "720px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                        <h3 style={{ fontSize: "18px" }}>{o.title}</h3>
+                        <h3 className="fs-xl">{o.title}</h3>
                         <DeadlineBadge opp={o} />
                       </div>
-                      <p style={{ fontSize: "15px", color: "#4A5C5A" }}>
+                      <p className="fs-lg text-ink-500">
                         {o.description}
                         {formatAwardRange(o.funding) !== "—" ? ` ${tr("funderPage.expectedRange", { funding: formatAwardRange(o.funding) })}` : ""}
                       </p>
