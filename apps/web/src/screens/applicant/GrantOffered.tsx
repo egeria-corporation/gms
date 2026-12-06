@@ -17,6 +17,8 @@ import { accentOf, FunderChip, isNotFound, Loaded } from "../../components/appli
 import { Dialog } from "../../components/Dialog.tsx";
 import { NotFound } from "../../components/NotFound.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
+import { type JourneyStage } from "../../components/JourneyTimeline.tsx";
+import { Moment } from "../../components/Moment.tsx";
 import { StatusBadge, statusLook } from "../../components/status.tsx";
 import { DataTable, EmptyState, ErrorBanner, type Column } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
@@ -226,8 +228,12 @@ export default function GrantOffered() {
               ];
               const step = agreement ? AGREEMENT_STEPS.indexOf(agreement.status as (typeof AGREEMENT_STEPS)[number]) : -1;
               const first = award?.tranches.find((tr) => tr.seq === 1);
+              const executed = agreement?.status === "executed";
+              const remaining: JourneyStage[] = executed || !agreement ? [] : AGREEMENT_STEPS.slice(step + 1).map((s) => ({ key: s, label: agreementStepLabel(s), state: "upcoming" }));
+              const moment = !award ? null : executed && agreement ? { id: `executed:${agreement.id}`, title: t("moment.executed"), next: remaining } : award.status === "offered" ? { id: `offered:${award.id}`, title: t("moment.offered"), next: remaining } : null;
               return (
                 <>
+                  {moment && <Moment id={moment.id} openWhen title={moment.title} closeLabel={t("moment.close")} nextLabel={t("confirmation.whatHappensNext")} next={moment.next} />}
                   <div className="ph">
                     <div>
                       <h1>{t("grantOffered.awardedFunding")}</h1>

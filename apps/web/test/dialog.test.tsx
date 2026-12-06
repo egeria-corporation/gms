@@ -110,6 +110,8 @@ describe("sign dialog", () => {
   it("opens from Review and sign and enables Sign only with a typed name and the attestation", async () => {
     open("/w/alder-creek/grants/awd_01J2Q7/offer");
     expect(await screen.findByRole("button", { name: /Review and sign/ })).toBeInTheDocument();
+    const offered = await screen.findByRole("dialog", { name: "An award is ready." }).catch(() => null);
+    if (offered) await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /Review and sign/ }));
 

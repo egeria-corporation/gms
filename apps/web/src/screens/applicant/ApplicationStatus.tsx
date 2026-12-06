@@ -10,6 +10,7 @@ import { useApplicantMutation, useApplicantQuery } from "../../api/applicantHook
 import { useWorkspace } from "../../app/workspace.tsx";
 import { accentOf, Avatar, FunderChip, isNotFound, Loaded, timeAgo } from "../../components/applicant.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
+import { JourneyTimeline, toJourney } from "../../components/JourneyTimeline.tsx";
 import { NotFound } from "../../components/NotFound.tsx";
 import { RevisionDiff } from "../../components/RevisionDiff.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
@@ -154,18 +155,7 @@ export default function ApplicationStatus() {
                       <h2 style={{ fontSize: "18px" }}>{t("applicationStatus.stages")}</h2>
                     </div>
                     <div className="card-b">
-                      <div className="stp" role="group" aria-label={t("applicationStatus.competitionStages")} style={{ flexWrap: "wrap", rowGap: "8px" }}>
-                        {status.stages.map((s, i) => (
-                          <span key={s.key} style={{ display: "contents" }}>
-                            {i > 0 && <span className={s.state === "upcoming" ? "ln" : "ln done"}></span>}
-                            <div className={s.state === "done" ? "s done" : s.state === "current" ? "s on" : "s"} aria-current={s.state === "current" ? "step" : undefined}>
-                              <span className="n">{i + 1}</span>
-                              {s.label}
-                              {s.closes && s.state !== "done" ? <span className="small muted"> · {t("applicationStatus.closesOn", { date: formatDate(s.closes) })}</span> : null}
-                            </div>
-                          </span>
-                        ))}
-                      </div>
+                      <JourneyTimeline stages={toJourney(status.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))} />
                     </div>
                   </div>
 

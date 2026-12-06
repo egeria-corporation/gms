@@ -1403,6 +1403,7 @@
   "funderPanel.decision2": "Decisión",
   "funderPanel.decisionFor": "Decisión para {name}",
   "funderPanel.decisionsAreFinalOnce": "Las decisiones son definitivas una vez confirmadas. Cada aprobación crea una subvención en estado Ofrecida con su borrador de convenio, y cada solicitante recibe una carta.",
+  "funderPanel.decisionsAreIn": "Las decisiones ya están.",
   "funderPanel.decisionsCommitted": "{count, plural, one {# decisión confirmada} other {# decisiones confirmadas}}",
   "funderPanel.decisionsFailed": "{count, plural, one {# decisión no se guardó} other {# decisiones no se guardaron}}",
   "funderPanel.decisionFailedLine": "{name}. {message}",
@@ -2561,6 +2562,8 @@
   "reviewerScoring.panelSeesCurrently": "El comité de revisión ve su recomendación junto a su puntuación ponderada (actualmente {overall} de 100).",
   "reviewerScoring.programStaffOnlyLeft": "Solo el personal del programa (queda fuera de la carpeta para la junta salvo que el personal lo incluya)",
   "reviewerScoring.recused": "Recusado(a)",
+  "reviewerScoring.reviewsAreIn": "Todas las revisiones que cargó ya se enviaron.",
+  "reviewerScoring.reviewsAreInVoice": "El comité de revisión ya puede leerlas.",
   "reviewerScoring.rubricVersion": "{name}, versión {version}",
   "reviewerScoring.saveDraft": "Guardar borrador",
   "reviewerScoring.scoreCard": "Hoja de puntuación",
@@ -3104,5 +3107,6 @@
   "formBuilder.previewIn": "Vista previa en",
   "formBuilder.publishBlockedDrafts": "Revise los borradores del asistente antes de publicar.",
   "opportunityBuilder.translate.heading": "Idiomas",
-  "opportunityBuilder.translate.intro": "Escriba el título, el resumen y las reglas de elegibilidad en {language, select, en {inglés} es {español} other {otro idioma}}. Quienes lean la página pública en {language, select, en {inglés} es {español} other {ese idioma}} los verán; el registro de CommonGrants conserva su texto original y lleva este a su lado."
+  "opportunityBuilder.translate.intro": "Escriba el título, el resumen y las reglas de elegibilidad en {language, select, en {inglés} es {español} other {otro idioma}}. Quienes lean la página pública en {language, select, en {inglés} es {español} other {ese idioma}} los verán; el registro de CommonGrants conserva su texto original y lleva este a su lado.",
+  "moment.close": "Cerrar"
 }

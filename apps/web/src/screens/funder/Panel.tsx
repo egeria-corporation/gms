@@ -11,6 +11,7 @@ import type { CommitResult, DecisionInput, DecisionOutcome, RankingRow } from ".
 import { useServices } from "../../app/services.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
+import { Moment } from "../../components/Moment.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, PageHeader } from "../../components/ui.tsx";
@@ -420,6 +421,15 @@ export default function Panel() {
                 </button>
               </div>
             </Dialog>
+          )}
+          {result && result.committed > 0 && !confirming && (
+            <Moment
+              id={`decisions:${result.results.map((r) => r.decisionId).join("-")}`}
+              openWhen
+              title={t("funderPanel.decisionsAreIn")}
+              closeLabel={t("moment.close")}
+              nextLabel={t("funderPanel.decisionsAreIn")}
+            />
           )}
           {docket && ranking.data && <DocketDialog competitionId={compId} stage={ranking.data.stage} onClose={() => setDocket(false)} />}
         </main>

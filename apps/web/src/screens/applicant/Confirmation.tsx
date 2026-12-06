@@ -2,6 +2,8 @@
 // Shown right after a submission: what was sent, what was attached from Passport, what happens next.
 import { Link, useParams } from "react-router";
 import { Check, Mail } from "lucide-react";
+import { toJourney, JourneyTimeline } from "../../components/JourneyTimeline.tsx";
+import { Moment } from "../../components/Moment.tsx";
 import type { ApplicantApi } from "../../api/applicant.ts";
 import { useApplicantQuery } from "../../api/applicantHooks.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
@@ -87,19 +89,17 @@ export default function Confirmation() {
                       </>
                     )}
                   </dl>
+                  <Moment
+                    id={`submitted:${app.id}`}
+                    openWhen
+                    title={summary?.funder.name ? t("moment.withFunder", { funder: summary.funder.name }) : t("moment.withTheFunder")}
+                    closeLabel={t("moment.close")}
+                    nextLabel={t("confirmation.whatHappensNext")}
+                    next={toJourney(status.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))}
+                  />
                   <div style={{ width: "100%", maxWidth: "640px", display: "flex", flexDirection: "column", gap: "10px", textAlign: "left" }}>
                     <span className="eyebrow">{t("confirmation.whatHappensNext")}</span>
-                    <div className="stp" role="group" aria-label={t("confirmation.competitionStages")} style={{ flexWrap: "wrap", rowGap: "8px" }}>
-                      {status.stages.map((s, i) => (
-                        <span key={s.key} style={{ display: "contents" }}>
-                          {i > 0 && <span className={s.state === "upcoming" ? "ln" : "ln done"}></span>}
-                          <div className={s.state === "done" ? "s done" : s.state === "current" ? "s on" : "s"}>
-                            <span className="n">{s.state === "done" ? <Check className="ic ic-sm" aria-hidden="true" /> : i + 1}</span>
-                            {s.label}
-                          </div>
-                        </span>
-                      ))}
-                    </div>
+                    <JourneyTimeline stages={toJourney(status.stages, (closes) => t("applicationStatus.closesOn", { date: formatDate(closes) }))} />
                     <p className="small muted">{summary?.funder.name ? t("confirmation.nextSteps", { funder: summary.funder.name }) : t("confirmation.nextStepsTheFunder")}</p>
                   </div>
                   <div className="row" style={{ gap: "12px", marginTop: "6px", flexWrap: "wrap", justifyContent: "center" }}>

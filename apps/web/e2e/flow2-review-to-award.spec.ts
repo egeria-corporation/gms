@@ -2,7 +2,7 @@
 // Flow 2 — Funder: review to award. Applications inbox → application detail → advance → assign
 // reviewers (one external) → score → panel: rank, allocate, commit → award offered → the applicant
 // accepts and signs → the funder countersigns → active.
-import { expect, rail, shown, start, switchWorkspace, test } from "./helpers.ts";
+import { dismissMoment, expect, rail, shown, start, switchWorkspace, test } from "./helpers.ts";
 
 test("review to award", async ({ app: page }) => {
   await start(page, "/w/riverbend/applications");
@@ -79,6 +79,8 @@ test("review to award", async ({ app: page }) => {
     await expect(confirm).toContainText("1 approved");
     await confirm.getByRole("button", { name: "Commit decisions" }).click();
     await expect(headroom.getByRole("status")).toContainText("1 decision committed");
+    await expect(page.getByRole("dialog", { name: "The decisions are in." })).toBeVisible();
+    await dismissMoment(page);
   });
 
   await test.step("the award is offered and its agreement goes out", async () => {
@@ -92,6 +94,8 @@ test("review to award", async ({ app: page }) => {
     await switchWorkspace(page, "Alder Creek Family Services");
     await page.getByRole("navigation", { name: "Applicant workspace" }).getByRole("link", { name: "Awarded funding" }).click();
     await expect(page.getByRole("heading", { level: 2, name: "Mobile Health Navigation for Rural Families" })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "An award is ready." })).toBeVisible();
+    await dismissMoment(page);
     await page.getByLabel("Your full legal name").fill("Maria Santos");
     await page.getByRole("button", { name: "Accept award" }).click();
     await expect(page.getByRole("table", { name: "Grants" }).getByRole("row").filter({ hasText: "Mobile Health Navigation" })).toContainText("Accepted");
