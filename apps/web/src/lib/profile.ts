@@ -3,6 +3,14 @@
 // mock share. The API remains the authority; this only saves a round trip.
 import type { SelfDeclaredProfile, SelfDeclaredProfilePatch } from "../api/types.ts";
 
+/** The singular label for an organization type. A stored plural such as "Nonprofits" uses the same label. */
+export function orgTypeLabel(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const raw = value.trim();
+  const hit = ORG_TYPES.find((o) => o.value === raw || o.label.toLowerCase() === raw.toLowerCase() || `${o.label.toLowerCase()}s` === raw.toLowerCase());
+  return hit?.label ?? raw;
+}
+
 export const ORG_TYPES: { value: string; label: string }[] = [
   { value: "nonprofit", label: "Nonprofit" },
   { value: "government", label: "Government or tribal body" },

@@ -9,6 +9,7 @@ import { useOutsideMutation } from "../../../api/outsideHooks.ts";
 import { Dialog } from "../../../components/Dialog.tsx";
 import { ErrorBanner, Field, Notice, problemFor } from "../../../components/ui.tsx";
 import { formatDate, parseDollars } from "../../../lib/format.ts";
+import { appNow } from "../../../lib/now.ts";
 import { decisionOutcomes, type DecisionOutcome } from "../../../lib/outside.ts";
 import { stageLabel } from "../labels.ts";
 import { answersAsSent, CONSULTING_ANSWERS_MAX } from "../../../lib/writeKeep.ts";
@@ -16,7 +17,7 @@ import { useUpload } from "./ChecklistTab.tsx";
 import { DEADLINE_LABELS, METHOD_LABELS, moneyFrom, moneyText } from "./shared.tsx";
 import { t } from "../i18n.ts";
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => appNow().toISOString().slice(0, 10);
 
 function Head({ id, title, sub, onClose }: { id: string; title: string; sub?: string; onClose: () => void }) {
   return (

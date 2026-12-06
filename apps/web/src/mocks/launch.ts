@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Mock implementation of api/launch.ts. Payments through Passport start switched off, as they do
 // on an install whose Passport is not yet taking live payments; tests flip `store.config`.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { AccountSession, AppConfig, BudgetCategoryMapping, FunderContact, InterviewState, LaunchApi, MemberActivity, ProgramOutcomes, ProgramOwner, Representatives, SignatureRecord } from "../api/launch.ts";
 import type { Session } from "../auth/types.ts";
@@ -71,6 +72,7 @@ export function seedLaunchStore(): LaunchStore {
     representatives: {
       state: "ok",
       items: [
+        { name: "Dana Ortiz", title: "Authorized representative", verified: true, verifiedAt: "2027-01-12T17:00:00Z" },
         { name: "Maria Santos", title: "Executive Director", verified: true, verifiedAt: "2027-01-12T17:00:00Z" },
         { name: "Jamal Reed", title: "Board Treasurer", verified: true, verifiedAt: "2027-01-12T17:00:00Z" },
         { name: "Lena Fischer", title: "Finance consultant", verified: false, verifiedAt: null },
@@ -121,7 +123,7 @@ const clone = <T>(v: T): T => structuredClone(v);
 
 export function createMockLaunchApi(opts: MockLaunchOptions): LaunchApi {
   const store = opts.store ?? seedLaunchStore();
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
+  const now = () => (opts.now ?? demoNow)().toISOString();
   const me = async () => {
     const s = await opts.session();
     if (!s) throw new ApiError(401, "Sign in to continue");

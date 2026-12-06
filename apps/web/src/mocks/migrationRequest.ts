@@ -45,6 +45,8 @@ export interface MockMigrationStore {
 }
 
 export function createMockMigrationRequestApi(opts: { now?: () => number; webBaseUrl?: string; store?: MockMigrationStore } = {}): MigrationRequestApi & { store: MockMigrationStore } {
+  // The few seconds before a send, and the day a send counts toward, follow the wall clock.
+  // Playwright moves that clock; the demo clock does not, so a frozen April 20 would leave every send "too fast".
   const now = opts.now ?? (() => Date.now());
   const store: MockMigrationStore = opts.store ?? { sent: [], counts: new Map() };
   const webBaseUrl = opts.webBaseUrl ?? (typeof window === "undefined" ? "" : window.location.origin);

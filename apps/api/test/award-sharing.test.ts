@@ -66,7 +66,8 @@ async function everythingPublic(s: S, slugs: string[]): Promise<string> {
 describe("listing is off until the funder turns it on", () => {
   it("shows no award anywhere public by default", async () => {
     const s = await setup();
-    expect((await get(s.h, "/gms/public/funders/riverbend/awards")).status).toBe(404);
+    const unlisted = await data<AwardsPage>(await get(s.h, "/gms/public/funders/riverbend/awards"));
+    expect(unlisted.awards).toEqual([]);
     expect((await get(s.h, `/gms/public/funders/riverbend/awards/${slugOf(s.listed)}`)).status).toBe(404);
     expect((await get(s.h, `/gms/public/badges/${slugOf(s.listed)}.svg`)).status).toBe(404);
     expect((await data<{ pastAwards: unknown }>(await get(s.h, "/gms/public/funders/riverbend"))).pastAwards).toBeNull();

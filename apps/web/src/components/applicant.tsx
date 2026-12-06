@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ApiError, initialsOf } from "../api/client.ts";
 import type { Query } from "../api/hooks.ts";
 import { daysUntil, formatDate } from "../lib/format.ts";
+import { appNow } from "../lib/now.ts";
 import { ErrorBanner, Loading } from "./ui.tsx";
 
 import { translator } from "../i18n/index.tsx";
@@ -48,7 +49,7 @@ export function Loaded<T>({ query, label, children }: { query: Query<T>; label?:
 export const isNotFound = (error: unknown) => error instanceof ApiError && error.status === 404;
 
 /** "Closes in 14 days · Apr 30, 2027", "Closes today", "Closed Apr 30, 2027". */
-export function closesPhrase(iso: string | null | undefined, now: Date = new Date()): { text: string; urgent: boolean } | null {
+export function closesPhrase(iso: string | null | undefined, now: Date = appNow()): { text: string; urgent: boolean } | null {
   const days = daysUntil(iso, now);
   if (days === null) return null;
   if (days < 0) return { text: t("applicant.closed", { iso: formatDate(iso) }), urgent: false };
@@ -57,7 +58,7 @@ export function closesPhrase(iso: string | null | undefined, now: Date = new Dat
 }
 
 /** "2 h ago", "yesterday", "Apr 18, 2027". */
-export function timeAgo(iso: string, now: Date = new Date()): string {
+export function timeAgo(iso: string, now: Date = appNow()): string {
   const ms = now.getTime() - Date.parse(iso);
   if (Number.isNaN(ms)) return "";
   // A time ahead of this clock (another machine's, or seeded data) is shown as its date.
@@ -71,7 +72,7 @@ export function timeAgo(iso: string, now: Date = new Date()): string {
   return formatDate(iso);
 }
 
-export function greeting(now: Date = new Date()): string {
+export function greeting(now: Date = appNow()): string {
   const h = now.getHours();
   return h < 12 ? t("applicant.goodMorning") : h < 18 ? t("applicant.goodAfternoon") : t("applicant.goodEvening");
 }

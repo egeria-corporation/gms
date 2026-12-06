@@ -71,6 +71,7 @@ export default function ApplicationStatus() {
   const { appId = "" } = useParams();
   const query = useApplicantQuery((a) => loadStatus(a, appId), [appId, ws.id]);
   const [reply, setReply] = useState("");
+  const [replyTried, setReplyTried] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const send = useApplicantMutation(async (a, thread: Thread | null, body: string) => {
     const open = thread ?? (await a.openThread(appId));
@@ -94,7 +95,12 @@ export default function ApplicationStatus() {
               const revisions = status.timeline.filter((e) => e.type === "request_revision");
               const onSend = async (e: FormEvent) => {
                 e.preventDefault();
-                if (!reply.trim()) return;
+                if (!reply.trim()) {
+                  setReplyTried(true);
+                  document.getElementById("reply")?.focus();
+                  return;
+                }
+                setReplyTried(false);
                 const next = await send.run(thread, reply.trim());
                 if (next) {
                   query.set({ status, summary, thread: next, awardId });
@@ -185,16 +191,19 @@ export default function ApplicationStatus() {
                           </div>
                         ))}
                         {access.messages ? (
+                        <>
                         <form className="composer" onSubmit={onSend}>
                           <label className="sr" htmlFor="reply">
                             {t("applicationStatus.reply")}
                           </label>
                           <textarea className="ta u-min-height-sp-14 u-flex-1" id="reply" placeholder={t("applicationStatus.replyTo", { funder })} value={reply} onChange={(e) => setReply(e.target.value)} />
-                          <button className="btn btn-primary u-height-sp-11" type="submit" disabled={send.state === "saving" || !reply.trim()}>
+                          <button className="btn btn-primary u-height-sp-11" type="submit" disabled={send.state === "saving"} aria-describedby={replyTried && !reply.trim() ? "reply-why" : undefined}>
                             <Send className="ic" aria-hidden="true" />
                             {t("applicationStatus.send")}
                           </button>
                         </form>
+                        {replyTried && !reply.trim() && <p id="reply-why" className="small muted">{t("applicationStatus.writeAReply")}</p>}
+                        </>
                         ) : (
                           <p className="small muted">{t("access.cannotSendMessages")}</p>
                         )}

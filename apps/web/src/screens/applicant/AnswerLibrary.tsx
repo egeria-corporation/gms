@@ -10,7 +10,7 @@ import { useWKMutation, useWKQuery } from "../../api/writeKeepHooks.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Loaded, timeAgo } from "../../components/applicant.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
-import { EmptyState, ErrorBanner, Field, problemFor, SaveNote } from "../../components/ui.tsx";
+import { EmptyState, ErrorBanner, Field, fillRequiredLabel, nothingToSaveLabel, problemFor, SaveNote } from "../../components/ui.tsx";
 import { formatDate } from "../../lib/format.ts";
 import { applicantAccess } from "../../lib/roles.ts";
 import { countText } from "../../lib/outside.ts";
@@ -78,6 +78,7 @@ function KeepCurrent({ answer, onChanged }: { answer: LibraryAnswer; onChanged: 
           type="button"
           className="btn btn-primary"
           disabled={!dirty || save.state === "saving"}
+          title={!dirty ? nothingToSaveLabel() : undefined}
           onClick={async () => {
             // On the API this saves a new version of the answer, under a new id.
             const saved = await save.run();
@@ -152,7 +153,7 @@ function AnswerEditor({ answer, onSaved, onCancel }: { answer: Answer | null; on
         )}
       </div>
       <div className="card-f">
-        <button className="btn btn-primary" type="submit" disabled={save.state === "saving" || !dirty || !title.trim()}>
+        <button className="btn btn-primary" type="submit" disabled={save.state === "saving" || !dirty || !title.trim()} title={!title.trim() ? fillRequiredLabel() : !dirty ? nothingToSaveLabel() : undefined}>
           {answer ? t("answerLibrary.saveNewVersion") : t("answerLibrary.saveAnswer")}
         </button>
         <button className="btn btn-ghost" type="button" onClick={onCancel}>

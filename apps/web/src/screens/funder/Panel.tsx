@@ -5,7 +5,7 @@
 // override with a reason, which is recorded.
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import { Check, FileText, Gavel, Lock, TriangleExclamationPoint } from "lucide-react";
+import { Check, FileText, Gavel, Hourglass, Lock, TriangleExclamationPoint } from "lucide-react";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { CommitResult, DecisionInput, DecisionOutcome, RankingRow } from "../../api/funder.ts";
 import { useServices } from "../../app/services.tsx";
@@ -14,7 +14,7 @@ import { Dialog } from "../../components/Dialog.tsx";
 import { Moment } from "../../components/Moment.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
-import { EmptyState, ErrorBanner, Field, Loading, PageHeader } from "../../components/ui.tsx";
+import { EmptyState, ErrorBanner, Field, Loading, PageHeader, savingLabel } from "../../components/ui.tsx";
 import { formatMinor, parseDollars } from "../../lib/format.ts";
 import { DecisionSummary, PanelDetail, type DecisionTally } from "./PanelDetail.tsx";
 import { DocketDialog } from "./ReviewParity.tsx";
@@ -30,6 +30,12 @@ const OUTCOMES = (): [DecisionOutcome, string][] => [
   ["decline", t("funderPanel.outcome.decline")],
 ];
 const fmt = (n: number | null) => (n === null ? "—" : n.toFixed(1));
+
+/** Finished rows first, by mean; a row with reviews still out follows, and never outranks a finished one. */
+export function panelOrder(rows: RankingRow[]): RankingRow[] {
+  const byMean = (a: RankingRow, b: RankingRow) => (b.mean ?? -1) - (a.mean ?? -1);
+  return [...rows.filter((r) => r.pending === 0).sort(byMean), ...rows.filter((r) => r.pending > 0).sort(byMean)];
+}
 
 export default function Panel() {
   useFunderMessages();
@@ -54,7 +60,7 @@ export default function Panel() {
     setDrafts(Object.fromEntries(ranking.data.items.map((r) => [r.applicationId, { outcome: r.decision?.outcome ?? "", amount: r.decision?.amountMinor ? String(r.decision.amountMinor / 100) : "" }])));
   }, [ranking.data]);
 
-  const rows = ranking.data?.items ?? [];
+  const rows = panelOrder(ranking.data?.items ?? []);
   const openRows = rows.filter((r) => !r.decision?.committed);
   const inputs = useMemo((): { decisions: DecisionInput[]; problems: string[] } => {
     const decisions: DecisionInput[] = [];
@@ -103,6 +109,8 @@ export default function Panel() {
     waitlist: inputs.decisions.filter((d) => d.outcome === "waitlist").length,
     approvedMinor: pendingMinor,
     undecided: Math.max(0, openRows.length - inputs.decisions.length - inputs.problems.length),
+    committed: rows.filter((r) => r.decision?.committed).length,
+    committedMinor: rows.filter((r) => r.decision?.committed).reduce((n, r) => n + (r.decision?.amountMinor ?? 0), 0),
   };
   const reload = () => {
     ranking.reload();
@@ -160,7 +168,13 @@ export default function Panel() {
                 {t("funderPanel.programHeadroom")}
               </h2>
               <div className="row">
-                <button type="button" className="btn btn-secondary" disabled={propose.state === "saving" || inputs.decisions.length === 0 || inputs.problems.length > 0} onClick={async () => (await propose.run()) && reload()}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={propose.state === "saving" || inputs.decisions.length === 0 || inputs.problems.length > 0}
+                  aria-describedby={propose.state === "saving" || inputs.decisions.length === 0 || inputs.problems.length > 0 ? "propose-why" : undefined}
+                  onClick={async () => (await propose.run()) && reload()}
+                >
                   {t("funderPanel.saveAsProposed")}
                 </button>
                 <button
@@ -203,6 +217,11 @@ export default function Panel() {
                 </div>
               )}
             </div>
+            {(propose.state === "saving" || inputs.decisions.length === 0 || inputs.problems.length > 0) && (
+              <p className="small muted" id="propose-why">
+                {propose.state === "saving" ? savingLabel() : (inputs.problems[0] ?? t("funderPanel.problem.noDecision"))}
+              </p>
+            )}
             {blocked && (
               <p className="small muted" id="commit-why">
                 <Lock className="ic ic-sm" aria-hidden="true" /> {blocked}.
@@ -280,7 +299,18 @@ export default function Panel() {
                     const locked = !!r.decision?.committed;
                     return (
                       <tr key={r.applicationId}>
-                        <td>{r.rank === null ? <span className="muted">—</span> : <span className="rk">{r.rank}</span>}</td>
+                        <td>
+                          <span className="row u-gap-6px">
+                            {r.rank === null ? <span className="muted">—</span> : <span className="rk">{r.rank}</span>}
+                            {r.pending > 0 && (
+                              <span className="pill" title={t("funderPanel.provisionalHint", { pending: r.pending })}>
+                                <Hourglass className="ic ic-sm" aria-hidden="true" />
+                                {t("funderPanel.provisional")}
+                                <span className="sr">{t("funderPanel.provisionalHint", { pending: r.pending })}</span>
+                              </span>
+                            )}
+                          </span>
+                        </td>
                         <td className="u-padding-6px-sp-3">
                           <div className="ent">
                             <Link to={`${base}/applications/${r.applicationId}`} className="nm">
@@ -288,7 +318,6 @@ export default function Panel() {
                             </Link>
                             <span className="sub">
                               <span className="muted">{r.title}</span>
-                              {r.pending > 0 && <span className="pill-warn">{t("funderPanel.reviewSPending", { pending: r.pending })}</span>}
                               <button type="button" className="btn btn-sm btn-ghost" aria-pressed={focused?.applicationId === r.applicationId} onClick={() => setFocus(r.applicationId)} aria-label={t("funderPanel.scoresNotesAndLetter", { name })}>
                                 {t("funderPanel.scoresNotes")}
                               </button>
@@ -299,7 +328,11 @@ export default function Panel() {
                         <td className="num b">{fmt(r.mean)}</td>
                         <td className="num">{fmt(r.median)}</td>
                         <td className="num">
-                          {r.spreadFlag ? (
+                          {r.n < 2 ? (
+                            <span title={t("funderPanel.spreadNeedsTwo")}>
+                              —<span className="sr"> {t("funderPanel.spreadNeedsTwo")}</span>
+                            </span>
+                          ) : r.spreadFlag ? (
                             <span className="row u-gap-sp-1 u-justify-content-flex-end text-warn u-fw-700">
                               <TriangleExclamationPoint className="ic ic-sm" aria-hidden="true" />
                               {fmt(r.stdev)} <span className="sr">{t("funderPanel.reviewersDisagree")}</span>

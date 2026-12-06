@@ -4,6 +4,7 @@
 // funders" count is shown from ten and never names anyone; the onboarding link and the directory
 // are for a workspace that runs two or more funds besides its default (read from the mock funds);
 // a listing is public only once a moderator approves it, and leaves at once when withdrawn.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { GmsApi, Me } from "../api/client.ts";
 import type { DirectoryListing, DirectoryQueueItem, ForFundersPage, LoopsApi, PartnerCard, PartnerSettings, PeerInvitation, ReusableProfile } from "../api/loops.ts";
@@ -70,7 +71,7 @@ const FIXTURE_IDS = new Set(FIXTURE_WORKSPACES.map((w) => w.id));
 
 export function createMockLoopsApi(opts: MockLoopsOptions): LoopsApi & { store: LoopsStore } {
   const store = opts.store ?? seedLoopsStore();
-  const now = () => (opts.now ?? (() => new Date()))();
+  const now = () => (opts.now ?? demoNow)();
   const iso = () => now().toISOString();
 
   async function person(): Promise<{ session: Session; me: Me }> {
@@ -301,7 +302,7 @@ export function createMockLoopsApi(opts: MockLoopsOptions): LoopsApi & { store: 
           fields: [
             { key: "legalName" as const, value: "Alder Creek Family Services" },
             { key: "ein" as const, value: "930000418" },
-            { key: "orgType" as const, value: "Nonprofits" },
+            { key: "orgType" as const, value: "Nonprofit" },
             { key: "address" as const, value: "418 Mill Road, Alder Creek, OR, 97000, US" },
             { key: "email" as const, value: "info@aldercreekfs.example" },
             { key: "website" as const, value: "https://aldercreekfs.example" },

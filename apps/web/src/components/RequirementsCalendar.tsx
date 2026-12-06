@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { intlLocale, translator } from "../i18n/index.tsx";
+import { appNow } from "../lib/now.ts";
 
 const tr = translator("shared");
 export interface CalendarItem {
@@ -29,7 +30,7 @@ const monthName = (y: number, m: number) => new Date(Date.UTC(y, m, 1)).toLocale
 
 export function RequirementsCalendar({
   items,
-  today = new Date(),
+  today = appNow(),
   selectedDay,
   onSelectDay,
   legend = Object.keys(TONES) as CalendarItem["tone"][],

@@ -82,7 +82,7 @@ test("a funder adds Spanish to a form, and an applicant applies in Spanish", asy
     await page.getByLabel("Monto de Materiales").fill("9000");
     await page.getByLabel("Monto de Costos indirectos").fill("6000");
     const attest = page.getByRole("group", { name: /^Declaración/ });
-    await attest.getByLabel("Escriba su nombre legal completo").fill("Maria Santos");
+    await attest.getByLabel("Escriba su nombre legal completo").fill("Dana Ortiz");
     await attest.getByText("Estoy autorizado(a) para firmar y declaro que esta información es correcta.").click();
     await page.getByRole("tab", { name: /^Validación/ }).click();
     await expect(page.getByRole("tabpanel", { name: /^Validación/ })).toContainText("No queda nada por corregir en este formulario", { timeout: 15_000 });

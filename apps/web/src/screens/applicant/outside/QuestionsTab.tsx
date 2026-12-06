@@ -20,7 +20,7 @@ import { CopyButton } from "../../../components/CopyButton.tsx";
 import { Dialog } from "../../../components/Dialog.tsx";
 import { Loaded, timeAgo } from "../../../components/applicant.tsx";
 import { StatusBadge } from "../../../components/status.tsx";
-import { EmptyState, ErrorBanner, Field, Notice, SaveNote } from "../../../components/ui.tsx";
+import { EmptyState, ErrorBanner, Field, Notice, SaveNote, nothingToSaveLabel } from "../../../components/ui.tsx";
 import { quotaSpent, QuotaSpentNote } from "../../../components/launch.tsx";
 import { downloadBlob } from "../../../lib/browser.ts";
 import { countFor, countText, isOverLimit, type ParsedQuestion, type TextCounts } from "../../../lib/outside.ts";
@@ -884,7 +884,7 @@ export function QuestionCard({
         <Counters id={`oq-counts-${q.id}`} counts={counts} limitKind={q.limitKind} limitValue={q.limitValue} />
         <div className="row u-gap-sp-2 u-flex-wrap-wrap">
           {!readOnly && (
-            <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || put.state === "saving"} onClick={() => void save()}>
+            <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || put.state === "saving"} title={!dirty ? nothingToSaveLabel() : undefined} onClick={() => void save()}>
               {put.state === "saving" ? t("outsideQuestionsTab.saving") : t("outsideQuestionsTab.saveAnswer")}
             </button>
           )}

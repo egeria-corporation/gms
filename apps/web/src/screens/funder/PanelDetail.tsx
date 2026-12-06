@@ -7,7 +7,7 @@ import { useState, type FormEvent } from "react";
 import { Lock } from "lucide-react";
 import type { RankingRow } from "../../api/funder.ts";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
-import { ErrorBanner, errorMessage, Loading, Notice } from "../../components/ui.tsx";
+import { DisabledReason, ErrorBanner, errorMessage, Loading, Notice, savingLabel } from "../../components/ui.tsx";
 import { formatMinor } from "../../lib/format.ts";
 import { dateTime, usePeople } from "./shared.tsx";
 import { t } from "./i18n.ts";
@@ -36,7 +36,7 @@ function Scores({ row, stage, rubricId }: { row: RankingRow; stage: string; rubr
           <tr>
             <th>{t("panelDetail.reviewer")}</th>
             {criteria.map((c) => (
-              <th key={c.key} className="num" title={c.label}>
+              <th key={c.key} className="num wrap" title={c.label}>
                 {c.label}
               </th>
             ))}
@@ -67,6 +67,7 @@ function DiscussionNotes({ applicationId }: { applicationId: string }) {
   const { person } = usePeople();
   const threads = useApiQuery((api) => api.listThreads(applicationId), [applicationId]);
   const [text, setText] = useState("");
+  const [noteTried, setNoteTried] = useState(false);
   const post = useApiMutation(async (api, body: string) => {
     const existing = threads.data?.find((item) => item.visibility === "funder_internal");
     const thread = existing ?? (await api.openThread(applicationId, "internal"));
@@ -75,7 +76,12 @@ function DiscussionNotes({ applicationId }: { applicationId: string }) {
   const notes = threads.data?.find((item) => item.visibility === "funder_internal")?.messages ?? [];
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!text.trim()) return;
+    if (!text.trim()) {
+      setNoteTried(true);
+      (e.currentTarget as HTMLFormElement).querySelector("textarea")?.focus();
+      return;
+    }
+    setNoteTried(false);
     if (await post.run(text.trim())) {
       setText("");
       threads.reload();
@@ -105,10 +111,12 @@ function DiscussionNotes({ applicationId }: { applicationId: string }) {
       ))}
       <form className="composer" onSubmit={submit}>
         <textarea className="ta u-min-height-sp-11" aria-label={t("panelDetail.addADiscussionNote")} placeholder={t("panelDetail.addANoteFor")} value={text} onChange={(e) => setText(e.target.value)} />
-        <button type="submit" className="btn btn-secondary" disabled={!text.trim() || post.state === "saving"}>
+        <button type="submit" className="btn btn-secondary" disabled={post.state === "saving"} aria-describedby={post.state === "saving" ? "note-saving" : noteTried && !text.trim() ? "note-why" : undefined} aria-invalid={noteTried && !text.trim() ? true : undefined}>
           {t("panelDetail.addNote")}
         </button>
       </form>
+      {post.state === "saving" && <DisabledReason id="note-saving">{savingLabel()}</DisabledReason>}
+      {noteTried && !text.trim() && <DisabledReason id="note-why">{t("panelDetail.writeANote")}</DisabledReason>}
       {post.error !== null && <ErrorBanner error={post.error} />}
     </div>
   );
@@ -158,6 +166,8 @@ export interface DecisionTally {
   waitlist: number;
   approvedMinor: number;
   undecided: number;
+  committed: number;
+  committedMinor: number;
 }
 
 export function DecisionSummary({ tally, remainingMinor }: { tally: DecisionTally; remainingMinor: number | null }) {
@@ -169,6 +179,10 @@ export function DecisionSummary({ tally, remainingMinor }: { tally: DecisionTall
       </div>
       <div className="card-b">
         <dl className="kv">
+          <dt>{t("panelDetail.committed")}</dt>
+          <dd>
+            {tally.committed} · {formatMinor(tally.committedMinor)}
+          </dd>
           <dt>{t("panelDetail.approve")}</dt>
           <dd>
             {tally.approve} · {formatMinor(tally.approvedMinor)}

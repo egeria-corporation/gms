@@ -74,6 +74,14 @@ describe("two-step verification", () => {
 });
 
 describe("sign-in flow", () => {
+  it("asks for a work email instead of using the browser's message", async () => {
+    open("/signin", createMockServices({ session: null }));
+    await userEvent.click(await screen.findByRole("button", { name: /Send code/ }));
+    expect(await screen.findByText("Enter a work email address.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Work email")).toHaveFocus();
+    expect(screen.getByLabelText("Work email")).toHaveAttribute("aria-invalid", "true");
+  });
+
   it("goes email → code → authenticator setup → workspace", async () => {
     open("/signin", createMockServices({ session: null }));
     await userEvent.type(await screen.findByLabelText("Work email"), "dana.ortiz@riverbendcf.example");

@@ -17,6 +17,7 @@ import { ErrorBanner, Loading, problemsOf } from "../../components/ui.tsx";
 import { FormView } from "../../forms/FormView.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { daysUntil, formatDate } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { applicantAccess } from "../../lib/roles.ts";
 import { t } from "./i18n.ts";
 
@@ -34,7 +35,7 @@ export function useReports(workspaceId: string): Query<ReportsData> {
 const ORDER: Record<string, number> = { returned: 0, overdue: 1, due: 2, scheduled: 3, submitted: 4, under_review: 4, accepted: 5, waived: 6 };
 export const byUrgency = (a: MyRequirement, b: MyRequirement) => (ORDER[a.status] ?? 9) - (ORDER[b.status] ?? 9) || (a.dueAt ?? "").localeCompare(b.dueAt ?? "");
 
-export function summaryLine(list: MyRequirement[], now: Date = new Date()): string[] {
+export function summaryLine(list: MyRequirement[], now: Date = appNow()): string[] {
   const funders = new Set(list.map((r) => r.funder?.workspaceId)).size;
   const parts = [t("report.summary", { count: list.length, funderCount: funders })];
   const due = list.filter((r) => r.status === "due" || r.status === "overdue").sort((a, b) => (a.dueAt ?? "").localeCompare(b.dueAt ?? ""))[0];
@@ -55,7 +56,7 @@ export function actionFor(r: MyRequirement): { label: string; primary: boolean }
   return { label: r.status === "scheduled" ? t("report.action.startEarly") : t("report.action.start"), primary: r.status !== "scheduled" };
 }
 
-export function duePhrase(r: MyRequirement, now: Date = new Date()): { text: string; urgent: boolean } {
+export function duePhrase(r: MyRequirement, now: Date = appNow()): { text: string; urgent: boolean } {
   const days = daysUntil(r.dueAt, now);
   if (!r.dueAt || days === null) return { text: t("report.due.none"), urgent: false };
   if (r.status === "accepted" || r.status === "submitted" || r.status === "under_review") return { text: t("report.due.on", { date: formatDate(r.dueAt) }), urgent: false };
@@ -198,7 +199,7 @@ export function useReport(requirement: MyRequirement | null, onChanged: () => vo
         const saved = await more.saveReportForm(submissionId, formId, patch);
         baseline.current = saved.response;
         setLoaded((prev) => (prev ? { ...prev, form: saved, submission: { ...prev.submission, status: "draft" } } : prev));
-        setSave({ state: "saved", at: new Date().toISOString() });
+        setSave({ state: "saved", at: appNow().toISOString() });
       } catch (e) {
         setSave({ state: "error", error: e });
       }

@@ -6316,7 +6316,7 @@ export interface paths {
         };
         /**
          * Grants-awarded page data
-         * @description Published data behind `/f/{handle}/awards`: the awards the funder lists. 404 while it does not list awards. No token.
+         * @description Published data behind `/f/{handle}/awards`: the awards the funder lists. An existing funder who does not list awards gets an empty list. 404 for an unknown funder. No token.
          */
         get: operations["PublicAwards_funderAwards"];
         put?: never;

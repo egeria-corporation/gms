@@ -4,15 +4,17 @@
 // immutable version; a letter already delivered keeps the version it was rendered with.
 import { useEffect, useRef, useState } from "react";
 import { CircleCheck, CircleX, Eye, Mail, Plus } from "lucide-react";
+import { sanitizeRichText } from "@gms/forms";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { Rendered, Template, TemplateInput } from "../../api/funder.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { FunderShell } from "../../components/shells.tsx";
-import { EmptyState, ErrorBanner, Field, Loading, PageHeader, problemsOf, SaveNote } from "../../components/ui.tsx";
+import { DisabledReason, EmptyState, ErrorBanner, Field, Loading, PageHeader, problemsOf, SaveNote, savingLabel } from "../../components/ui.tsx";
 import { LetterAssistant } from "./LetterAssist.tsx";
 import { BulkSend } from "./BulkSend.tsx";
 import { actorLabel, dateTime, usePeople, timeAgo } from "./shared.tsx";
 import { ShareToGalleryButton } from "./ShareToGallery.tsx";
+import { headingsToH3, renderedMessageHtml } from "../../lib/messagePreview.ts";
 import { t, useFunderMessages } from "./i18n.ts";
 
 /** Fields every install can fill. The built-in templates name the rest (award dates, requirement and payment details), so the list shown is theirs plus these. */
@@ -40,6 +42,7 @@ export default function Communications() {
   const [selected, setSelected] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft>(draftOf());
   const [preview, setPreview] = useState<Rendered | null>(null);
+  const [saveTried, setSaveTried] = useState(false);
   const body = useRef<HTMLTextAreaElement>(null);
   const all = [...(templates.data?.items ?? []), ...(templates.data?.builtIn ?? [])];
   // What a template may use is what the server can fill: every field one of its own built-in
@@ -48,7 +51,14 @@ export default function Communications() {
   /** When a template last went out, from the send log (by id, or by name for older entries). */
   const lastUsed = (tpl: Template) =>
     (log.data ?? [])
-      .filter((c) => c.status === "sent" && c.at && (c.template === tpl.id || c.templateName === tpl.name || c.templateName?.startsWith(`${tpl.name} v`)))
+      .filter((c) => {
+        if (c.status !== "sent" || !c.at) return false;
+        if (c.template === tpl.id) return true;
+        if (c.templateName !== tpl.name) return false;
+        // A built-in with a workspace copy of the same name was not the one just sent.
+        if (tpl.builtIn && all.some((other) => !other.builtIn && other.name === tpl.name)) return false;
+        return c.template == null || c.template === tpl.id;
+      })
       .map((c) => c.at!)
       .sort()
       .at(-1) ?? null;
@@ -80,7 +90,14 @@ export default function Communications() {
     setDraft((d) => ({ ...d, body: d.body.slice(0, at) + mergeField(field) + d.body.slice(el?.selectionEnd ?? at) }));
     el?.focus();
   }
+  const fieldsMissing = !draft.name.trim() || !draft.body.trim() || (draft.kind === "email" && !draft.subject.trim());
   async function saveVersion() {
+    if (fieldsMissing) {
+      setSaveTried(true);
+      document.getElementById(!draft.name.trim() ? "tpl-name" : draft.kind === "email" && !draft.subject.trim() ? "tpl-subject" : "tpl-body")?.focus();
+      return;
+    }
+    setSaveTried(false);
     const item = await save.run({ kind: draft.kind, name: draft.name.trim(), body: draft.body, ...(draft.kind === "email" && draft.subject.trim() ? { subject: draft.subject.trim() } : {}) });
     if (item) {
       templates.reload();
@@ -151,8 +168,8 @@ export default function Communications() {
 
               <section className="card" aria-labelledby="editor-h">
                 <div className="card-h">
-                  <div className="row u-gap-10px">
-                    <h3 id="editor-h">{current ? current.name : t("funderCommunications.newTemplate")}</h3>
+                  <div className="row grow u-gap-10px">
+                    <h3 id="editor-h" className="truncate" title={current ? current.name : t("funderCommunications.newTemplate")}>{current ? current.name : t("funderCommunications.newTemplate")}</h3>
                     {current && <span className="tag">{current.builtIn ? t("funderCommunications.kindBuiltIn", { kind: KIND_LABEL[current.kind]() }) : t("funderCommunications.kindVersion", { kind: KIND_LABEL[current.kind](), version: current.version })}</span>}
                   </div>
                   <div className="row u-gap-sp-2">
@@ -164,7 +181,7 @@ export default function Communications() {
                         {t("funderCommunications.preview")}
                       </button>
                     )}
-                    <button type="button" className="btn btn-sm btn-primary" disabled={save.state === "saving" || !dirty || !draft.name.trim() || !draft.body.trim() || (draft.kind === "email" && !draft.subject.trim())} onClick={saveVersion}>
+                    <button type="button" className="btn btn-sm btn-primary" disabled={save.state === "saving" || !dirty} aria-describedby={save.state === "saving" || !dirty ? "tpl-save-why" : saveTried && fieldsMissing ? "tpl-save-fields" : undefined} onClick={() => void saveVersion()}>
                       {current && !current.builtIn ? t("funderCommunications.saveAsV", { version: current.version + 1 }) : t("funderCommunications.saveTemplate")}
                     </button>
                   </div>
@@ -182,6 +199,8 @@ export default function Communications() {
                     ))}
                   </div>
                   <div className="col u-gap-sp-3">
+                    {(save.state === "saving" || !dirty) && <DisabledReason id="tpl-save-why">{save.state === "saving" ? savingLabel() : t("funderCommunications.nothingToSave")}</DisabledReason>}
+                    {saveTried && fieldsMissing && <DisabledReason id="tpl-save-fields">{t("funderCommunications.enterNameSubjectBody")}</DisabledReason>}
                     {save.error !== null && <ErrorBanner error={save.error} />}
                     <div className="fld-row">
                       <Field id="tpl-name" label={t("funderCommunications.name")} required>
@@ -225,7 +244,12 @@ export default function Communications() {
                       <section className="letter" aria-label={t("funderCommunications.renderedPreview")}>
                         <div className="small muted">{t("funderCommunications.renderedFor", { name: sample.data?.applicant.name ?? t("funderCommunications.aSampleRecipient") })}</div>
                         {preview.subject && <div className="b">{preview.subject}</div>}
-                        <div className="u-white-space-pre-wrap">{preview.text}</div>
+                        <div
+                          className="message-preview"
+                          dangerouslySetInnerHTML={{
+                            __html: preview.html ? sanitizeRichText(headingsToH3(preview.html)).html : renderedMessageHtml(preview.text ?? ""),
+                          }}
+                        />
                       </section>
                     )}
                     {current && <LetterAssistant templateId={current.id} templateName={current.name} />}

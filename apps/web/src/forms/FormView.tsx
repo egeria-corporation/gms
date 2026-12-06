@@ -13,6 +13,7 @@
 // its `lang`. Reviewers and staff can switch the questions to the form's other language. Answers
 // are never per language: a choice is stored as its source value, whatever label was read.
 import { Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { RichTextInput } from "./RichTextInput.tsx";
 import { BadgeCheck, BookOpen, Bot, EyeOff, FileText, Languages, Pencil, Plus, Trash2, TriangleExclamationPoint, Upload } from "lucide-react";
 import {
   clone,
@@ -526,7 +527,19 @@ function Control({ control, ctx }: { control: UiControl; ctx: Ctx }) {
           {source && <ProvenanceChip source={source} forApplicant={ctx.mode === "edit"} />}
         </div>
       ) : (
-        <label className="lbl" htmlFor={id}>
+        <label
+          className="lbl"
+          id={`${id}-label`}
+          htmlFor={widget === "richText" ? undefined : id}
+          onClick={
+            widget === "richText"
+              ? (e) => {
+                  if ((e.target as HTMLElement).closest("a, button")) return;
+                  document.getElementById(id)?.focus();
+                }
+              : undefined
+          }
+        >
           {labelNode}
           {required && <Required />}
           {source && <ProvenanceChip source={source} forApplicant={ctx.mode === "edit"} />}
@@ -626,7 +639,7 @@ const ERROR_TEXT: [RegExp, (m: RegExpExecArray, label: string, type: string) => 
   [/^must be a three-letter ISO 4217 code$/, (_, label) => t("form.error.currencyCode", { label })],
   [/^must be ([A-Z]{3})$/, (m, label) => t("form.error.currency", { label, currency: m[1] })],
   [/^must be one of: (.+)$/, (m, label) => t("form.error.oneOf", { label, options: m[1] })],
-  [/^budget total (\S+) exceeds the requested amount (\S+)$/, (m, label) => t("form.error.budgetTotal", { label, total: m[1], max: m[2] })],
+  [/^budget total (\S+) exceeds the requested amount (\S+)$/, (m) => t("form.error.budgetTotal", { total: formatMoney({ amount: m[1] ?? "0", currency: "USD" }), max: formatMoney({ amount: m[2] ?? "0", currency: "USD" }) })],
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -834,13 +847,17 @@ function Input(props: InputProps & { widget: WidgetName | undefined; required: b
       );
     case "richText":
       return (
-        <textarea
-          {...base}
-          className={[cls("ta", invalid), "u-min-height-160px"].filter(Boolean).join(" ")}
-          placeholder={placeholder}
+        <RichTextInput
+          id={id}
+          labelId={`${id}-label`}
           value={text}
-          onChange={(e) => ctx.set(path, e.target.value)}
-
+          disabled={disabled}
+          invalid={invalid}
+          required={required}
+          describedBy={describedBy}
+          placeholder={placeholder}
+          onChange={(next) => ctx.set(path, next)}
+          onBlur={() => ctx.touch(path)}
         />
       );
     case "address":
@@ -1392,7 +1409,7 @@ function RepeatingGroup({ path, schema, value, ctx, disabled, label }: InputProp
             <thead>
               <tr>
                 {columns.map(([key, s]) => (
-                  <th key={key}>{s.title ?? titleCase(key)}</th>
+                  <th key={key} className={key === "name" || key === "role" ? "fit" : key === "fte" ? "num" : undefined}>{s.title ?? titleCase(key)}</th>
                 ))}
                 <th></th>
               </tr>
@@ -1401,7 +1418,7 @@ function RepeatingGroup({ path, schema, value, ctx, disabled, label }: InputProp
               {rows.map((row, i) => (
                 <tr key={i}>
                   {columns.map(([key, s]) => (
-                    <td key={key}>
+                    <td key={key} className={key === "name" || key === "role" ? "fit" : key === "fte" ? "num" : undefined}>
                       <CellInput
                         schema={s}
                         value={isPlainObject(row) ? row[key] : undefined}

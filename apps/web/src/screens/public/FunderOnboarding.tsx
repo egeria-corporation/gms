@@ -12,7 +12,7 @@ import { useServices } from "../../app/services.tsx";
 import { Busy } from "../../auth/RequireAuth.tsx";
 import { usePassportFlags } from "../../api/launchHooks.ts";
 import { PassportLinkPanel } from "../../components/PassportLinkPanel.tsx";
-import { ErrorBanner, Field, problemFor } from "../../components/ui.tsx";
+import { DisabledReason, ErrorBanner, Field, problemFor, savingLabel } from "../../components/ui.tsx";
 import { needsSecondStep, SecondStepNotice } from "../../components/SecondStep.tsx";
 import { signInPath } from "../../auth/RequireAuth.tsx";
 import { checkBrand, isHexColor, suggestOnAccent, SYSTEM_BRAND } from "../../lib/contrast.ts";
@@ -181,6 +181,9 @@ export default function FunderOnboarding() {
   const [fiscalYear, setFiscalYear] = useState(String(new Date().getFullYear()));
   const [budget, setBudget] = useState("");
   const [budgetError, setBudgetError] = useState<string | null>(null);
+  const [orgProblem, setOrgProblem] = useState<"name" | "handle" | null>(null);
+  const [inviteProblem, setInviteProblem] = useState(false);
+  const [programProblem, setProgramProblem] = useState(false);
 
   const passportFlags = usePassportFlags();
   const create = useApiMutation((a) => a.createWorkspace({ kind: "funder", handle, displayName: name.trim() }));
@@ -222,6 +225,17 @@ export default function FunderOnboarding() {
   async function submitOrganization(e: FormEvent) {
     e.preventDefault();
     if (workspace) return go("brand");
+    if (!name.trim()) {
+      setOrgProblem("name");
+      document.getElementById("org-name")?.focus();
+      return;
+    }
+    if (handle.length < 3) {
+      setOrgProblem("handle");
+      document.getElementById("org-handle")?.focus();
+      return;
+    }
+    setOrgProblem(null);
     const result = await create.run();
     if (!result) return;
     setWorkspace(result.workspace);
@@ -244,6 +258,12 @@ export default function FunderOnboarding() {
   async function submitInvite(e: FormEvent) {
     e.preventDefault();
     if (!workspace) return;
+    if (!inviteEmail.trim()) {
+      setInviteProblem(true);
+      document.getElementById("invite-email")?.focus();
+      return;
+    }
+    setInviteProblem(false);
     const result = await invite.run(workspace.id);
     if (!result) return;
     setInvited((list) => [...list, result]);
@@ -252,6 +272,12 @@ export default function FunderOnboarding() {
   async function submitProgram(e: FormEvent) {
     e.preventDefault();
     if (!workspace) return;
+    if (!programName.trim()) {
+      setProgramProblem(true);
+      document.getElementById("first-program-name")?.focus();
+      return;
+    }
+    setProgramProblem(false);
     const minor = budget.trim() ? parseDollars(budget) : null;
     if (budget.trim() && minor === null) return setBudgetError(t("funderOnboarding.enterAnAmountInDollars"));
     setBudgetError(null);
@@ -326,18 +352,19 @@ export default function FunderOnboarding() {
                 footer={
                   <>
                     <span />
-                    <button type="submit" className="btn btn-primary" disabled={create.state === "saving" || !name.trim() || handle.length < 3}>
+                    <button type="submit" className="btn btn-primary" disabled={create.state === "saving"} aria-describedby={create.state === "saving" ? "org-saving" : undefined}>
                       {t("funderOnboarding.continueToBrand")}
                       <ArrowRight className="ic" aria-hidden="true" />
                     </button>
+                    {create.state === "saving" && <DisabledReason id="org-saving">{savingLabel()}</DisabledReason>}
                   </>
                 }
               >
                 {create.error !== null && <ErrorBanner error={create.error} title={t("funderOnboarding.theWorkspaceCouldNotBe")} />}
-                <Field id="org-name" label={t("funderOnboarding.organizationName")} required>
+                <Field id="org-name" label={t("funderOnboarding.organizationName")} required error={orgProblem === "name" ? t("funderOnboarding.enterTheOrganizationName") : null}>
                   <input className="inp" id="org-name" value={name} onChange={(e) => setName(e.target.value)} disabled={!!workspace} required autoComplete="organization" />
                 </Field>
-                <Field id="org-handle" label={t("funderOnboarding.handle")} required help={t("funderOnboarding.yourPublicPageWillBe", { value: handle || "your-handle" })} error={problemFor(create.error, "handle")}>
+                <Field id="org-handle" label={t("funderOnboarding.handle")} required help={t("funderOnboarding.yourPublicPageWillBe", { value: handle || "your-handle" })} error={orgProblem === "handle" ? t("funderOnboarding.handleNeedsThree") : problemFor(create.error, "handle")}>
                   <div className="row u-gap-0">
                     <span className="mono u-height-sp-9 u-display-inline-flex u-align-items-center u-padding-0-10px u-bg-sunk u-border-1px-solid-line u-border-right-0 u-border-radius-r-sm-0-0-r-sm text-ink-500">
                       {t("funderOnboarding.f")}
@@ -444,7 +471,7 @@ export default function FunderOnboarding() {
               ))}
               {invite.error !== null && (needsSecondStep(invite.error) ? <SecondStepNotice next="/onboarding/funder/team" /> : <ErrorBanner error={invite.error} title={t("funderOnboarding.theInvitationCouldNotBe")} />)}
               <form className="u-display-grid u-grid-template-columns-c5cf3425 u-gap-sp-3 u-align-items-end" onSubmit={submitInvite}>
-                <Field id="invite-email" label={t("funderOnboarding.email")} error={problemFor(invite.error, "email")}>
+                <Field id="invite-email" label={t("funderOnboarding.email")} error={inviteProblem ? t("funderOnboarding.enterAnEmail") : problemFor(invite.error, "email")}>
                   <input className="inp" id="invite-email" type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} required />
                 </Field>
                 <Field id="invite-role" label={t("funderOnboarding.role")}>
@@ -456,9 +483,10 @@ export default function FunderOnboarding() {
                     ))}
                   </select>
                 </Field>
-                <button type="submit" className="btn btn-secondary" disabled={invite.state === "saving" || !inviteEmail.trim()}>
+                <button type="submit" className="btn btn-secondary" disabled={invite.state === "saving"} aria-describedby={invite.state === "saving" ? "invite-saving" : undefined}>
                   {t("funderOnboarding.invite")}
                 </button>
+                {invite.state === "saving" && <DisabledReason id="invite-saving">{savingLabel()}</DisabledReason>}
               </form>
               <span className="help">{t("funderOnboarding.adminsAndFinanceMustSet")}</span>
               {invited.length > 0 && (
@@ -503,15 +531,16 @@ export default function FunderOnboarding() {
                 footer={
                   <>
                     {back("payments")}
-                    <button type="submit" className="btn btn-primary" disabled={createProgram.state === "saving" || !programName.trim()}>
+                    <button type="submit" className="btn btn-primary" disabled={createProgram.state === "saving"} aria-describedby={createProgram.state === "saving" ? "program-saving" : undefined}>
                       {t("funderOnboarding.createProgramAndFinish")}
                     </button>
+                    {createProgram.state === "saving" && <DisabledReason id="program-saving">{savingLabel()}</DisabledReason>}
                   </>
                 }
               >
                 {createProgram.error !== null && (needsSecondStep(createProgram.error) ? <SecondStepNotice next="/onboarding/funder/program" /> : <ErrorBanner error={createProgram.error} title={t("funderOnboarding.theProgramCouldNotBe")} />)}
                 <p>{t("funderOnboarding.aProgramHoldsABudget")}</p>
-                <Field id="first-program-name" label={t("funderOnboarding.programName")} required>
+                <Field id="first-program-name" label={t("funderOnboarding.programName")} required error={programProblem ? t("funderOnboarding.enterAProgramName") : null}>
                   <input className="inp" id="first-program-name" value={programName} onChange={(e) => setProgramName(e.target.value)} placeholder={t("funderOnboarding.communityHealth2027")} required />
                 </Field>
                 <div className="fld-row">

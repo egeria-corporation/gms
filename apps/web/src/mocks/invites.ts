@@ -3,6 +3,7 @@
 // outside-application stores, so an accepted invitation assigns a real question or section. One
 // invitation is seeded for the demo person (token `gms_inv_mock_cowriter`), into the Northwind
 // application's third question, so the landing can be seen: open /invitations/draft?token=gms_inv_mock_cowriter.
+import { demoNow } from "./clock.ts";
 import type { Session } from "../auth/types.ts";
 import { ApiError } from "../api/client.ts";
 import { INVITE_TEAMMATE_NOTE, type DraftInvitationList, type DraftLocation, type DraftRef, type InvitesApi, type NoteKey } from "../api/invites.ts";
@@ -32,7 +33,7 @@ export interface InvitesStore {
 
 export const MOCK_COWRITER_TOKEN = "gms_inv_mock_cowriter";
 
-export function seedInvitesStore(now = new Date()): InvitesStore {
+export function seedInvitesStore(now = demoNow()): InvitesStore {
   return {
     invitations: [
       {
@@ -64,7 +65,7 @@ const fail = (status: number, message: string, field?: string) => new ApiError(s
 
 export function createMockInvitesApi(opts: MockInvitesOptions): InvitesApi {
   const { store } = opts;
-  const now = () => (opts.now ?? (() => new Date()))();
+  const now = () => (opts.now ?? demoNow)();
   const actor = opts.actor ?? { userId: APPLICANT_IDS.maria };
   async function signedIn(): Promise<Session> {
     const s = await opts.session();

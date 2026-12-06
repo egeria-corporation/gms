@@ -4,6 +4,10 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 import { loadCatalogs } from "@gms/i18n";
 import { changeLocale } from "../src/i18n/current.ts";
+import { setDisplayClock } from "../src/lib/format.ts";
+import { appNow } from "../src/lib/now.ts";
+
+setDisplayClock(appNow);
 
 // Every English catalog is ready before a test renders, so no screen suspends on its namespace;
 // a test that switches to Spanish (`await changeLocale("es")`) is put back to English after it.

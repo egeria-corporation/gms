@@ -2,7 +2,7 @@
 // Funder dashboard: what needs a person today. Counts, the pipeline of each competition by stage,
 // committed money by program, open tasks, agent requests awaiting approval, and payee alerts
 // (holds, destination changes, level drops) as Passport reports them. A published opportunity that
-// is not taking applications is a task until a competition opens.
+// is not taking applications sits in Needs attention, with a way to start, not in the checklist.
 import { useState } from "react";
 import { useAppConfig } from "../../api/launchHooks.ts";
 import { Link } from "react-router";
@@ -14,9 +14,10 @@ import { FunderShell } from "../../components/shells.tsx";
 import { DigestPrompt } from "../../components/DigestPrompt.tsx";
 import { AnimatedNumber, EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
 import { ApprovalCard } from "./Approvals.tsx";
-import { timeAgo, usePeople } from "./shared.tsx";
+import { approvalSubjects, timeAgo, usePeople } from "./shared.tsx";
 import { publishedNotTaking } from "./applicationsStatus.tsx";
 import { useFundFilter } from "../../components/FundSwitcher.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
@@ -40,6 +41,7 @@ export default function Dashboard() {
   const approvals = useApiQuery((api) => api.listApprovals("pending"), []);
   const alerts = useApiQuery((api) => api.paymentAlerts(), []);
   const payments = useApiQuery((api) => api.paymentsReadiness(), []);
+  const portfolio = useApiQuery((api) => api.portfolio(), []);
   const activity = useApiQuery((api) => api.listLedger({ pageSize: 6 }), []);
   const { person } = usePeople();
   const done = useApiMutation((api, task: Task) => api.updateTask(task.id, { done: true }));
@@ -53,7 +55,6 @@ export default function Dashboard() {
     const compIds = new Set((competitions.data ?? []).filter((c) => oppIds.has(c.opportunityId)).map((c) => c.id));
     return { programIds, oppIds, compIds };
   })();
-  const fundPrograms = inFund ? programs.data?.filter((p) => inFund.programIds.has(p.id)) : programs.data;
   const fundOpportunities = inFund ? opportunities.data?.filter((o) => inFund.oppIds.has(o.id)) : opportunities.data;
   const fundCompetitions = inFund ? competitions.data?.filter((c) => inFund.compIds.has(c.id)) : competitions.data;
   const fundApps = inFund ? apps.data?.items.filter((a) => inFund.compIds.has(a.competitionId)) : apps.data?.items;
@@ -66,7 +67,7 @@ export default function Dashboard() {
   const firstRun = programs.status === "ready" && programs.data.length === 0;
   // Published opportunities applicants can find but cannot apply to yet.
   const notTaking = fundOpportunities && competitions.data ? fundOpportunities.filter((o) => publishedNotTaking(o, competitions.data!)) : [];
-  const today = new Date();
+  const today = appNow();
   const [showNext, setShowNext] = useState(false);
   const hello = today.getHours() < 12 ? t("funderDashboard.goodMorning") : today.getHours() < 18 ? t("funderDashboard.goodAfternoon") : t("funderDashboard.goodEvening");
   // Dated work first, then whatever has been waiting longest. An accepted award has no
@@ -82,6 +83,7 @@ export default function Dashboard() {
     return a.waited - b.waited;
   });
   const nextRows = showNext ? next : next.slice(0, 3);
+  const subjects = approvalSubjects(apps.data?.items ?? [], assignments.data ?? []);
 
   return (
     <>
@@ -105,14 +107,15 @@ export default function Dashboard() {
               </>
             }
             actions={
-              <>
-                <Link to={`${base}/opportunities/new`} className="btn btn-secondary">
+              programs.status !== "ready" ? null : firstRun ? (
+                <Link to={`${base}/programs`} className="btn btn-primary">
+                  {t("funderDashboard.createAProgram")}
+                </Link>
+              ) : (
+                <Link to={`${base}/opportunities/new`} className="btn btn-primary">
                   {t("funderDashboard.newOpportunity")}
                 </Link>
-                <Link to={`${base}/programs`} className="btn btn-primary">
-                  {t("funderDashboard.programs")}
-                </Link>
-              </>
+              )
             }
           />
           {!firstRun && <p className="text-ink-700">{t("funderDashboard.todaySentence", { open, reviews: reviewsOpen.length, sign: toCountersign })}</p>}
@@ -263,15 +266,14 @@ export default function Dashboard() {
                       </Link>
                     </div>
                     <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
-                      {fundPrograms?.map((p) => {
-                        const mine = fundAwards?.filter((a) => a.programId === p.id && a.status !== "cancelled") ?? [];
-                        const committed = mine.reduce((n, a) => n + (a.awardedAmountMinor ?? 0), 0);
-                        const paid = mine.reduce((n, a) => n + (a.disbursedAmountMinor ?? 0), 0);
-                        const budget = p.budgetAmountMinor ?? 0;
+                      {(portfolio.status === "ready" ? portfolio.data.programs : []).filter((p) => !inFund || (p.programId !== null && inFund.programIds.has(p.programId))).map((p) => {
+                        const committed = p.committedMinor;
+                        const paid = p.paidMinor;
+                        const budget = p.budgetMinor ?? 0;
                         const pct = (n: number) => (budget ? `${Math.min(100, (n / budget) * 100)}%` : "0%");
                         return (
-                          <div key={p.id} className="bar-h">
-                            <Link to={`${base}/programs/${p.id}`} className="b text-ink-900">
+                          <div key={p.programId} className="bar-h">
+                            <Link to={`${base}/programs/${p.programId}`} className="b text-ink-900">
                               {p.name}
                             </Link>
                             <div className="trk" role="img" aria-label={t("funderDashboard.committedPaidOf", { amount: formatMinor(committed), amount2: formatMinor(paid), amount3: formatMinor(budget) })}>
@@ -291,24 +293,34 @@ export default function Dashboard() {
                     </div>
                   </section>
 
+                  {notTaking.length > 0 && (
+                    <section className="card" aria-labelledby="attention-h">
+                      <div className="card-h">
+                        <h3 id="attention-h">{t("funderDashboard.needsAttention")}</h3>
+                      </div>
+                      <ul>
+                        {notTaking.map((o) => (
+                          <li key={`open-${o.id}`} className="row u-gap-sp-3 u-padding-10px-sp-5 u-border-bottom-1px-solid-border-1">
+                            <CirclePause className="ic" aria-hidden="true" />
+                            <span className="grow">{o.title}</span>
+                            <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="btn btn-sm btn-secondary" aria-label={t("funderDashboard.startTakingApplicationsFor", { title: o.title })}>
+                              {t("funderDashboard.startTakingApplications")}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
                   <section className="card" aria-labelledby="tasks-h">
                     <div className="card-h">
                       <h3 id="tasks-h">{t("funderDashboard.myTasks")}</h3>
-                      <span className="small muted">{t("funderDashboard.open", { count: (tasks.data?.length ?? 0) + notTaking.length })}</span>
+                      <span className="small muted">{t("funderDashboard.open", { count: tasks.data?.length ?? 0 })}</span>
                     </div>
                     {tasks.status === "error" && <ErrorBanner error={tasks.error} onRetry={tasks.reload} />}
                     {done.error !== null && <ErrorBanner error={done.error} />}
-                    {tasks.data?.length === 0 && notTaking.length === 0 && <div className="card-b muted">{t("funderDashboard.nothingWaitingOnYou")}</div>}
+                    {tasks.data?.length === 0 && <div className="card-b muted">{t("funderDashboard.nothingWaitingOnYou")}</div>}
                     <ul>
-                      {notTaking.map((o) => (
-                        <li key={`open-${o.id}`} className="row u-gap-sp-3 u-padding-10px-sp-5 u-border-bottom-1px-solid-border-1">
-                          <CirclePause className="ic" aria-hidden="true" />
-                          <Link to={`${base}/opportunities/${o.id}/edit#applications`} className="grow text-ink-500">
-                            {t("funderDashboard.openApplicationsFor", { title: o.title })}
-                          </Link>
-                          <span className="small muted">{t("funderDashboard.publishedNotTakingApplications")}</span>
-                        </li>
-                      ))}
                       {tasks.data?.map((task) => {
                         const overdue = task.dueAt !== null && Date.parse(task.dueAt) < today.getTime();
                         return (
@@ -345,6 +357,7 @@ export default function Dashboard() {
                           key={a.id}
                           approval={a}
                           base={base}
+                          subjects={subjects}
                           onResolved={() => {
                             approvals.reload();
                             apps.reload();

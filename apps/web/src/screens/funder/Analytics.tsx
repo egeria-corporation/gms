@@ -14,6 +14,7 @@ import { FunderShell } from "../../components/shells.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, Tabs, TabPanel } from "../../components/ui.tsx";
 import { PortfolioExtras } from "./AnalyticsExtras.tsx";
 import { formatMinor } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { dateTime } from "./shared.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
 
@@ -295,7 +296,7 @@ function ImportPanel() {
 }
 
 function ExportsPanel() {
-  const [year, setYear] = useState(String(new Date().getUTCFullYear()));
+  const [year, setYear] = useState(String(appNow().getUTCFullYear()));
   const list = useApiQuery((api) => api.grantList990(Number(year)), [year]);
   const csv = useApiMutation(async (api) => {
     downloadBlob(await api.grantList990Csv(Number(year)), `990pf-part-xv-${year}.csv`);

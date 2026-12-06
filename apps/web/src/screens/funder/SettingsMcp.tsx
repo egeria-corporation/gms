@@ -14,7 +14,7 @@ import { useWorkspace } from "../../app/workspace.tsx";
 import { CopyButton } from "../../components/CopyButton.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { FunderShell } from "../../components/shells.tsx";
-import { ErrorBanner, Field, Loading, Notice, PageHeader } from "../../components/ui.tsx";
+import { ErrorBanner, Field, Loading, Notice, PageHeader, fillRequiredLabel } from "../../components/ui.tsx";
 import { env } from "../../env.ts";
 import { downloadCsv } from "../../lib/browser.ts";
 import { formatDate } from "../../lib/format.ts";
@@ -270,7 +270,7 @@ function McpServers() {
           <Field id="srv-auth" label={t("settingsMcp.authorizationHeaderOptional")} help={t("settingsMcp.storedEncryptedAndNever")}>
             <input className="inp" id="srv-auth" type="password" autoComplete="off" value={auth} onChange={(e) => setAuth(e.target.value)} />
           </Field>
-          <button type="submit" className="btn btn-secondary u-align-self-flex-start" disabled={!name.trim() || !url.trim() || register.state === "saving"}>
+          <button type="submit" className="btn btn-secondary u-align-self-flex-start" disabled={!name.trim() || !url.trim() || register.state === "saving"} title={!name.trim() || !url.trim() ? fillRequiredLabel() : undefined}>
             <Plus className="ic" aria-hidden="true" />
             {t("settingsMcp.registerServer")}
           </button>
@@ -349,7 +349,7 @@ function Connectors() {
                 }}
               >
                 <input className="inp u-max-width-320px" type="password" autoComplete="off" aria-label={t("settingsMcp.mercuryReadOnlyApi")} placeholder={t("settingsMcp.readOnlyApiToken")} value={token} onChange={(e) => setToken(e.target.value)} />
-                <button type="submit" className="btn btn-secondary" disabled={token.trim().length < 8 || connect.state === "saving"}>
+                <button type="submit" className="btn btn-secondary" disabled={token.trim().length < 8 || connect.state === "saving"} title={token.trim().length < 8 ? fillRequiredLabel() : undefined}>
                   {t("settingsMcp.connectMercury")}
                 </button>
               </form>
@@ -463,7 +463,7 @@ function ApiClients() {
             ))}
           </div>
         </fieldset>
-        <button type="submit" className="btn btn-primary u-align-self-flex-start" disabled={!name.trim() || !scopes.length || create.state === "saving"}>
+        <button type="submit" className="btn btn-primary u-align-self-flex-start" disabled={!name.trim() || !scopes.length || create.state === "saving"} title={!name.trim() || !scopes.length ? fillRequiredLabel() : undefined}>
           <KeyRound className="ic" aria-hidden="true" />
           {t("settingsMcp.createClient")}
         </button>
@@ -590,7 +590,7 @@ function Webhooks() {
               ))}
             </div>
           </fieldset>
-          <button type="submit" className="btn btn-secondary u-align-self-flex-start" disabled={!url.trim() || create.state === "saving"}>
+          <button type="submit" className="btn btn-secondary u-align-self-flex-start" disabled={!url.trim() || create.state === "saving"} title={!url.trim() ? fillRequiredLabel() : undefined}>
             <WebhookIcon className="ic" aria-hidden="true" />
             {t("settingsMcp.addWebhook")}
           </button>
@@ -678,7 +678,7 @@ function Team({ workspaceId }: { workspaceId: string }) {
             </option>
           ))}
         </select>
-        <button type="submit" className="btn btn-secondary" disabled={!/^\S+@\S+\.\S+$/.test(email.trim()) || invite.state === "saving"}>
+        <button type="submit" className="btn btn-secondary" disabled={!/^\S+@\S+\.\S+$/.test(email.trim()) || invite.state === "saving"} title={!/^\S+@\S+\.\S+$/.test(email.trim()) ? fillRequiredLabel() : undefined}>
           {t("settingsMcp.invite")}
         </button>
         <DirectorySuggestions query={email} onChoose={(p) => setEmail(p.email)} />

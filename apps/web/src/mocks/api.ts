@@ -36,6 +36,7 @@ import { createMockFundsApi } from "./funds.ts";
 import type { FundsApi } from "../api/funds.ts";
 import { STARTER_FORM, STARTER_RUBRIC, STARTER_STAGE, starterFormTitle, starterRubricName } from "./quickSetup.ts";
 import { assertMockSso } from "./sso.ts";
+import { demoNow } from "./clock.ts";
 
 export interface MockApiOptions {
   session: () => Promise<Session | null>;
@@ -93,7 +94,7 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
   let memberships = fixtureMemberships;
   const shells = opts.workspaces ?? FIXTURE_WORKSPACES;
   const store = opts.store ?? seedStore();
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
+  const now = () => (opts.now ?? demoNow)().toISOString();
   let currentId: string | null = null;
 
   /** Invitations already used (by id): a link works once. */

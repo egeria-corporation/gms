@@ -56,7 +56,7 @@ export function HumanGates() {
       <div className="card-h">
         <div>
           <h3 id="gates-h">{t("humanGates.humanGates")}</h3>
-          <p className="small muted">{t("humanGates.toolsThatCreateAn")}</p>
+          <p id="gates-locked" className="small muted">{t("humanGates.toolsThatCreateAn")}</p>
         </div>
         <SaveNote state={save.state} />
       </div>
@@ -75,7 +75,7 @@ export function HumanGates() {
                     {t.rich("humanGates.alwaysNeedsAPerson", { tool, why, span: (chunks) => <span className="mono">{chunks}</span> })}
                   </div>
                 </div>
-                <button type="button" className="tog on" role="switch" aria-checked="true" aria-label={t("humanGates.requiresApprovalLocked", { label })} disabled></button>
+                <button type="button" className="tog on" role="switch" aria-checked="true" aria-label={t("humanGates.requiresApprovalLocked", { label })} aria-describedby="gates-locked" disabled></button>
               </div>
             ))}
             {OPTIONAL().map(([tool, label, why]) => {

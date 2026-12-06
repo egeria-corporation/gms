@@ -17,7 +17,7 @@ import { conditionLabel, HoldBanner, ReasonDialog, RecordExternalDialog, Release
 import { FunderShell } from "../../components/shells.tsx";
 import { StatusBadge, VerificationBadge, WorkspaceName } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, ReadinessChecklist, TabPanel } from "../../components/ui.tsx";
-import { formatDate, formatMinor, parseDollars } from "../../lib/format.ts";
+import { formatDate, formatMinor, openTiming, parseDollars } from "../../lib/format.ts";
 import { dateTime } from "./shared.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
 
@@ -170,7 +170,7 @@ function TrancheCard({ row, requirementTitle, recipientName, onChanged }: { row:
             {row.dueAt ? t("awardPayments.due2", { date: formatDate(row.dueAt) }) : ""}
           </p>
         </div>
-        <StatusBadge kind="tranche" status={row.status} />
+        {openTiming(row.status, row.dueAt) === "overdue" ? <StatusBadge kind="requirement" status="overdue" /> : <StatusBadge kind="tranche" status={openTiming(row.status, row.dueAt)} />}
       </div>
       <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
         {row.status === "scheduled" && !note && <p className="muted small">{t("awardPayments.notDueYetIt", { condition: conditionLabel(row.condition, requirementTitle).replace(/^./, (c) => c.toLowerCase()) })}</p>}

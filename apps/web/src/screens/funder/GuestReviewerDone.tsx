@@ -153,11 +153,18 @@ function CreateFunder({ workspaceId, suggestion }: { workspaceId: string; sugges
   const [handle, setHandle] = useState(suggestion?.handle ?? "");
   const [handleTouched, setHandleTouched] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const handleValue = handleTouched ? handle : name === suggestion?.name ? (suggestion?.handle ?? "") : slugify(name).slice(0, 40);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (!name.trim() || handleValue.length < 3) {
+      setTried(true);
+      document.getElementById(!name.trim() ? "gd-name" : "gd-handle")?.focus();
+      return;
+    }
+    setTried(false);
     setBusy(true);
     setError(null);
     try {
@@ -175,10 +182,10 @@ function CreateFunder({ workspaceId, suggestion }: { workspaceId: string; sugges
 
   return (
     <form className="u-display-flex u-flex-direction-column u-gap-sp-3" onSubmit={submit} aria-label={t("guestReviewerDone.setUpYourFunder")}>
-      <Field id="gd-name" label={t("guestReviewerDone.organizationName")} required help={suggestion ? t("guestReviewerDone.suggestedFromYourEmail", { domain: suggestion.domain }) : t("guestReviewerDone.theNameFundersAnd")} error={problemFor(error, "displayName")}>
+      <Field id="gd-name" label={t("guestReviewerDone.organizationName")} required help={suggestion ? t("guestReviewerDone.suggestedFromYourEmail", { domain: suggestion.domain }) : t("guestReviewerDone.theNameFundersAnd")} error={tried && !name.trim() ? t("guestReviewerDone.enterTheName") : problemFor(error, "displayName")}>
         <input id="gd-name" className="inp" value={name} onChange={(e) => setName(e.target.value)} autoComplete="organization" />
       </Field>
-      <Field id="gd-handle" label={t("guestReviewerDone.publicHandle")} help={t("guestReviewerDone.yourPublicPageWill", { handle: handleValue || t("guestReviewerDone.yourHandle") })} error={problemFor(error, "handle")}>
+      <Field id="gd-handle" label={t("guestReviewerDone.publicHandle")} help={t("guestReviewerDone.yourPublicPageWill", { handle: handleValue || t("guestReviewerDone.yourHandle") })} error={tried && handleValue.length < 3 ? t("guestReviewerDone.handleNeedsThree") : problemFor(error, "handle")}>
         <input
           id="gd-handle"
           className="inp"
@@ -191,7 +198,7 @@ function CreateFunder({ workspaceId, suggestion }: { workspaceId: string; sugges
       </Field>
       {error ? <ErrorBanner error={error} title={t("guestReviewerDone.theWorkspaceWasNot")} /> : null}
       <div className="row u-gap-sp-2">
-        <button type="submit" className="btn btn-primary" disabled={busy || !name.trim() || handleValue.length < 3}>
+        <button type="submit" className="btn btn-primary" disabled={busy}>
           {busy ? t("guestReviewerDone.creating") : t("guestReviewerDone.createMyFunderWorkspace")}
         </button>
       </div>

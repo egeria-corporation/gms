@@ -4,6 +4,10 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import { App } from "./app/App.tsx";
 import { changeLocale, initialLocale } from "./i18n/index.tsx";
+import { setDisplayClock } from "./lib/format.ts";
+import { appNow } from "./lib/now.ts";
+
+setDisplayClock(appNow);
 import "./theme/tokens.css";
 import "./theme/product.css";
 import "./theme/app.css";

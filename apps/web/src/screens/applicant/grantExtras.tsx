@@ -12,7 +12,7 @@ import { useMoreApi } from "../../api/applicantMoreHooks.ts";
 import type { Checklist } from "../../api/types.ts";
 import { Avatar, timeAgo } from "../../components/applicant.tsx";
 import { StatusBadge } from "../../components/status.tsx";
-import { ErrorBanner, ReadinessChecklist } from "../../components/ui.tsx";
+import { ErrorBanner, ReadinessChecklist, fillRequiredLabel } from "../../components/ui.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
 import { applicantAccess } from "../../lib/roles.ts";
@@ -124,7 +124,7 @@ export function GrantMessages({ award }: { award: AwardDetail }) {
                 {t("grantExtras.messageTo", { funder })}
               </label>
               <textarea className="ta u-min-height-sp-14 u-flex-1" id="grant-reply" placeholder={t("grantExtras.messageToPlaceholder", { funder })} value={reply} onChange={(e) => setReply(e.target.value)} />
-              <button className="btn btn-primary u-height-sp-11" type="submit" disabled={send.state === "saving" || !reply.trim()}>
+              <button className="btn btn-primary u-height-sp-11" type="submit" disabled={send.state === "saving" || !reply.trim()} title={!reply.trim() ? fillRequiredLabel() : undefined}>
                 <Send className="ic" aria-hidden="true" />
                 {t("grantExtras.send")}
               </button>

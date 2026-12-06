@@ -23,6 +23,7 @@ import { DigestPrompt } from "../../components/DigestPrompt.tsx";
 import { StatusBadge } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Notice, TabPanel, Tabs } from "../../components/ui.tsx";
 import { formatAwardRange, formatDate } from "../../lib/format.ts";
+import { progressOf } from "../../lib/sectionProgress.ts";
 import { explainResult } from "../../lib/eligibilityText.ts";
 import { applicantAccess } from "../../lib/roles.ts";
 import { FundingAlerts } from "./fundingAlerts.tsx";
@@ -137,6 +138,8 @@ function NotOpenCard({ c, saved, onSave, saving }: { c: DiscoverItem; saved: boo
 }
 
 function CompetitionCard({ c, base, onStart, starting, saved, saving, onSave, canStart = true, canSave = true }: { c: OpenDiscoverItem; base: string; onStart: (c: OpenDiscoverItem) => void; starting: boolean; saved: boolean; saving: boolean; onSave: () => void; canStart?: boolean; canSave?: boolean }) {
+  const started = c.application && (c.application.status === "draft" || c.application.status === "revision_requested") ? c.application.id : null;
+  const progress = useApplicantQuery(async (api) => (started ? progressOf(api, started) : null), [started]);
   const failed = c.eligibility.results.filter((r) => r.outcome === "fail");
   const unknown = c.eligibility.results.filter((r) => r.outcome === "unknown");
   const range = formatAwardRange(c.opportunity.funding as OppFunding);
@@ -159,6 +162,7 @@ function CompetitionCard({ c, base, onStart, starting, saved, saving, onSave, ca
         {c.stage && (
           <span>
             {c.stage.closes ? t("findFunding.stageCloses", { stage: c.stage.label, date: formatDate(c.stage.closes) }) : c.stage.label}
+            {progress.status === "ready" && progress.data && progress.data.total > 0 ? ` · ${t("dashboard.sectionsOf", { done: progress.data.done, total: progress.data.total })}` : ""}
           </span>
         )}
       </div>

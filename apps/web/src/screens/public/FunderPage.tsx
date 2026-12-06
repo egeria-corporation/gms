@@ -4,6 +4,7 @@
 import { Link, useParams } from "react-router";
 import { ArrowRight, Calendar, CircleMinus, Clock, Globe, RefreshCw, ShieldCheck, ShieldOff } from "lucide-react";
 import { ApiError } from "../../api/client.ts";
+import { useAwardSharingQuery } from "../../api/awardSharingHooks.ts";
 import { useApiQuery } from "../../api/hooks.ts";
 import type { PublicOpportunityCard } from "../../api/types.ts";
 import { NotFound } from "../../components/NotFound.tsx";
@@ -98,6 +99,7 @@ export function OpportunityCard({ handle, opp }: { handle: string; opp: PublicOp
 export default function FunderPage() {
   const { handle = "" } = useParams();
   const page = useApiQuery((api) => api.publicFunder(handle), [handle]);
+  const listed = useAwardSharingQuery((api) => api.funderAwards(handle), [handle]);
 
   if (page.status === "loading") return <PublicState title={tr("funderPage.loading")} />;
   if (page.status === "error") {
@@ -132,7 +134,7 @@ export default function FunderPage() {
           <>
             <a href="#open">{tr("funderPage.openOpportunities")}</a>
             {forecasted.length > 0 && <a href="#forecast">{tr("funderPage.forecasted")}</a>}
-            {page.data.pastAwards != null && <Link to={`/f/${funder.handle}/awards`}>{tr("funderPage.grantsAwarded")}</Link>}
+            {(listed.data?.awards.length ?? 0) > 0 && <Link to={`/f/${funder.handle}/awards`}>{tr("funderPage.grantsAwarded")}</Link>}
           </>
         }
         hero={

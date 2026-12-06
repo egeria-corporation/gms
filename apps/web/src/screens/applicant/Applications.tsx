@@ -14,6 +14,7 @@ import { useOutsideMutation, useOutsideQuery } from "../../api/outsideHooks.ts";
 import { useServices } from "../../app/services.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Loaded } from "../../components/applicant.tsx";
+import { appNow } from "../../lib/now.ts";
 import { RequirementsCalendar, type CalendarItem } from "../../components/RequirementsCalendar.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
@@ -23,6 +24,7 @@ import { daysUntil, formatDate } from "../../lib/format.ts";
 import { applicantAccess } from "../../lib/roles.ts";
 import { NewApplicationDialog } from "./outside/NewApplicationDialog.tsx";
 import { DEADLINE_LABELS, DeadlineText, moneyText, nextDeadline } from "./outside/shared.tsx";
+import { progressOf } from "../../lib/sectionProgress.ts";
 import { t, useApplicantText } from "./i18n.ts";
 
 /** Board columns. Built-in applications are placed by their status; withdrawn and not pursuing share "Closed". */
@@ -86,12 +88,12 @@ export function rowsOf(base: string, pipeline: PipelineItem[], outside: OutsideL
     const lane = laneOf(item);
     // A closed or submitted application has nothing left to meet.
     const open = !["submitted", "awarded", "declined", "closed"].includes(lane);
-    const deadline = item.nextDeadline ?? (o && open ? (nextDeadline(o.deadlines)?.date ?? null) : null);
+    const deadline = item.nextDeadline ?? (o && open ? (nextDeadline(o.deadlines, undefined, o.stage)?.date ?? null) : null);
     return { key: `${item.kind}:${item.id}`, item, lane, href: hrefOf(base, item), deadline: open ? deadline : null, owner: o?.owner ?? null, outside: o };
   });
 }
 
-export function matchesDeadline(d: string | null, f: DeadlineFilter, now = new Date()): boolean {
+export function matchesDeadline(d: string | null, f: DeadlineFilter, now = appNow()): boolean {
   if (f === "any") return true;
   if (f === "none") return !d;
   const n = daysUntil(d, now);
@@ -105,7 +107,12 @@ function StageCell({ row }: { row: Row }) {
   return <StatusBadge kind="application" status={row.item.status ?? "submitted"} />;
 }
 
-function Title({ row }: { row: Row }) {
+function Progress({ progress }: { progress?: { done: number; total: number } }) {
+  if (!progress || progress.total === 0) return null;
+  return <span className="small">{t("dashboard.sectionsOf", { done: progress.done, total: progress.total })}</span>;
+}
+
+function Title({ row, progress }: { row: Row; progress?: { done: number; total: number } }) {
   return (
     <div className="ent">
       <Link to={row.href} className="nm">
@@ -114,12 +121,13 @@ function Title({ row }: { row: Row }) {
       <span className="small muted row u-gap-6px u-flex-wrap-wrap">
         {row.item.funderName ?? ""}
         {row.item.kind !== "outside_application" && <span className="tag">{t("pipeline.onThisGms")}</span>}
+        <Progress progress={progress} />
       </span>
     </div>
   );
 }
 
-function Board({ rows, lanes }: { rows: Row[]; lanes: Lane[] }) {
+function Board({ rows, lanes, progress }: { rows: Row[]; lanes: Lane[]; progress: Record<string, { done: number; total: number }> }) {
   return (
     <div className="tbl-wrap u-border-0 bg-clear u-overflow-x-auto" tabIndex={0} role="region" aria-label={t("pipeline.boardScrollable")}>
       <div className="u-display-flex u-gap-sp-3 u-align-items-flex-start u-padding-bottom-sp-2">
@@ -147,6 +155,7 @@ function Board({ rows, lanes }: { rows: Row[]; lanes: Lane[] }) {
                       <DeadlineText date={r.deadline} />
                     </span>
                   )}
+                  <Progress progress={progress[r.item.id]} />
                 </article>
               ))}
             </section>
@@ -169,7 +178,7 @@ export function deadlinesOf(rows: Row[]): { id: string; date: string; what: stri
 }
 
 /** The pipeline as a month of deadlines; a day with something due lists what, and the list below follows the day chosen. */
-function CalendarView({ rows }: { rows: Row[] }) {
+function CalendarView({ rows, progress }: { rows: Row[]; progress: Record<string, { done: number; total: number }> }) {
   const [day, setDay] = useState<string | null>(null);
   const all = deadlinesOf(rows).sort((a, b) => a.date.localeCompare(b.date));
   const items: CalendarItem[] = all.map((d) => {
@@ -203,6 +212,7 @@ function CalendarView({ rows }: { rows: Row[] }) {
                   </Link>
                   <span className="small muted">
                     {d.what} · {d.row.item.funderName ?? ""}
+                    {progress[d.row.item.id] ? ` · ${t("dashboard.sectionsOf", { done: progress[d.row.item.id]!.done, total: progress[d.row.item.id]!.total })}` : ""}
                   </span>
                   <span className="small">
                     <DeadlineText date={d.date} />
@@ -265,7 +275,20 @@ export default function Applications() {
   const query = useOutsideQuery(
     async (api) => {
       const [pipeline, outside, members, records] = await Promise.all([api.pipeline(), api.list(), applicant.members().catch(() => [] as ApplicantMember[]), api.funderRecords().catch(() => [])]);
-      return { rows: rowsOf(base, pipeline, outside), members, records };
+      const rows = rowsOf(base, pipeline, outside);
+      const progress: Record<string, { done: number; total: number }> = {};
+      await Promise.all(
+        rows
+          .filter((r) => r.item.kind === "gms_application" && editable(r.item.status))
+          .map(async (r) => {
+            try {
+              progress[r.item.id] = await progressOf(applicant, r.item.id);
+            } catch {
+              /* A draft whose form could not be read still lists. */
+            }
+          }),
+      );
+      return { rows, members, records, progress };
     },
     [ws.id, applicant],
   );
@@ -302,7 +325,7 @@ export default function Applications() {
   }, [query, lane, deadline, owner, q, meId]);
 
   const columns: Column<Row>[] = [
-    { key: "title", header: t("pipeline.col.application"), cell: (r) => <Title row={r} />, sort: (r) => r.item.title.toLowerCase() },
+    { key: "title", header: t("pipeline.col.application"), cell: (r) => <Title row={r} progress={query.status === "ready" ? query.data.progress[r.item.id] : undefined} />, sort: (r) => r.item.title.toLowerCase() },
     { key: "stage", header: t("pipeline.col.stage"), cell: (r) => <StageCell row={r} />, sort: (r) => LANES.indexOf(r.lane) },
     { key: "deadline", header: t("pipeline.col.nextDeadline"), cell: (r) => <DeadlineText date={r.deadline} />, sort: (r) => r.deadline },
     { key: "ask", header: t("pipeline.col.ask"), numeric: true, cell: (r) => moneyText(r.outside?.askAmount), sort: (r) => (r.outside?.askAmount ? Number(r.outside.askAmount.amount) : null) },
@@ -460,9 +483,9 @@ export default function Applications() {
                     </EmptyState>
                   </div>
                 ) : view === "calendar" ? (
-                  <CalendarView rows={filtered} />
+                  <CalendarView rows={filtered} progress={query.status === "ready" ? query.data.progress : {}} />
                 ) : view === "board" ? (
-                  <Board rows={filtered} lanes={LANES.filter((l) => CORE_LANES.has(l) || filtered.some((r) => r.lane === l) || lane === l)} />
+                  <Board rows={filtered} lanes={LANES.filter((l) => CORE_LANES.has(l) || filtered.some((r) => r.lane === l) || lane === l)} progress={query.status === "ready" ? query.data.progress : {}} />
                 ) : (
                   <DataTable
                     label={t("pipeline.applications")}

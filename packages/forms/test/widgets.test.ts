@@ -88,9 +88,13 @@ describe("richText", () => {
     expect(sanitizeRichText("<script>alert(1)").html).toBe("");
     expect(sanitizeRichText("<scr<script>x</script>ipt>alert(1)</script>").html).not.toMatch(/<script/i);
   });
-  it("is idempotent", () => {
+  it("is idempotent, including the rel it writes on a link", () => {
     const once = sanitizeRichText('<p class="x">a < b</p><div>c</div>').html;
     expect(sanitizeRichText(once)).toEqual({ html: once, removed: [] });
+    const linked = sanitizeRichText('<p><a href="https://aldercreek.example">a van</a></p>').html;
+    expect(sanitizeRichText(linked)).toEqual({ html: linked, removed: [] });
+    expect(validateWidget("richText", linked)).toEqual([]);
+    expect(sanitizeRichText('<a href="https://x.example" rel="noopener stylesheet">x</a>').removed).toContain("attr:rel");
   });
   it("fails validation when something would be removed", () => {
     expect(types(validateWidget("richText", "<p>ok</p><iframe src=x></iframe>"))).toEqual([":richText"]);

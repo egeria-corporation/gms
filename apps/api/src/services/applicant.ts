@@ -8,7 +8,7 @@ import { readPath } from "@gms/protocol";
 import { z } from "zod";
 import { ApiError, notFound } from "../lib/errors.ts";
 import { apiId } from "../lib/ids.ts";
-import { type App, access, responsesOf, revisionOf, runRules, stageForms, stagesOf, transitionApp, writeFormResponse } from "./apply.ts";
+import { type App, access, openStage, responsesOf, revisionOf, runRules, stageForms, stagesOf, transitionApp, writeFormResponse } from "./apply.ts";
 import { audit, authorize, guardWrite, required, type ServiceContext } from "./context.ts";
 import { cleanLine, cleanText } from "@gms/notify";
 import { listMyDocuments } from "./organization.ts";
@@ -422,13 +422,13 @@ export async function discoverCompetitions(ctx: ServiceContext) {
     } catch {
       eligibility = { eligible: "unknown", results: [] };
     }
-    const first = stagesOf(openComp)[0];
     const started = mine.find((a) => a.competition_id === openComp.id && a.status !== "withdrawn");
+    const stage = openStage(stagesOf(openComp), ctx.now(), started?.stage);
     accepting.push({
       ...card,
       competitionId: openComp.id,
-      stage: first ? { key: first.key, label: first.label, closes: first.closes ?? null } : null,
-      forms: Object.keys(stageForms(openComp, first?.key ?? "application")).length,
+      stage: stage ? { key: stage.key, label: stage.label, closes: stage.closes ?? null } : null,
+      forms: Object.keys(stageForms(openComp, stage?.key ?? "application")).length,
       eligibility,
       application: started ? { id: apiId("application", started.id), status: started.status } : null,
       acceptingApplications: true as const,

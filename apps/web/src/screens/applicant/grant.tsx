@@ -13,9 +13,10 @@ import { useFullApi } from "../../api/applicantFullHooks.ts";
 import { useMoreMutation, useMoreQuery } from "../../api/applicantMoreHooks.ts";
 import type { Query } from "../../api/hooks.ts";
 import { LevelBadge } from "../../components/status.tsx";
-import { ErrorBanner, Field, SaveNote } from "../../components/ui.tsx";
+import { ErrorBanner, Field, SaveNote, fillRequiredLabel } from "../../components/ui.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { formatDate, formatMinor, parseDollars } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { applicantAccess } from "../../lib/roles.ts";
 import { t } from "./i18n.ts";
 
@@ -76,7 +77,7 @@ export function periodOf(keyDates: Record<string, unknown>): { start: string; en
 }
 
 /** Share of the grant period that has passed, 0–100. */
-export function periodProgress(keyDates: Record<string, unknown>, now: Date = new Date()): number | null {
+export function periodProgress(keyDates: Record<string, unknown>, now: Date = appNow()): number | null {
   const p = periodOf(keyDates);
   if (!p) return null;
   const start = Date.parse(`${p.start}T00:00:00Z`);
@@ -531,7 +532,7 @@ export function AmendmentsCard({ data, onSaved }: { data: GrantData; onSaved: ()
         </Field>
         {send.error ? <ErrorBanner error={send.error} title={t("grant.theRequestWasNotSent")} /> : null}
         <div className="row u-gap-10px u-flex-wrap-wrap">
-          <button className="btn btn-primary" type="submit" disabled={!reason.trim() || send.state === "saving"}>
+          <button className="btn btn-primary" type="submit" disabled={!reason.trim() || send.state === "saving"} title={!reason.trim() ? fillRequiredLabel() : undefined}>
             {funder ? t("grant.sendRequestTo", { funder }) : t("grant.sendRequestToYourFunder")}
           </button>
           <SaveNote state={send.state} savedText={t("grant.requestSent")} />

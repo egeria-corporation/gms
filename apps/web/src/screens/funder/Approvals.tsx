@@ -11,7 +11,7 @@ import { useWorkspace } from "../../app/workspace.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
 import { ApprovalDetail } from "./ApprovalDetail.tsx";
-import { approvalTargets, dateTime, timeAgo, usePeople } from "./shared.tsx";
+import { approvalSubjects, approvalTargets, dateTime, shownApprovalTargets, timeAgo, usePeople, type ApprovalSubject } from "./shared.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
 
 const TOOL_TEXT: Record<string, (n: number) => string> = {
@@ -36,10 +36,12 @@ const RESOLVED_LOOK: Record<string, { readonly label: string; tone: string; icon
 };
 
 /** One pending request. Also shown on the dashboard. */
-export function ApprovalCard({ approval, base, onResolved, onOpen }: { approval: Approval; base: string; onResolved: () => void; onOpen?: () => void }) {
+export function ApprovalCard({ approval, base, onResolved, onOpen, subjects }: { approval: Approval; base: string; onResolved: () => void; onOpen?: () => void; subjects?: Map<string, ApprovalSubject> }) {
   const [note, setNote] = useState("");
+  const [expanded, setExpanded] = useState(false);
   const decide = useApiMutation((api, approve: boolean) => api.decideApproval(approval.id, { approve, ...(note.trim() ? { note: note.trim() } : {}) }));
   const targets = approvalTargets(approval.input);
+  const listed = shownApprovalTargets(targets, expanded);
   const input = (approval.input ?? {}) as Record<string, unknown>;
   return (
     <article className="apr" aria-label={t("funderApprovals.approvalRequest", { approvalTitle: approvalTitle(approval) })}>
@@ -66,11 +68,21 @@ export function ApprovalCard({ approval, base, onResolved, onOpen }: { approval:
             <>
               <dt>{t("funderApprovals.applications")}</dt>
               <dd>
-                {targets.map((id, i) => (
-                  <Link className="u-margin-right-sp-2" key={id} to={`${base}/applications/${id}`}>
-                    {targets.length > 1 ? t("funderApprovals.openNumber", { n: String(i + 1) }) : t("funderApprovals.openApplication")}
-                  </Link>
-                ))}
+                {listed.shown.map((id) => {
+                  const subject = subjects?.get(id);
+                  const label = subject && (subject.name || subject.title) ? `${subject.name}${subject.name && subject.title ? " · " : ""}${subject.title}` : t("funderApprovals.openApplication");
+                  return (
+                    <span key={id} className="u-display-block">
+                      <Link to={`${base}/applications/${id}`}>{label}</Link>
+                      {subject?.mean != null && <span className="small muted"> · {t("funderApprovals.meanScore", { score: String(subject.mean) })}</span>}
+                    </span>
+                  );
+                })}
+                {listed.more > 0 && (
+                  <button type="button" className="btn btn-sm btn-ghost" onClick={() => setExpanded(true)}>
+                    {t("funderApprovals.andMore", { count: listed.more })}
+                  </button>
+                )}
               </dd>
             </>
           )}
@@ -110,6 +122,9 @@ export default function Approvals() {
   const base = `/w/${ws.handle}`;
   const { person } = usePeople();
   const all = useApiQuery((api) => api.listApprovals(), []);
+  const apps = useApiQuery((api) => api.listApplications({ pageSize: 100 }), []);
+  const assignments = useApiQuery((api) => api.listAssignments(), []);
+  const subjects = approvalSubjects(apps.data?.items ?? [], assignments.data ?? []);
   const pending = all.data?.filter((a) => a.status === "pending") ?? [];
   const resolved = all.data?.filter((a) => a.status !== "pending") ?? [];
   const [opened, setOpened] = useState<string | null>(null);
@@ -148,7 +163,7 @@ export default function Approvals() {
                   </div>
                 )}
                 {pending.map((a) => (
-                  <ApprovalCard key={a.id} approval={a} base={base} onResolved={all.reload} onOpen={() => setOpened(a.id)} />
+                  <ApprovalCard key={a.id} approval={a} base={base} onResolved={all.reload} onOpen={() => setOpened(a.id)} subjects={subjects} />
                 ))}
                 {shown && <ApprovalDetail key={shown.id} approvalId={shown.id} base={base} title={approvalTitle(shown)} />}
               </section>

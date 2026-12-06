@@ -14,7 +14,7 @@ import type { FormDefinition } from "@gms/forms";
 import { demoSession } from "../src/mocks/auth.ts";
 import { MOCK_MEMBERSHIPS } from "../src/mocks/fixtures.ts";
 import { IDS } from "../src/mocks/store.ts";
-import { cleanProfile, profileProblems } from "../src/lib/profile.ts";
+import { cleanProfile, orgTypeLabel, profileProblems } from "../src/lib/profile.ts";
 
 function Where() {
   const l = useLocation();
@@ -42,6 +42,8 @@ const passportOff = (services: Services) => {
 
 describe("profile rules", () => {
   it("needs a legal name and a contact email, and checks the optional fields it is given", () => {
+    expect(orgTypeLabel("Nonprofits")).toBe("Nonprofit");
+    expect(orgTypeLabel("nonprofit")).toBe("Nonprofit");
     expect(profileProblems({ legalName: "", contactEmail: "" }).map((p) => p.path)).toEqual(["legalName", "contactEmail"]);
     expect(profileProblems({ legalName: "Oak", contactEmail: "a@b.example", website: "http://x.example", ein: "12", address: { country: "USA" } }).map((p) => p.path)).toEqual(["website", "address.country", "ein"]);
     expect(profileProblems({ legalName: "Oak", contactEmail: "a@b.example", ein: "12-3456789", website: "https://oak.example" })).toEqual([]);
@@ -158,7 +160,9 @@ describe("funder screens", () => {
     open("/f/riverbend", services);
     expect(await screen.findByText("This funder’s organization is not verified with OpenGrants Passport")).toBeInTheDocument();
     // NP-16: a banner, not a quiet note, and the website it gives is not a link.
-    expect(screen.getByRole("note")).toHaveTextContent("Not verified with OpenGrants Passport");
+    const banner = screen.getByText("Not verified with OpenGrants Passport").closest("[role=note]");
+    expect(banner).not.toBeNull();
+    expect(banner).toHaveTextContent("Not verified with OpenGrants Passport");
     expect(screen.getByText(/evil\.example \(not checked\)/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /evil\.example/ })).not.toBeInTheDocument();
   });

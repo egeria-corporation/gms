@@ -444,7 +444,7 @@ export default function ComponentsA() {
               </div>
               <div className="tip u-max-width-360px" role="tooltip">
                 <div className="b u-margin-bottom-sp-1">
-                  Source: OpenGrants Passport · org.legalName
+                  Source: OpenGrants Passport · <code>org.legalName</code>
                 </div>
                 <div>Imported Apr 16, 2027 at 9:12 AM PT from the record consented to Riverbend on Jan 20, 2027 (scope org:read).</div>
                 <div className="u-margin-top-sp-2">
@@ -538,7 +538,7 @@ export default function ComponentsA() {
                 </div>
               </div>
               <div className="row u-gap-10px">
-                <button className="btn btn-primary" disabled>
+                <button className="btn btn-primary" disabled title="Shown unavailable until Passport can be reached">
                   Release $38,000
                 </button>
                 <span className="small muted">Disabled: 1 line fails, 1 unknown. Unknown is never treated as pass.</span>

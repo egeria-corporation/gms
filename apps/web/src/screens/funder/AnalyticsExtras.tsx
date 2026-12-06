@@ -13,7 +13,28 @@ import { US_STATES } from "../../lib/rules.ts";
 import { usePeople } from "./shared.tsx";
 import { t } from "./i18n.ts";
 
-const MIN_GROUP = 5;
+export const MIN_GROUP = 5;
+
+export interface ChartGroup {
+  label: string;
+  value: number;
+}
+
+/**
+ * Groups under `min` are not named. They fold into one "other" row when that row itself meets
+ * `min`; otherwise they are left out and counted in `omitted` (organizations, not groups).
+ */
+export function chartGroups(rows: ChartGroup[], otherLabel: string, min = MIN_GROUP): { rows: ChartGroup[]; omitted: number } {
+  const kept: ChartGroup[] = [];
+  let folded = 0;
+  for (const row of rows) {
+    if (row.value >= min) kept.push(row);
+    else folded += row.value;
+  }
+  if (folded === 0) return { rows: kept, omitted: 0 };
+  if (folded >= min) return { rows: [...kept, { label: otherLabel, value: folded }].sort((a, b) => b.value - a.value), omitted: 0 };
+  return { rows: kept.sort((a, b) => b.value - a.value), omitted: folded };
+}
 
 interface OrgFacts {
   region: string;
@@ -69,6 +90,7 @@ export function PortfolioExtras() {
   const funded = facts.filter((f) => f.awards > 0).length;
   const lensRows = group(facts, lens === "applicants" ? (f) => (f.applications > 0 ? 1 : 0) : (f) => (f.awards > 0 ? 1 : 0));
   const lensTotal = lens === "applicants" ? applicants : funded;
+  const charted = chartGroups(lensRows, t("analyticsExtras.otherFewerThan", { min: MIN_GROUP }));
 
   const load = new Map<string, { assigned: number; submitted: number }>();
   for (const a of assignments.data ?? []) {
@@ -140,7 +162,10 @@ export function PortfolioExtras() {
               {t("analyticsExtras.aBreakdownAppearsOnce", { MIN_GROUP })}
             </EmptyState>
           ) : (
-            <Bars rows={lensRows} total={lensTotal} format={(n) => `${n} · ${lensTotal ? Math.round((n / lensTotal) * 100) : 0}%`} />
+            <>
+              {charted.rows.length > 0 && <Bars rows={charted.rows} total={lensTotal} format={(n) => `${n} · ${lensTotal ? Math.round((n / lensTotal) * 100) : 0}%`} />}
+              {charted.omitted > 0 && <p className="small muted">{t("analyticsExtras.organizationsLeftOut", { count: charted.omitted })}</p>}
+            </>
           )}
         </div>
       </section>

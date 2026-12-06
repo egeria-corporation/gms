@@ -12,6 +12,8 @@ import { ssoPortFor } from "../../auth/ssoHooks.ts";
 import type { TotpEnrollment } from "../../auth/types.ts";
 import { usePassportFlags } from "../../api/launchHooks.ts";
 import { PassportButton } from "../../components/PassportButton.tsx";
+import { fillRequiredLabel } from "../../components/ui.tsx";
+import { announce } from "../../lib/announce.ts";
 import { passportProblem, safeNext } from "../../lib/passportSignIn.ts";
 import { isReviewOnly } from "../../lib/roles.ts";
 import { MOCK_CODE } from "../../mocks/auth.ts";
@@ -204,8 +206,16 @@ export default function SignIn() {
     }
   };
 
+  const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
   const sendCode = (e?: FormEvent) => {
     e?.preventDefault();
+    if (!emailOk(email)) {
+      const message = t("signIn.enterAWorkEmail");
+      setError(message);
+      document.getElementById("email")?.focus();
+      announce(message);
+      return;
+    }
     return run(async () => {
       await auth.sendCode(email.trim());
       setCode("");
@@ -225,6 +235,13 @@ export default function SignIn() {
   };
   const startSso = (e: FormEvent) => {
     e.preventDefault();
+    if (!emailOk(ssoEmail)) {
+      const message = t("signIn.enterAWorkEmail");
+      setError(message);
+      document.getElementById("sso-email")?.focus();
+      announce(message);
+      return;
+    }
     return run(async () => {
       rememberSsoNext(next);
       ssoStartedHere.current = true;
@@ -324,7 +341,7 @@ export default function SignIn() {
             {step === "email" && (
               <div className="card u-padding-sp-7 u-display-flex u-flex-direction-column u-gap-18px">
                 <h2 className="fs-2xl">{t("signIn.enterYourEmail")}</h2>
-                <form className="u-display-flex u-flex-direction-column u-gap-14px" onSubmit={sendCode}>
+                <form className="u-display-flex u-flex-direction-column u-gap-14px" onSubmit={sendCode} noValidate>
                   <div className="fld">
                     <label className="lbl" htmlFor="email">
                       {t("signIn.workEmail")}
@@ -383,7 +400,7 @@ export default function SignIn() {
             )}
 
             {step === "sso" && (
-              <form className="card u-padding-sp-7 u-display-flex u-flex-direction-column u-gap-18px" onSubmit={startSso}>
+              <form className="card u-padding-sp-7 u-display-flex u-flex-direction-column u-gap-18px" onSubmit={startSso} noValidate>
                 <div>
                   <h2 className="fs-2xl">{t("signIn.useSingleSignOn2")}</h2>
                   <p className="fs-md text-ink-500 u-margin-top-sp-1">
@@ -423,7 +440,7 @@ export default function SignIn() {
                   <span className="help" id="sso-email-help">{t("signIn.weSendYouToYour")}</span>
                 </div>
                 {error && <Problem>{error}</Problem>}
-                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || !ssoEmail.trim()}>
+                <button className="btn btn-primary btn-lg" type="submit" disabled={busy}>
                   {t("signIn.continueWithSingleSignOn")}
                   <ArrowRight className="ic" aria-hidden="true" />
                 </button>
@@ -487,7 +504,7 @@ export default function SignIn() {
                     </button>
                   </div>
                 </div>
-                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || code.length < 6}>
+                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || code.length < 6} title={code.length < 6 ? fillRequiredLabel() : undefined}>
                   {t("signIn.verifyAndContinue")}
                 </button>
               </form>
@@ -575,7 +592,7 @@ export default function SignIn() {
                   {error && <Problem>{error}</Problem>}
                   {mock && <span className="help">{t("signIn.mockModeTheCodeIs", { MOCK_CODE })}</span>}
                 </div>
-                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || !factorId || totp.replace(/\D/g, "").length < 6}>
+                <button className="btn btn-primary btn-lg" type="submit" disabled={busy || !factorId || totp.replace(/\D/g, "").length < 6} title={!factorId || totp.replace(/\D/g, "").length < 6 ? fillRequiredLabel() : undefined}>
                   {t("signIn.verifyAndContinue")}
                 </button>
                   </>

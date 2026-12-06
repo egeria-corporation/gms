@@ -6,6 +6,15 @@ import { formatCurrency, formatDateIn, type DateStyle, type Locale } from "@gms/
 import type { Money, OppFunding } from "../api/types.ts";
 import { getLocale, translate } from "../i18n/current.ts";
 
+/** The clock display helpers read. The app points it at the demo clock in mock mode. */
+let displayClock = (): Date => new Date();
+export function setDisplayClock(fn: () => Date): void {
+  displayClock = fn;
+}
+export function displayNow(): Date {
+  return displayClock();
+}
+
 export function formatMoney(m: Money | undefined | null, locale: Locale = getLocale()): string {
   if (!m) return "—";
   const n = Number(m.amount);
@@ -47,12 +56,28 @@ export function formatDateAs(iso: string | null | undefined, style: DateStyle, l
 }
 
 /** Calendar days (UTC) from `now` until the ISO date or date-time; 0 on the day itself, negative once past. */
-export function daysUntil(iso: string | null | undefined, now: Date = new Date()): number | null {
+export function daysUntil(iso: string | null | undefined, now: Date = displayNow()): number | null {
   if (!iso) return null;
   const t = Date.parse(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
   if (Number.isNaN(t)) return null;
   const day = (ms: number) => Math.floor(ms / 86_400_000);
   return day(t) - day(now.getTime());
+}
+
+const OPEN_STATES = new Set(["scheduled", "due", "overdue"]);
+
+/**
+ * What an open requirement or payment should read as, from its due date and the clock.
+ * A stored "overdue" beside a future date becomes scheduled. A past due date reads overdue.
+ * Submitted, accepted, held, and settled stay as stored.
+ */
+export function openTiming(stored: string, dueAt: string | null | undefined, now: Date = displayNow()): string {
+  if (!OPEN_STATES.has(stored)) return stored;
+  const days = daysUntil(dueAt, now);
+  if (days === null) return stored === "overdue" ? "scheduled" : stored;
+  if (days < 0) return "overdue";
+  if (stored === "overdue") return "scheduled";
+  return stored;
 }
 
 /** Dollars typed by a person ("1,200,000" or "$1.2m" is not accepted; digits, commas, a decimal point) → minor units. */

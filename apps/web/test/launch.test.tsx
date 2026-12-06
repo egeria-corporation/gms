@@ -154,7 +154,7 @@ describe("accepting an award", () => {
     const offeredDialog = await screen.findByRole("dialog", { name: "An award is ready." }).catch(() => null);
     if (offeredDialog) await userEvent.keyboard("{Escape}");
     const name = await screen.findByLabelText("Your full legal name");
-    expect(screen.getByText(/must match one in Passport: Maria Santos, Jamal Reed\./)).toBeInTheDocument();
+    expect(screen.getByText(/must match one in Passport: Dana Ortiz, Maria Santos, Jamal Reed\./)).toBeInTheDocument();
     expect(button).toBeDisabled();
     await userEvent.type(name, "Maria Santos");
     await userEvent.click(button);
@@ -400,12 +400,28 @@ describe("Google Workspace", () => {
     expect(await integrations.findByText("Waiting for Google sign-in")).toBeInTheDocument();
     unmount();
 
-    // The person comes back to the address the API named; the app shows the integrations and asks again.
-    show(left.to[0]!, services);
+    // The person comes back to the address the API named. The app confirms the connection, then opens Connected apps.
+    const returned = show(left.to[0]!, services);
+    expect(await screen.findByRole("heading", { name: "Connected apps" })).toBeInTheDocument();
+    expect(document.title).toBe("Settings · Connected apps");
+    returned.unmount();
+
+    show(`${R}/settings/mcp`, services);
     const back = within(await waitFor(() => card("Integrations")));
     expect(await back.findByText(/Access: drive\.file, admin\.directory\.user\.readonly/)).toBeInTheDocument();
-    await userEvent.click(back.getByRole("button", { name: "Disconnect Google Workspace" }));
-    expect(await back.findByRole("button", { name: "Connect Google Workspace" })).toBeInTheDocument();
+  });
+
+  it("names the payments screen Settings · Payments", async () => {
+    await funder(`${R}/settings/passport`);
+    await waitFor(() => expect(document.title).toBe("Settings · Payments"));
+  });
+
+  it("shows an app this server is not set up for, and says so", async () => {
+    await funder(`${R}/settings/apps`, (launch) => {
+      if (launch.config.available) launch.config.available.slack = false;
+    });
+    expect(await screen.findByRole("heading", { name: "Slack alerts" })).toBeInTheDocument();
+    expect(screen.getByText("This connection is not set up on this server.")).toBeInTheDocument();
   });
 
   it("says it is not configured when the installation has no Google connection", async () => {

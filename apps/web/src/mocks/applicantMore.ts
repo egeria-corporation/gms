@@ -3,6 +3,7 @@
 // applicant mock's store, so a grant, its schedule and its reports are one story, and it follows the
 // Worker's rules: reports prefill from Passport and the last accepted report, saves merge by field,
 // a returned report reopens on the first edit, only an accepted report can be shared.
+import { demoNow } from "./clock.ts";
 import { computeResponseStatus, mergeResponse, passportFieldPaths, validateResponse, type FormDefinition, type JsonObject, type Provenance } from "@gms/forms";
 import type { AppForm } from "../api/applicant.ts";
 import type {
@@ -262,7 +263,7 @@ export function seedMoreStore(store: ApplicantStore): MoreStore {
     ],
     otherNotifications: {
       [I.riverbend]: [
-        { id: "16000000-0000-7000-8000-000000000011", type: "approval.requested", category: "approval", title: "Riverbend Triage Agent proposes declining 14 applications", subjectType: "approval", subjectId: null, message: "Needs your approval before any letter is sent.", at: "2027-04-20T16:58:00Z", read: false },
+        { id: "16000000-0000-7000-8000-000000000011", type: "approval.requested", category: "approval", title: "Riverbend Triage Agent proposes declining 14 applications", subjectType: "approval", subjectId: null, message: "Needs your approval before any letter is sent.", at: "2027-04-20T15:58:00Z", read: false },
         { id: "16000000-0000-7000-8000-000000000012", type: "payee.destination.change_pending", category: "payment", title: "Harbor Light Shelter has a destination change pending", subjectType: "award", subjectId: null, message: "Tranche 2 ($38,000) is held until the change clears in Passport.", at: "2027-04-20T16:00:00Z", read: false },
         { id: "16000000-0000-7000-8000-000000000013", type: "submission.received", category: "submission", title: "Interim report received from Lakeside Senior Center", subjectType: "submission", subjectId: null, message: null, at: "2027-04-19T21:30:00Z", read: true },
       ],
@@ -286,7 +287,7 @@ export interface MockApplicantMoreOptions {
 export function createMockApplicantMoreApi(opts: MockApplicantMoreOptions): ApplicantMoreApi {
   const store = opts.store ?? seedApplicantStore();
   const more = opts.more ?? seedMoreStore(store);
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
+  const now = () => (opts.now ?? demoNow)().toISOString();
   // Short ids from the design canvas still open the seeded records they stand for.
   const ALIASES: Record<string, string> = { "01HZX4": I.appHealth, "01J2Q7": I.awardHealth };
   const bare = (id: string) => {

@@ -11,7 +11,7 @@ import { useOutsideMutation } from "../../../api/outsideHooks.ts";
 import { actorOf } from "../../../components/ActivityTimeline.tsx";
 import { Dialog } from "../../../components/Dialog.tsx";
 import { timeAgo } from "../../../components/applicant.tsx";
-import { ErrorBanner, Field, Notice, SaveNote } from "../../../components/ui.tsx";
+import { ErrorBanner, Field, Notice, SaveNote, nothingToSaveLabel } from "../../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../../lib/format.ts";
 import { canMarkSubmitted, webAddress } from "../../../lib/outside.ts";
 import { stageLabel } from "../labels.ts";
@@ -150,7 +150,7 @@ function FunderNotes({ detail, record, base, onChanged }: { detail: OutsideDetai
             </label>
             <textarea id="ont-notes" className="ta u-min-height-120px" value={notes} onChange={(e) => setNotes(e.target.value)} />
             <div className="row u-gap-10px u-flex-wrap-wrap">
-              <button type="button" className="btn btn-secondary" disabled={notes === (record.notes ?? "") || save.state === "saving"} onClick={async () => (await save.run()) && onChanged()}>
+              <button type="button" className="btn btn-secondary" disabled={notes === (record.notes ?? "") || save.state === "saving"} title={notes === (record.notes ?? "") ? nothingToSaveLabel() : undefined} onClick={async () => (await save.run()) && onChanged()}>
                 {t("outsideTabs.saveNotes")}
               </button>
               <Link to={`${base}/funders/${record.id}`} className="small b">
@@ -217,7 +217,7 @@ function CustomFields({ detail, readOnly, onChanged }: { detail: OutsideDetail; 
               <Plus className="ic" aria-hidden="true" />
               {t("outsideTabs.addAField")}
             </button>
-            <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || dupes.size > 0 || save.state === "saving"} onClick={async () => (await save.run()) && onChanged()}>
+            <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || dupes.size > 0 || save.state === "saving"} title={!dirty ? nothingToSaveLabel() : dupes.size > 0 ? t("outsideTabs.eachFieldNeedsItsOwnName") : undefined} onClick={async () => (await save.run()) && onChanged()}>
               {t("outsideTabs.saveFields")}
             </button>
           </div>

@@ -120,11 +120,14 @@ describe("honest status on the funder screens", () => {
     expect(within(row("Youth Opportunity 2028")).getByText("Forecasted")).toBeInTheDocument();
   });
 
-  it("puts a task on the Dashboard that leads to the Applications step", async () => {
+  it("puts a published opportunity that is not taking applications in Needs attention", async () => {
     open("/w/riverbend");
-    const task = await screen.findByRole("link", { name: "Open applications for Housing Stability Grants 2027" });
-    expect(task).toHaveAttribute("href", "/w/riverbend/opportunities/opp_50000000-0000-7000-8000-000000000002/edit#applications");
-    expect(screen.queryByRole("link", { name: "Open applications for Community Health Grants 2027" })).not.toBeInTheDocument();
+    const attention = await screen.findByRole("region", { name: "Needs attention" });
+    const start = within(attention).getByRole("link", { name: "Start taking applications for Housing Stability Grants 2027" });
+    expect(start).toHaveAttribute("href", "/w/riverbend/opportunities/opp_50000000-0000-7000-8000-000000000002/edit#applications");
+    expect(within(attention).queryByRole("link", { name: /Community Health/ })).not.toBeInTheDocument();
+    const tasks = screen.getByRole("region", { name: "My tasks" });
+    expect(within(tasks).queryByRole("link", { name: /Housing Stability/ })).not.toBeInTheDocument();
   });
 });
 

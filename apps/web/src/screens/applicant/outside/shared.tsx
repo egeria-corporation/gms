@@ -6,6 +6,7 @@ import type { MyOrganization } from "../../../api/applicant.ts";
 import type { Deadlines, Money, OutsideStage } from "../../../api/outside.ts";
 import { StatusBadge } from "../../../components/status.tsx";
 import { daysUntil, formatDate, formatMoney, parseDollars } from "../../../lib/format.ts";
+import { appNow } from "../../../lib/now.ts";
 import { t } from "../i18n.ts";
 
 /** Each deadline's name, read in the page's language every time. */
@@ -16,15 +17,18 @@ export const DEADLINE_LABELS = {
 };
 type DeadlineKey = keyof typeof DEADLINE_LABELS;
 
-/** The soonest deadline still ahead (internal first on a tie), else the latest one passed. */
-export function nextDeadline(d: Deadlines, now: Date = new Date()): { key: DeadlineKey; date: string } | null {
-  const all = (Object.keys(DEADLINE_LABELS) as DeadlineKey[]).flatMap((key) => (d[key] ? [{ key, date: d[key]! }] : []));
+const PAST_LOI = new Set(["invited", "drafting", "submitted", "awarded", "declined"]);
+
+/** The soonest deadline still ahead. A full proposal no longer lists the letter-of-inquiry date. */
+export function nextDeadline(d: Deadlines, now: Date = appNow(), stage?: string | null): { key: DeadlineKey; date: string } | null {
+  const skipLoi = !!stage && PAST_LOI.has(stage);
+  const all = (Object.keys(DEADLINE_LABELS) as DeadlineKey[]).flatMap((key) => (d[key] && !(key === "loiDue" && skipLoi) ? [{ key, date: d[key]! }] : []));
   const ahead = all.filter((x) => (daysUntil(x.date, now) ?? -1) >= 0).sort((a, b) => a.date.localeCompare(b.date));
   return ahead[0] ?? all.sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;
 }
 
 /** "in 9 days", "today", "3 days ago". */
-export function dueIn(iso: string | null | undefined, now: Date = new Date()): string {
+export function dueIn(iso: string | null | undefined, now: Date = appNow()): string {
   const n = daysUntil(iso, now);
   if (n === null) return "";
   if (n === 0) return t("outsideShared.dueIn.today");

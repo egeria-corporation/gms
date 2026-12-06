@@ -184,6 +184,9 @@ importers:
       '@gms/importers':
         specifier: workspace:*
         version: link:../../packages/importers
+      '@gms/notify':
+        specifier: workspace:*
+        version: link:../../packages/notify
       '@gms/rules':
         specifier: workspace:*
         version: link:../../packages/rules

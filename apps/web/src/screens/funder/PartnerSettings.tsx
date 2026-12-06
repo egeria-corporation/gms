@@ -12,7 +12,7 @@ import { useLoopsMutation, useLoopsQuery } from "../../api/loopsHooks.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { CopyButton } from "../../components/CopyButton.tsx";
 import { FunderShell } from "../../components/shells.tsx";
-import { ErrorBanner, Field, Loading, Notice, PageHeader, problemFor } from "../../components/ui.tsx";
+import { ErrorBanner, Field, Loading, Notice, PageHeader, fillRequiredLabel, problemFor } from "../../components/ui.tsx";
 import { formatList } from "@gms/i18n";
 import { formatDate } from "../../lib/format.ts";
 import { SettingsNav } from "./SettingsPassport.tsx";
@@ -131,7 +131,7 @@ function LinkCard({ settings, workspaceId, onSaved }: { settings: Settings; work
                 <input id="partner-logo-alt" className="inp" value={alt} maxLength={200} onChange={(e) => setAlt(e.target.value)} />
               </Field>
               <div>
-                <button type="submit" className="btn btn-primary" disabled={busy || !settings.canChange || !file}>
+                <button type="submit" className="btn btn-primary" disabled={busy || !settings.canChange || !file} title={!file ? fillRequiredLabel() : undefined}>
                   <ImageUp className="ic" aria-hidden="true" />
                   {upload.state === "saving" ? t("partnerSettings.logo.uploading") : t("partnerSettings.logo.upload")}
                 </button>
@@ -189,7 +189,7 @@ function DirectoryCard({ settings, workspaceId, onSaved }: { settings: Settings;
               <input id="partner-region" className="inp" value={region} maxLength={100} onChange={(e) => setRegion(e.target.value)} />
             </Field>
             <div>
-              <button type="submit" className="btn btn-primary" disabled={busy || !settings.canChange || region.trim().length < 2}>
+              <button type="submit" className="btn btn-primary" disabled={busy || !settings.canChange || region.trim().length < 2} title={region.trim().length < 2 ? fillRequiredLabel() : undefined}>
                 {t("partnerSettings.listing.ask")}
               </button>
             </div>

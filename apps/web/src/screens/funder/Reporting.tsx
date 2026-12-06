@@ -3,12 +3,13 @@
 // ones a grantee chose to share from another funder), and the review of one report. Accepting a
 // report can make a tranche due, and the screen says so before and after.
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { useServices } from "../../app/services.tsx";
 import { Bell, CircleCheck, ClipboardCheck, Mail, RotateCcw, Share2, TriangleAlert } from "lucide-react";
 import type { JsonObject } from "@gms/forms";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { Requirement, Submission } from "../../api/funderMoney.ts";
+import type { FormInput, FormSummary } from "../../api/types.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { useToast } from "../../components/Toast.tsx";
@@ -19,7 +20,8 @@ import type { Verification } from "../../api/types.ts";
 import { StatusBadge, VerificationBadge } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, Tabs, TabPanel } from "../../components/ui.tsx";
 import { FormView } from "../../forms/FormView.tsx";
-import { daysUntil, formatDate } from "../../lib/format.ts";
+import { daysUntil, formatDate, openTiming } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { dateTime } from "./shared.tsx";
 import { OpenDataPanel } from "./OpenDataPanel.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
@@ -68,7 +70,7 @@ function ReminderPlanDialog({ requirement, onClose, onSaved }: { requirement: Re
           <Field id="plan-days" label={t("funderReporting.daysRelativeToThe")} required help={t("funderReporting.commaSeparatedNegativeNumbers")}>
             <input className="inp" id="plan-days" value={text} onChange={(e) => setText(e.target.value)} />
           </Field>
-          <p className={valid ? "help" : "err-msg"} role="status">
+          <p id="plan-days-why" className={valid ? "help" : "err-msg"} role="status">
             {valid ? t("funderReporting.remindersGoOut", { planText: planText(parsed) }) : t("funderReporting.enterWholeNumbersBetween")}
           </p>
         </div>
@@ -76,7 +78,7 @@ function ReminderPlanDialog({ requirement, onClose, onSaved }: { requirement: Re
           <button type="button" className="btn btn-secondary" onClick={onClose}>
             {t("funderReporting.cancel")}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={!valid || save.state === "saving"}>
+          <button type="submit" className="btn btn-primary" disabled={!valid || save.state === "saving"} aria-describedby={!valid ? "plan-days-why" : undefined}>
             {t("funderReporting.savePlan")}
           </button>
         </div>
@@ -197,25 +199,41 @@ export default function Reporting() {
   const [plan, setPlan] = useState<Requirement | null>(null);
   const [waiving, setWaiving] = useState<Requirement | null>(null);
   const [day, setDay] = useState<string | null>(null);
-  const forms = useApiQuery((api) => api.listForms(), []);
+  const navigate = useNavigate();
+  const forms = useApiQuery(async (api) => {
+    const [own, library] = await Promise.all([api.listForms(), api.listFormLibrary()]);
+    return { own, library };
+  }, []);
+  const copyForm = useApiMutation((api, input: FormInput) => api.createForm(input));
   const page = useApiQuery(async (api) => {
     const [requirements, submissions, awards] = await Promise.all([api.listDueRequirements(), api.listSubmissions(), api.listAwards()]);
     return { requirements, submissions, awards };
   }, []);
   const remind = useApiMutation((api, id: string) => api.remindRequirement(id));
   const waive = useApiMutation((api, id: string, reason: string) => api.waiveRequirement(id, reason));
-  const now = new Date();
+  const now = appNow();
   const d = page.data;
+  const timing = (r: Requirement) => openTiming(r.status, r.dueAt, now);
   const owed = (d?.requirements ?? []).filter((r) => ["scheduled", "due", "overdue"].includes(r.status)).sort((a, b) => (a.dueAt ?? "9").localeCompare(b.dueAt ?? "9"));
   const received = (d?.submissions ?? []).filter((s) => s.status !== "draft");
   const waiting = received.filter((s) => ["submitted", "under_review"].includes(s.status) && !s.shared).length;
-  const overdue = owed.filter((r) => r.status === "overdue");
+  const overdue = owed.filter((r) => timing(r) === "overdue");
   const shown = day ? owed.filter((r) => r.dueAt?.slice(0, 10) === day) : owed;
   const calendarItems: CalendarItem[] = [
-    ...owed.filter((r) => r.dueAt).map((r) => ({ id: r.id, date: r.dueAt as string, label: t("funderReporting.calendarLabel", { name: nameOf(r), title: r.title }), tone: (r.status === "overdue" ? "overdue" : r.status === "due" ? "due" : "scheduled") as CalendarItem["tone"] })),
+    ...owed.filter((r) => r.dueAt).map((r) => ({ id: r.id, date: r.dueAt as string, label: t("funderReporting.calendarLabel", { name: nameOf(r), title: r.title }), tone: timing(r) as CalendarItem["tone"] })),
     ...received.filter((x) => x.submittedAt).map((x) => ({ id: x.id, date: x.submittedAt as string, label: t("funderReporting.received", { title: x.requirement?.title ?? t("funderReporting.report") }), tone: "received" as const })),
   ];
-  const reportForms = (forms.data ?? []).filter((f) => f.purpose === "report");
+  const reportForms = (forms.data?.own ?? []).filter((f) => f.purpose === "report");
+  const builtIn = (forms.data?.library ?? []).find((f) => f.purpose === "report");
+  const formTitle = (id: string | null): string | null => {
+    if (!id || !forms.data) return null;
+    if (forms.data.library.some((f) => f.id === id && f.purpose === "report")) return t("funderReporting.builtInProgressReport");
+    return forms.data.own.find((f) => f.id === id)?.title ?? null;
+  };
+  const startBuiltIn = async (source: FormSummary) => {
+    const form = await copyForm.run({ title: source.title, purpose: "report", ...(source.description ? { description: source.description } : {}), copyFrom: { id: source.id, version: source.version } });
+    if (form) navigate(`${base}/forms/${form.id}/edit`);
+  };
   const remindAll = async () => {
     let sent = 0;
     for (const r of overdue) if (await remind.run(r.id)) sent++;
@@ -255,9 +273,9 @@ export default function Reporting() {
             meta={
               d ? (
                 <>
-                  <span>{t("funderReporting.overdue", { count: owed.filter((r) => r.status === "overdue").length })}</span>
+                  <span>{t("funderReporting.overdue", { count: owed.filter((r) => timing(r) === "overdue").length })}</span>
                   <span>·</span>
-                  <span>{t("funderReporting.due2", { count: owed.filter((r) => r.status === "due").length })}</span>
+                  <span>{t("funderReporting.due2", { count: owed.filter((r) => timing(r) === "due").length })}</span>
                   <span>·</span>
                   <span>{t("funderReporting.waitingForReview", { waiting })}</span>
                 </>
@@ -308,7 +326,7 @@ export default function Reporting() {
                           <div className="row wrap u-gap-sp-2">
                             <button type="button" className="btn btn-primary btn-sm" disabled={remind.state === "saving"} onClick={remindAll}>
                               <Mail className="ic ic-sm" aria-hidden="true" />
-                              {t("funderReporting.sendReminderTo", { count: overdue.length })}
+                              {t("funderReporting.sendReminderTo", { count: overdue.length, name: nameOf(overdue[0]!) })}
                             </button>
                             {mock && (
                               <Link to="/preview/email/report-reminder" className="small b">
@@ -343,7 +361,15 @@ export default function Reporting() {
                           ))}
                         </ul>
                       ) : (
-                        <p className="card-b small muted">{t("funderReporting.noReportFormsYet")}</p>
+                        <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-start" }}>
+                          <p className="small muted">{t("funderReporting.noReportFormsYet")}</p>
+                          {builtIn && (
+                            <button type="button" className="btn btn-secondary" disabled={copyForm.state === "saving"} onClick={() => void startBuiltIn(builtIn)}>
+                              {t("funderReporting.startFromBuiltIn")}
+                            </button>
+                          )}
+                          {copyForm.error !== null && <ErrorBanner error={copyForm.error} />}
+                        </div>
                       )}
                     </section>
                   </div>
@@ -392,14 +418,15 @@ export default function Reporting() {
                                 </td>
                                 <td>
                                   {r.title}
+                                  {formTitle(r.formId) && <div className="small muted">{formTitle(r.formId)}</div>}
                                   {r.releasesTrancheId && <div className="small muted">{t("funderReporting.releasesATrancheWhen")}</div>}
                                 </td>
                                 <td>
                                   {formatDate(r.dueAt)}
-                                  <div className={`small ${r.status === "overdue" ? "var-neg b" : "muted"}`}>{dueText(r, now)}</div>
+                                  <div className={`small ${timing(r) === "overdue" ? "var-neg b" : "muted"}`}>{dueText(r, now)}</div>
                                 </td>
                                 <td>
-                                  <StatusBadge kind="requirement" status={r.status} />
+                                  <StatusBadge kind="requirement" status={timing(r)} />
                                 </td>
                                 <td>
                                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => setPlan(r)}>

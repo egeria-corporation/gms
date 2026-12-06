@@ -31,6 +31,8 @@ const AWD_HEALTH = "awd_a0000000-0000-7000-8000-000000000001";
 const AWD_CLINIC = "awd_a0000000-0000-7000-8000-000000000002";
 const OAP = (n: number) => `oap_d1000000-0000-7000-8000-00000000000${n}`;
 const OPP = "opp_50000000-0000-7000-8000-000000000001";
+/** Housing Stability still has a PND window on the demo clock; Community Health does not. */
+const HOUSING = "opp_50000000-0000-7000-8000-000000000002";
 const COMP = "cmp_60000000-0000-7000-8000-000000000001";
 const PROGRAM = "40000000-0000-7000-8000-000000000001";
 const FORM = "frm_70000000-0000-7000-8000-000000000001";
@@ -215,7 +217,7 @@ export const ROUTES: Record<string, RouteCase[]> = {
     one(`${F}/opportunities/${OPP}/edit`, "funder-admin"),
     one(`${F}/opportunities/${OPP}/edit#publish`, "funder-admin"),
     // Share this call (E2): the preview of the email to Philanthropy News Digest, shown in place.
-    one(`${F}/opportunities/${OPP}/edit#publish`, "funder-admin", async (page) => {
+    one(`${F}/opportunities/${HOUSING}/edit#publish`, "funder-admin", async (page) => {
       await page.getByRole("button", { name: /^(Preview the email to PND|Ver el correo para PND)$/ }).click();
       await page.getByRole("region", { name: /^(Email to|Correo para) Philanthropy News Digest$/ }).waitFor();
     }),
@@ -381,7 +383,7 @@ export const DIALOGS: DialogCase[] = [
   d(`${F}/payments/in-flight`, "funder-admin", "Match", "Match this bank transaction", es("Conciliar", "Conciliar esta transacción bancaria")),
   d(`${F}/grantees`, "funder-admin", "Propose a change", "Propose a change to Alder Creek Family Services", es("Proponer un cambio", "Proponer un cambio a Alder Creek Family Services")),
   d(`${F}/report-builder`, "funder-admin", "Save view", "Save view", es("Guardar la vista", "Guardar la vista")),
-  d(`${F}/communications`, "funder-admin", "Send to 4", "Send “Standard decline v3” to 4 recipients?", es("Enviar a 4", "¿Enviar «Standard decline v3» a 4 destinatarios?")),
+  d(`${F}/communications`, "funder-admin", "Send to 4", "Send “Standard decline” to 4 recipients?", es("Enviar a 4", "¿Enviar «Standard decline» a 4 destinatarios?")),
   d(`${A}/settings`, "applicant-admin", "Create token", "Create an API token", es("Crear el token", "Crear un token de API")),
   d(`${A}/settings`, "applicant-admin", "Leave workspace", "Leave Alder Creek Family Services?", es("Salir del espacio de trabajo", "¿Salir de Alder Creek Family Services?")),
   d(`${F}/settings/funds`, "funder-admin", "New fund", "New fund", es("Nuevo fondo", "Nuevo fondo")),

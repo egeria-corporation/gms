@@ -3,6 +3,7 @@
 // applications to review; one invited by Cascade County has submitted both of theirs, so its done
 // screen shows the offer. The same rules as the server: an external reviewer's only, the offer
 // once, a dismissal for good, nobody who already runs a funder workspace is offered one.
+import { demoNow } from "./clock.ts";
 import { ApiError } from "../api/client.ts";
 import type { MeWorkspace } from "../api/client.ts";
 import type { GuestReviewApi, GuestWelcome, PanelOfferEvent, PanelSuggestion } from "../api/guestReview.ts";
@@ -47,7 +48,7 @@ export interface MockGuestReviewOptions {
 
 export function createMockGuestReviewApi(opts: MockGuestReviewOptions): GuestReviewApi & { store: GuestReviewStore } {
   const store = opts.store ?? seedGuestReviewStore();
-  const now = () => (opts.now ?? (() => new Date()))().toISOString();
+  const now = () => (opts.now ?? demoNow)().toISOString();
   async function guest(workspaceId: string) {
     const session = await opts.session();
     if (!session) throw new ApiError(401, "Sign in to continue");

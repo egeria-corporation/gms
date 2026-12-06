@@ -8,6 +8,7 @@ import type { FormPurpose } from "../../api/types.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
 import { formatDateAs } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { t } from "./i18n.ts";
 
 export interface Person {
@@ -79,9 +80,13 @@ export function EligibilityMark({ value }: { value: boolean | "unknown" | null |
   );
 }
 
-export function timeAgo(iso: string | null | undefined, now: Date = new Date()): string {
+export function timeAgo(iso: string | null | undefined, now: Date = appNow()): string {
   if (!iso) return "";
-  const s = Math.max(0, (now.getTime() - Date.parse(iso)) / 1000);
+  const ms = now.getTime() - Date.parse(iso);
+  if (Number.isNaN(ms)) return "";
+  // A timestamp ahead of this clock is a date, not "just now".
+  if (ms < -60_000) return formatDateAs(iso, "short");
+  const s = ms / 1000;
   if (s < 90) return t("funderShared.timeAgo.justNow");
   if (s < 3600) return t("funderShared.timeAgo.minutes", { count: Math.round(s / 60) });
   if (s < 86400) return t("funderShared.timeAgo.hours", { count: Math.round(s / 3600) });
@@ -109,4 +114,38 @@ export function approvalTargets(input: unknown): string[] {
   const i = (input ?? {}) as { applicationIds?: unknown; applicationId?: unknown };
   if (Array.isArray(i.applicationIds)) return i.applicationIds.filter((x): x is string => typeof x === "string");
   return typeof i.applicationId === "string" ? [i.applicationId] : [];
+}
+
+export interface ApprovalSubject {
+  name: string;
+  title: string;
+  /** Mean of submitted review scores, 0–100. Null when none are in. */
+  mean: number | null;
+}
+
+/** Applicant, project, and mean score for the applications an approval names. */
+export function approvalSubjects(
+  apps: readonly { id: string; title: string; applicant: { name: string | null } }[],
+  assignments: readonly { applicationId: string; status: string; review: { overall: number | null } | null }[],
+): Map<string, ApprovalSubject> {
+  const scores = new Map<string, number[]>();
+  for (const a of assignments) {
+    if (a.status !== "submitted" || a.review?.overall == null) continue;
+    const list = scores.get(a.applicationId) ?? [];
+    list.push(a.review.overall);
+    scores.set(a.applicationId, list);
+  }
+  const out = new Map<string, ApprovalSubject>();
+  for (const app of apps) {
+    const mine = scores.get(app.id);
+    const mean = mine && mine.length ? Math.round((mine.reduce((sum, n) => sum + n, 0) / mine.length) * 10) / 10 : null;
+    out.set(app.id, { name: app.applicant.name ?? "", title: app.title, mean });
+  }
+  return out;
+}
+
+/** The first five applications, until the person asks for the rest. */
+export function shownApprovalTargets(ids: readonly string[], expanded: boolean, limit = 5): { shown: string[]; more: number } {
+  if (expanded || ids.length <= limit) return { shown: [...ids], more: 0 };
+  return { shown: ids.slice(0, limit), more: ids.length - limit };
 }

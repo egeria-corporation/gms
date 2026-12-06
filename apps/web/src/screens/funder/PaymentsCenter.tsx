@@ -18,11 +18,27 @@ import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, ReadinessC
 import { useAppConfig, usePassportFlags } from "../../api/launchHooks.ts";
 import { PaymentsOffNotice, recordOutsideLabel } from "../../components/launch.tsx";
 import { downloadCsv } from "../../lib/browser.ts";
-import { formatDate, formatMinor } from "../../lib/format.ts";
+import { formatDate, formatMinor, openTiming } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
+import { useRefreshResult } from "../../lib/refreshResult.ts";
 import { dateTime, usePeople } from "./shared.tsx";
 import { t } from "./i18n.ts";
 
 const ALERT_TONE = { warn: "bnr-warn", danger: "bnr-dng", neutral: "bnr-neu" } as const;
+
+/** Open payments take their state from the due date. Settled and held stay as stored. */
+function TrancheState({ status, dueAt }: { status: string; dueAt?: string | null }) {
+  const derived = openTiming(status, dueAt);
+  if (derived === "overdue") return <StatusBadge kind="requirement" status="overdue" />;
+  if (derived === "scheduled" || derived === "due") return <StatusBadge kind="tranche" status={derived} />;
+  return <StatusBadge kind="tranche" status={status} />;
+}
+
+function paymentHow(mode: string | null | undefined, facilitatedPayments: boolean): string {
+  if (mode === "resolve") return t("paymentsCenter.paidOutsidePassport");
+  if (mode === "facilitated" && !facilitatedPayments) return t("paymentsCenter.sentBeforeSwitchOff");
+  return t("paymentsCenter.throughPassport");
+}
 
 export type PaymentsView = "due" | "in-flight" | "reconcile" | "ledger";
 
@@ -178,7 +194,7 @@ function DueItem({ item, row, base, onChanged }: { item: PaymentsCenterItem; row
             <h3 id={`due-${tr.id}`}>{name}</h3>
             <VerificationBadge verification={row?.recipient?.verification} level={row?.recipient?.verificationLevel} />
             <WorkspaceName name={row?.recipient?.workspaceName} />
-            <StatusBadge kind="tranche" status={tr.status} />
+            <TrancheState status={tr.status} dueAt={tr.dueAt} />
           </div>
           <p className="small muted">
             {t.rich("paymentsCenter.tranche2", { title: item.award.title, seq: tr.seq, link: (chunks) => <Link to={`${base}/awards/${item.award.id}/payments`}>{chunks}</Link> })}
@@ -198,16 +214,25 @@ function DueItem({ item, row, base, onChanged }: { item: PaymentsCenterItem; row
       </div>
       <div className="card-f">
         {facilitatedPayments && (
-          <button type="button" className="btn btn-primary" disabled={blocked !== null} onClick={() => setDialog("release")}>
+          <button type="button" className="btn btn-primary" disabled={blocked !== null} aria-describedby={blocked ? `release-why-${tr.id}` : undefined} onClick={() => setDialog("release")}>
             <Send className="ic" aria-hidden="true" />
             {t("paymentsCenter.release")}
           </button>
         )}
-        <button type="button" className={facilitatedPayments ? "btn btn-secondary" : "btn btn-primary"} disabled={tr.status === "held"} onClick={() => setDialog("external")}>
+        <button type="button" className={facilitatedPayments ? "btn btn-secondary" : "btn btn-primary"} disabled={tr.status === "held"} aria-describedby={tr.status === "held" ? `record-why-${tr.id}` : undefined} onClick={() => setDialog("external")}>
           <Banknote className="ic" aria-hidden="true" />
           {facilitatedPayments ? t("paymentsCenter.recordExternalPayment") : recordOutsideLabel()}
         </button>
-        {facilitatedPayments && blocked && <span className="help">{blocked}</span>}
+        {facilitatedPayments && blocked && (
+          <span className="help" id={`release-why-${tr.id}`}>
+            {blocked}
+          </span>
+        )}
+        {tr.status === "held" && (
+          <span className="help" id={`record-why-${tr.id}`}>
+            {t("paymentsCenter.heldCannotRecord")}
+          </span>
+        )}
       </div>
       {dialog === "release" && (
         <ReleaseDialog
@@ -523,6 +548,10 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
   }, [ws.id]);
   const d = page.data;
   const flying = d?.rows.filter((r) => ["releasing", "initiated"].includes(r.status)) ?? [];
+  const refreshed = useRefreshResult(page.refreshing === true, flying.map((r) => `${r.id}:${r.status}`).join("|"), {
+    same: t("paymentsCenter.upToDate"),
+    changed: (time) => t("paymentsCenter.checked", { time }),
+  });
   const settled = d?.rows.filter((r) => r.status === "settled").sort((a, b) => (b.releasedAt ?? "").localeCompare(a.releasedAt ?? "")) ?? [];
   const unreachable = !!d && d.center.items.some((i) => i.banner?.cause === "passport_unavailable");
   const changed = (message: string) => {
@@ -597,7 +626,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                     </p>
                   </div>
                   <aside className="u-display-flex u-flex-direction-column u-gap-sp-4" aria-label={t("paymentsCenter.upcomingPaymentsAndHow")}>
-                    <NextThirtyDays rows={d.rows} now={new Date()} />
+                    <NextThirtyDays rows={d.rows} now={appNow()} />
                     <ReadinessExplained />
                   </aside>
                 </div>
@@ -616,10 +645,11 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                         </h2>
                         <div className="row u-gap-10px">
                           <span className="small muted">{t("paymentsCenter.withPassport", { count: flying.length })}</span>
-                          <button type="button" className="btn btn-sm btn-secondary" onClick={page.reload}>
-                            <RefreshCw className="ic" aria-hidden="true" />
+                          <button type="button" className="btn btn-sm btn-secondary" aria-busy={refreshed.busy || undefined} onClick={() => { refreshed.start(); page.reload(); }}>
+                            <RefreshCw className={refreshed.busy ? "ic spin" : "ic"} aria-hidden="true" />
                             {t("paymentsCenter.refresh")}
                           </button>
+                          {refreshed.note && <span className="small muted">{refreshed.note}</span>}
                         </div>
                       </div>
                       <div className="tbl-wrap u-border-0 u-r-0" tabIndex={0} role="region" aria-label={t("paymentsCenter.paymentsInFlightScrollable")}>
@@ -630,7 +660,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                               <th>{t("paymentsCenter.tranche4")}</th>
                               <th className="num">{t("paymentsCenter.amount")}</th>
                               <th>{t("paymentsCenter.released")}</th>
-                              <th>{t("paymentsCenter.status")}</th>
+                              <th className="fit">{t("paymentsCenter.status")}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -644,7 +674,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                                 <td>{t("paymentsCenter.tranche5", { seq: r.seq })}</td>
                                 <td className="num">{formatMinor(r.amountMinor, r.currency)}</td>
                                 <td>{dateTime(r.releasedAt)}</td>
-                                <td>
+                                <td className="fit">
                                   <StatusBadge kind="tranche" status={r.status} />
                                 </td>
                               </tr>
@@ -674,7 +704,7 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                               <th>{t("paymentsCenter.tranche4")}</th>
                               <th className="num">{t("paymentsCenter.amount")}</th>
                               <th>{t("paymentsCenter.how")}</th>
-                              <th>{t("paymentsCenter.status")}</th>
+                              <th className="fit">{t("paymentsCenter.status")}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -687,8 +717,8 @@ export function PaymentsCenter({ view }: { view: PaymentsView }) {
                                 </td>
                                 <td>{t("paymentsCenter.tranche5", { seq: r.seq })}</td>
                                 <td className="num">{formatMinor(r.amountMinor, r.currency)}</td>
-                                <td>{r.mode === "resolve" ? t("paymentsCenter.paidOutsidePassport") : t("paymentsCenter.throughPassport")}</td>
-                                <td>{r.passportStatus === "unverified" ? <span className="pill-warn">{t("paymentsCenter.settledUnverified")}</span> : <StatusBadge kind="tranche" status={r.status} />}</td>
+                                <td>{paymentHow(r.mode, facilitatedPayments)}</td>
+                                <td className="fit">{r.passportStatus === "unverified" ? <span className="pill-warn">{t("paymentsCenter.settledUnverified")}</span> : <StatusBadge kind="tranche" status={r.status} />}</td>
                               </tr>
                             ))}
                             {!settled.length && (

@@ -4,6 +4,8 @@
 import { Fragment, useState } from "react";
 import { Download, FileText, ShieldOff } from "lucide-react";
 import type { PastAward, PublicDocument, PublicExtras } from "../../api/applicantFull.ts";
+import type { PublicAward } from "../../api/awardSharing.ts";
+import { useAwardSharingQuery } from "../../api/awardSharingHooks.ts";
 import { useFullQuery } from "../../api/applicantFullHooks.ts";
 import { useLaunchQuery } from "../../api/launchHooks.ts";
 import { ContactLine } from "../../components/launch.tsx";
@@ -121,10 +123,23 @@ export function PublicContacts({ handle }: { handle: string; name?: string }) {
   );
 }
 
-/** Past awards and questions for `/f/:handle`. Renders nothing until the funder publishes either. */
+function listedPastAwards(awards: PublicAward[]): PastAward[] {
+  return awards.map((a) => ({
+    year: String(a.year),
+    recipient: a.recipient.name,
+    amountMinor: a.amount ? Math.round(Number(a.amount.amount) * 100) : null,
+    currency: a.amount?.currency ?? "USD",
+    purpose: a.purpose,
+    page: a.links.page,
+  }));
+}
+
+/** Past awards and questions for `/f/:handle`. Past awards follow the funder's listing switch. */
 export function FunderExtras({ handle }: { handle: string }) {
   const query = useFullQuery((api) => api.publicExtras(handle), [handle]);
-  const { pastAwards, faq, contactEmail } = query.status === "ready" ? query.data : { pastAwards: [], faq: [], contactEmail: null };
+  const listed = useAwardSharingQuery((api) => api.funderAwards(handle), [handle]);
+  const { faq, contactEmail } = query.status === "ready" ? query.data : { faq: [], contactEmail: null };
+  const pastAwards = listed.status === "ready" ? listedPastAwards(listed.data.awards) : [];
   return (
     <>
       {pastAwards.length > 0 ? <PastAwards awards={pastAwards} handle={handle} /> : null}

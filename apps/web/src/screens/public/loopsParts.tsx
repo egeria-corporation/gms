@@ -11,7 +11,7 @@ import { useLoopsApi } from "../../api/loopsHooks.ts";
 import { useServices } from "../../app/services.tsx";
 import { signInPath } from "../../auth/RequireAuth.tsx";
 import { LanguageSwitcher } from "../../components/LanguageSwitcher.tsx";
-import { ErrorBanner, Field, problemFor } from "../../components/ui.tsx";
+import { ErrorBanner, Field, fillRequiredLabel, problemFor } from "../../components/ui.tsx";
 import { translator } from "../../i18n/index.tsx";
 import { slugify } from "../../lib/format.ts";
 
@@ -153,7 +153,7 @@ export function FunderQuickStart({ source, token, joiningWith, headingId }: { so
       </Field>
       {error ? <ErrorBanner error={error} title={t("loops.quickStart.notCreated")} /> : null}
       <div>
-        <button type="submit" className="btn btn-primary" disabled={busy || !name.trim() || handleValue.length < 3}>
+        <button type="submit" className="btn btn-primary" disabled={busy || !name.trim() || handleValue.length < 3} title={!name.trim() || handleValue.length < 3 ? fillRequiredLabel() : undefined}>
           {busy ? t("loops.quickStart.creating") : t("loops.quickStart.create")}
           <ArrowRight className="ic" aria-hidden="true" />
         </button>

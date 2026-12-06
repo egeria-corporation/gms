@@ -13,10 +13,9 @@ import { usePassportFlags } from "../../../api/launchHooks.ts";
 import { LevelBadge, VerificationBadge, StatusBadge } from "../../../components/status.tsx";
 import { EmptyState } from "../../../components/ui.tsx";
 import { formatDate } from "../../../lib/format.ts";
-import { loadDashboard, Messages, Payments, ReportsDue, Tasks } from "../Dashboard.tsx";
+import { loadDashboard, Messages, OrgLine, Payments, ReportsDue, Tasks, UpNextCard } from "../Dashboard.tsx";
 import { t, useApplicantText } from "../i18n.ts";
 import { readinessWords } from "../../../lib/readinessText.ts";
-import { YourProfilePanel } from "../YourProfilePanel.tsx";
 
 const CHECK = {
   pass: { cls: "rc-pass", icon: CircleCheck, get word() { return t("dashboard.check.pass"); } },
@@ -64,7 +63,7 @@ function Readiness({ readiness, base }: { readiness: ApplicantReadiness; base: s
   );
 }
 
-function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
+function ApplicationCard({ app, base, progress }: { app: MyApplication; base: string; progress?: { done: number; total: number } }) {
   const editable = app.status === "draft" || app.status === "revision_requested";
   const closes = editable ? closesPhrase(app.stage.closes) : null;
   return (
@@ -84,11 +83,7 @@ function ApplicationCard({ app, base }: { app: MyApplication; base: string }) {
         ) : (
           <span className="small muted">{app.submittedAt ? t("dashboard.submittedOn", { date: formatDate(app.submittedAt) }) : app.opportunity.title}</span>
         )}
-        {editable && (
-          <span className="small muted">
-            {t("dashboard.formsComplete", { complete: app.forms.complete, total: app.forms.total })}
-          </span>
-        )}
+        {progress && progress.total > 0 && <span className="small muted">{t("dashboard.sectionsOf", { done: progress.done, total: progress.total })}</span>}
       </div>
     </Link>
   );
@@ -110,10 +105,10 @@ export default function DashboardPhone() {
               {greeting()}, {firstName(ws.member.name)}
             </h2>
           </div>
-          <YourProfilePanel compact />
           <Loaded query={query} label={t("dashboardPhone.loadingYourDashboard")}>
             {(d) => (
               <>
+                <UpNextCard next={d.next} base={base} />
                 <Readiness readiness={d.readiness} base={base} />
                 <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="apps-h">
                   <div className="row u-justify-content-space-between">
@@ -125,7 +120,7 @@ export default function DashboardPhone() {
                     </Link>
                   </div>
                   {d.applications.length ? (
-                    d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} />)
+                    d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} progress={d.progress[a.id]} />)
                   ) : (
                     <div className="card">
                       <EmptyState icon={Search} title={t("dashboardPhone.nothingInProgress")} actions={<Link to={`${base}/find`} className="btn btn-primary">{t("dashboardPhone.findFunding")}</Link>}>
@@ -138,6 +133,7 @@ export default function DashboardPhone() {
                 {d.awards.length > 0 && <Payments awards={d.awards} base={base} phone />}
                 <Messages threads={d.threads} applications={d.applications} base={base} />
                 <Tasks tasks={d.tasks} applications={d.applications} base={base} />
+                <OrgLine linked={d.readiness.linked} level={d.readiness.level} to={`${base}/organization`} />
               </>
             )}
           </Loaded>

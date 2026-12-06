@@ -11,7 +11,7 @@ import { isNotFound, Loaded } from "../../components/applicant.tsx";
 import { NotFound } from "../../components/NotFound.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
 import { StatusBadge } from "../../components/status.tsx";
-import { DataTable, ErrorBanner, Field, PageHeader, SaveNote, type Column } from "../../components/ui.tsx";
+import { DataTable, ErrorBanner, Field, PageHeader, SaveNote, fillRequiredLabel, nothingToSaveLabel, type Column } from "../../components/ui.tsx";
 import { formatDate } from "../../lib/format.ts";
 import { webAddress } from "../../lib/outside.ts";
 import { moneyText } from "./outside/shared.tsx";
@@ -58,7 +58,7 @@ function DetailsCard({ record, onSaved }: { record: Record_; onSaved: (r: Record
         <Field id="fr-notes" label={t("funderRecord.notes")}>
           <textarea id="fr-notes" className="ta u-min-height-100px" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
         </Field>
-        <button type="submit" className="btn btn-primary u-align-self-flex-start" disabled={!dirty || !f.name.trim() || !!bad(f.website) || !!bad(f.portalUrl) || save.state === "saving"}>
+        <button type="submit" className="btn btn-primary u-align-self-flex-start" disabled={!dirty || !f.name.trim() || !!bad(f.website) || !!bad(f.portalUrl) || save.state === "saving"} title={!f.name.trim() || !!bad(f.website) || !!bad(f.portalUrl) ? fillRequiredLabel() : !dirty ? nothingToSaveLabel() : undefined}>
           {save.state === "saving" ? t("funderRecord.saving") : t("funderRecord.saveDetails")}
         </button>
         {save.error ? <ErrorBanner error={save.error} title={t("funderRecord.theDetailsWereNotSaved")} /> : null}
@@ -117,6 +117,7 @@ function ContactsCard({ record, onSaved }: { record: Record_; onSaved: (r: Recor
             type="button"
             className="btn btn-sm btn-primary"
             disabled={!dirty || badEmail || noName || save.state === "saving"}
+            title={badEmail || noName ? fillRequiredLabel() : !dirty ? nothingToSaveLabel() : undefined}
             onClick={async () => {
               const r = await save.run();
               if (r) {

@@ -18,8 +18,9 @@ import { useWorkspace } from "../../app/workspace.tsx";
 import { isNotFound, Loaded } from "../../components/applicant.tsx";
 import { NotFound } from "../../components/NotFound.tsx";
 import { ApplicantShell } from "../../components/shells.tsx";
-import { DataTable, EmptyState, ErrorBanner, Notice, PageHeader } from "../../components/ui.tsx";
+import { DataTable, EmptyState, ErrorBanner, Notice, PageHeader, fillRequiredLabel } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
+import { appNow } from "../../lib/now.ts";
 import { DocumentRow, useUpload } from "./outside/ChecklistTab.tsx";
 import { ObligationDialog, ObligationRow, ReportQuestions, SubmitReportDialog } from "./outside/obligations.tsx";
 import { useCanApprove } from "./outside/QuestionsTab.tsx";
@@ -31,7 +32,7 @@ const load = async (api: OutsideApi, applicant: ApplicantApi, wk: WriteKeepApi, 
   const [obligations, members, library, org] = await Promise.all([wk.obligations(id), applicant.members().catch(() => []), libraryWithMeta(() => applicant.answers(), wk).catch(() => []), applicant.organization().catch(() => null)]);
   return { detail, obligations, members, library, org };
 };
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => appNow().toISOString().slice(0, 10);
 const isPayment = (o: Obligation) => o.kind === "payment_expected" || o.kind === "payment_received";
 
 function PaymentsReceived({ appId, currency, awardedMinor, obligations, readOnly, onChanged }: { appId: string; currency: string; awardedMinor: number | null; obligations: Obligation[]; readOnly: boolean; onChanged: () => void }) {
@@ -105,7 +106,7 @@ function PaymentsReceived({ appId, currency, awardedMinor, obligations, readOnly
               </label>
               <input id="pay-date" type="date" className="inp" max={today()} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
             </div>
-            <button type="submit" className="btn btn-secondary" disabled={!money || !form.date || form.date > today() || add.state === "saving"}>
+            <button type="submit" className="btn btn-secondary" disabled={!money || !form.date || form.date > today() || add.state === "saving"} title={!money || !form.date || form.date > today() ? fillRequiredLabel() : undefined}>
               <Banknote className="ic" aria-hidden="true" />
               {t("outsideAward.recordAPayment")}
             </button>

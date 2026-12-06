@@ -69,12 +69,12 @@ const slot = (locale: Locale, ns: Namespace) => `${locale}:${ns}`;
 const loaded = new Map<string, Catalog>([[slot("en", "shared"), enShared]]);
 
 /**
- * A catalog's load, as React's `use` reads it: one promise per language and namespace, marked
- * `fulfilled` (with its `value`) once the catalog is here, so `use` returns it at once instead of
- * suspending. The web app calls `use` on it on every render, never only when the catalog is
- * missing: a component that suspended is replayed when the catalog arrives, and a `use` skipped on
- * the replay makes React run the hooks after it as updates of hooks that were never mounted
- * (React error 467, recovered by re-rendering the whole page).
+ * A catalog's load: one promise per language and namespace, marked `fulfilled` (with its `value`)
+ * once the catalog is here. The web hook throws this promise when the catalog is missing, and only
+ * after its own hooks, so a replay cannot skip a hook (React error 467). It does not pass the
+ * promise to React's `use`: that marks the render as unfinished even when the promise is already
+ * fulfilled, and the test renderer then drops the rest of the update, including a click that
+ * changes the page.
  */
 type Load = Promise<Catalog> & { status?: "pending" | "fulfilled" | "rejected"; value?: Catalog; reason?: unknown };
 const settled = (catalog: Catalog): Load => Object.assign(Promise.resolve(catalog), { status: "fulfilled" as const, value: catalog });
