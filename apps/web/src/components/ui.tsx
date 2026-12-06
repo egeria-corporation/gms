@@ -9,6 +9,7 @@ import { ApiError } from "../api/client.ts";
 import { actedRecently, announce } from "../lib/announce.ts";
 
 import { translator } from "../i18n/index.tsx";
+import { getLocale } from "../i18n/current.ts";
 
 const tr = translator("shared");
 export interface Crumb {
@@ -88,11 +89,17 @@ export function TabPanel({ idPrefix, tab, active, children }: { idPrefix: string
   );
 }
 
-export function EmptyState({ icon: Icon, title, children, actions }: { icon: LucideIcon; title: string; children?: ReactNode; actions?: ReactNode }) {
+export function EmptyState({ icon: Icon, title, voice, children, actions }: { icon: LucideIcon; title: string; voice?: string; children?: ReactNode; actions?: ReactNode }) {
   return (
     <div className="empty">
+      <span className="og-accent" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
       <Icon className="ic" aria-hidden="true" />
       <h3>{title}</h3>
+      {voice && <p className="voice">{voice}</p>}
       {children && <p>{children}</p>}
       {actions && <div className="acts">{actions}</div>}
     </div>
@@ -300,25 +307,81 @@ export function Notice({ tone = "info", title, children }: { tone?: "info" | "ok
   );
 }
 
-/** Inline feedback next to a Save button: "Saving…", "Saved", or nothing. Announced politely. */
-export function SaveNote({ state, savedText = "Saved" }: { state: "idle" | "saving" | "saved"; savedText?: string }) {
+/** Inline feedback next to a Save button. "Saving…", then a check and when it was saved. */
+export function SaveNote({ state, savedText }: { state: "idle" | "saving" | "saved"; savedText?: string }) {
+  const [tick, setTick] = useState(0);
+  const savedAt = useRef<number | null>(null);
+  useEffect(() => {
+    if (state !== "saved") return;
+    savedAt.current = Date.now();
+    const id = window.setInterval(() => setTick((n) => n + 1), 10000);
+    return () => window.clearInterval(id);
+  }, [state]);
+  if (state === "idle") return null;
   return (
     <span className="notice" role="status" aria-live="polite">
       {state === "saving" && tr("ui.saving")}
       {state === "saved" && (
         <>
-          <CircleCheck className="ic" aria-hidden="true" style={{ color: "var(--s-ok-fg)" }} />
-          {savedText}
+          <CircleCheck className="ic text-ok check-draw" aria-hidden="true" />
+          <SavedPhrase lead={savedText} at={savedAt.current} tick={tick} />
         </>
       )}
     </span>
   );
 }
 
+function SavedPhrase({ lead, at, tick: _tick }: { lead: string | undefined; at: number | null; tick: number }) {
+  const when = !at || Date.now() - at < 10000 ? tr("ui.savedJustNow") : relative(at);
+  if (!lead) return when;
+  return (
+    <>
+      <span>{lead}</span>
+      {" · "}
+      {when}
+    </>
+  );
+}
+
+function relative(at: number): string {
+  const seconds = Math.round((Date.now() - at) / 1000);
+  const format = new Intl.RelativeTimeFormat(getLocale(), { numeric: "auto" });
+  if (seconds < 60) return format.format(-seconds, "second");
+  return format.format(-Math.round(seconds / 60), "minute");
+}
+
+/** Counts up to `value` over 320ms. Reduced motion shows the number at once. */
+export function AnimatedNumber({ value }: { value: number }) {
+  const shown = useRef(value);
+  const [display, setDisplay] = useState(value);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      shown.current = value;
+      setDisplay(value);
+      return;
+    }
+    const from = shown.current;
+    const start = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 320);
+      const next = Math.round(from + (value - from) * (1 - (1 - t) ** 3));
+      shown.current = next;
+      setDisplay(next);
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return <span className="num">{display.toLocaleString(getLocale())}</span>;
+}
+
 export function Loading({ label = "Loading" }: { label?: string }) {
   return (
-    <div className="notice" role="status" aria-busy="true" style={{ padding: "24px 0" }}>
-      {label}…
+    <div className="notice stack-8" role="status" aria-busy="true">
+      <span className="skeleton" aria-hidden="true"></span>
+      <span className="skeleton skeleton-short" aria-hidden="true"></span>
+      <span className="sr">{label}…</span>
     </div>
   );
 }

@@ -148,7 +148,7 @@ describe("Human gates", () => {
     await act(async () => gate.resolve());
     await waitFor(() => expect(toggle).toBeEnabled());
     expect(toggle).toHaveAttribute("aria-checked", "true");
-    expect(card().getByText("Saved")).toBeInTheDocument();
+    expect(card().getByText("Saved just now")).toBeInTheDocument();
     const ws = await services.api.workspace("riverbend");
     expect((await services.api.workspaceRecord(ws.id)).settings).toMatchObject({ gatedTools: ["request_revision"] });
 

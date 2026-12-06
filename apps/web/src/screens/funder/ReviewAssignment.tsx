@@ -15,7 +15,11 @@ import { usePeople, type Person } from "./shared.tsx";
 import { VerificationBadge } from "../../components/status.tsx";
 import { ReviewSettingsCard } from "./ReviewParity.tsx";
 import { readyToCommit } from "../../lib/panelNav.ts";
+import { useToast } from "../../components/Toast.tsx";
+import { translator } from "../../i18n/index.tsx";
 import { t, useFunderMessages } from "./i18n.ts";
+
+const shared = translator("shared");
 
 const REVIEWER_ROLES = ["reviewer", "external_reviewer", "program_officer", "admin", "finance"];
 const STATUS_TEXT: Record<Assignment["status"], () => string> = {
@@ -137,6 +141,7 @@ export default function ReviewAssignment() {
   const [dialog, setDialog] = useState<"auto" | "invite" | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [hint, setHint] = useState<string | null>(null);
+  const toast = useToast();
   const toggle = useApiMutation(async (api, applicationId: string, reviewer: Person, existing: Assignment | undefined) => {
     if (existing) return api.updateAssignment(existing.id, { action: "recuse", reason: t("reviewAssignment.removedByStaff") });
     return api.createAssignment({ applicationId, reviewerUserId: reviewer.userId, ...(stage ? { stage: stage.key } : {}) });
@@ -279,10 +284,21 @@ export default function ReviewAssignment() {
                               title={label}
                               disabled={coi || locked || toggle.state === "saving"}
                               onClick={async () => {
+                                const removing = on;
                                 const out = await toggle.run(a.id, r, on ? x : undefined);
                                 if (!out) return;
                                 setHint(out.coiHint?.detail ?? null);
                                 assignments.reload();
+                                if (removing) {
+                                  toast({
+                                    message: shared("toast.reviewerRemoved"),
+                                    onUndo: () => {
+                                      void toggle.run(a.id, r, undefined).then((restored) => {
+                                        if (restored) assignments.reload();
+                                      });
+                                    },
+                                  });
+                                }
                               }}
                             >
                               {coi ? <Slash className="ic ic-sm" aria-hidden="true" /> : on ? <Check className="ic ic-sm" aria-hidden="true" /> : null}

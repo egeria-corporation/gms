@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Link } from "react-router";
+import { Tended } from "./Tended.tsx";
 import {
   ArrowRight,
   BadgeCheck,
@@ -56,6 +57,7 @@ export default function ComponentsA() {
             system unchanged; the semantic status tones are the only new colors. The tenant accent never appears in any of these.
           </p>
         </div>
+        <Tended />
         <div className="card">
           <div className="card-h">
             <div>

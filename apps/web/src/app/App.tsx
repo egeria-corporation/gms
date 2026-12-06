@@ -12,6 +12,7 @@ import { UserbackBridge } from "./UserbackBridge.tsx";
 import { useIsPhone } from "./usePhone.ts";
 import { useCurrentWorkspace, WorkspaceProvider, type WorkspaceKind } from "./workspace.tsx";
 import { NotFound } from "../components/NotFound.tsx";
+import { ToastProvider } from "../components/Toast.tsx";
 import { pageChanged, watchActions } from "../lib/announce.ts";
 import { usePublicMessages, useLocale, useT } from "../i18n/index.tsx";
 import { LocaleFromPreference } from "../components/LanguageSwitcher.tsx";
@@ -219,8 +220,10 @@ export function App({ services }: { services?: Services }) {
   }, [resolved]);
   return (
     <ServicesProvider services={resolved}>
-      <LocaleFromPreference />
-      <LocalizedRoutes />
+      <ToastProvider>
+        <LocaleFromPreference />
+        <LocalizedRoutes />
+      </ToastProvider>
     </ServicesProvider>
   );
 }
