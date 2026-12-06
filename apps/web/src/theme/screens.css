@@ -60,7 +60,7 @@ html, .phone-scroll, .gms-frame > .shell { overflow-anchor: none; }
 /* C1-StatusVocabulary */
 .voc td:last-child { width:300px; color:var(--ink-500) }
 /* C2-ComponentsA, C3-ComponentsB */
-.cap { font-size: var(--fs-xs); font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-500) }
+.cap { font-size: var(--fs-xs); font-weight:700; color:var(--ink-400) }
 /* C2-ComponentsA, C3-ComponentsB */
 .spec { display:flex; flex-direction:column; gap:6px }
 /* C2-ComponentsA */

@@ -11,7 +11,7 @@ import type { Task } from "../../api/funder.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { DigestPrompt } from "../../components/DigestPrompt.tsx";
-import { EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
+import { AnimatedNumber, EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
 import { ApprovalCard } from "./Approvals.tsx";
@@ -120,7 +120,7 @@ export default function Dashboard() {
               <div className="grid-4">
                 <Link to={`${base}/applications`} className="stat" style={{ textDecoration: "none" }}>
                   <span className="stat-l">{t("funderDashboard.openApplications")}</span>
-                  <span className="stat-v">{apps.status === "ready" ? open : "—"}</span>
+                  <span className="stat-v">{apps.status === "ready" ? <AnimatedNumber value={open} /> : "—"}</span>
                   <span className="stat-d">
                     <Eye className="ic ic-sm" aria-hidden="true" />
                     {t("funderDashboard.underReviewNeedScreening", { under_review: counts.under_review ?? 0, submitted: counts.submitted ?? 0 })}
@@ -128,7 +128,7 @@ export default function Dashboard() {
                 </Link>
                 <Link to={`${base}/reviews/assign`} className="stat" style={{ textDecoration: "none" }}>
                   <span className="stat-l">{t("funderDashboard.reviewsOutstanding")}</span>
-                  <span className="stat-v">{assignments.status === "ready" ? reviewsOpen.length : "—"}</span>
+                  <span className="stat-v">{assignments.status === "ready" ? <AnimatedNumber value={reviewsOpen.length} /> : "—"}</span>
                   <span className="stat-d">
                     <ClipboardCheck className="ic ic-sm" aria-hidden="true" />
                     {t("funderDashboard.reviewers", { size: new Set(reviewsOpen.map((a) => a.reviewerUserId)).size })}
@@ -136,7 +136,7 @@ export default function Dashboard() {
                 </Link>
                 <Link to={`${base}/awards`} className="stat" style={{ textDecoration: "none" }}>
                   <span className="stat-l">{t("funderDashboard.agreementsToCountersign")}</span>
-                  <span className="stat-v">{awards.status === "ready" ? toCountersign : "—"}</span>
+                  <span className="stat-v">{awards.status === "ready" ? <AnimatedNumber value={toCountersign} /> : "—"}</span>
                   <span className="stat-d">
                     <Gavel className="ic ic-sm" aria-hidden="true" />
                     {t("funderDashboard.awards", { count: fundAwards?.length ?? 0 })}
@@ -144,7 +144,7 @@ export default function Dashboard() {
                 </Link>
                 <Link to={`${base}/approvals`} className="stat" style={{ textDecoration: "none" }}>
                   <span className="stat-l">{t("funderDashboard.agentRequests")}</span>
-                  <span className="stat-v">{approvals.status === "ready" ? approvals.data.length : "—"}</span>
+                  <span className="stat-v">{approvals.status === "ready" ? <AnimatedNumber value={approvals.data.length} /> : "—"}</span>
                   <span className="stat-d">
                     <Bot className="ic ic-sm" aria-hidden="true" />
                     {t("funderDashboard.awaitingAPerson")}

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Workspace shells: top bar + navigation rail around every funder and applicant screen.
 // Markup and class names follow the design canvas (theme/app.css: .topbar, .rail, .shell, .phone-*).
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router";
 import {
   Award,
@@ -27,9 +27,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useApiQuery } from "../api/hooks.ts";
+import { useApplicantQuery } from "../api/applicantHooks.ts";
 import { useWorkspace, type Workspace } from "../app/workspace.tsx";
 import { panelDecisionsPath } from "../lib/panelNav.ts";
 import { hiddenFunderRailItems } from "../lib/roles.ts";
+import { CommandPalette, type PaletteApplication, type PalettePlace } from "./CommandPalette.tsx";
 import { WorkspaceMenu } from "./WorkspaceMenu.tsx";
 import { FundSwitcher } from "./FundSwitcher.tsx";
 import { Notice } from "./ui.tsx";
@@ -95,12 +97,33 @@ function TopBar({
   ws,
   roleLabel,
   avatarClass,
+  places,
+  applications,
 }: {
   ws: Workspace;
   roleLabel: string;
   avatarClass: string;
+  places: PalettePlace[];
+  applications: PaletteApplication[];
 }) {
   const unread = ws.unreadNotifications;
+  const [open, setOpen] = useState(false);
+  const search = useRef<HTMLButtonElement>(null);
+  const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  const close = () => {
+    setOpen(false);
+    search.current?.focus();
+  };
   return (
     <header className="topbar">
       <Link to={`/w/${ws.handle}`} className="logo">
@@ -110,6 +133,12 @@ function TopBar({
       <WorkspaceMenu currentHandle={ws.handle}>
         {ws.name} <span className="role">{roleLabel}</span>
       </WorkspaceMenu>
+      <button ref={search} type="button" className="search" aria-expanded={open} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" onClick={() => setOpen(true)}>
+        <Search className="ic" aria-hidden="true" />
+        <span>{t("shells.searchHint")}</span>
+        <kbd className="kbd">{mac ? "⌘K" : "Ctrl K"}</kbd>
+      </button>
+      <CommandPalette open={open} places={places} applications={applications} onClose={close} />
       <div className="row" style={{ marginLeft: "auto", gap: "4px" }}>
         <Link to="/notifications" className="iconbtn" aria-label={unread > 0 ? t("shells.notificationsUnread", { unread }) : t("shells.notifications")}>
           <Bell className="ic ic-md" aria-hidden="true" />
@@ -134,7 +163,7 @@ function RailList({ ws, items, active }: { ws: Workspace; items: RailItem[]; act
             <Link to={`/w/${ws.handle}${path}`} className={on ? "on" : undefined} aria-current={on ? "page" : undefined}>
               <Icon className="ic" aria-hidden="true" />
               {railLabel(label)}
-              {count ? <span className="count">{count}</span> : null}
+              {count ? <span className={label === "Approvals" ? "count wait" : "count"}>{count}</span> : null}
             </Link>
           </li>
         );
@@ -218,9 +247,17 @@ export function FunderShell({ active, overlay, firstRun = false, children }: She
   const ws = firstRun ? { ...base, unreadNotifications: 0, pendingApprovals: 0 } : base;
   const competitions = useApiQuery((api) => api.listCompetitions(), [ws.id]);
   const panelPath = competitions.status === "ready" ? panelDecisionsPath(competitions.data) : null;
+  const rail = funderRail(ws, panelPath);
+  const canSeeApps = rail.some((item) => item.label === "Applications");
+  const recent = useApiQuery(
+    (api) => (canSeeApps ? api.listApplications({ pageSize: 5 }) : Promise.resolve({ items: [], total: 0, counts: {} })),
+    [ws.id, canSeeApps],
+  );
+  const applications: PaletteApplication[] =
+    recent.status === "ready" ? recent.data.items.slice(0, 5).map((app) => ({ id: app.id, title: app.title, to: `/w/${ws.handle}/applications/${app.id}` })) : [];
   return (
     <div className="gms gms-funder gms-frame" style={tenantStyle(ws)}>
-      <TopBar ws={ws} roleLabel={t("shells.funder")} avatarClass="av" />
+      <TopBar ws={ws} roleLabel={t("shells.funder")} avatarClass="av" places={placesOf(ws, rail)} applications={applications} />
       <div className="shell">
         <nav className="rail" aria-label={t("shells.funderWorkspace")}>
           <div className="rail-tenant">
@@ -228,7 +265,7 @@ export function FunderShell({ active, overlay, firstRun = false, children }: She
             <div className="sub">{ws.sub}</div>
           </div>
           <FundSwitcher />
-          <RailList ws={ws} items={funderRail(ws, panelPath)} active={active} />
+          <RailList ws={ws} items={rail} active={active} />
           <div className="rail-foot">
             {ws.member.name} · {ws.member.title}
           </div>
@@ -240,11 +277,18 @@ export function FunderShell({ active, overlay, firstRun = false, children }: She
   );
 }
 
+function placesOf(ws: Workspace, items: RailItem[]): PalettePlace[] {
+  return items.map((item) => ({ id: item.label, label: railLabel(item.label), to: `/w/${ws.handle}${item.path}` }));
+}
+
 export function ApplicantShell({ active, overlay, children }: ShellProps) {
   const ws = useWorkspace("applicant");
+  const recent = useApplicantQuery((api) => api.applications(), [ws.id]);
+  const applications: PaletteApplication[] =
+    recent.status === "ready" ? recent.data.slice(0, 5).map((app) => ({ id: app.id, title: app.title, to: `/w/${ws.handle}/applications/${app.id}` })) : [];
   return (
     <div className="gms gms-applicant gms-frame" style={tenantStyle(ws)}>
-      <TopBar ws={ws} roleLabel={t("shells.applicant")} avatarClass="av av-t" />
+      <TopBar ws={ws} roleLabel={t("shells.applicant")} avatarClass="av av-t" places={placesOf(ws, APPLICANT_RAIL)} applications={applications} />
       <div className="shell">
         <nav className="rail" aria-label={t("shells.applicantWorkspace")}>
           <div className="rail-brand">
