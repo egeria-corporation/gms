@@ -17,6 +17,12 @@ export function hiddenFunderRailItems(role: string): ReadonlySet<string> {
   return new Set();
 }
 
+/**
+ * Who may create a program or an opportunity. Mirrors `programs:write` and `opportunities:write`
+ * on the funder role table: admin and program officer. Finance, reviewers, and read-only roles do not.
+ */
+export const canWritePrograms = (role: string): boolean => role === "admin" || role === "program_officer";
+
 /** Who may give an award directly: it needs the awards:write scope, so admin and program officer. */
 export const canGiveDirectAward = (role: string): boolean => role === "admin" || role === "program_officer";
 

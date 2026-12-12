@@ -41,6 +41,7 @@ export const IDS = {
   formLibraryReport: "frm_70000000-0000-7000-8000-0000000000a2",
   rubricLoi: "80000000-0000-7000-8000-000000000001",
   rubricFull: "80000000-0000-7000-8000-000000000002",
+  rubricClinic: "80000000-0000-7000-8000-0000000000c1",
 } as const;
 
 export interface WorkspaceData {
@@ -308,7 +309,21 @@ export function seedStore(): Store {
     invitations: [{ id: "inv-guest-done", email: "sam@newcomer.example", role: "external_reviewer", expiresAt: "2099-01-01T00:00:00.000Z", acceptUrl: "/invitations/accept?token=gms_inv_mock_guest_done" }],
     passport: { linked: false, passportOrgId: "90000000-0000-7000-8000-000000000002", check: { state: "fail", reason: "Connect Passport to pay. Awards still work without it" }, canDebit: null },
     programs: [],
-    rubrics: [],
+    rubrics: [
+      {
+        id: IDS.rubricClinic,
+        version: 1,
+        name: "Clinic capacity rubric",
+        shared: false,
+        overall: { recommendations: ["Fund", "Do not fund"], spreadThreshold: 15 },
+        criteria: [
+          { key: "need", label: "Need in the county", weight: 30, scale: { type: "numeric", min: 1, max: 5 } },
+          { key: "reach", label: "Who the clinic reaches", weight: 25, scale: { type: "numeric", min: 1, max: 5 } },
+          { key: "plan", label: "Plan for the grant year", weight: 25, scale: { type: "numeric", min: 1, max: 5 } },
+          { key: "budget", label: "Budget", weight: 20, scale: { type: "numeric", min: 1, max: 5 } },
+        ],
+      },
+    ],
     opportunities: [
       opportunity({
         id: IDS.oppClinic,
