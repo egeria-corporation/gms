@@ -638,10 +638,23 @@ a.card:hover, a.stat:hover, button.card:hover { transform: translateY(-1px); box
 .cal .dots { display: flex; gap: 3px; flex-wrap: wrap; }
 .cal .dots i { width: 6px; height: 6px; border-radius: 50%; display: block; }
 .cal .wd { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-500); text-align: center; padding-bottom: 4px; }
-.bar-h { display: grid; grid-template-columns: 160px minmax(0, 1fr) 90px; align-items: center; gap: 12px; font-size: var(--fs-sm); }
+.bar-h { display: grid; grid-template-columns: minmax(0, 9rem) minmax(8rem, 1fr) auto; align-items: center; gap: 12px; font-size: var(--fs-sm); }
+.bar-amt { white-space: nowrap; }
 .bar-h .trk { height: 12px; background: var(--surface-sunk); border-radius: var(--r-sm); overflow: hidden; display: flex; }
+.bar-h .trk.labeled { height: auto; min-height: 1.75rem; }
+.bar-h .trk.over { outline: 2px solid var(--s-err); outline-offset: 1px; }
 .bar-h .f1 { background: var(--teal-700); height: 100%; }
 .bar-h .f2 { background: var(--teal-200); height: 100%; }
+.bar-h .trk.labeled .f1, .bar-h .trk.labeled .f2 { display: flex; align-items: center; overflow: hidden; min-width: 0; container-type: inline-size; }
+.seg-name { font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; padding-inline: var(--sp-2); white-space: nowrap; }
+/* A segment narrower than its word hides the word instead of clipping it. The legend and the bar's name still say which color is which. */
+@container (max-width: 2.75rem) { .f1 .seg-name { display: none; } }
+@container (max-width: 4.5rem) { .f2 .seg-name { display: none; } }
+.f1 .seg-name { color: var(--surface); }
+.f2 .seg-name { color: var(--ink-900); }
+.swatch { width: 10px; height: 10px; display: inline-block; border-radius: var(--r-xs); }
+.swatch.paid { background: var(--teal-700); }
+.swatch.committed { background: var(--teal-200); }
 .pipe { display: flex; height: 28px; border-radius: var(--r-sm); overflow: hidden; font-size: var(--fs-xs); font-weight: 700; }
 .pipe a { display: flex; align-items: center; justify-content: center; color: var(--surface); text-decoration: none; }
 /* Teal ramp for a competition's stages. White text clears 4.5:1 through teal-600; teal-400 needs ink. */

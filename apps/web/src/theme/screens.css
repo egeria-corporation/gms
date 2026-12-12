@@ -50,6 +50,11 @@ html, .phone-scroll, .gms-frame > .shell { overflow-anchor: none; }
   .today-pipeline { order: 4; }
   .today-stats { order: 5; }
   .today-chart { order: 6; }
+  /* The amount stays one line. The name keeps a readable width, and the bar moves to its own row. */
+  .bar-h { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name amt" "bar bar"; }
+  .bar-h > :nth-child(1) { grid-area: name; }
+  .bar-h > :nth-child(2) { grid-area: bar; }
+  .bar-h > :nth-child(3) { grid-area: amt; }
   .today-rest, .today-tasks, .today-alerts { order: 7; }
   .pipe-closes, .task-dated { display: none; }
   .today-page .ph .btn, .today-board .btn, .today-board summary, .today-board a.small, .review-q .btn, .phone-home .btn, .phone-home a.small { min-height: 44px; }

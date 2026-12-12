@@ -19,6 +19,7 @@ import { canWritePrograms, isReviewOnly } from "../../lib/roles.ts";
 import { appNow } from "../../lib/now.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
 import { ApprovalCard } from "./Approvals.tsx";
+import { MoneyBars, type MoneyBarRow } from "./MoneyBars.tsx";
 import { ReviewerHome } from "./ReviewerHome.tsx";
 import { approvalSubjects, timeAgo, usePeople } from "./shared.tsx";
 import { publishedNotTaking } from "./applicationsStatus.tsx";
@@ -39,35 +40,10 @@ function alertLook(alert: PaymentAlert): { icon: typeof Info; label: string; blo
   return { icon: Info, label: t("funderDashboard.alertNote"), blocks: false };
 }
 
-function ProgramChart({ programs, base }: { programs: { programId: string | null; name: string; committedMinor: number; paidMinor: number; budgetMinor: number | null }[]; base: string }) {
-  return (
-    <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
-      {programs.map((p) => {
-        const committed = p.committedMinor;
-        const paid = p.paidMinor;
-        const budget = p.budgetMinor ?? 0;
-        const pct = (n: number) => (budget ? `${Math.min(100, (n / budget) * 100)}%` : "0%");
-        return (
-          <div key={p.programId} className="bar-h">
-            <Link to={`${base}/programs/${p.programId}`} className="b text-ink-900">
-              {p.name}
-            </Link>
-            <div className="trk" role="img" aria-label={t("funderDashboard.committedPaidOf", { amount: formatMinor(committed), amount2: formatMinor(paid), amount3: formatMinor(budget) })}>
-              <div className="f1" style={{ width: pct(paid) }}></div>
-              <div className="f2" style={{ width: pct(Math.max(0, committed - paid)) }}></div>
-            </div>
-            <span className="num small">
-              {formatMinor(committed)} / {formatMinor(budget)}
-            </span>
-          </div>
-        );
-      })}
-      <div className="row small muted u-gap-14px">
-        <span>{t("funderDashboard.darkPaidFromPassport")}</span>
-        <span>{t("funderDashboard.lightCommittedNotYet")}</span>
-      </div>
-    </div>
-  );
+function ProgramChart({ status, error, onRetry, rows }: { status: "loading" | "error" | "ready"; error: unknown; onRetry: () => void; rows: MoneyBarRow[] }) {
+  if (status === "loading") return <div className="card-b"><Loading label={t("funderPrograms.loadingPrograms")} /></div>;
+  if (status === "error") return <div className="card-b"><ErrorBanner error={error} onRetry={onRetry} /></div>;
+  return <MoneyBars scale="ownBudget" empty={t("funderAnalytics.noProgramsYet")} rows={rows} />;
 }
 
 export default function Dashboard() {
@@ -280,14 +256,17 @@ export default function Dashboard() {
                   </div>
 
                   {(() => {
-                    const programs = (portfolio.status === "ready" ? portfolio.data.programs : []).filter((p) => !inFund || (p.programId !== null && inFund.programIds.has(p.programId)));
+                    const rows = (portfolio.status === "ready" ? portfolio.data.programs : [])
+                      .filter((p) => !inFund || (p.programId !== null && inFund.programIds.has(p.programId)))
+                      .map((p) => ({ id: p.programId ?? p.name, name: p.name, href: p.programId ? `${base}/programs/${p.programId}` : undefined, committedMinor: p.committedMinor, paidMinor: p.paidMinor, committedNotPaidMinor: p.committedNotPaidMinor, budgetMinor: p.budgetMinor, overBudgetMinor: p.overBudgetMinor }));
+                    const chart = <ProgramChart status={portfolio.status} error={portfolio.error} onRetry={portfolio.reload} rows={rows} />;
                     return phone ? (
                       <details className="card today-chart">
                         <summary className="card-h">
                           <span className="b">{t("funderDashboard.committedVsPaidBy")}</span>
                           <ChevronDown className="ic" aria-hidden="true" />
                         </summary>
-                        <ProgramChart programs={programs} base={base} />
+                        {chart}
                       </details>
                     ) : (
                       <section className="card today-chart" aria-labelledby="programs-h">
@@ -297,7 +276,7 @@ export default function Dashboard() {
                             {t("funderDashboard.analytics")}
                           </Link>
                         </div>
-                        <ProgramChart programs={programs} base={base} />
+                        {chart}
                       </section>
                     );
                   })()}
