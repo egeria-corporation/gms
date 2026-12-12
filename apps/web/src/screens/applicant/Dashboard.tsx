@@ -449,7 +449,7 @@ export function UpNextCard({ next, base, children, progress }: { next: Dashboard
         <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
           <h3 className="fs-xl">
             {item.kind === "closing" || item.kind === "draft" ? (
-              <Link to={item.href.split("?")[0]} className="text-ink-900">{item.title}</Link>
+              <Link to={item.href.replace(/\?.*$/, "")} className="text-ink-900">{item.title}</Link>
             ) : (
               item.title
             )}
