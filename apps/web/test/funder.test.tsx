@@ -50,6 +50,20 @@ describe("dashboard", () => {
     expect(within(header).queryByRole("link", { name: "Programs" })).not.toBeInTheDocument();
     expect(header.textContent).toMatch(/\d+ open competitions?/);
     expect(header.textContent).not.toMatch(/1 open competitions/);
+    expect(screen.queryByRole("heading", { name: "Your next three" })).not.toBeInTheDocument();
+    expect(screen.queryByText(/open ·/)).not.toBeInTheDocument();
+  });
+
+  it("a reviewer's home is the review queue, with no way to create a program", async () => {
+    open("/w/cascade-county");
+    expect(await screen.findByRole("heading", { name: "2 applications to review" })).toBeInTheDocument();
+    expect(screen.getByText("Clinic capacity in Alder Creek")).toBeInTheDocument();
+    expect(screen.getByText("Prevention visits in Cascade")).toBeInTheDocument();
+    expect(screen.getAllByText("About 16 minutes")).toHaveLength(2);
+    expect(screen.getByText("Due May 6, 2027")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Create a program" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "New opportunity" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Start with a program" })).not.toBeInTheDocument();
   });
 });
 

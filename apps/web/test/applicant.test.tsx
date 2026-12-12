@@ -44,9 +44,9 @@ describe("applicant screens render from the API", () => {
     open("/w/alder-creek");
     expect(await screen.findByRole("heading", { name: "Passport readiness" })).toBeInTheDocument();
     expect(screen.getByText("Payee verified")).toBeInTheDocument();
-    const apps = screen.getByRole("region", { name: "Next up" });
-    expect(within(apps).getByRole("link", { name: /Draft/ })).toHaveAttribute("href", `/w/alder-creek/applications/${APP}/edit`);
-    expect(within(apps).getByText("Draft")).toBeInTheDocument();
+    const apps = screen.getByRole("region", { name: "Up next" });
+    expect(within(apps).getByRole("link", { name: "Fix" })).toHaveAttribute("href", expect.stringContaining(`/w/alder-creek/applications/${APP}/edit`));
+    expect(within(apps).getAllByText("Mobile Health Navigation for Rural Families")).toHaveLength(1);
     expect(within(apps).getByText("Submitted")).toBeInTheDocument();
     expect(within(screen.getByRole("region", { name: "Your grants" })).getByText("$75,000")).toBeInTheDocument();
     expect(within(apps).getByText(/Interim report/)).toBeInTheDocument();

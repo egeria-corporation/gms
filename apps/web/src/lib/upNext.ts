@@ -41,6 +41,8 @@ export interface UpNext {
   kind: UpNextKind;
   title: string;
   href: string;
+  /** The application, report, or award this step is about, so the list under it does not repeat it. */
+  subjectId: string;
   /** Shown under the title. The screen turns these into sentences. */
   problems: UpNextProblem[];
   /** Days until close, for a closing application. */
@@ -64,6 +66,7 @@ export function pickUpNext(input: { now?: Date; applications: UpNextApplication[
       kind: "offer",
       title: offer.title,
       href: offer.kind === "sign" ? `${base}/grants/${offer.id}` : `${base}/grants/${offer.id}/offer`,
+      subjectId: offer.id,
       problems: [],
       days: null,
     };
@@ -78,11 +81,11 @@ export function pickUpNext(input: { now?: Date; applications: UpNextApplication[
 }
 
 function reportNext(kind: "overdue-report" | "report-due", report: UpNextReport, base: string): UpNext {
-  return { kind, title: report.title, href: `${base}/reports?r=${encodeURIComponent(report.id)}`, problems: [], days: null };
+  return { kind, title: report.title, subjectId: report.id, href: `${base}/reports?r=${encodeURIComponent(report.id)}`, problems: [], days: null };
 }
 
 function applicationNext(kind: "closing" | "draft", app: UpNextApplication, base: string, days: number | null): UpNext {
   const section = app.problems.find((p) => p.section)?.section;
   const href = `${base}/applications/${app.id}/edit${section ? `?section=${encodeURIComponent(section)}` : ""}`;
-  return { kind, title: app.title, href, problems: app.problems, days };
+  return { kind, title: app.title, subjectId: app.id, href, problems: app.problems, days };
 }

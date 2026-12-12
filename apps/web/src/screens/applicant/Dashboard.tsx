@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Applicant dashboard: Passport readiness, applications in flight, payments and reports from the
 // grants on record, the latest shared message and open tasks.
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { CircleCheck, CircleDashed, CircleX, Info, Search } from "lucide-react";
 import type { ApplicantApi, ApplicantReadiness, AwardDetail, MyApplication, Task, Thread } from "../../api/applicant.ts";
@@ -15,7 +16,7 @@ import { MetaLine } from "../../components/MetaLine.tsx";
 import { EmptyState, Notice } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
-import { pickUpNext, type UpNextApplication, type UpNextOffer, type UpNextProblem, type UpNextReport } from "../../lib/upNext.ts";
+import { pickUpNext, type UpNext, type UpNextApplication, type UpNextOffer, type UpNextProblem, type UpNextReport } from "../../lib/upNext.ts";
 import { sectionFor, sectionProgress, sectionsOf } from "./editorSync.ts";
 import { YourProfilePanel } from "./YourProfilePanel.tsx";
 import { validationMessage } from "../../forms/FormView.tsx";
@@ -113,6 +114,9 @@ function ReadinessCard({ readiness, base }: { readiness: ApplicantReadiness; bas
         <Link to={`${base}/organization`} className="small b">
           {t("dashboard.viewOrganization")}
         </Link>
+      </div>
+      <div className="card-b u-padding-bottom-0">
+        <PassportStatusLine linked={readiness.linked} level={readiness.level} />
       </div>
       <div className="card-b u-display-grid u-grid-template-columns-fb474563 u-gap-14px">
         {readiness.checks.map((c) => {
@@ -406,21 +410,23 @@ function problemLine(error: UpNextProblem): string {
   return validationMessage(error);
 }
 
-/** The one next step, with one button. */
-export function UpNextCard({ next, base }: { next: DashboardData["next"]; base: string }) {
+/** The one next step, with one button, and whatever else is still open under the same heading. */
+export function UpNextCard({ next, base, children, progress }: { next: DashboardData["next"]; base: string; children?: ReactNode; progress?: { done: number; total: number } }) {
   const item = pickUpNext({ ...next, now: appNow() }, base);
-  if (!item) return null;
-  const lines = [...new Set(item.problems.map(problemLine))];
-  const action =
-    item.kind === "offer"
+  if (!item && !children) return null;
+  const lines = item ? [...new Set(item.problems.map(problemLine))] : [];
+  const action = !item
+    ? ""
+    : item.kind === "offer"
       ? item.href.endsWith("/offer")
         ? t("dashboard.upNext.accept")
         : t("dashboard.upNext.sign")
       : item.kind === "overdue-report" || item.kind === "report-due"
         ? t("dashboard.upNext.openReport")
         : t("dashboard.upNext.fix");
-  const why =
-    item.kind === "closing" && item.days !== null
+  const why = !item
+    ? null
+    : item.kind === "closing" && item.days !== null
       ? t("dashboard.upNext.closesIn", { days: item.days })
       : item.kind === "offer"
         ? item.href.endsWith("/offer")
@@ -437,20 +443,51 @@ export function UpNextCard({ next, base }: { next: DashboardData["next"]; base: 
         <h2 id="up-next-h" className="fs-xl">
           {t("dashboard.upNext")}
         </h2>
+        <Link to={`${base}/applications`} className="small b">{t("dashboard.viewAll")}</Link>
       </div>
-      <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
-        <h3 className="fs-xl">{item.title}</h3>
-        {why && <p>{why}</p>}
-        {lines.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-        <div>
-          <Link to={item.href} className="btn btn-primary">
-            {action}
-          </Link>
+      {item && (
+        <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-2">
+          <h3 className="fs-xl">
+            {item.kind === "closing" || item.kind === "draft" ? (
+              <Link to={item.href.split("?")[0]} className="text-ink-900">{item.title}</Link>
+            ) : (
+              item.title
+            )}
+          </h3>
+          {progress && progress.total > 0 ? <p className="small muted">{t("dashboard.sectionsOf", { done: progress.done, total: progress.total })}</p> : null}
+          {why && <p>{why}</p>}
+          {lines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <div>
+            <Link to={item.href} className="btn btn-primary">
+              {action}
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
+      {children}
     </section>
+  );
+}
+
+/** The application or report the Up next card already leads with. */
+export function featuredSubject(next: DashboardData["next"], base: string): UpNext | null {
+  return pickUpNext({ ...next, now: appNow() }, base);
+}
+
+/** Passport status, once. The readiness card is the only place the home says it. */
+export function PassportStatusLine({ linked, level }: { linked: boolean; level: string | null }) {
+  return (
+    <p className="meta">
+      <span>{linked ? t("dashboard.orgLine.verified") : t("dashboard.orgLine.notVerified")}</span>
+      {level ? (
+        <>
+          <span> · </span>
+          <span>{level}</span>
+        </>
+      ) : null}
+    </p>
   );
 }
 
@@ -516,7 +553,6 @@ export default function Dashboard() {
               const reports = d.awards.flatMap((w) => w.requirements.filter((r) => !["accepted", "waived"].includes(r.status)).map((r) => ({ w, r })));
               return (
                 <>
-                  <UpNextCard next={d.next} base={base} />
                   {d.missing.length > 0 && (
                     <Notice tone="neu" title={t("dashboard.missing", { parts: formatList(t.locale, d.missing.map(missingPart)) })}>
                       {t("dashboard.theRestOfTheDashboardIs")}
@@ -547,14 +583,10 @@ export default function Dashboard() {
                         </div>
                       ) : (
                         <>
-                          <section className="card" aria-labelledby="next-h">
-                            <div className="card-h">
-                              <h2 id="next-h" className="fs-xl">{t("dashboard.nextUp")}</h2>
-                              <Link to={`${base}/applications`} className="small b">{t("dashboard.viewAll")}</Link>
-                            </div>
+                          <UpNextCard next={d.next} base={base} progress={d.progress[featuredSubject(d.next, base)?.subjectId ?? ""]}>
                             <div className="card-b stack-12">
-                              {d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} progress={d.progress[a.id]} />)}
-                              {reports.map(({ w, r }) => (
+                              {d.applications.filter((a) => a.id !== featuredSubject(d.next, base)?.subjectId).map((a) => <ApplicationCard key={a.id} app={a} base={base} progress={d.progress[a.id]} />)}
+                              {reports.filter(({ r }) => r.id !== featuredSubject(d.next, base)?.subjectId).map(({ w, r }) => (
                                 <Link key={r.id} to={`${base}/reports?r=${encodeURIComponent(r.id)}`} className="card link-card pad-row stack-4">
                                   <span className="b">{r.title}</span>
                                   <span className="small muted">{w.title} · {t("dashboard.dueOn", { date: formatDate(r.dueAt) })}</span>
@@ -562,7 +594,7 @@ export default function Dashboard() {
                               ))}
                               {!d.applications.length && !reports.length && <p className="muted">{t("dashboard.nothingNext")}</p>}
                             </div>
-                          </section>
+                          </UpNextCard>
                           <Payments awards={d.awards} base={base} phone={phone} heading={t("dashboard.yourGrants")} />
                           <p className="small muted">
                             <Link to={`${base}/find`}>{t("dashboard.fundingYouSaved")}</Link>
@@ -577,7 +609,6 @@ export default function Dashboard() {
                       <Tasks tasks={d.tasks} applications={d.applications} base={base} />
                     </div>
                   </div>
-                  <OrgLine linked={d.readiness.linked} level={d.readiness.level} to={`${base}/organization`} />
                 </>
               );
             }}

@@ -299,7 +299,33 @@ export function createMockFunderApi(ctx: MockFunderCtx): FunderApi {
   const empty = (): State => ({ applications: [], assignments: [], reviews: [], decisions: [], awards: [], agreements: [], templates: seed().templates.filter((t) => t.builtIn), communications: [], approvals: [], threads: [], tasks: [], parity: { policies: [], signatures: [], dockets: [], notRequired: [] } });
   async function st(): Promise<{ w: WorkspaceData; s: State }> {
     const w = await ctx.ws();
-    if (!states.has(w.record.id)) states.set(w.record.id, w.record.id === IDS.riverbend ? seed() : empty());
+    if (!states.has(w.record.id)) {
+      if (w.record.id === IDS.riverbend) states.set(w.record.id, seed());
+      else if (w.record.id === IDS.cascade) {
+        // Dana reviews here. No programs, so Today must not offer to create one.
+        const s = empty();
+        const row = (n: number, title: string, status: ReviewAssignment["status"], due: string): ReviewAssignment => ({
+          id: uid("e", 40 + n),
+          applicationId: `app_a0000000-0000-7000-8000-0000000000c${n}`,
+          applicationTitle: title,
+          competitionId: null,
+          stage: "full",
+          reviewerUserId: USERS.dana,
+          rubricId: IDS.rubricClinic,
+          rubricVersion: 1,
+          dueAt: at(due),
+          status,
+          coi: { declared: status === "assigned" ? null : false, reason: null },
+          review: null,
+          createdAt: at("2027-04-18T10:00"),
+        });
+        s.assignments = [
+          row(1, "Clinic capacity in Alder Creek", "assigned", "2027-05-06T23:59"),
+          row(2, "Prevention visits in Cascade", "in_progress", "2027-04-28T23:59"),
+        ];
+        states.set(w.record.id, s);
+      } else states.set(w.record.id, empty());
+    }
     return { w, s: states.get(w.record.id)! };
   }
   bindImportedAwards({

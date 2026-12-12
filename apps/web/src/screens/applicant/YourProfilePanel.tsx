@@ -10,7 +10,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { BadgeCheck, CircleDashed, ExternalLink, IdCard, Pencil, ShieldCheck } from "lucide-react";
-import { LevelBadge } from "../../components/status.tsx";
 import { forgetReferral, pendingReferral, type FunderSeenField, type ReusableProfile } from "../../api/loops.ts";
 import { useLoopsApi, useLoopsQuery } from "../../api/loopsHooks.ts";
 import { usePassportFlags } from "../../api/launchHooks.ts";
@@ -134,8 +133,6 @@ export function YourProfilePanel({ compact = false, variant = "full" }: { compac
         <div className="card-b stack-8">
           <h2 id="your-profile-side" className="fs-lg">{name}</h2>
           <p className="small muted">{t("yourProfile.reused")}</p>
-          <ProfileSource profile={p} />
-          {p.verified && p.level ? <LevelBadge level={p.level} /> : null}
           <Links profile={p} />
         </div>
       </section>
