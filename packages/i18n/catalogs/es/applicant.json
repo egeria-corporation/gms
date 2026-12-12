@@ -568,6 +568,7 @@
   "editor.whoOwnsEachSectionAConsultant": "Quién se encarga de cada sección. Una persona consultora solo ve las solicitudes que se le asignaron.",
   "editor.unassigned": "Sin asignar",
   "editor.readyToSubmit": "¿Lista para enviar?",
+  "editor.thereIsAProblem": "Hay un problema",
   "editor.close": "Cerrar",
   "editor.theApplicationWasNotSubmitted": "La solicitud no se envió",
   "editor.yourOrganizationIsNotVerifiedWith": "Su organización no está verificada en OpenGrants Passport",

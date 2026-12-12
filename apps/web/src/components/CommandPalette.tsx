@@ -4,6 +4,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { translator } from "../i18n/index.tsx";
+import { actOnEnter } from "../lib/keys.ts";
 import { useServices } from "../app/services.tsx";
 
 const tr = translator("shared");
@@ -109,8 +110,7 @@ export function CommandPalette({
               } else if (event.key === "ArrowUp") {
                 event.preventDefault();
                 setActive((n) => Math.max(0, n - 1));
-              } else if (event.key === "Enter" && items[active]) {
-                event.preventDefault();
+              } else if (actOnEnter(event) && items[active]) {
                 go(items[active].to);
               }
             }}

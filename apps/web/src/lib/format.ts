@@ -87,6 +87,32 @@ export function parseDollars(text: string): number | null {
   return Math.round(Number(clean) * 100);
 }
 
+/**
+ * A CommonGrants money amount as a decimal string. `150k` and `1.2m` are accepted.
+ * Call this when the field blurs, not on each keystroke, so a partial paste is left alone.
+ * Returns null when the text is not an amount. An empty string is null; the field decides whether to clear.
+ */
+export function parseMoneyAmount(text: string): string | null {
+  const clean = text.trim().replace(/[$,\s]/g, "").replace(/\.$/, "");
+  const match = /^(-?\d+(?:\.\d+)?)([km])?$/i.exec(clean);
+  if (!match?.[1]) return null;
+  const zeros = match[2]?.toLowerCase() === "k" ? 3 : match[2]?.toLowerCase() === "m" ? 6 : 0;
+  return shiftDecimal(match[1], zeros);
+}
+
+/** Move a decimal string's point `zeros` places to the right, without binary floating point. */
+function shiftDecimal(num: string, zeros: number): string {
+  const neg = num.startsWith("-");
+  const raw = neg ? num.slice(1) : num;
+  const [whole = "0", frac = ""] = raw.split(".");
+  const digits = `${whole}${frac}${"0".repeat(zeros)}`;
+  const point = whole.length + zeros;
+  const head = digits.slice(0, point).replace(/^0+(?=\d)/, "") || "0";
+  const tail = digits.slice(point).replace(/0+$/, "");
+  const body = tail ? `${head}.${tail}` : head;
+  return neg && body !== "0" ? `-${body}` : body;
+}
+
 /** The CommonGrants applicant types, in the order the eligibility editor lists them, with each label's message. */
 const APPLICANT_TYPE_KEY = {
   individual: "applicantType.individual",
