@@ -5,9 +5,11 @@
 // is not taking applications sits in Needs attention, with a way to start, not in the checklist.
 import { useAppConfig } from "../../api/launchHooks.ts";
 import { Link } from "react-router";
-import { Bot, Briefcase, CirclePause, ClipboardCheck, Eye, Gavel, Info } from "lucide-react";
+import { Bot, Briefcase, ChevronDown, CircleAlert, CirclePause, ClipboardCheck, Eye, Gavel, Info } from "lucide-react";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { Task } from "../../api/funder.ts";
+import type { PaymentAlert } from "../../api/funderMoney.ts";
+import { useIsPhone } from "../../app/usePhone.ts";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { DigestPrompt } from "../../components/DigestPrompt.tsx";
@@ -26,6 +28,47 @@ import { t, useFunderMessages } from "./i18n.ts";
 
 const STAGE_TONE = ["t0", "t1", "t2", "t3"] as const;
 const OPEN = ["submitted", "screening", "under_review", "revision_requested", "interview", "recommended"];
+
+/** A hold the funder cannot clear themselves. The row says so, and when the detail says it lifts. */
+const WAITS = new Set(["destination_change_pending", "freeze_window", "unverified_external"]);
+
+function alertLook(alert: PaymentAlert): { icon: typeof Info; label: string; blocks: boolean } {
+  if (alert.tone === "danger") return { icon: CircleAlert, label: t("funderDashboard.blocksPayment"), blocks: true };
+  if (alert.kind === "held") return { icon: CirclePause, label: t("funderDashboard.blocksRelease"), blocks: true };
+  if (alert.tone === "warn") return { icon: Info, label: t("funderDashboard.alertWarning"), blocks: false };
+  return { icon: Info, label: t("funderDashboard.alertNote"), blocks: false };
+}
+
+function ProgramChart({ programs, base }: { programs: { programId: string | null; name: string; committedMinor: number; paidMinor: number; budgetMinor: number | null }[]; base: string }) {
+  return (
+    <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
+      {programs.map((p) => {
+        const committed = p.committedMinor;
+        const paid = p.paidMinor;
+        const budget = p.budgetMinor ?? 0;
+        const pct = (n: number) => (budget ? `${Math.min(100, (n / budget) * 100)}%` : "0%");
+        return (
+          <div key={p.programId} className="bar-h">
+            <Link to={`${base}/programs/${p.programId}`} className="b text-ink-900">
+              {p.name}
+            </Link>
+            <div className="trk" role="img" aria-label={t("funderDashboard.committedPaidOf", { amount: formatMinor(committed), amount2: formatMinor(paid), amount3: formatMinor(budget) })}>
+              <div className="f1" style={{ width: pct(paid) }}></div>
+              <div className="f2" style={{ width: pct(Math.max(0, committed - paid)) }}></div>
+            </div>
+            <span className="num small">
+              {formatMinor(committed)} / {formatMinor(budget)}
+            </span>
+          </div>
+        );
+      })}
+      <div className="row small muted u-gap-14px">
+        <span>{t("funderDashboard.darkPaidFromPassport")}</span>
+        <span>{t("funderDashboard.lightCommittedNotYet")}</span>
+      </div>
+    </div>
+  );
+}
 
 export default function Dashboard() {
   useFunderMessages();
@@ -65,6 +108,7 @@ export default function Dashboard() {
   const appIds = inFund ? new Set((fundApps ?? []).map((a) => a.id)) : null;
   const reviewsOpen = assignments.data?.filter((a) => ["assigned", "coi_declared", "in_progress"].includes(a.status) && (!appIds || appIds.has(a.applicationId))) ?? [];
   const toCountersign = fundAwards?.filter((a) => a.status === "accepted").length ?? 0;
+  const phone = useIsPhone();
   const role = ws.member.role ?? "admin";
   const reviewHome = isReviewOnly(role);
   const mayCreate = canWritePrograms(role);
@@ -86,12 +130,21 @@ export default function Dashboard() {
     return a.waited - b.waited;
   });
   const subjects = approvalSubjects(apps.data?.items ?? [], assignments.data ?? []);
+  const deadlineRows = [
+    ...(fundCompetitions ?? []).flatMap((c) =>
+      c.stages.flatMap((s) => {
+        if (!s.closes || Date.parse(s.closes) < today.getTime()) return [];
+        return [{ id: `${c.id}-${s.key}`, at: Date.parse(s.closes), text: t("funderDashboard.closes", { label: `${c.title} · ${s.label}`, date: formatDate(s.closes) }) }];
+      }),
+    ),
+    ...(tasks.data ?? []).flatMap((task) => (task.dueAt ? [{ id: task.id, at: Date.parse(task.dueAt), text: `${task.title} · ${formatDate(task.dueAt)}` }] : [])),
+  ].sort((a, b) => a.at - b.at);
 
   return (
     <>
       <title>{t("funderDashboard.dashboard", { name: ws.name })}</title>
       <FunderShell active="Dashboard" firstRun={firstRun}>
-        <main className="main">
+        <main className="main today-page">
           <PageHeader
             crumbs={[{ label: ws.name, to: base }, { label: t("funderDashboard.dashboard2") }]}
             title={t("funderDashboard.helloName", { hello, name: ws.member.name.trim().split(/\s+/)[0] || ws.member.name })}
@@ -141,9 +194,9 @@ export default function Dashboard() {
             </div>
           ) : (
             <>
-<div className="grid-main-side">
-                  <div className="stack-20">
-                  <section className="card" aria-labelledby="pipeline-h">
+<div className="today-board grid-main-side">
+                  <div className="stack-20 today-main">
+                  <section className="card today-pipeline" aria-labelledby="pipeline-h">
                     <div className="card-h">
                       <h3 id="pipeline-h">{t("funderDashboard.pipeline")}</h3>
                       <Link to={`${base}/applications`} className="small b">
@@ -178,7 +231,7 @@ export default function Dashboard() {
                                 {t("funderDashboard.decided2", { decided })}
                               </Link>
                             </div>
-                            <div className="row small muted u-gap-14px u-flex-wrap-wrap">
+                            <div className="pipe-closes row small muted u-gap-14px u-flex-wrap-wrap">
                               {c.stages.map((s) => (
                                 <span key={s.key}>
                                   {t("funderDashboard.closes", { label: s.label, date: formatDate(s.closes) })}
@@ -191,7 +244,7 @@ export default function Dashboard() {
                     </div>
                   </section>
 
-                  <div className="grid-4">
+                  <div className="grid-4 today-stats">
                     <Link to={`${base}/applications`} className="stat">
                       <span className="stat-l">{t("funderDashboard.openApplications")}</span>
                       <span className="stat-v">{apps.status === "ready" ? <AnimatedNumber value={open} /> : "—"}</span>
@@ -226,43 +279,31 @@ export default function Dashboard() {
                     </Link>
                   </div>
 
-                  <section className="card" aria-labelledby="programs-h">
-                    <div className="card-h">
-                      <h3 id="programs-h">{t("funderDashboard.committedVsPaidBy")}</h3>
-                      <Link to={`${base}/analytics`} className="small b">
-                        {t("funderDashboard.analytics")}
-                      </Link>
-                    </div>
-                    <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
-                      {(portfolio.status === "ready" ? portfolio.data.programs : []).filter((p) => !inFund || (p.programId !== null && inFund.programIds.has(p.programId))).map((p) => {
-                        const committed = p.committedMinor;
-                        const paid = p.paidMinor;
-                        const budget = p.budgetMinor ?? 0;
-                        const pct = (n: number) => (budget ? `${Math.min(100, (n / budget) * 100)}%` : "0%");
-                        return (
-                          <div key={p.programId} className="bar-h">
-                            <Link to={`${base}/programs/${p.programId}`} className="b text-ink-900">
-                              {p.name}
-                            </Link>
-                            <div className="trk" role="img" aria-label={t("funderDashboard.committedPaidOf", { amount: formatMinor(committed), amount2: formatMinor(paid), amount3: formatMinor(budget) })}>
-                              <div className="f1" style={{ width: pct(paid) }}></div>
-                              <div className="f2" style={{ width: pct(Math.max(0, committed - paid)) }}></div>
-                            </div>
-                            <span className="num small">
-                              {formatMinor(committed)} / {formatMinor(budget)}
-                            </span>
-                          </div>
-                        );
-                      })}
-                      <div className="row small muted u-gap-14px">
-                        <span>{t("funderDashboard.darkPaidFromPassport")}</span>
-                        <span>{t("funderDashboard.lightCommittedNotYet")}</span>
-                      </div>
-                    </div>
-                  </section>
+                  {(() => {
+                    const programs = (portfolio.status === "ready" ? portfolio.data.programs : []).filter((p) => !inFund || (p.programId !== null && inFund.programIds.has(p.programId)));
+                    return phone ? (
+                      <details className="card today-chart">
+                        <summary className="card-h">
+                          <span className="b">{t("funderDashboard.committedVsPaidBy")}</span>
+                          <ChevronDown className="ic" aria-hidden="true" />
+                        </summary>
+                        <ProgramChart programs={programs} base={base} />
+                      </details>
+                    ) : (
+                      <section className="card today-chart" aria-labelledby="programs-h">
+                        <div className="card-h">
+                          <h3 id="programs-h">{t("funderDashboard.committedVsPaidBy")}</h3>
+                          <Link to={`${base}/analytics`} className="small b">
+                            {t("funderDashboard.analytics")}
+                          </Link>
+                        </div>
+                        <ProgramChart programs={programs} base={base} />
+                      </section>
+                    );
+                  })()}
 
                   {notTaking.length > 0 && (
-                    <section className="card" aria-labelledby="attention-h">
+                    <section className="card today-rest" aria-labelledby="attention-h">
                       <div className="card-h">
                         <h3 id="attention-h">{t("funderDashboard.needsAttention")}</h3>
                       </div>
@@ -280,7 +321,22 @@ export default function Dashboard() {
                     </section>
                   )}
 
-                  <section className="card" aria-labelledby="tasks-h">
+                  <section className="card today-deadlines" aria-labelledby="deadlines-h">
+                    <div className="card-h">
+                      <h3 id="deadlines-h">{t("funderDashboard.nextDeadlines")}</h3>
+                    </div>
+                    {deadlineRows.length === 0 ? (
+                      <p className="card-b muted">{t("funderDashboard.noDeadlines")}</p>
+                    ) : (
+                      <ul>
+                        {deadlineRows.map((row) => (
+                          <li key={row.id} className="hairline pad-row">{row.text}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+
+                  <section className="card today-tasks" aria-labelledby="tasks-h">
                     <div className="card-h">
                       <h3 id="tasks-h">{t("funderDashboard.myTasks")}</h3>
                       <span className="small muted">{t("funderDashboard.open", { count: tasks.data?.length ?? 0 })}</span>
@@ -294,7 +350,7 @@ export default function Dashboard() {
                           const task = row.task;
                           const overdue = task.dueAt !== null && Date.parse(task.dueAt) < today.getTime();
                           return (
-                            <li key={row.id} className="row hairline pad-row u-gap-sp-3">
+                            <li key={row.id} className={task.dueAt ? "task-dated row hairline pad-row u-gap-sp-3" : "row hairline pad-row u-gap-sp-3"}>
                               <input type="checkbox" aria-label={t("funderDashboard.done", { title: task.title })} checked={false} onChange={async () => (await done.run(task)) && tasks.reload()} />
                               {task.subjectType === "application" && task.subjectId ? (
                                 <Link to={`${base}/applications/${task.subjectId}`} className="grow text-ink-700">
@@ -327,8 +383,8 @@ export default function Dashboard() {
                   </section>
                 </div>
 
-                <div className="stack-20">
-                  <section className="card" aria-labelledby="approvals-h">
+                <div className="stack-20 today-side">
+                  <section className="card today-approvals" aria-labelledby="approvals-h">
                     <div className="card-h">
                       <h3 id="approvals-h">{t("funderDashboard.approvals")}</h3>
                       <Link to={`${base}/approvals`} className="small b">
@@ -353,7 +409,7 @@ export default function Dashboard() {
                     </div>
                   </section>
 
-                  <section className="card" aria-labelledby="alerts-h">
+                  <section className="card today-alerts" aria-labelledby="alerts-h">
                     <div className="card-h">
                       <h3 id="alerts-h">{t("funderDashboard.payeeAlerts")}</h3>
                       <Link to={`${base}/payments/due`} className="small b">
@@ -362,15 +418,29 @@ export default function Dashboard() {
                     </div>
                     <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
                       {alerts.status === "error" && <ErrorBanner error={alerts.error} onRetry={alerts.reload} />}
-                      {alerts.data?.slice(0, 4).map((al, i) => (
-                        <div key={`${al.kind}-${i}`} className={`bnr ${al.tone === "danger" ? "bnr-dng" : al.tone === "warn" ? "bnr-warn" : "bnr-neu"}`} role="status">
-                          <Info className="ic" aria-hidden="true" />
-                          <div>
-                            <div className="t">{al.title}</div>
-                            <div className="d">{al.detail}</div>
+                      {alerts.data?.slice(0, 4).map((al, i) => {
+                        const look = alertLook(al);
+                        const wait = WAITS.has(al.kind);
+                        return (
+                          <div key={`${al.kind}-${i}`} className={look.blocks ? "alert-quiet alert-block" : "alert-quiet"} data-tone={al.tone} role="status">
+                            <span className="bdg">
+                              <look.icon className="ic" aria-hidden="true" />
+                              {look.label}
+                            </span>
+                            <div className="grow">
+                              <div className="t">{al.title}</div>
+                              <div className="d">{al.detail}</div>
+                              {wait || (!al.awardId && !al.recipientWorkspaceId) ? (
+                                <p className="small">{t("funderDashboard.nothingToDo")}</p>
+                              ) : al.awardId ? (
+                                <Link to={`${base}/awards/${al.awardId}/payments`} className="small b">{t("funderDashboard.openThePayment")}</Link>
+                              ) : (
+                                <Link to={`${base}/grantees/${al.recipientWorkspaceId}`} className="small b">{t("funderDashboard.openTheGrantee")}</Link>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                       {alerts.data && !alerts.data.length && <p className="muted small">{t("funderDashboard.noHoldsDestinationChanges")}</p>}
                       {payments.data && (
                         <p className="small muted">
@@ -380,7 +450,7 @@ export default function Dashboard() {
                     </div>
                   </section>
 
-                  <section className="card" aria-labelledby="activity-h">
+                  <section className="card today-activity" aria-labelledby="activity-h">
                     <div className="card-h">
                       <h3 id="activity-h">{t("funderDashboard.aroundTheFoundation")}</h3>
                       <Link to={`${base}/payments/ledger`} className="small b">
