@@ -87,7 +87,8 @@ describe("the funder screens in Spanish", () => {
     await spanish();
     open("/w/riverbend/applications", services);
     expect(await screen.findByRole("heading", { level: 1, name: "Solicitudes" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /^Por evaluar/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /^Mi cola de evaluación/ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /^Filtros/ }));
     expect(screen.getByRole("combobox", { name: "Etapa" })).toBeInTheDocument();
     const table = await screen.findByRole("table", { name: "Solicitudes" });
     expect(within(table).getByRole("columnheader", { name: /Solicitante/ })).toBeInTheDocument();

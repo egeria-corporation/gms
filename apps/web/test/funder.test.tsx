@@ -132,6 +132,7 @@ describe("applications inbox", () => {
     open("/w/riverbend/applications");
     expect(await screen.findByRole("link", { name: "Alder Creek Family Services" })).toBeInTheDocument();
     expect(within(rowOf("Copper Valley Clinic")).getByText("Unknown")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /^Filters/ }));
     await userEvent.selectOptions(screen.getByRole("combobox", { name: "Eligibility" }), "false");
     await waitFor(() => expect(where()).toContain("eligibility=false"));
     await waitFor(() => expect(screen.queryByRole("link", { name: "Alder Creek Family Services" })).not.toBeInTheDocument());
@@ -171,15 +172,20 @@ describe("applications inbox", () => {
 
   it("shows an agent's proposed declines and applies them when a person approves", async () => {
     const services = await riverbend();
-    open("/w/riverbend/applications?view=agent", services);
+    open("/w/riverbend/applications", services);
+    const card = await screen.findByRole("region", { name: /Review together/ });
+    expect(card).toHaveTextContent("Riverbend Triage Agent");
+    expect(card).toHaveTextContent("A person decides.");
+    expect(await within(card).findByText("Serves Riverbend County")).toBeInTheDocument();
+    expect(card).toHaveTextContent("Primary address is outside the service area");
     const row = (await screen.findByRole("link", { name: "Pine Ridge Youth Alliance" })).closest("tr")!;
-    expect(row).toHaveClass("agent");
-    expect(within(row).getByText("Riverbend Triage Agent")).toBeInTheDocument();
-    expect(within(row).getByText("Decline proposed")).toBeInTheDocument();
-    await userEvent.click(within(row).getByRole("button", { name: "Approve" }));
+    expect(row).not.toHaveTextContent("Decline proposed");
+    await userEvent.click(within(card).getByRole("button", { name: "Approve" }));
     await waitFor(async () => expect((await services.api.getApplication(MOCK_IDS.pineRidge)).status).toBe("declined"));
     expect((await services.api.getApplication(MOCK_IDS.meadowbrook)).status).toBe("declined");
     expect(await services.api.listApprovals("pending")).toHaveLength(0);
+    expect(await screen.findByText("Declined. This decision is final.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Undo" })).not.toBeInTheDocument();
   });
 
   it("shows the first-run screen when the workspace has no programs", async () => {
