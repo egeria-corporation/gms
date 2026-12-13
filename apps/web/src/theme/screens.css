@@ -57,7 +57,7 @@ html, .phone-scroll, .gms-frame > .shell { overflow-anchor: none; }
   .bar-h > :nth-child(3) { grid-area: amt; }
   .today-rest, .today-tasks, .today-alerts { order: 7; }
   .pipe-closes, .task-dated { display: none; }
-  .today-page .ph .btn, .today-board .btn, .today-board summary, .today-board a.small, .review-q .btn, .phone-home .btn, .phone-home a.small { min-height: 44px; }
+  .today-page .ph .btn, .today-board .btn, .today-board summary, .today-board a.small, .review-q .btn, .phone-home .btn, .phone-home a.small { min-height: 44px; min-width: 44px; }
   .today-board summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; min-height: 44px; }
   .today-board summary::-webkit-details-marker { display: none; }
   .today-board input[type="checkbox"] { width: 44px; height: 44px; }
