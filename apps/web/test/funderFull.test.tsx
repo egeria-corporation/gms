@@ -212,7 +212,7 @@ describe("applications table", () => {
     expect(table.getByRole("columnheader", { name: "Score" })).toBeInTheDocument();
     expect(table.getByRole("columnheader", { name: "Days in stage" })).toBeInTheDocument();
     const views = within(screen.getByRole("tablist", { name: "Saved views" }));
-    expect(views.getByRole("tab", { name: /Review complete/ })).toBeInTheDocument();
+    expect(views.getByRole("tab", { name: /Ready for panel/ })).toBeInTheDocument();
     expect(views.getByRole("tab", { name: /Flagged/ })).toBeInTheDocument();
   });
 });
