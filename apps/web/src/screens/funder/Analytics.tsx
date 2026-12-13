@@ -13,6 +13,7 @@ import { useWorkspace } from "../../app/workspace.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, Notice, PageHeader, Tabs, TabPanel } from "../../components/ui.tsx";
 import { PortfolioExtras } from "./AnalyticsExtras.tsx";
+import { MoneyBars } from "./MoneyBars.tsx";
 import { formatMinor } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
 import { dateTime } from "./shared.tsx";
@@ -63,7 +64,7 @@ function Counts({ title, counts, name = words }: { title: string; counts: Record
             <div className="trk" role="img" aria-label={t("funderAnalytics.countOf", { label: name(k), n })}>
               <div className="f1" style={{ width: pct(n, max) }} />
             </div>
-            <span className="num b">{n}</span>
+            <span className="num b bar-amt">{n}</span>
           </div>
         ))}
         {!rows.length && <span className="muted small">{t("funderAnalytics.nothingToCountYet")}</span>}
@@ -73,7 +74,6 @@ function Counts({ title, counts, name = words }: { title: string; counts: Record
 }
 
 function PortfolioPanel({ data }: { data: Portfolio }) {
-  const scale = Math.max(1, ...data.programs.map((p) => Math.max(p.budgetMinor ?? 0, p.committedMinor)));
   return (
     <div className="u-display-flex u-flex-direction-column u-gap-sp-5">
       <div className="u-display-grid u-grid-template-columns-repeat-4-minmax-0-1fr u-gap-sp-4">
@@ -102,33 +102,19 @@ function PortfolioPanel({ data }: { data: Portfolio }) {
             {t("funderAnalytics.committedVsPaidBy")}
           </h2>
         </div>
-        <div className="card-b u-display-flex u-flex-direction-column u-gap-14px">
-          {data.programs.map((p) => {
-            const over = p.overBudgetMinor > 0;
-            return (
-              <div className="bar-h" key={p.programId ?? p.name}>
-                <span className={over ? "b var-neg row" : "b"}>
-                  {over && <TriangleExclamationPoint className="ic" aria-hidden="true" />}
-                  {p.name}
-                </span>
-                <div className="trk" role="img" aria-label={p.budgetMinor !== null ? t("funderAnalytics.paidCommittedOfBudget", { name: p.name, paid: formatMinor(p.paidMinor), committed: formatMinor(p.committedNotPaidMinor), budget: formatMinor(p.budgetMinor) }) : t("funderAnalytics.paidCommitted", { name: p.name, paid: formatMinor(p.paidMinor), committed: formatMinor(p.committedNotPaidMinor) })} style={over ? { outline: "2px solid var(--s-err)", outlineOffset: "1px" } : undefined}>
-                  <div className="f1" style={{ width: pct(p.paidMinor, scale) }} />
-                  <div className="f2" style={{ width: pct(p.committedNotPaidMinor, scale) }} />
-                </div>
-                <span className={`num ${over ? "var-neg b" : ""}`}>{over ? t("funderAnalytics.over", { amount: formatMinor(p.overBudgetMinor) }) : `${formatMinor(p.committedMinor)}${p.budgetMinor !== null ? ` / ${formatMinor(p.budgetMinor)}` : ""}`}</span>
-              </div>
-            );
-          })}
-          {!data.programs.length && <span className="muted">{t("funderAnalytics.noProgramsYet")}</span>}
-          <div className="row small muted u-gap-sp-4">
-            <span className="row">
-              <span className="u-width-10px u-height-10px u-background-og-teal-dark u-display-inline-block" aria-hidden="true" /> {t("funderAnalytics.paid")}
-            </span>
-            <span className="row">
-              <span className="u-width-10px u-height-10px u-background-og-teal-light u-display-inline-block" aria-hidden="true" /> {t("funderAnalytics.committedNotYetPaid")}
-            </span>
-          </div>
-        </div>
+        <MoneyBars
+          scale="across"
+          empty={t("funderAnalytics.noProgramsYet")}
+          rows={data.programs.map((p) => ({
+            id: p.programId ?? p.name,
+            name: p.name,
+            committedMinor: p.committedMinor,
+            paidMinor: p.paidMinor,
+            committedNotPaidMinor: p.committedNotPaidMinor,
+            budgetMinor: p.budgetMinor,
+            overBudgetMinor: p.overBudgetMinor,
+          }))}
+        />
       </section>
       <div className="u-display-grid u-grid-template-columns-repeat-3-minmax-0-1fr u-gap-sp-4">
         <Counts title={t("funderAnalytics.applications")} counts={data.applications} name={applicationCount} />
