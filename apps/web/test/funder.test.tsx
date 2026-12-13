@@ -85,9 +85,8 @@ describe("dashboard", () => {
       expect(document.querySelector(".today-pipeline")).toBeTruthy();
       expect(document.querySelector(".today-stats")).toBeTruthy();
       expect(document.querySelector("details.today-chart")).toBeTruthy();
-      const deadlines = document.querySelector(".today-deadlines")?.textContent ?? "";
-      expect(deadlines).toContain("Full proposal");
-      expect(deadlines).not.toContain("Letter of intent");
+      await waitFor(() => expect(document.querySelector(".today-deadlines")?.textContent ?? "").toContain("Full proposal"));
+      expect(document.querySelector(".today-deadlines")?.textContent ?? "").not.toContain("Letter of intent");
       expect(await screen.findByText("Blocks payment")).toBeInTheDocument();
       expect(screen.getByText("Blocks release")).toBeInTheDocument();
       expect(screen.getAllByText("Nothing to do").length).toBeGreaterThan(0);
