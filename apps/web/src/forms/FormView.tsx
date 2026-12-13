@@ -12,7 +12,7 @@
 // a note (docs/forms.md, "Languages"). A text in another language than the page is marked with
 // its `lang`. Reviewers and staff can switch the questions to the form's other language. Answers
 // are never per language: a choice is stored as its source value, whatever label was read.
-import { Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useId, useMemo, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { RichTextInput } from "./RichTextInput.tsx";
 import { BadgeCheck, BookOpen, Bot, EyeOff, FileText, Languages, Pencil, Plus, Trash2, TriangleExclamationPoint, Upload } from "lucide-react";
 import {
@@ -53,6 +53,7 @@ import {
   type WidgetOptions,
 } from "@gms/forms";
 import { getLocale, intlLocale } from "../i18n/index.tsx";
+import { parseMoneyAmount } from "../lib/format.ts";
 import { t, useApplicantText } from "../screens/applicant/i18n.ts";
 
 export type FormMode = "edit" | "reviewer" | "funder" | "print";
@@ -473,7 +474,7 @@ function Control({ control, ctx }: { control: UiControl; ctx: Ctx }) {
 
   if (readOnly) {
     return (
-      <div className="fld">
+      <div className="fld" data-field={path}>
         <div className="lbl">
           {labelNode}
           {ctx.mode === "funder" && source && <ProvenanceChip source={source} forApplicant={false} />}
@@ -519,7 +520,7 @@ function Control({ control, ctx }: { control: UiControl; ctx: Ctx }) {
     (schema.type === "object" && !widget);
 
   return (
-    <div className="fld" role={composite ? "group" : undefined} aria-labelledby={composite ? `${id}-label` : undefined}>
+    <div className="fld" data-field={path} role={composite ? "group" : undefined} aria-labelledby={composite ? `${id}-label` : undefined}>
       {schema.type === "boolean" && !widget ? null : composite ? (
         <div className="lbl" id={`${id}-label`}>
           {labelNode}
@@ -987,22 +988,78 @@ function Input(props: InputProps & { widget: WidgetName | undefined; required: b
   );
 }
 
+function sameMoney(next: string, stored: string): boolean {
+  if (!stored) return false;
+  try {
+    return toMinor(next) === toMinor(stored);
+  } catch {
+    return next === stored;
+  }
+}
+
+/**
+ * A money amount the person can type as `150k`, `$150,000`, `150,000`, or `150000`.
+ * The field shows `$150,000` and stores a CommonGrants decimal string. Suffixes resolve on blur,
+ * and nothing is stripped while they type or paste.
+ */
+function MoneyDraftInput({
+  amount,
+  currency,
+  onCommit,
+  onBlur,
+  ...rest
+}: {
+  amount: string;
+  currency: string;
+  onCommit: (amount: string | undefined) => void;
+  onBlur?: () => void;
+} & Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "onBlur">) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const formatted = amount ? formatMoney({ amount, currency }) : "";
+  return (
+    <input
+      {...rest}
+      inputMode="decimal"
+      value={draft ?? formatted}
+      placeholder="0.00"
+      onFocus={() => {
+        if (draft === null) setDraft(formatted);
+      }}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={() => {
+        const raw = (draft ?? "").trim();
+        if (draft !== null) {
+          if (raw === "") {
+            if (amount) onCommit(undefined);
+            setDraft(null);
+          } else {
+            const parsed = parseMoneyAmount(raw);
+            if (parsed === null) setDraft(raw);
+            else if (sameMoney(parsed, amount)) setDraft(null);
+            else {
+              onCommit(parsed);
+              setDraft(null);
+            }
+          }
+        }
+        onBlur?.();
+      }}
+    />
+  );
+}
+
 function MoneyInput({ path, opts, value, ctx, invalid, base }: InputProps & { base: object }) {
   const currency = opts.currency ?? (isMoney(value) ? value.currency : "USD");
   const amount = isPlainObject(value) && typeof value.amount === "string" ? value.amount : "";
   return (
     <div className="row u-gap-sp-2">
-      <input
+      <MoneyDraftInput
         {...base}
         className={[cls("inp", invalid), "u-text-align-right"].filter(Boolean).join(" ")}
-        inputMode="decimal"
-        value={amount}
-        placeholder="0.00"
-        onChange={(e) => {
-          const cleaned = e.target.value.replace(/[^0-9.]/g, "");
-          ctx.set(path, cleaned === "" ? undefined : { amount: cleaned, currency });
-        }}
-
+        amount={amount}
+        currency={currency}
+        onCommit={(next) => ctx.set(path, next === undefined ? undefined : { amount: next, currency })}
+        onBlur={() => ctx.touch(path)}
       />
       <span className="tag">{currency}</span>
     </div>
@@ -1244,20 +1301,15 @@ function BudgetInput({ id, path, opts, value, ctx, disabled }: InputProps) {
                     )}
                   </td>
                   <td className="num">
-                    <input
+                    <MoneyDraftInput
                       id={i === 0 ? id : undefined}
                       className="inp u-text-align-right u-width-140px"
-                      inputMode="decimal"
                       aria-label={name ? t("form.amountFor", { name }) : t("form.amountForRow", { row: i + 1 })}
                       disabled={disabled}
-                      value={amount}
-                      placeholder="0.00"
+                      amount={amount}
+                      currency={currency}
                       onBlur={() => ctx.touch(path)}
-                      onChange={(e) => {
-                        const cleaned = e.target.value.replace(/[^0-9.]/g, "");
-                        patch(i, { amount: cleaned === "" ? "" : { amount: cleaned, currency } });
-                      }}
-
+                      onCommit={(next) => patch(i, { amount: next === undefined ? "" : { amount: next, currency } })}
                     />
                   </td>
                   <td>
@@ -1409,7 +1461,7 @@ function RepeatingGroup({ path, schema, value, ctx, disabled, label }: InputProp
             <thead>
               <tr>
                 {columns.map(([key, s]) => (
-                  <th key={key} className={key === "name" || key === "role" ? "fit" : key === "fte" ? "num" : undefined}>{s.title ?? titleCase(key)}</th>
+                  <th key={key} className={key === "name" || key === "role" ? "fit" : s.type === "number" || s.type === "integer" ? "num cell-num" : undefined}>{s.title ?? titleCase(key)}</th>
                 ))}
                 <th></th>
               </tr>
@@ -1418,7 +1470,7 @@ function RepeatingGroup({ path, schema, value, ctx, disabled, label }: InputProp
               {rows.map((row, i) => (
                 <tr key={i}>
                   {columns.map(([key, s]) => (
-                    <td key={key} className={key === "name" || key === "role" ? "fit" : key === "fte" ? "num" : undefined}>
+                    <td key={key} className={key === "name" || key === "role" ? "fit" : s.type === "number" || s.type === "integer" ? "num cell-num" : undefined}>
                       <CellInput
                         schema={s}
                         value={isPlainObject(row) ? row[key] : undefined}
