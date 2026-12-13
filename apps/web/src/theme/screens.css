@@ -247,6 +247,11 @@ main:focus { outline: none; }
 html:has(.sticky-cta) { scroll-padding-top: 88px; }
 html:has(.stick-head) { scroll-padding-top: 160px; }
 html:has(.stick-foot) { scroll-padding-bottom: 120px; }
+@media (max-width: 1023px) {
+  .queue-split { display: block; }
+  .app-peek { position: fixed; inset: 0; z-index: 40; max-height: none; background: var(--canvas); border-radius: 0; }
+  .app-peek .iconbtn { min-width: 44px; min-height: 44px; }
+}
 @media (max-width: 720px) {
   /* On a phone the opportunity's apply bar wraps to a quarter of the screen: it scrolls with the page. */
   .stick-side, .stick-head, .sticky-cta { position: static; }
