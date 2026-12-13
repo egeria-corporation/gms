@@ -104,7 +104,7 @@ export function ResponseCard({ r, mode = "funder", external = false }: { r: Inbo
   );
 }
 
-function Messages({ applicationId }: { applicationId: string }) {
+export function Messages({ applicationId }: { applicationId: string }) {
   const threads = useApiQuery((api) => api.listThreads(applicationId), [applicationId]);
   const [internal, setInternal] = useState(false);
   const [body, setBody] = useState("");
@@ -181,7 +181,7 @@ function Messages({ applicationId }: { applicationId: string }) {
   );
 }
 
-function Reviews({ app, base }: { app: InboxApplication; base: string }) {
+export function Reviews({ app, base }: { app: InboxApplication; base: string }) {
   const { person } = usePeople();
   const reviews = useApiQuery((api) => api.listReviews(app.id, app.stage), [app.id, app.stage]);
   const assignments = useApiQuery((api) => api.listAssignments({ applicationId: app.id, stage: app.stage }), [app.id, app.stage]);
@@ -619,7 +619,7 @@ export default function ApplicationDetail() {
   );
 }
 
-function EligibilityIcon({ outcome }: { outcome: string }) {
+export function EligibilityIcon({ outcome }: { outcome: string }) {
   const Icon = outcome === "pass" ? CircleCheck : outcome === "fail" ? CircleX : CircleDashed;
   return <Icon className="ic" aria-hidden="true" />;
 }
