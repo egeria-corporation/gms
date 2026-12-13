@@ -115,9 +115,17 @@ export default function DashboardPhone() {
               const featured = pickUpNext({ ...d.next, now: appNow() }, base);
               const rest = d.applications.filter((a) => a.id !== featured?.subjectId);
               return (
-              <>
-                <UpNextCard next={d.next} base={base} progress={featured ? d.progress[featured.subjectId] : undefined} />
-                <Readiness readiness={d.readiness} base={base} />
+              <div className="phone-home">
+                <div className="phone-upnext">
+                  <UpNextCard next={d.next} base={base} progress={featured ? d.progress[featured.subjectId] : undefined} />
+                </div>
+                <div className="phone-messages">
+                  <Messages threads={d.threads} applications={d.applications} base={base} />
+                </div>
+                <div className="phone-readiness">
+                  <Readiness readiness={d.readiness} base={base} />
+                </div>
+                <div className="phone-rest">
                 {(rest.length > 0 || !featured) && <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="apps-h">
                   <div className="row u-justify-content-space-between">
                     <h3 className="fs-lg" id="apps-h">
@@ -139,9 +147,9 @@ export default function DashboardPhone() {
                 </section>}
                 {d.awards.length > 0 && <ReportsDue awards={d.awards} base={base} />}
                 {d.awards.length > 0 && <Payments awards={d.awards} base={base} phone />}
-                <Messages threads={d.threads} applications={d.applications} base={base} />
                 <Tasks tasks={d.tasks} applications={d.applications} base={base} />
-              </>
+                </div>
+              </div>
               );
             }}
           </Loaded>
