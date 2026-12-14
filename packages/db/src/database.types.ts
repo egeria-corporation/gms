@@ -4597,6 +4597,7 @@ export type Database = {
           id: string;
           lead_workspace_id: string;
           path: string;
+          updated_at: string;
         };
         Insert: {
           application_id: string;
@@ -4607,6 +4608,7 @@ export type Database = {
           id?: string;
           lead_workspace_id: string;
           path: string;
+          updated_at?: string;
         };
         Update: {
           application_id?: string;
@@ -4617,6 +4619,7 @@ export type Database = {
           id?: string;
           lead_workspace_id?: string;
           path?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };

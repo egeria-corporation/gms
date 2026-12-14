@@ -85,15 +85,21 @@ create table public.application_edits (
   path                 text not null,
   editor_user_id       uuid not null,
   editor_workspace_id  uuid not null references public.workspaces (id) on delete cascade,
-  created_at           timestamptz not null default now()
+  -- created_at/updated_at are kept for uniformity; updated_at never changes because rows never do.
+  created_at           timestamptz not null default now(),
+  updated_at           timestamptz not null default now()
 );
 comment on table public.application_edits is
   'One field a collaborator changed. The funder does not see these rows. Append-only.';
 create index application_edits_application_idx on public.application_edits (application_id, created_at);
+create trigger application_edits_no_update_delete before update or delete on public.application_edits
+  for each row execute function gms.append_only();
+create trigger application_edits_no_truncate before truncate on public.application_edits
+  for each statement execute function gms.append_only();
 alter table public.application_edits enable row level security;
 revoke all on public.application_edits from public, anon, authenticated, service_role;
 grant select on public.application_edits to authenticated;
-grant select, insert, update, delete on public.application_edits to service_role;
+grant select, insert on public.application_edits to service_role;
 create policy application_edits_select on public.application_edits for select to authenticated
   using (gms.is_staff(lead_workspace_id) or gms.is_staff(editor_workspace_id));
 
