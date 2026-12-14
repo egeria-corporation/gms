@@ -47,6 +47,9 @@ Some actions need a person. When an agent calls a gated tool, nothing happens ye
 | `record_outside_submission` | Gated | **Never** |
 | `record_outside_decision` | Gated | **Never** |
 | `record_report_submission` | Gated | **Never** |
+| `create_share` | Gated | With an explicit `approvals:bypass` grant |
+| `refer_application` | Gated | With an explicit `approvals:bypass` grant |
+| `request_applicant_consent_for_share` | Gated | With an explicit `approvals:bypass` grant |
 
 - Releasing money, signing an agreement and accepting an award always need a person, whatever the
   token grants and whatever the workspace configures. This is the stricter reading of the design
@@ -154,6 +157,11 @@ Some actions need a person. When an agent calls a gated tool, nothing happens ye
 | `send_communication` | `communications:write` | Approval | Send a templated email to applicants or grantees through Resend. |
 | `search_gallery` | `forms:read` | — | Search the public template gallery (approved application forms, rubrics, report forms, email templates and program kits) by kind, tag and words. |
 | `get_gallery_item` | `forms:read` | — | One approved gallery item with its full content. Copying, sharing, withdrawing and moderating are a person's, in the GMS: no tool. See `docs/gallery.md`. |
+| `list_shares` | `competitions:read` | — | Records this funder has shared and records shared with this funder. A share is not membership. See `docs/sharing.md`. |
+| `create_share` | `competitions:write` | Approval | Share one record with another funder workspace or an email address. They do not become a member. |
+| `revoke_share` | `competitions:write` | — | Revoke a share this funder created. |
+| `request_applicant_consent_for_share` | `competitions:write` | Approval | Ask the applicant to let the receiving funder see the material this share names. Until they agree, the share grants nothing. |
+| `refer_application` | `competitions:write` | Approval | Refer an application. The receiving funder sees nothing until the applicant grants consent. |
 | `get_approval` | any | — | Get the status of an approval request created by a gated tool: pending, approved, rejected, executed (with the result) or failed. |
 
 #### Outside applications, writing faster and keeping awards (v1.5.0 and v1.6.0)

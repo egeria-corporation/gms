@@ -56,6 +56,7 @@ const SUBJECTS: Record<string, SetKey> = {
   agreement: "agreements",
   requirement: "requirements",
   submission: "submissions",
+  docket: "competitions",
   amendment: "amendments",
   thread: "threads",
   // A file imported from another grants system for an award (import-files.ts) is that award's.
@@ -177,6 +178,13 @@ const RULES: { [T in TableName]: Rule } = {
   social_accounts: OPEN,
   // 0048: share-kit settings are the workspace's own; a reminder prompt is its call's.
   share_kit_profiles: OPEN,
+  // 0052: an owner-side advisor sees shares of records in their funds. A share with another
+  // workspace is that workspace's row and passes through; the service decides whether it is live.
+  shares: {
+    kind: "check",
+    allowed: (r, v) => subjectInScope(v, r.object_type, r.object_id),
+    inWorkspace: async (r, v) => r.owner_workspace_id === v.workspaceId,
+  },
   social_reminder_prompts: parent("opportunity_id", "opportunities", "Opportunity"),
   social_posts: SUBJECT,
   social_profiles: OPEN,

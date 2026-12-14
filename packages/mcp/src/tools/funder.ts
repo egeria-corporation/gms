@@ -179,4 +179,35 @@ export const FUNDER_TOOLS = {
   // ---- the template gallery: reads only (sharing, withdrawing and moderating are human only, no tool) ----
   search_gallery: tool("searchGallery", "forms:read", "Search the public template gallery (approved application forms, rubrics, report forms, email templates and program kits, CC BY 4.0). Copying one into the workspace is done in the GMS.", z.object({ kind: z.enum(["application_form", "report_form", "rubric", "email_template", "program_kit"]).optional(), tag: z.string().min(1).max(60).optional().describe("A field of work, grant size or audience tag"), q: z.string().max(200).optional().describe("Words to look for in the title, summary and tags"), ...paging })),
   get_gallery_item: tool("getGalleryItem", "forms:read", "Get one approved gallery item with its full content: form questions, rubric criteria and email text.", z.object({ slug: z.string().regex(/^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$/).describe("The item's slug, as in /templates/{slug}") })),
+
+  list_shares: tool("listShares", "competitions:read", "List records this funder has shared and records shared with this funder. A share is not membership.", z.object({})),
+  create_share: tool(
+    "createShare",
+    "competitions:write",
+    "Share one record with another funder workspace or an email address. They do not become a member. A person does this; an agent waits for approval.",
+    z.object({
+      objectType: z.enum(["program", "competition", "application", "award", "submission", "docket"]),
+      objectId: uuid("The record id"),
+      role: z.enum(["viewer", "commenter", "reviewer", "editor"]),
+      granteeWorkspaceId: uuid("The receiving funder's workspace id").optional(),
+      granteeEmail: z.string().email().max(320).optional(),
+      expiresAt: isoDateTime.optional(),
+    }),
+    { gated: true, ledgerInput: (i) => ({ ...i, granteeEmail: i.granteeEmail ? maskEmail(i.granteeEmail) : undefined }) },
+  ),
+  revoke_share: tool("revokeShare", "competitions:write", "Revoke a share this funder created. It grants nothing after this, including on a record already opened.", z.object({ shareId: uuid("Share id") })),
+  request_applicant_consent_for_share: tool(
+    "requestApplicantConsentForShare",
+    "competitions:write",
+    "Ask the applicant to let the receiving funder see the application, answers, or report this share names. Until they agree, the share grants nothing.",
+    z.object({ shareId: uuid("Share id") }),
+    { gated: true },
+  ),
+  refer_application: tool(
+    "referApplication",
+    "competitions:write",
+    "Refer a submitted application to another funder. They see nothing of it until the applicant grants consent. A person does this; an agent waits for approval.",
+    z.object({ applicationId: uuid("Application id"), granteeWorkspaceId: uuid("The receiving funder's workspace id") }),
+    { gated: true },
+  ),
 } as const;

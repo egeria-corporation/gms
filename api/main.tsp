@@ -27,6 +27,7 @@ import "./history.tsp";
 import "./loops.tsp";
 import "./award-kit.tsp";
 import "./translations.tsp";
+import "./shares.tsp";
 
 using TypeSpec.Http;
 

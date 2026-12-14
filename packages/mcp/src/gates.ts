@@ -20,6 +20,11 @@ export const DEFAULT_GATED_TOOLS = [
   "record_outside_decision",
   // Win and keep it: a report submitted to a funder elsewhere, recorded by a person.
   "record_report_submission",
+  // Sharing a record, referring an application, and asking an applicant to allow it. A person does
+  // these; an agent waits for approval. `approvals:bypass` still lifts them.
+  "create_share",
+  "refer_application",
+  "request_applicant_consent_for_share",
 ] as const;
 
 /** Gated for every agent, whatever the token grants and whatever a workspace configures. This is

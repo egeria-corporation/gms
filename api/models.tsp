@@ -2144,7 +2144,7 @@ model Consent {
     name: string | null;
     handle: string | null;
   };
-  basis: "application" | "passport_grant" | "shared_submission";
+  basis: "application" | "passport_grant" | "shared_submission" | "funder_share";
   scopes: string[];
   grantedAt: utcDateTime;
   revokedAt: utcDateTime | null;

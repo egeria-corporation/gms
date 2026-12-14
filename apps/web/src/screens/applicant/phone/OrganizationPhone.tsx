@@ -40,6 +40,7 @@ const BASIS: Record<string, string> = {
   get application() { return t("organizationPhone.basis.application"); },
   get passport_grant() { return t("teamAccess.basis.passport"); },
   get shared_submission() { return t("organizationPhone.basis.shared"); },
+  get funder_share() { return t("organizationPhone.basis.funderShare"); },
 };
 
 function Row({ label, value, source, last = false }: { label: string; value: string | null; source: string; last?: boolean }) {

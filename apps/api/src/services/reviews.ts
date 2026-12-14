@@ -13,7 +13,7 @@ import { apiId } from "../lib/ids.ts";
 import { stagesOf, transitionApp, type App } from "./apply.ts";
 import { orgFacts } from "./profile.ts";
 import { STAFF_ROLES, emitFor } from "./awards.ts";
-import { audit, authorize, fundScopeOf, required, type ServiceContext, type ServiceWorkspace } from "./context.ts";
+import { audit, authorize, fundScopeOf, required, shareAllows, type ServiceContext, type ServiceWorkspace } from "./context.ts";
 import { getApplicationDetail } from "./inbox.ts";
 import type { Row } from "./repos/types.ts";
 import { anonymityFor, candidateOf, currentPolicy, declaredAtSigning, isReviewerRole, redactFor, reviewStagesOf, clearedCompetitions, type ReviewStage } from "./review-privacy.ts";
@@ -292,20 +292,33 @@ export async function listAssignments(ctx: ServiceContext, f: AssignmentFilter =
 
 async function ownOrStaff(ctx: ServiceContext, assignmentId: string, scope: "reviews:read" | "reviews:write") {
   const ws = await authorize(ctx, { scope, kind: "funder" });
-  const a = required(await ctx.repos.table("review_assignments").one({ id: assignmentId, workspace_id: ws.id }), "Review assignment");
-  const own = a.reviewer_user_id === ctx.actor.userId;
+  let a = await ctx.repos.table("review_assignments").one({ id: assignmentId, workspace_id: ws.id });
+  // A borrowed reviewer is not a member of the funder that owns the assignment. The live reviewer
+  // share of that competition, plus the applicant's consent, is what lets them open this one assignment.
+  let borrowed = false;
+  if (!a && ctx.actor.userId) {
+    const row = await ctx.repos.table("review_assignments").one({ id: assignmentId, reviewer_user_id: ctx.actor.userId });
+    const app = row && row.workspace_id !== ws.id ? await ctx.repos.table("applications").one({ id: row.application_id, workspace_id: row.workspace_id }) : null;
+    if (row && app && (await shareAllows(ctx, ws.id, row.workspace_id, { objectType: "competition", objectId: app.competition_id, role: "reviewer", applicantWorkspaceId: app.applicant_workspace_id }))) {
+      a = row;
+      borrowed = true;
+    }
+  }
+  const found = required(a, "Review assignment");
+  const own = found.reviewer_user_id === ctx.actor.userId;
   const staff = !!ws.role && (STAFF_ROLES as readonly string[]).includes(ws.role);
   // A token without a person (API client) holds the scope and acts as staff.
   if (!own && !staff && ws.role !== null) required(null, "Review assignment");
-  return { a, ws, own, staff: staff || ws.role === null };
+  return { a: found, ws, own, staff: staff || ws.role === null, borrowed };
 }
 
 /** The reviewer's working view: the assignment, the rubric, their own review, and the application as a reviewer may see it. */
 export async function getAssignment(ctx: ServiceContext, assignmentId: string) {
-  const { a, ws, own } = await ownOrStaff(ctx, assignmentId, "reviews:read");
+  const { a, ws, own, borrowed } = await ownOrStaff(ctx, assignmentId, "reviews:read");
   const app = required(await ctx.repos.table("applications").one({ id: a.application_id }), "Application");
   // Until the reviewer has signed the competition's policy, all an assignment read says is that.
-  if (own) await requireSigned(ctx, ws, app);
+  // A borrowed reviewer signs the policy of the funder that owns the competition.
+  if (own) await requireSigned(ctx, borrowed ? { ...ws, id: a.workspace_id } : ws, app);
   const rubricRecord = await rubricRow(ctx, a.rubric_id, a.rubric_version);
   const rubric = toRubric(rubricRecord);
   const review = await ctx.repos.table("reviews").one({ assignment_id: a.id });
@@ -315,7 +328,7 @@ export async function getAssignment(ctx: ServiceContext, assignmentId: string) {
     ...(await asSeen(ctx, view(a, app, review ?? undefined, rubric), app, null)),
     rubric: { id: rubricRecord.id, version: rubricRecord.version, name: rubricRecord.name, criteria: rubricRecord.criteria, overall: rubricRecord.overall },
     myReview: review && own ? { scores: review.scores, narrative: review.narrative, recommendation: review.recommendation, visibility: review.visibility, submittedAt: review.submitted_at } : null,
-    application: recused ? null : await getApplicationDetail(ctx, app.id),
+    application: recused || borrowed ? null : await getApplicationDetail(ctx, app.id),
   };
 }
 
@@ -330,7 +343,7 @@ export const assignmentPatch = z.discriminatedUnion("action", [
 ]);
 
 export async function updateAssignment(ctx: ServiceContext, assignmentId: string, input: z.output<typeof assignmentPatch>) {
-  const { a, ws, own, staff } = await ownOrStaff(ctx, assignmentId, "reviews:write");
+  const { a, ws, own, staff, borrowed } = await ownOrStaff(ctx, assignmentId, "reviews:write");
   const app = required(await ctx.repos.table("applications").one({ id: a.application_id }), "Application");
   const rubric = toRubric(await rubricRow(ctx, a.rubric_id, a.rubric_version));
   const at = ctx.now().toISOString();
@@ -351,7 +364,7 @@ export async function updateAssignment(ctx: ServiceContext, assignmentId: string
 
   // Everything below is the reviewer's own work, and starts with the competition's signed policy.
   if (!own) throw new ApiError(403, "not_your_assignment", "Only the assigned reviewer can declare conflicts and score");
-  await requireSigned(ctx, ws, app);
+  await requireSigned(ctx, borrowed ? { ...ws, id: a.workspace_id } : ws, app);
   if (input.action === "declare_coi") {
     if (input.hasConflict) {
       const row = await set({ status: "recused", coi: { declared: true, reason: input.reason ?? null, at } }, ["assigned", "coi_declared", "in_progress"]);
@@ -372,7 +385,7 @@ export async function updateAssignment(ctx: ServiceContext, assignmentId: string
     const scored = scoreReview(rubric, scores);
     if (!scored.complete) throw new ApiError(422, "incomplete_review", "Score every criterion before submitting", scored.issues.map((i) => ({ code: "invalid_score", field: `scores.${i.criterion}`, detail: i.message })));
   }
-  const review = existing ? (await ctx.repos.table("reviews").update({ id: existing.id }, { ...fields, ...(input.action === "submit" ? { submitted_at: at } : {}) }))[0]! : await ctx.repos.table("reviews").insert({ workspace_id: ws.id, assignment_id: a.id, ...fields, submitted_at: input.action === "submit" ? at : null });
+  const review = existing ? (await ctx.repos.table("reviews").update({ id: existing.id }, { ...fields, ...(input.action === "submit" ? { submitted_at: at } : {}) }))[0]! : await ctx.repos.table("reviews").insert({ workspace_id: a.workspace_id, assignment_id: a.id, ...fields, submitted_at: input.action === "submit" ? at : null });
   const row = await set({ status: input.action === "submit" ? "submitted" : "in_progress" }, ["coi_declared", "in_progress"]);
   if (input.action === "submit") {
     await audit(ctx, "review.submitted", "application", app.id, { assignmentId: a.id, reviewId: review.id, stage: a.stage });

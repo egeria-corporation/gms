@@ -381,5 +381,8 @@
   "code.page_url_invalid": "Give the https address of your organization's page on LinkedIn, Facebook, Instagram, X, Bluesky or Threads.",
   "code.consent_needs_page": "Give your page's link before you agree to be tagged.",
   "code.funder_only_setting": "Only a funder sets the press release's credit wording and description.",
+  "code.reviewer_competition_only": "The reviewer role is only for a competition.",
+  "code.share_needs_one_party": "Name the workspace to share with, or an email address, and only one of those.",
+  "code.not_copyable": "Copy a competition or a program. Applications are not copied.",
   "notFound.reminder": "Reminder not found."
 }

@@ -207,10 +207,13 @@ export interface Need {
   person?: boolean;
   /**
    * The workspace that owns the record being touched. It must be the caller's workspace, unless
-   * `consent` names an applicant → funder consent that lets the caller's workspace read it.
+   * `consent` names an applicant → funder consent that lets the caller's workspace read it, or
+   * `share` names one live share of this record. A share does not make the caller a member.
    */
   owner?: string | null;
   consent?: { applicantWorkspaceId: string; funderWorkspaceId: string };
+  /** One record a live share may open. Roles are cumulative. Applicant material also needs consent. */
+  share?: { objectType: ShareObject; objectId: string; role: ShareRole; applicantWorkspaceId?: string };
   /** What the record is called in the 404 a caller gets for someone else's record. */
   what?: string;
   /**
@@ -249,12 +252,56 @@ export async function authorize(ctx: ServiceContext, need: Need): Promise<Servic
   if (workspaceAction && !need.cowriter && isOutsideCowriter(ws)) throw forbidden("cowriter_draft_only", "You were invited to write the answers of one application. Ask the team for anything else");
   if (need.roles && ws.role !== null && !need.roles.includes(ws.role)) throw forbidden("insufficient_role", `This needs one of these roles: ${need.roles.join(", ")}`);
   if (need.owner !== undefined && need.owner !== ws.id) {
-    const c = need.consent;
-    const party = c && (c.applicantWorkspaceId === ws.id || c.funderWorkspaceId === ws.id);
-    const live = party ? await ctx.repos.table("consents").one({ applicant_workspace_id: c.applicantWorkspaceId, funder_workspace_id: c.funderWorkspaceId, revoked_at: null }) : null;
-    if (!live) throw notFound(need.what ?? "Resource");
+    const covered = need.owner && need.share ? await shareAllows(ctx, ws.id, need.owner, need.share) : false;
+    if (!covered) {
+      const c = need.consent;
+      const party = c && (c.applicantWorkspaceId === ws.id || c.funderWorkspaceId === ws.id);
+      const live = party ? await ctx.repos.table("consents").one({ applicant_workspace_id: c.applicantWorkspaceId, funder_workspace_id: c.funderWorkspaceId, revoked_at: null }) : null;
+      if (!live) throw notFound(need.what ?? "Resource");
+    }
   }
   return ws;
+}
+
+export const SHARE_ROLES = ["viewer", "commenter", "reviewer", "editor"] as const;
+export type ShareRole = (typeof SHARE_ROLES)[number];
+export const SHARE_OBJECTS = ["program", "competition", "application", "award", "submission", "docket"] as const;
+export type ShareObject = (typeof SHARE_OBJECTS)[number];
+const SHARE_RANK: Record<ShareRole, number> = { viewer: 1, commenter: 2, reviewer: 3, editor: 4 };
+
+/**
+ * A live share from `ownerWorkspaceId` to `callerWorkspaceId` covers this one record at this role
+ * or a higher one. Applicant material (an application, a submission, or a competition share used
+ * to reach one applicant) also needs a live `funder_share` consent naming that applicant and the
+ * receiving workspace. Expired and revoked shares grant nothing.
+ */
+export async function shareAllows(
+  ctx: ServiceContext,
+  callerWorkspaceId: string,
+  ownerWorkspaceId: string,
+  target: { objectType: ShareObject; objectId: string; role: ShareRole; applicantWorkspaceId?: string },
+): Promise<boolean> {
+  const rows = await ctx.repos.table("shares").find({
+    owner_workspace_id: ownerWorkspaceId,
+    grantee_workspace_id: callerWorkspaceId,
+    object_type: target.objectType,
+    object_id: target.objectId,
+  });
+  const now = ctx.now().toISOString();
+  const live = rows.filter((r) => !r.revoked_at && (!r.expires_at || r.expires_at > now) && (SHARE_RANK[r.role as ShareRole] ?? 0) >= SHARE_RANK[target.role]);
+  if (!live.length) return false;
+  const needsConsent = target.objectType === "application" || target.objectType === "submission" || !!target.applicantWorkspaceId;
+  if (!needsConsent) return true;
+  let applicant = target.applicantWorkspaceId ?? null;
+  if (!applicant && target.objectType === "application") applicant = (await ctx.repos.table("applications").one({ id: target.objectId }))?.applicant_workspace_id ?? null;
+  if (!applicant && target.objectType === "submission") {
+    const submission = await ctx.repos.table("submissions").one({ id: target.objectId });
+    const award = submission?.award_id ? await ctx.repos.table("awards").one({ id: submission.award_id }) : null;
+    applicant = award?.recipient_workspace_id ?? null;
+  }
+  if (!applicant) return false;
+  const consent = await ctx.repos.table("consents").one({ applicant_workspace_id: applicant, funder_workspace_id: callerWorkspaceId, basis: "funder_share", revoked_at: null });
+  return !!consent;
 }
 
 /**
