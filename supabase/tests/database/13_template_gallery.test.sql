@@ -25,11 +25,11 @@ insert into public.workspace_members (workspace_id, user_id, role, scope) values
   ('13000000-0000-7000-8000-000000000003', '13000000-0000-4000-8000-0000000000a1', 'admin', '{}');
 
 -- ---------------------------------------------------------------- the starter library
-select is((select count(*)::int from public.gallery_items where author_workspace_id is null and status = 'approved'), 9, 'the migration ships nine approved starter items');
+select is((select count(*)::int from public.gallery_items where author_workspace_id is null and status = 'approved'), 10, 'the migration ships ten approved starter items');
 select is(
   (select string_agg(kind || ':' || n, ',' order by kind) from (select kind, count(*) n from public.gallery_items where author_workspace_id is null group by kind) k),
-  'application_form:3,email_template:2,program_kit:1,report_form:2,rubric:1',
-  'three application forms, two report forms, a rubric, two emails and a program kit'
+  'application_form:4,email_template:2,program_kit:1,report_form:2,rubric:1',
+  'four application forms, two report forms, a rubric, two emails and a program kit'
 );
 select is((select count(*)::int from public.gallery_items where licence <> 'CC-BY-4.0'), 0, 'every starter is CC BY 4.0');
 select is(
