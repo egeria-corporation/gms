@@ -38,6 +38,7 @@ import * as opportunities from "./opportunities.ts";
 import * as outside from "./outside.ts";
 import * as sendPackage from "./send-package.ts";
 import * as shares from "./shares.ts";
+import * as coalition from "./applicant-collaboration.ts";
 import * as syndication from "./syndication.ts";
 import * as org from "./organization.ts";
 import * as payments from "./payments.ts";
@@ -398,6 +399,13 @@ const IMPLEMENTED: Impl = {
   revokeShare: (ctx, i) => shares.revokeShare(ctx, bareUuid(i.shareId, "Share")),
   requestApplicantConsentForShare: (ctx, i) => shares.requestApplicantConsent(ctx, bareUuid(i.shareId, "Share")),
   referApplication: (ctx, i) => shares.referApplication(ctx, input(shares.referInput, i)),
+  listApplicationCollaborators: (ctx, i) => coalition.getCoalition(ctx, app(i.applicationId)),
+  inviteApplicationCollaborator: (ctx, i) => coalition.inviteCollaborator(ctx, app(i.applicationId), input(coalition.inviteCollaboratorInput, { granteeWorkspaceId: i.granteeWorkspaceId, role: i.role })),
+  addApplicationPartner: (ctx, i) => coalition.addPartner(ctx, app(i.applicationId), input(coalition.partnerInput, { role: i.role, partnerWorkspaceId: i.partnerWorkspaceId, name: i.name, email: i.email, budgetShareMinor: i.budgetShareMinor })),
+  confirmPartnership: (ctx, i) => coalition.confirmPartnership(ctx, app(i.applicationId), bareUuid(i.partnerId, "Partner"), input(coalition.confirmInput, { accept: i.accept })),
+  setFiscalSponsor: (ctx, i) => coalition.setFiscalSponsor(ctx, app(i.applicationId), input(coalition.sponsorInput, { sponsorWorkspaceId: i.sponsorWorkspaceId, name: i.name, description: i.description, contactEmail: i.contactEmail })),
+  approveAsSponsor: (ctx, i) => coalition.approveAsSponsor(ctx, app(i.applicationId)),
+  sendSharedReport: (ctx, i) => requirements.sendSharedReport(ctx, sub(i.submissionId), input(requirements.sharedReportInput, { targets: i.targets.map((t: { requirementId: string; addendum?: Record<string, unknown> }) => ({ requirementId: req(t.requirementId), ...(t.addendum ? { addendum: t.addendum } : {}) })) })),
 };
 
 export const IMPLEMENTED_SERVICES: readonly string[] = Object.keys(IMPLEMENTED);

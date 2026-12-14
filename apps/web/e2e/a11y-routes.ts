@@ -293,6 +293,7 @@ export const ROUTES: Record<string, RouteCase[]> = {
 
   "/w/:ws/organization": [one(`${A}/organization`, "applicant-admin")],
   "/w/:ws/find": [one(`${A}/find`, "applicant-admin")],
+  "/w/:ws/applications/:appId/coalition": [one(`${A}/applications/${APP_HEALTH}/coalition`, "applicant-admin")],
   "/w/:ws/applications/:appId/edit": [one(`${A}/applications/${APP_HEALTH}/edit`, "applicant-admin"), one("/workspaces", "consultant", asConsultant(`${A}/applications/${APP_HEALTH}/edit`))],
   "/w/:ws/applications/:appId/edit/submit": [one(`${A}/applications/${APP_HEALTH}/edit/submit`, "applicant-admin")],
   "/w/:ws/applications/:appId/submitted": [one(`${A}/applications/${APP_CLINIC}/submitted`, "applicant-admin")],

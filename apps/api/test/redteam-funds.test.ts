@@ -124,6 +124,7 @@ function paramsFor(path: string): Record<string, string> {
     file: "nothing.ics",
     docId: NOWHERE,
     qid: NOWHERE,
+    partnerId: NOWHERE,
     oid: NOWHERE,
     sid: NOWHERE,
     // v1.8.0 and v1.9.0 paths: the other fund's docket, a gallery item, the funder's own handle.

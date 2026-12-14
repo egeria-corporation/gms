@@ -179,6 +179,9 @@ const DEFAULTS: Partial<Record<TableName, (at: string) => AnyRow>> = {
   // 0048: share-kit settings and the "Two weeks left" prompt.
   share_kit_profiles: () => ({ page_url: null, tag_consent: false, consented_at: null, consented_by: null, credit_wording: "funded_by", standard_description: null, updated_by: null }),
   shares: () => ({ grantee_workspace_id: null, grantee_email: null, expires_at: null, revoked_at: null, consent_id: null, token_hash: null, created_by: null }),
+  application_partners: () => ({ partner_workspace_id: null, partner_name: null, partner_email: null, budget_share_minor: null, status: "pending" }),
+  sponsored_projects: () => ({ description: "", approved_at: null, approved_by: null }),
+  application_edits: () => ({}),
   social_reminder_prompts: (at) => ({ prompted_at: at, dismissed_at: null, dismissed_by: null }),
 };
 

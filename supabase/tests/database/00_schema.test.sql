@@ -38,7 +38,8 @@ select tables_are(
     'syndication_sends',
     'history_applications', 'history_reviews', 'history_reports',
     'peer_invitations', 'referral_links', 'referral_joins', 'directory_listings',
-    'share_kit_profiles', 'shares', 'social_reminder_prompts'
+    'share_kit_profiles', 'shares', 'social_reminder_prompts',
+    'application_partners', 'sponsored_projects', 'application_edits'
   ],
   'public schema has exactly the GMS tables'
 );

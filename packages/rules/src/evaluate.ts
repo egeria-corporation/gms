@@ -125,7 +125,8 @@ function walk(rule: Rule, ctx: RuleContext, results: RuleResult[], opts: Evaluat
   let text = explain(rule, label, outcome, actual);
   let because: Because = rule.explain ? "custom" : outcome === "pass" ? "met" : outcome === "fail" ? "not_met" : actual === undefined ? "unavailable" : "incomparable";
   // Met on what the organization said about itself: counts only when the funder accepts that.
-  if (selfReported && outcome === "pass" && opts.acceptSelfReported !== true) {
+  const trusted = (opts.trustedPaths ?? []).some((p) => rule.path === p || rule.path.startsWith(`${p}.`));
+  if (selfReported && outcome === "pass" && opts.acceptSelfReported !== true && !trusted) {
     outcome = "unknown";
     text = `${label}: needs review. Met on information the organization entered itself, which is not verified; found ${show(actual)}.`;
     because = "self_reported";

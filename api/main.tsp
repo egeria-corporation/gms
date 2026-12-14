@@ -28,6 +28,7 @@ import "./loops.tsp";
 import "./award-kit.tsp";
 import "./translations.tsp";
 import "./shares.tsp";
+import "./applicant-collaboration.tsp";
 
 using TypeSpec.Http;
 

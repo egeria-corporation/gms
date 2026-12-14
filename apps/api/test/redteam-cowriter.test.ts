@@ -328,6 +328,7 @@ function paramsFor(path: string, ids: Ids): { own: boolean; values: Record<strin
     slug: STARTER_ITEMS[0]!.slug,
     handle: "riverbend",
     workspaceId: WS_APPLICANT,
+    partnerId: NOWHERE,
   };
   const idFor = (own: boolean) => {
     if (outside) return own ? ids.oa : path.startsWith("/gms/outside-awards/") ? ids.awardedOa : ids.otherOa;

@@ -2533,5 +2533,19 @@
   "moment.withTheFunder": "Ya está con el financiador.",
   "moment.offered": "Hay una subvención lista.",
   "moment.executed": "El convenio está firmado.",
-  "moment.close": "Cerrar"
+  "moment.close": "Cerrar",
+  "coalition.title": "Personas en esta solicitud",
+  "coalition.meta": "Un colaborador puede editar las respuestas. Solo esta organización puede enviar o retirar.",
+  "coalition.sponsored": "Proyecto patrocinado de {sponsor}",
+  "coalition.waitingForSponsor": "En espera del patrocinador",
+  "coalition.approved": "El patrocinador aprobó",
+  "coalition.approve": "Aprobar como patrocinador",
+  "coalition.partners": "Socios",
+  "coalition.notConfirmed": "Sin confirmar",
+  "coalition.confirmed": "Confirmado",
+  "coalition.declined": "Rechazado",
+  "coalition.summary": "Resumen del proyecto",
+  "coalition.save": "Guardar este resumen",
+  "coalition.lastEditor": "Última edición de {name}",
+  "coalition.you": "usted"
 }

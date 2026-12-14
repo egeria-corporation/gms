@@ -265,7 +265,7 @@ export async function authorize(ctx: ServiceContext, need: Need): Promise<Servic
 
 export const SHARE_ROLES = ["viewer", "commenter", "reviewer", "editor"] as const;
 export type ShareRole = (typeof SHARE_ROLES)[number];
-export const SHARE_OBJECTS = ["program", "competition", "application", "award", "submission", "docket"] as const;
+export const SHARE_OBJECTS = ["program", "competition", "application", "award", "submission", "docket", "answer", "document"] as const;
 export type ShareObject = (typeof SHARE_OBJECTS)[number];
 const SHARE_RANK: Record<ShareRole, number> = { viewer: 1, commenter: 2, reviewer: 3, editor: 4 };
 
@@ -290,6 +290,9 @@ export async function shareAllows(
   const now = ctx.now().toISOString();
   const live = rows.filter((r) => !r.revoked_at && (!r.expires_at || r.expires_at > now) && (SHARE_RANK[r.role as ShareRole] ?? 0) >= SHARE_RANK[target.role]);
   if (!live.length) return false;
+  // A share the applicant owns is the grant. Consent is required when the owner is a funder.
+  const owner = await ctx.repos.table("workspaces").one({ id: ownerWorkspaceId });
+  if (owner?.kind === "applicant") return true;
   const needsConsent = target.objectType === "application" || target.objectType === "submission" || !!target.applicantWorkspaceId;
   if (!needsConsent) return true;
   let applicant = target.applicantWorkspaceId ?? null;
