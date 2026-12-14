@@ -37,4 +37,7 @@ regexes = [
   # mock mode (apps/web/src/mocks/awardSharing.ts)
   '''^7k2m9x4qp1ad$''',
   '''^3d8f2c6b9e1a$''',
+  # Published lottery vector. A fixed phrase, not a credential. The secrets job scans every branch
+  # it fetches, so this phrase has to be named here even though this branch does not use it.
+  '''^gms-lottery-v1$''',
 ]
