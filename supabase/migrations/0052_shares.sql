@@ -78,8 +78,10 @@ drop policy if exists threads_select on public.threads;
 drop policy if exists messages_select on public.messages;
 drop function if exists gms.can_see_thread(uuid, uuid, text);
 
--- Applicants never see 'funders'. The receiving funder's staff do only when a live share covers
--- the subject. Setup, a rubric, and a docket need no consent. An application or a submission does.
+-- Applicants never see 'funders'. Staff means an admin of a workspace, including an applicant
+-- workspace, so both sides of this visibility have to be funder workspaces. The receiving funder's
+-- staff see the thread only when a live share covers the subject. Setup, a rubric, and a docket
+-- need no consent. An application or a submission does.
 create function gms.can_see_thread(funder_ws uuid, applicant_ws uuid, visibility text, subject_type text default null, subject_id uuid default null)
 returns boolean language sql stable security definer set search_path = '' as $$
   select case visibility
@@ -87,17 +89,20 @@ returns boolean language sql stable security definer set search_path = '' as $$
     when 'funder_internal' then gms.is_staff(funder_ws)
     when 'applicant_internal' then gms.is_member(applicant_ws)
     when 'funders' then
-      gms.is_staff(funder_ws)
+      (
+        exists (select 1 from public.workspaces w where w.id = funder_ws and w.kind = 'funder')
+        and gms.is_staff(funder_ws)
+      )
       or (
         subject_id is not null
         and exists (
           select 1 from public.shares s
+          join public.workspaces gw on gw.id = s.grantee_workspace_id and gw.kind = 'funder'
           where s.owner_workspace_id = funder_ws
             and s.object_type = subject_type
             and s.object_id = subject_id
             and s.revoked_at is null
             and (s.expires_at is null or s.expires_at > pg_catalog.now())
-            and s.grantee_workspace_id is not null
             and gms.is_staff(s.grantee_workspace_id)
             and (
               s.object_type not in ('application', 'submission')
