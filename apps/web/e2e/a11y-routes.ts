@@ -146,6 +146,7 @@ export const ROUTES: Record<string, RouteCase[]> = {
   "/": [one("/", "signed-out")],
   "/f/:handle": [one("/f/riverbend", "signed-out")],
   "/f/:handle/o/:slug": [one("/f/riverbend/o/community-health-2027", "signed-out"), one("/f/riverbend/o/housing-stability-2027", "signed-out")],
+  "/f/:handle/o/:slug/draw": [one("/f/riverbend/o/community-health-2027/draw", "signed-out")],
   "/f/:handle/awards": [one("/f/riverbend/awards", "signed-out"), one(`${F}/settings/public-page`, "funder-admin", listAwards())],
   "/f/:handle/awards/:slug": [
     one(

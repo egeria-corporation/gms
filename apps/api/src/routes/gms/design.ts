@@ -12,6 +12,7 @@ import { created, ok, pageInfo, paginated } from "../../lib/errors.ts";
 import { bareUuid, uuidOf } from "../../lib/ids.ts";
 import { parse } from "../../lib/input.ts";
 import * as competitions from "../../services/competitions.ts";
+import * as draws from "../../services/draws.ts";
 import * as eligibility from "../../services/eligibility.ts";
 import * as forms from "../../services/forms.ts";
 import * as opportunities from "../../services/opportunities.ts";
@@ -102,6 +103,12 @@ designRoutes.put("/competitions/:id/rubric", async (c) => c.json(ok(await compet
 designRoutes.post("/competitions/:id/launch-check", async (c) => c.json(ok(await competitions.launchCheck(await svc(c), compId(c)))));
 designRoutes.post("/competitions/:id/open", async (c) => c.json(ok(await competitions.openCompetition(await svc(c), compId(c)))));
 designRoutes.post("/competitions/:id/close", async (c) => c.json(ok(await competitions.closeCompetition(await svc(c), compId(c)))));
+designRoutes.get("/competitions/:id/selection", async (c) => c.json(ok(await draws.getSelectionRules(await svc(c), compId(c), c.req.query("stage") ?? ""))));
+designRoutes.put("/competitions/:id/selection", async (c) => c.json(ok(await draws.saveSelection(await svc(c), compId(c), parse(draws.saveSelectionInput, await jsonBody(c))))));
+designRoutes.get("/competitions/:id/pool", async (c) => c.json(ok(await draws.previewPool(await svc(c), compId(c), c.req.query("stage") ?? ""))));
+designRoutes.post("/competitions/:id/draw", async (c) => c.json(ok(await draws.runDraw(await svc(c), compId(c), parse(draws.runDrawInput, await jsonBody(c))))));
+designRoutes.post("/competitions/:id/draw/correct", async (c) => c.json(ok(await draws.correctDraw(await svc(c), compId(c), parse(draws.correctDrawInput, await jsonBody(c))))));
+designRoutes.get("/competitions/:id/draw", async (c) => c.json(ok(await draws.getDraw(await svc(c), compId(c), c.req.query("stage") ?? ""))));
 
 // ---- forms ----
 designRoutes.get("/forms", async (c) => {

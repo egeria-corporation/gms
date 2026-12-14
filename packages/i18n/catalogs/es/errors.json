@@ -381,5 +381,15 @@
   "code.page_url_invalid": "Indique la dirección https de la página de su organización en LinkedIn, Facebook, Instagram, X, Bluesky o Threads.",
   "code.consent_needs_page": "Indique el enlace de su página antes de aceptar que la etiqueten.",
   "code.funder_only_setting": "Solo un financiador define la mención del comunicado de prensa y su descripción.",
+  "code.selection_rules_locked": "Las reglas del sorteo se bloquean cuando se abre la etapa.",
+  "code.not_a_lottery": "Esta etapa se decide por revisión.",
+  "code.beacon_missing": "La aleatoriedad pública de esta ronda aún no está disponible. El sorteo espera.",
+  "code.eligibility_unresolved": "Ejecutar el sorteo permanece desactivado mientras la elegibilidad de una solicitud es desconocida.",
+  "code.near_duplicates": "Confirme las solicitudes que comparten un nombre o un sitio web antes del sorteo.",
+  "code.rules_invalid": "Un sorteo necesita un número de subvenciones o un presupuesto.",
+  "code.draw_not_ready": "El sorteo espera a que se abra la etapa.",
+  "code.empty_pool": "No hay ninguna solicitud elegible y presentada en este sorteo.",
+  "code.commit_mismatch": "El compromiso guardado no coincide con el secreto.",
+  "code.not_selected": "Solo una solicitud seleccionada puede salir del sorteo.",
   "notFound.reminder": "No se encontró el recordatorio."
 }

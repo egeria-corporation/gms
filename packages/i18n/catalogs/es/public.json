@@ -1182,5 +1182,16 @@
   "join.funder.text": "Gestione sus propias convocatorias y revisiones junto con {name}, en su propio espacio de trabajo de financiador.",
   "join.funder.start": "Configurar un espacio de trabajo de financiador",
   "join.free": "Gratuito para financiadores y solicitantes. Su espacio de trabajo es solo suyo: nada de lo que contiene se comparte a menos que usted lo comparta.",
-  "partnersModeration.publicPageOf": "Abrir la página pública de {name}"
+  "partnersModeration.publicPageOf": "Abrir la página pública de {name}",
+  "draw.heading": "Comprobar este sorteo",
+  "draw.lede": "El orden sale de un compromiso publicado y de una aleatoriedad pública. Repita los mismos pasos para ver si coincide.",
+  "draw.check": "Comprobar este sorteo",
+  "draw.matches": "Coincide",
+  "draw.doesNotMatch": "No coincide",
+  "draw.waiting": "En espera de la aleatoriedad pública",
+  "draw.noNames": "Los nombres de las organizaciones no aparecen en esta página.",
+  "draw.yourPosition": "Su posición es {position}.",
+  "draw.selected": "Seleccionada",
+  "draw.alternate": "Suplente",
+  "draw.notDrawn": "No seleccionada"
 }

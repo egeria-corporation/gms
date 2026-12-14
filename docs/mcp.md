@@ -40,6 +40,7 @@ Some actions need a person. When an agent calls a gated tool, nothing happens ye
 | `submit_application` | Gated | With an explicit `approvals:bypass` grant |
 | `send_communication` | Gated | With an explicit `approvals:bypass` grant |
 | `decline_application` | Gated | With an explicit `approvals:bypass` grant |
+| `run_draw` | Gated | **Never** |
 | `release_tranche` | Gated | **Never** |
 | `sign_agreement` | Gated | **Never** |
 | `accept_award` | Gated | **Never** |
@@ -114,6 +115,10 @@ Some actions need a person. When an agent calls a gated tool, nothing happens ye
 | `get_coi_policy` | `reviews:read` | — | Get the conflict-of-interest policy reviewers sign for a competition, and whether the person this token acts for has signed it. No tool signs it. |
 | `get_conflicts_register` | `reviews:read` | — | Get a competition's conflicts register: who signed and when, the conflicts declared, every recusal with its reason. Program staff only. |
 | `propose_decision` | `decisions:write` | — | Propose (not commit) decisions for applications. Proposals appear in the panel view. |
+| `get_selection_rules` | `competitions:read` | — | How a stage is decided, and the rules that lock when the stage opens. |
+| `preview_pool` | `competitions:read` | — | Who would be in a lottery. Unknown eligibility and near-duplicates are named. Nothing is drawn. |
+| `run_draw` | `decisions:write` | Always a person | Run a stage's lottery once and propose draft decisions. A second call returns the first result. There is no public verify tool. |
+| `get_draw` | `competitions:read` | — | The public commit, the beacon and the result. |
 | `commit_decisions` | `decisions:write` | Approval | Commit proposed decisions: creates awards in offered, queues letters. Refused when the program would be over-allocated. |
 | `list_awards` | `awards:read` | — | List awards by status, program or recipient. |
 | `get_award` | `awards:read` | — | Get one award: lifecycle status, funding (disbursed amount is read from Passport), dates and conditions. |

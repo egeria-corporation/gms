@@ -5,7 +5,7 @@
 import { DEFAULT_LOCALE, emailDate, emailT, type EmailKey, type Locale } from "./i18n.ts";
 import { renderTemplate, templateFields, type MergeFields, type RenderedEmail } from "./render.ts";
 
-export const TEMPLATE_KINDS = ["acknowledgment", "revision_request", "decline", "award_agreement", "report_reminder", "payment_sent"] as const;
+export const TEMPLATE_KINDS = ["acknowledgment", "revision_request", "decline", "award_agreement", "report_reminder", "payment_sent", "drawn", "alternate", "not_drawn"] as const;
 export type TemplateKind = (typeof TEMPLATE_KINDS)[number];
 
 export interface EmailTemplate {
@@ -24,6 +24,9 @@ const LETTER: Record<TemplateKind, { name: string; subject: EmailKey; body: Emai
   award_agreement: { name: "Award and agreement", subject: "letter.awardAgreement.subject", body: "letter.awardAgreement.body" },
   report_reminder: { name: "Report reminder", subject: "letter.reportReminder.subject", body: "letter.reportReminder.body" },
   payment_sent: { name: "Payment sent", subject: "letter.paymentSent.subject", body: "letter.paymentSent.body" },
+  drawn: { name: "Drawn", subject: "letter.drawn.subject", body: "letter.drawn.body" },
+  alternate: { name: "Alternate", subject: "letter.alternate.subject", body: "letter.alternate.body" },
+  not_drawn: { name: "Not drawn", subject: "letter.notDrawn.subject", body: "letter.notDrawn.body" },
 };
 
 /**

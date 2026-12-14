@@ -6,7 +6,8 @@
 import type { Locale } from "@gms/i18n";
 import { validateFormDefinition, testFill, type FormDefinition, type JsonObject } from "@gms/forms";
 import { evaluate, parseRules } from "@gms/rules";
-import { ApiError, type GmsApi, type Me, type MeWorkspace, type Workspace } from "../api/client.ts";
+import { draw } from "@gms/selection";
+import { ApiError, type GmsApi, type Me, type MeWorkspace, type PublicDraw, type Workspace } from "../api/client.ts";
 import type {
   Checklist,
   ChecklistItem,
@@ -86,6 +87,36 @@ const EMPTY_FORM: Pick<FormRecord, "jsonSchema" | "uiSchema" | "mappingFromCommo
 };
 
 /** In-browser implementation of the API port, backed by fixtures. */
+const DRAW_SECRET = "gms-lottery-v1";
+const DRAW_BEACON = "0102030405060708090a0b0c0d0e0f10";
+const DRAW_ENTRIES = [
+  { id: "app_a", weight: 1, stratum: "east", amountMinor: 100 },
+  { id: "app_b", weight: 1, stratum: "east", amountMinor: 100 },
+  { id: "app_c", weight: 2, stratum: "west", amountMinor: 50 },
+  { id: "app_d", weight: 1, amountMinor: 500 },
+  { id: "app_e", weight: 1, stratum: "west", amountMinor: 40 },
+];
+const DRAW_RULES = { slots: 3, budgetMinor: 200, strata: [{ key: "east", slots: 1 }, { key: "west", slots: 1 }], alternates: 1 };
+
+/** A finished Riverbend draw. The result is the same order `draw` returns, so Check this draw reads Matches. */
+async function fixtureDraw(): Promise<PublicDraw> {
+  const result = await draw(DRAW_ENTRIES, DRAW_RULES, DRAW_SECRET, DRAW_BEACON);
+  return {
+    stage: "loi",
+    method: "lottery",
+    rules: DRAW_RULES,
+    commit: result.commit,
+    beaconRound: 7_123_286,
+    beacon: DRAW_BEACON,
+    secret: DRAW_SECRET,
+    entries: DRAW_ENTRIES,
+    poolHash: result.poolHash,
+    result: { ordered: result.ordered, selected: result.selected, alternates: result.alternates, rest: result.rest },
+    waiting: null,
+    yours: null,
+  };
+}
+
 export function createMockApi(opts: MockApiOptions): GmsApi {
   const fixtureMemberships = opts.memberships ?? MOCK_MEMBERSHIPS;
   // A person signing in with an address at newcomer.example has no workspaces yet: the first-run
@@ -292,6 +323,19 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
         commonGrants: { id: bare, title: opp.title, description: opp.description, status: { value: opp.status }, funding: opp.funding, keyDates: opp.keyDates },
         links: { json: `/common-grants/opportunities/${bare}`, page: `/f/${handle}/o/${slug}` },
       });
+    },
+    async publicDraw(handle) {
+      if (handle !== "riverbend") throw notFound("Draw");
+      return fixtureDraw();
+    },
+    async selectionRules(_competitionId, stage) {
+      return { stage, method: "review", locked: false, alternates: 0 };
+    },
+    async saveSelection(_competitionId, input) {
+      return { stage: input.stage, method: input.selection.method, locked: false, ...(input.selection.slots !== undefined ? { slots: input.selection.slots } : {}), alternates: input.selection.alternates ?? 0 };
+    },
+    async runSelectionDraw() {
+      return { result: null };
     },
     async publicEmbed(handle, slug) {
       const w = publicFunderData(handle);

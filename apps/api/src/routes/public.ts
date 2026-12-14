@@ -8,6 +8,7 @@ import type { AppEnv } from "../app.ts";
 import { authenticate } from "../auth/middleware.ts";
 import { ApiError, notFound, ok, pageInfo, paginated } from "../lib/errors.ts";
 import { isUuid } from "@gms/db";
+import * as draws from "../services/draws.ts";
 import * as pub from "../services/public.ts";
 import { BADGE_TTL_SECONDS, badgeFor } from "../services/award-sharing.ts";
 import { cgSearchOpportunities } from "../services/search.ts";
@@ -61,6 +62,11 @@ const edge = (c: C) => c.header("Cache-Control", "public, max-age=60, s-maxage=3
 publicPages.get("/funders/:handle", async (c) => {
   edge(c);
   return c.json(ok(await pub.funderPage(publicCtx(c), c.req.param("handle"))));
+});
+publicPages.get("/funders/:handle/opportunities/:slug/draw", async (c) => {
+  edge(c);
+  const who = c.req.header("Authorization") ? await viewer(c) : null;
+  return c.json(ok(await draws.publicDraw(publicCtx(c), c.req.param("handle"), c.req.param("slug"), c.req.query("stage"), who?.workspaceId ?? null)));
 });
 publicPages.get("/funders/:handle/opportunities/:slug", async (c) => {
   edge(c);

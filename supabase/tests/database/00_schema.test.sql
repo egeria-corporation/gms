@@ -38,7 +38,8 @@ select tables_are(
     'syndication_sends',
     'history_applications', 'history_reviews', 'history_reports',
     'peer_invitations', 'referral_links', 'referral_joins', 'directory_listings',
-    'share_kit_profiles', 'social_reminder_prompts'
+    'share_kit_profiles', 'social_reminder_prompts',
+    'selection_draws'
   ],
   'public schema has exactly the GMS tables'
 );
@@ -89,7 +90,7 @@ select is_empty(
        and table_name in ('passport_links', 'invitations', 'api_clients', 'oauth_clients_dynamic', 'oauth_grants', 'oauth_codes',
                           'oauth_refresh_tokens', 'custom_mcp_servers', 'webhook_subscriptions', 'webhook_deliveries',
                           'inbound_events', 'ledger_archives', 'reminder_sends', 'connector_accounts', 'passport_second_steps', 'passport_account_links', 'passport_link_requests',
-                          'award_invitations', 'award_invitation_sends', 'calendar_feeds', 'application_summaries') $$,
+                          'award_invitations', 'award_invitation_sends', 'calendar_feeds', 'application_summaries', 'selection_draws') $$,
   'tables holding secrets or OAuth state are not granted to authenticated'
 );
 select is_empty(

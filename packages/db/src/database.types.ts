@@ -3807,6 +3807,63 @@ export type Database = {
         };
         Relationships: [];
       };
+      selection_draws: {
+        Row: {
+          announce_at: string | null;
+          beacon_randomness: string | null;
+          beacon_round: number;
+          commit: string;
+          competition_id: string;
+          corrections: Json;
+          created_at: string;
+          id: string;
+          pool_hash: string | null;
+          pool_ids: string[];
+          result: Json | null;
+          rules: Json;
+          secret_enc: string;
+          stage_key: string;
+          updated_at: string;
+          workspace_id: string;
+        };
+        Insert: {
+          announce_at?: string | null;
+          beacon_randomness?: string | null;
+          beacon_round: number;
+          commit: string;
+          competition_id: string;
+          corrections?: Json;
+          created_at?: string;
+          id?: string;
+          pool_hash?: string | null;
+          pool_ids?: string[];
+          result?: Json | null;
+          rules: Json;
+          secret_enc: string;
+          stage_key: string;
+          updated_at?: string;
+          workspace_id: string;
+        };
+        Update: {
+          announce_at?: string | null;
+          beacon_randomness?: string | null;
+          beacon_round?: number;
+          commit?: string;
+          competition_id?: string;
+          corrections?: Json;
+          created_at?: string;
+          id?: string;
+          pool_hash?: string | null;
+          pool_ids?: string[];
+          result?: Json | null;
+          rules?: Json;
+          secret_enc?: string;
+          stage_key?: string;
+          updated_at?: string;
+          workspace_id?: string;
+        };
+        Relationships: [];
+      };
       share_kit_profiles: {
         Row: {
           consented_at: string | null;
@@ -4616,4 +4673,4 @@ export type Tables<T extends TableName> = PublicTables[T]["Row"];
 export type TablesInsert<T extends TableName> = PublicTables[T]["Insert"];
 export type TablesUpdate<T extends TableName> = PublicTables[T]["Update"];
 
-export const TABLE_NAMES = ["agreements","alert_deliveries","alert_subscriptions","amendments","answers","api_clients","application_events","application_summaries","applications","approvals","assist_calls","award_invitation_sends","award_invitations","awards","bank_transactions","budgets","calendar_feeds","calendar_links","coi_policies","coi_signatures","competitions","connector_accounts","consents","consulting_requests","custom_mcp_servers","decisions","digest_sends","digest_subscriptions","directory_listings","discover_saved","documents","form_responses","forms","funder_records","funds","gallery_items","gallery_submissions","grantee_records","history_applications","history_reports","history_reviews","import_mappings","import_rows","import_runs","inbound_events","invitations","ledger_archives","ledger_events","mcp_connections","messages","oauth_clients_dynamic","oauth_codes","oauth_grants","oauth_refresh_tokens","opportunities","org_change_inbox","outside_answers","outside_applications","outside_obligation_series","outside_obligations","outside_questions","package_sends","passport_account_links","passport_link_requests","passport_links","passport_second_steps","payment_schedules","peer_invitations","programs","referral_joins","referral_links","reminder_sends","report_files","report_schedules","report_views","requirements","review_assignments","reviews","rubrics","share_kit_profiles","social_accounts","social_posts","social_profiles","social_reminder_prompts","submissions","syndication_sends","tasks","templates","threads","tranches","user_preferences","webhook_deliveries","webhook_subscriptions","workspace_creation_counts","workspace_members","workspace_sso_domains","workspaces"] as const satisfies readonly TableName[];
+export const TABLE_NAMES = ["agreements","alert_deliveries","alert_subscriptions","amendments","answers","api_clients","application_events","application_summaries","applications","approvals","assist_calls","award_invitation_sends","award_invitations","awards","bank_transactions","budgets","calendar_feeds","calendar_links","coi_policies","coi_signatures","competitions","connector_accounts","consents","consulting_requests","custom_mcp_servers","decisions","digest_sends","digest_subscriptions","directory_listings","discover_saved","documents","form_responses","forms","funder_records","funds","gallery_items","gallery_submissions","grantee_records","history_applications","history_reports","history_reviews","import_mappings","import_rows","import_runs","inbound_events","invitations","ledger_archives","ledger_events","mcp_connections","messages","oauth_clients_dynamic","oauth_codes","oauth_grants","oauth_refresh_tokens","opportunities","org_change_inbox","outside_answers","outside_applications","outside_obligation_series","outside_obligations","outside_questions","package_sends","passport_account_links","passport_link_requests","passport_links","passport_second_steps","payment_schedules","peer_invitations","programs","referral_joins","referral_links","reminder_sends","report_files","report_schedules","report_views","requirements","review_assignments","reviews","selection_draws","rubrics","share_kit_profiles","social_accounts","social_posts","social_profiles","social_reminder_prompts","submissions","syndication_sends","tasks","templates","threads","tranches","user_preferences","webhook_deliveries","webhook_subscriptions","workspace_creation_counts","workspace_members","workspace_sso_domains","workspaces"] as const satisfies readonly TableName[];
