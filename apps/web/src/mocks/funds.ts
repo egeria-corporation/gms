@@ -67,7 +67,7 @@ function totals(f: MockFund, programs: Program[]): Fund["totals"] {
 }
 
 /** The fund API in the browser, plus the mock API's own reads narrowed to a fund advisor's funds. */
-export function createMockFundsApi(ctx: MockFundsContext, base: Omit<GmsApi, keyof FundsApi>): FundsApi & Pick<GmsApi, "listPrograms" | "createProgram" | "updateProgram" | "listOpportunities" | "listCompetitions" | "listAwards" | "publicFunder" | "publicOpportunity"> {
+export function createMockFundsApi(ctx: MockFundsContext, base: Pick<GmsApi, "createInvitation" | "listPrograms" | "createProgram" | "updateProgram" | "listOpportunities" | "listCompetitions" | "listAwards" | "publicFunder" | "publicOpportunity">): FundsApi & Pick<GmsApi, "listPrograms" | "createProgram" | "updateProgram" | "listOpportunities" | "listCompetitions" | "listAwards" | "publicFunder" | "publicOpportunity"> {
   const now = ctx.now;
   const view = (w: WorkspaceData, f: MockFund): Fund => {
     const d = fundsOf(w, now());

@@ -92,6 +92,8 @@ const PERSONAL_ROUTES = new Set([
   "post /gms/award-invitations/lookup",
   "post /gms/award-invitations/accept",
   "post /gms/award-invitations/decline",
+  // Binding an email share is the person's own link. A sample token is refused before it names a record.
+  "post /gms/shares/accept",
   "delete /gms/workspaces/{id}/members/me",
   "get /gms/config",
   "get /gms/mcp-connections",

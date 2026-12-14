@@ -37,6 +37,7 @@ import * as openData from "./open-data.ts";
 import * as opportunities from "./opportunities.ts";
 import * as outside from "./outside.ts";
 import * as sendPackage from "./send-package.ts";
+import * as shares from "./shares.ts";
 import * as syndication from "./syndication.ts";
 import * as org from "./organization.ts";
 import * as payments from "./payments.ts";
@@ -392,6 +393,11 @@ const IMPLEMENTED: Impl = {
   // ---- funder: the template gallery (reads only) ----
   searchGallery: (ctx, i) => gallery.searchGalleryAsMember(ctx, { ...(i.kind ? { kind: i.kind } : {}), ...(i.tag ? { tag: i.tag } : {}), ...(i.q ? { q: i.q } : {}) }, paged(i)),
   getGalleryItem: (ctx, i) => gallery.getGalleryItemAsMember(ctx, i.slug),
+  listShares: (ctx) => shares.listShares(ctx),
+  createShare: (ctx, i) => shares.createShare(ctx, input(shares.createShareInput, i)),
+  revokeShare: (ctx, i) => shares.revokeShare(ctx, bareUuid(i.shareId, "Share")),
+  requestApplicantConsentForShare: (ctx, i) => shares.requestApplicantConsent(ctx, bareUuid(i.shareId, "Share")),
+  referApplication: (ctx, i) => shares.referApplication(ctx, input(shares.referInput, i)),
 };
 
 export const IMPLEMENTED_SERVICES: readonly string[] = Object.keys(IMPLEMENTED);

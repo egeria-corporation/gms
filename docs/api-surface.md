@@ -679,3 +679,21 @@ says which connected apps this server offers (`available.slack`, `googleCalendar
 | `POST /gms/translations/forms/{id}/draft`, `POST /gms/translations/opportunities/{id}/draft` | Implemented | `assist` with `forms:write` / `opportunities:write`, funders. The assistant's drafts of missing or stale texts; saves nothing; one call against the monthly quota (agents may draft) |
 | `GET /gms/public/funders/{handle}/opportunities/{slug}` | Changed | Title, summary and eligibility in the reader's language (`?lang=`, cookie, `Accept-Language`); `opportunity.language` and `opportunity.translations`; `Vary: Accept-Language, Cookie` |
 
+### Sharing with another funder (`docs/sharing.md`)
+
+| Route | Status | Notes |
+|---|---|---|
+| `GET /gms/shares`, `GET /gms/shares/{id}` | Implemented | The caller's shares. An application or submission returns no record until a live `funder_share` consent names the applicant and the receiving funder |
+| `POST /gms/shares` | Implemented | One record, one role, a workspace or an email. Reviewer is competition-only. A person; an agent waits for approval (`create_share`) |
+| `POST /gms/shares/refer` | Implemented | An application share that grants nothing until the applicant consents (`refer_application`) |
+| `POST /gms/shares/{id}/consent-request` | Implemented | Asks the applicant. The share still grants nothing (`request_applicant_consent_for_share`) |
+| `POST /gms/shares/{id}/consent` | Implemented | The applicant grants `funder_share` for the receiving funder |
+| `POST /gms/shares/{id}/revoke`, `POST /gms/shares/{id}/leave` | Implemented | The owner revokes; the receiver leaves. Either ends the share |
+| `POST /gms/shares/accept` | Implemented | The invited address signs in and binds the share to a funder workspace they admin |
+| `POST /gms/shares/{id}/copy` | Implemented | Copies forms, the rubric, rules, and letters. Copies no applications |
+| `POST /gms/shares/link-awards` | Implemented | A viewer share each way. Writes no payment |
+| `POST /gms/shares/{id}/assign-reviewer` | Implemented | Assigns a person from the receiving funder to one submitted application |
+| `POST /gms/shares/{id}/comment` | Implemented | A `funders` thread. Applicants cannot read it |
+
+Webhook events: `share.created`, `share.revoked`, `share.consent_requested`, `share.consent_granted`, `application.referred`.
+

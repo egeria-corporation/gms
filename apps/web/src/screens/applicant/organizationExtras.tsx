@@ -243,7 +243,7 @@ export const canRead = (c: Consent): string => {
   const words = [...new Set(c.scopes.map(scopeWord))];
   return words.length ? words.join(", ") : t("organizationExtras.scope.profileLevel");
 };
-export const grantedVia = (c: Consent): string => `${c.basis === "application" ? t("organizationExtras.via.application") : c.basis === "shared_submission" ? t("organizationExtras.via.sharedReport") : t("organizationExtras.via.passport")} · ${formatDate(c.grantedAt)}`;
+export const grantedVia = (c: Consent): string => `${c.basis === "application" ? t("organizationExtras.via.application") : c.basis === "shared_submission" ? t("organizationExtras.via.sharedReport") : (c.basis as string) === "funder_share" ? t("organizationExtras.via.funderShare") : t("organizationExtras.via.passport")} · ${formatDate(c.grantedAt)}`;
 
 export function AccessCard({ consents, base, onChanged }: { consents: Consent[]; base: string; onChanged: () => void }) {
   const revoke = useApplicantMutation((api, id: string) => api.revokeConsent(id));

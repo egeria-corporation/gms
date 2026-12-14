@@ -178,6 +178,7 @@ const DEFAULTS: Partial<Record<TableName, (at: string) => AnyRow>> = {
   directory_listings: (at) => ({ status: "pending", submitted_at: at, decided_by: null, decided_at: null, decision_reason: null, withdrawn_at: null }),
   // 0048: share-kit settings and the "Two weeks left" prompt.
   share_kit_profiles: () => ({ page_url: null, tag_consent: false, consented_at: null, consented_by: null, credit_wording: "funded_by", standard_description: null, updated_by: null }),
+  shares: () => ({ grantee_workspace_id: null, grantee_email: null, expires_at: null, revoked_at: null, consent_id: null, token_hash: null, created_by: null }),
   social_reminder_prompts: (at) => ({ prompted_at: at, dismissed_at: null, dismissed_by: null }),
 };
 
@@ -236,6 +237,7 @@ const UNIQUE: Partial<Record<TableName, { columns: string[]; whereNull?: string;
   referral_joins: [{ columns: ["joined_workspace_id"] }],
   directory_listings: [{ columns: ["workspace_id"] }],
   share_kit_profiles: [{ columns: ["workspace_id"] }],
+  shares: [{ columns: ["token_hash"], whereNotNull: "token_hash" }],
   social_reminder_prompts: [{ columns: ["opportunity_id"] }],
   // `funder_records (workspace_id, lower(btrim(name)))` and `outside_applications (workspace_id,
   // source_ref) where source = 'opengrants'` are checked by the services before writing.

@@ -48,6 +48,7 @@ import { createHttpFunderMoneyApi, type FunderMoneyApi } from "./funderMoney.ts"
 import { createHttpFunderFullApi, type FunderFullApi } from "./funderFull.ts";
 import { createHttpDirectAwardsApi, type DirectAwardsApi } from "./directAwards.ts";
 import { createHttpFundsApi, type FundsApi } from "./funds.ts";
+import { createHttpSharesApi, type SharesApi } from "./shares.ts";
 
 export type WorkspaceKind = "funder" | "applicant";
 
@@ -91,7 +92,7 @@ export interface Workspace {
   pendingApprovals: number;
 }
 
-export interface GmsApi extends FunderApi, FunderMoneyApi, FunderFullApi, DirectAwardsApi, FundsApi {
+export interface GmsApi extends FunderApi, FunderMoneyApi, FunderFullApi, DirectAwardsApi, FundsApi, SharesApi {
   me(): Promise<Me>;
   /** Save the signed-in person's language; null clears it. */
   savePreferences(input: { locale: Locale | null }): Promise<{ locale: Locale | null }>;
@@ -324,6 +325,7 @@ export function createHttpApi(opts: HttpApiOptions): GmsApi & { http: Client<pat
     ...createHttpFunderFullApi({ baseUrl: opts.baseUrl, fetch: opts.fetch, token: opts.token, workspaceId: () => workspaceId, fail: (status, message, errors) => new ApiError(status, message, errors) }),
     ...createHttpDirectAwardsApi({ baseUrl: opts.baseUrl, fetch: opts.fetch, token: opts.token, workspaceId: () => workspaceId, fail: (status, message, errors) => new ApiError(status, message, errors) }),
     ...createHttpFundsApi({ baseUrl: opts.baseUrl, fetch: opts.fetch, token: opts.token, workspaceId: () => workspaceId, fail: (status, message, errors) => new ApiError(status, message, errors) }),
+    ...createHttpSharesApi({ baseUrl: opts.baseUrl, fetch: opts.fetch, token: opts.token, workspaceId: () => workspaceId, fail: (status, message, errors) => new ApiError(status, message, errors) }),
     me,
     savePreferences,
     claimPassportSecondStep,

@@ -82,6 +82,10 @@ const ROWS: readonly Row[] = [
   r("POST", "/gms/outside-obligations/:id/submit", "record_report_submission"),
   r("POST", "/gms/outside-applications/:id/close-out", "close_out_award"),
   r("POST", "/gms/outside-applications/:id/next-cycle-alert", "alert_on_next_cycle"),
+  r("POST", "/gms/shares", "create_share"),
+  r("POST", "/gms/shares/:id/revoke", "revoke_share"),
+  r("POST", "/gms/shares/:id/consent-request", "request_applicant_consent_for_share"),
+  r("POST", "/gms/shares/refer", "refer_application"),
 ];
 
 /** The MCP tool a REST call stands for, or null for reads and routes no tool covers. */

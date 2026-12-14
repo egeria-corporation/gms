@@ -28,9 +28,9 @@ const threadView = (t: Thread, messages: Row<"messages">[]) => ({
   updatedAt: t.updated_at,
 });
 
-/** May this workspace see the thread? Shared: either party. Internal: the side that owns it. */
+/** May this workspace see the thread? Shared: either party. Internal: the side that owns it. A funders thread is between funders; applicants never see it. */
 function canSee(t: Thread, ws: ServiceWorkspace): boolean {
-  if (ws.kind === "funder") return t.funder_workspace_id === ws.id && (t.visibility === "shared" || t.visibility === "funder_internal");
+  if (ws.kind === "funder") return t.funder_workspace_id === ws.id && (t.visibility === "shared" || t.visibility === "funder_internal" || t.visibility === "funders");
   return t.applicant_workspace_id === ws.id && (t.visibility === "shared" || t.visibility === "applicant_internal");
 }
 

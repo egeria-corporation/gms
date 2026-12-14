@@ -62,6 +62,7 @@ const GalleryItem = publicScreen(() => import("../screens/public/GalleryItem.tsx
 const GalleryModeration = publicScreen(() => import("../screens/public/GalleryModeration.tsx"));
 const FDashboard = lazy(() => import("../screens/funder/Dashboard.tsx"));
 const FPrograms = lazy(() => import("../screens/funder/Programs.tsx"));
+const FSharing = lazy(() => import("../screens/funder/Sharing.tsx"));
 const FOpportunityBuilder = lazy(() => import("../screens/funder/OpportunityBuilder.tsx"));
 const FFormBuilder = lazy(() => import("../screens/funder/FormBuilder.tsx"));
 const FCompetition = lazy(() => import("../screens/funder/Competition.tsx"));
@@ -342,6 +343,7 @@ function AppRoutes() {
 
             {/* Funder workspace */}
             <Route path="programs" element={f(<FPrograms />)} />
+            <Route path="sharing" element={f(<FSharing />)} />
             <Route path="programs/:programId" element={f(<FPrograms />)} />
             <Route path="opportunities" element={f(<FOpportunities />)} />
             <Route path="opportunities/new" element={f(<FOpportunityBuilder />)} />
