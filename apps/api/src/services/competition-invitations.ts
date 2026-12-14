@@ -194,11 +194,19 @@ async function sendMail(ctx: ServiceContext, row: Invite, token: string, callTit
   return true;
 }
 
-export async function inviteToCompetition(ctx: ServiceContext, competitionId: string, input: z.output<typeof inviteInput>, origin: { address: string | null } = { address: null }) {
+/**
+ * Staff of the funder that owns this competition, and a person. Called before the body is read, so
+ * someone who cannot invite is refused even when the body is not valid.
+ */
+export async function gateCompetitionInvite(ctx: ServiceContext, competitionId: string) {
   requireApproval(ctx, "Inviting an organization to apply");
-  const ws = await authorize(ctx, { scope: "competitions:write", kind: "funder", roles: ["admin", "program_officer"] });
+  await authorize(ctx, { scope: "competitions:write", kind: "funder", roles: ["admin", "program_officer"] });
   if (!ctx.actor.userId) throw forbidden("person_required", "A signed-in person sends an invitation");
-  const { competition, opportunity } = await competitionInWorkspace(ctx, competitionId);
+  return competitionInWorkspace(ctx, competitionId);
+}
+
+export async function inviteToCompetition(ctx: ServiceContext, competitionId: string, input: z.output<typeof inviteInput>, origin: { address: string | null } = { address: null }) {
+  const { ws, competition, opportunity } = await gateCompetitionInvite(ctx, competitionId);
   if (input.applicantWorkspaceId) {
     const applicant = await ctx.repos.table("workspaces").one({ id: input.applicantWorkspaceId, kind: "applicant" });
     if (!applicant) throw new ApiError(422, "unknown_applicant", "That workspace is not an applicant workspace.");

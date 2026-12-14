@@ -107,8 +107,10 @@ designRoutes.post("/competitions/:id/close", async (c) => c.json(ok(await compet
 designRoutes.get("/competitions/:id/invitations", async (c) => c.json(ok(await invitations.listCompetitionInvitations(await svc(c), compId(c)))));
 designRoutes.get("/competitions/:id/invitees", async (c) => c.json(ok(await invitations.suggestInvitees(await svc(c), compId(c)))));
 designRoutes.post("/competitions/:id/invitations", async (c) => {
+  const ctx = await svc(c);
+  await invitations.gateCompetitionInvite(ctx, compId(c));
   const origin = { address: addressKey((name) => c.req.header(name), c.env.TRUSTED_PROXY === "true") };
-  return c.json(created(await invitations.inviteToCompetition(await svc(c), compId(c), parse(invitations.inviteInput, await jsonBody(c)), origin)), 201);
+  return c.json(created(await invitations.inviteToCompetition(ctx, compId(c), parse(invitations.inviteInput, await jsonBody(c)), origin)), 201);
 });
 designRoutes.post("/competition-invitations/:id/resend", async (c) => {
   const origin = { address: addressKey((name) => c.req.header(name), c.env.TRUSTED_PROXY === "true") };
