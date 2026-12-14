@@ -13,7 +13,7 @@ import { EmbedCard } from "../public/EmbedWidget.tsx";
 import { t } from "./i18n.ts";
 import { usePublicMessages } from "../../i18n/index.tsx";
 
-export function EmbedPanel({ handle, funderName, opportunity, listed, taking }: { handle: string; funderName: string; opportunity: Opportunity | undefined; listed: boolean; taking: boolean }) {
+export function EmbedPanel({ handle, funderName, opportunity, listed, taking, held = null }: { handle: string; funderName: string; opportunity: Opportunity | undefined; listed: boolean; taking: boolean; held?: string | null }) {
   // The preview is the public widget's card (screens/public/EmbedWidget.tsx); OpportunityBuilder loads its messages with the screen.
   usePublicMessages();
   const [resize, setResize] = useState(false);
@@ -36,8 +36,8 @@ export function EmbedPanel({ handle, funderName, opportunity, listed, taking }: 
       </div>
       <div className="card-b u-display-flex u-flex-direction-column u-gap-sp-3">
         {!live ? (
-          <Notice tone="neu" title={t("embedPanel.publishToEmbed")}>
-            {t("embedPanel.theWidgetShowsWhat")}
+          <Notice tone="neu" title={held ?? t("embedPanel.publishToEmbed")}>
+            {held ? undefined : t("embedPanel.theWidgetShowsWhat")}
           </Notice>
         ) : (
           <>

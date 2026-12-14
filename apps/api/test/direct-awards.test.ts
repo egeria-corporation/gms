@@ -656,7 +656,8 @@ describe("over MCP", () => {
   it("no agent tool accepts or declines on the grantee's behalf", async () => {
     const res = await h.request("/mcp", { method: "POST", headers: { Authorization: `Bearer ${await h.forge({ sub: USER_GRANTEE, client_id: CLIENT_AGENT, scope: "awards:read awards:write", [WORKSPACE_CLAIM]: WS_APPLICANT, jti: "tok-mcp-grantee" })}`, "Content-Type": "application/json", Accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) });
     const names = ((await res.json()) as { result: { tools: { name: string }[] } }).result.tools.map((t) => t.name);
-    expect(names.filter((n) => /invitation|claim|direct/.test(n))).toEqual([]);
+    // Listing a competition invitation is a read. Accepting one stays in the web app; no tool accepts or declines for the grantee.
+    expect(names.filter((n) => /invitation|claim|direct/.test(n))).toEqual(["list_my_invitations"]);
   });
 });
 

@@ -231,10 +231,14 @@ migration-request tool either (the switch pages' "Request a free migration" is a
 | `adapt_answer` | `assist` | — | Draft an adaptation of a library answer to a question and its limits. Returns a draft; saves nothing. |
 | `list_messages` | `messages:read` | — | List message threads with funders, or the messages of one thread. |
 | `reply` | `messages:write` | — | Reply in a thread shared with a funder. |
+| `list_competition_invitations` | `competitions:read` | — | List invitations to apply to one competition. A fund advisor sees only competitions in their funds. |
+| `invite_to_competition` | `competitions:write` | Approval for an agent | Invite an organization by email or applicant workspace. A person does this in the app; an agent waits for approval. |
+| `revoke_competition_invitation` | `competitions:write` | — | Revoke an invitation before the organization submits. After submission the invitation stays. |
+| `list_my_invitations` | `applications:read` | — | Calls this workspace was invited to apply to. |
 | `get_approval` | any | — | Get the status of an approval request created by a gated tool: pending, approved, rejected, executed (with the result) or failed. |
 
 `send_communication` is not in the build spec's tool list but is on its gate list, so it is declared
-as a funder tool.
+as a funder tool. `get_opportunity` includes `visibility` and `applyAccess`.
 
 Errors use one shape: `{ code, message, issues? }` with `code` one of `unknown_tool`, `wrong_side`,
 `insufficient_scope`, `invalid_input`, `rate_limited`, `not_found`, `forbidden`, `conflict`,

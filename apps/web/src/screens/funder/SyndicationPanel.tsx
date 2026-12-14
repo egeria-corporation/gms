@@ -197,7 +197,7 @@ function Pnd({ s, opportunityId, onSent }: { s: Syndication; opportunityId: stri
   );
 }
 
-export function SyndicationPanel({ opportunity }: { opportunity: Opportunity }) {
+export function SyndicationPanel({ opportunity, held = null }: { opportunity: Opportunity; held?: string | null }) {
   useFunderMessages();
   const q = useSyndicationQuery((api) => api.get(opportunity.id), [opportunity.id, opportunity.updatedAt, opportunity.status, opportunity.published]);
   const feeds = useSyndicationMutation((api, on: boolean) => api.setFeeds(opportunity.id, on));
@@ -214,9 +214,10 @@ export function SyndicationPanel({ opportunity }: { opportunity: Opportunity }) 
       </div>
       <div className="card-b u-display-flex u-flex-direction-column u-gap-18px">
         {q.status === "error" && <ErrorBanner error={q.error} onRetry={q.reload} title={t("sharePanel.loadFailed")} />}
-        {!opportunity.published && <Notice tone="neu" title={t("sharePanel.publishFirst")}>{t("sharePanel.publishFirstBody")}</Notice>}
+        {held && <Notice tone="neu" title={held} />}
+        {!held && !opportunity.published && <Notice tone="neu" title={t("sharePanel.publishFirst")}>{t("sharePanel.publishFirstBody")}</Notice>}
         {feeds.error !== null && <ErrorBanner error={feeds.error} title={t("sharePanel.feeds.saveFailed")} />}
-        {q.status === "ready" && (
+        {!held && q.status === "ready" && (
           <>
             <Feeds
               s={q.data}

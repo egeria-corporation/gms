@@ -54,6 +54,7 @@ import { z } from "zod";
 import type { WorkspaceKind } from "../auth/scopes.ts";
 import { forbidden } from "../auth/verify.ts";
 import { ApiError, notFound } from "../lib/errors.ts";
+import { publiclyListed, visibilityOf } from "./access.ts";
 import * as awardSharing from "./social-award-share.ts";
 import { audit, authorize, changeStatus, guardWrite, systemContext, type BaseContext, type ServiceContext, type ServiceWorkspace } from "./context.ts";
 import { DEFAULT_LOCALE, formatDateIn } from "@gms/i18n";
@@ -331,10 +332,18 @@ async function opportunityDraft(ctx: ServiceContext, ws: ServiceWorkspace, id: s
   const o = await ctx.repos.table("opportunities").one({ id, workspace_id: ws.id });
   if (!o) throw notFound("Opportunity");
   const home = await ctx.repos.table("workspaces").one({ id: ws.id });
-  const listed = !!o.published_at && (o.publish as { publicPage?: boolean } | null)?.publicPage !== false;
+  const listed = !!o.published_at && publiclyListed(o);
   const base: Draft = { subject: { type: "opportunity", id: o.id, title: o.title }, shareable: false, reason: null, suggestions: [], link: null, imageUrl: null };
   if (!home) return { ...base, reason: "This workspace has no public page" };
-  if (!listed) return { ...base, reason: "Publish this call with Public page on before you share it" };
+  if (!listed) {
+    const visibility = visibilityOf(o);
+    const reason = !o.published_at
+      ? "Publish this call with Public page on before you share it"
+      : visibility === "private"
+        ? "This call is private. Only invited organizations can see it, so it is not offered for posting."
+        : "This call is unlisted. Share the link directly. It stays off lists, feeds, and the sitemap.";
+    return { ...base, reason };
+  }
   if (o.status !== "open" && o.status !== "forecasted") return { ...base, reason: "This call is closed, so it is not offered for posting" };
   const page = `${ctx.config.webBaseUrl}/f/${home.handle}/o/${o.slug}`;
   const link = withUtm(page);
@@ -813,7 +822,7 @@ export async function promptSocialReminders(base: BaseContext): Promise<{ checke
   const calls = await base.repos.table("opportunities").find({ status: "open" }, { notNull: ["published_at"], limit: 5000 });
   for (const o of calls) {
     const close = closeDayOf(o);
-    if (!close || (o.publish as { publicPage?: boolean } | null)?.publicPage === false) continue;
+    if (!close || !publiclyListed(o)) continue;
     const left = daysBetween(today, close);
     if (left > REMINDER_LEAD_DAYS || left <= REMINDER_LEAD_DAYS - REMINDER_WINDOW_DAYS) continue;
     out.checked++;

@@ -3,6 +3,7 @@
 // programs and the Community Health Grants 2027 cycle mirror supabase/seed.sql and the design canvas.
 import type {
   Competition,
+  CompetitionInvitation,
   FormRecord,
   Invitation,
   Member,
@@ -33,8 +34,10 @@ export const IDS = {
   oppHousing27: "opp_50000000-0000-7000-8000-000000000002",
   oppRapid: "opp_50000000-0000-7000-8000-000000000003",
   oppYouth28: "opp_50000000-0000-7000-8000-000000000004",
+  oppPrivate: "opp_50000000-0000-7000-8000-000000000005",
   oppClinic: "opp_50000000-0000-7000-8000-000000000011",
   compHealth27: "cmp_60000000-0000-7000-8000-000000000001",
+  compPrivate: "cmp_60000000-0000-7000-8000-000000000005",
   formLoi: "frm_70000000-0000-7000-8000-000000000001",
   formFull: "frm_70000000-0000-7000-8000-000000000002",
   formLibraryLoi: "frm_70000000-0000-7000-8000-0000000000a1",
@@ -54,6 +57,8 @@ export interface WorkspaceData {
   rubrics: Rubric[];
   opportunities: Opportunity[];
   competitions: Competition[];
+  /** Invitations to apply. Service data the competition screen lists. */
+  applyInvitations: CompetitionInvitation[];
   /** Every version of every form the workspace owns. */
   forms: FormRecord[];
 }
@@ -260,6 +265,19 @@ export function seedStore(): Store {
         funding: { minAwardAmount: usd(20_000), maxAwardAmount: usd(60_000) },
         keyDates: { postDate: day("Opens", "2027-09-01") },
       }),
+      opportunity({
+        id: IDS.oppPrivate,
+        programId: IDS.programHealth27,
+        slug: "valley-partners",
+        title: "Valley partners call",
+        description: "A private call for organizations Riverbend invites.",
+        visibility: "private",
+        applyAccess: "invited",
+        applicationLimit: "per_competition",
+        publish: { publicPage: false, openGrantsIndex: false, sitemap: false },
+        funding: { minAwardAmount: usd(10_000), maxAwardAmount: usd(50_000) },
+        keyDates: { closeDate: day("Deadline", "2027-09-30") },
+      }),
     ],
     competitions: [
       {
@@ -277,6 +295,33 @@ export function seedStore(): Store {
         forms: { [IDS.formLoi]: 2, [IDS.formFull]: 1 },
         acceptedApplicantTypes: ["non_profit_with_501c3", "government_tribal", "government_municipal"],
         ...stamp,
+      },
+      {
+        id: IDS.compPrivate,
+        opportunityId: IDS.oppPrivate,
+        title: "Valley partners call",
+        description: "Invited organizations only.",
+        instructions: null,
+        status: "open",
+        keyDates: {},
+        stages: [{ key: "application", label: "Application", forms: { [IDS.formLoi]: 2 }, opens: at("2027-03-01"), closes: at("2027-09-30"), rubricId: null, reviewers: null, entryFrom: [], requiresSubmission: true, decisionRequired: false }],
+        forms: { [IDS.formLoi]: 2 },
+        acceptedApplicantTypes: ["non_profit_with_501c3"],
+        ...stamp,
+      },
+    ],
+    applyInvitations: [
+      {
+        id: "cvi-valley",
+        competitionId: IDS.compPrivate,
+        email: "m…@aldercreek.example",
+        applicantWorkspaceId: null,
+        organizationName: "Alder Creek Family Services",
+        status: "sent",
+        expiresAt: "2027-05-01T00:00:00.000Z",
+        sentCount: 1,
+        acceptedWorkspaceId: null,
+        createdAt: at("2027-04-16"),
       },
     ],
     forms: [
@@ -321,6 +366,7 @@ export function seedStore(): Store {
       }),
     ],
     competitions: [],
+    applyInvitations: [],
     forms: [],
   };
 

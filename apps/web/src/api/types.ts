@@ -148,6 +148,8 @@ export interface Program {
   defaults: Record<string, unknown>;
   /** The fund the program belongs to (api/funds.ts); absent on a program made before funds, which is the default fund's. */
   fundId?: string | null;
+  /** Who can see this program's calls. Absent on a program saved before visibility, which is public. */
+  visibility?: "public" | "unlisted" | "private";
   createdAt: string;
   updatedAt: string;
 }
@@ -186,6 +188,12 @@ export interface Opportunity {
   /** An empty `{ all: [] }` when the opportunity has no rules. */
   eligibilityRules: Rule;
   publish: PublishFlags;
+  /** Who can see this call. Absent on a call saved before visibility: public, or unlisted when the public page is off. */
+  visibility?: "public" | "unlisted" | "private";
+  /** Who may start an application. Absent means anyone who can see the call. */
+  applyAccess?: "open" | "invited";
+  /** How many applications one organization may have. Absent means one per competition. */
+  applicationLimit?: "none" | "per_competition" | "per_opportunity" | "per_program_per_fiscal_year";
   customFields: Record<string, unknown>;
   /** The title, summary and eligibility labels in other languages (the API sends `{}` when none). Never holds an assistant draft. */
   translations?: OpportunityTranslations;
@@ -195,8 +203,21 @@ export interface Opportunity {
   updatedAt: string;
 }
 export type OpportunityInput = Partial<
-  Pick<Opportunity, "slug" | "description" | "programId" | "funding" | "keyDates" | "acceptedApplicantTypes" | "eligibilityRules" | "publish" | "customFields" | "translations">
+  Pick<Opportunity, "slug" | "description" | "programId" | "funding" | "keyDates" | "acceptedApplicantTypes" | "eligibilityRules" | "publish" | "customFields" | "translations" | "visibility" | "applyAccess" | "applicationLimit">
 > & { title: string };
+
+export interface CompetitionInvitation {
+  id: string;
+  competitionId: string;
+  email: string | null;
+  applicantWorkspaceId: string | null;
+  organizationName: string | null;
+  status: "sent" | "accepted" | "revoked" | "expired";
+  expiresAt: string;
+  sentCount: number;
+  acceptedWorkspaceId: string | null;
+  createdAt: string;
+}
 
 export interface OpportunityPreview {
   commonGrants: unknown;

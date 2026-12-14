@@ -82,6 +82,8 @@ const RULES: { [T in TableName]: Rule } = {
   assist_calls: OPEN,
   award_invitation_sends: OPEN,
   award_invitations: parent("award_id", "awards", "Award"),
+  competition_invitation_sends: OPEN,
+  competition_invitations: parent("competition_id", "competitions", "Competition"),
   awards: parent("program_id", "programs", "Program"),
   // An unmatched bank transaction is the whole workspace's money: never a fund advisor's.
   bank_transactions: parent("matched_tranche_id", "tranches", "Payment"),

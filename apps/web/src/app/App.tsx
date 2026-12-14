@@ -47,6 +47,7 @@ const SignIn = publicScreen(() => import("../screens/public/SignIn.tsx"));
 const PassportReturn = publicScreen(() => import("../screens/public/PassportReturn.tsx"));
 const InvitationAccept = publicScreen(() => import("../screens/public/InvitationAccept.tsx"));
 const JoinDraft = lazy(() => import("../screens/applicant/JoinDraft.tsx"));
+const CompetitionInvite = lazy(() => import("../screens/applicant/CompetitionInvite.tsx"));
 const ClaimAward = publicScreen(() => import("../screens/public/ClaimAward.tsx"));
 // Opt-in digests (v1.9.0): the one-click unsubscribe page, no sign-in.
 const DigestUnsubscribe = publicScreen(() => import("../screens/public/DigestUnsubscribe.tsx"));
@@ -312,6 +313,7 @@ function AppRoutes() {
           <Route path="/invitations/accept" element={<InvitationAccept />} />
           {/* An invitation into one draft (v1.7.0): lands on the question or section to write. */}
           <Route path="/invitations/draft" element={<JoinDraft />} />
+          <Route path="/invitations/competition" element={<CompetitionInvite />} />
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/account" element={<Navigate to="/account/agents" replace />} />
           <Route path="/account/agents" element={<AccountSettings />} />

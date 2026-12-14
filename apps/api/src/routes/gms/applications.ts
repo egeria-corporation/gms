@@ -11,6 +11,7 @@ import { created, notFound, ok, pageInfo, paginated } from "../../lib/errors.ts"
 import { bareUuid, uuidOf } from "../../lib/ids.ts";
 import { parse } from "../../lib/input.ts";
 import * as notifications from "../../services/notifications.ts";
+import * as invitations from "../../services/competition-invitations.ts";
 import * as applicant from "../../services/applicant.ts";
 import * as collab from "../../services/collaboration.ts";
 import * as inbox from "../../services/inbox.ts";
@@ -131,6 +132,9 @@ applicationRoutes.get("/me/notification-preferences", async (c) => c.json(ok(awa
 applicationRoutes.put("/me/notification-preferences", async (c) => c.json(ok(await notifications.putPreferences(await svc(c), parse(notifications.preferencesInput, await jsonBody(c))))));
 
 // ---- the applicant's applications ----
+applicationRoutes.get("/my/invitations", async (c) => c.json(ok(await invitations.listMyInvitations(await svc(c), c.get("user")?.email ?? null))));
+applicationRoutes.post("/my/invitations/lookup", requireUser(), async (c) => c.json(ok(await invitations.lookupCompetitionInvitation(userSvc(c), parse(invitations.lookupInput, await jsonBody(c)), c.get("user").email))));
+applicationRoutes.post("/my/invitations/accept", requireUser(), async (c) => c.json(ok(await invitations.acceptCompetitionInvitation(userSvc(c), parse(invitations.acceptInput, await jsonBody(c)), c.get("user").email))));
 applicationRoutes.get("/my/applications", async (c) => c.json(ok(await applicant.listMyApplications(await svc(c)))));
 applicationRoutes.get("/my/applications/:id/status", async (c) => c.json(ok(await applicant.getMyApplicationStatus(await svc(c), appId(c)))));
 applicationRoutes.post("/my/applications/:id/withdraw", async (c) => c.json(ok(await applicant.withdrawApplication(await svc(c), appId(c)))));

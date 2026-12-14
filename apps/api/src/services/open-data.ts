@@ -29,6 +29,7 @@ import { fundingOf, humanOnly, keyDatesOf, projectAwardRow } from "./awards.ts";
 import { audit, authorize, required, type ServiceContext } from "./context.ts";
 import { funderOf } from "./opportunities.ts";
 import { namesOf, namesShared, orgFacts, profileSourceOf, selfDeclaredOf, sharingWith } from "./profile.ts";
+import { publiclyListed } from "./access.ts";
 import type { PublicContext } from "./public.ts";
 import type { Row } from "./repos/types.ts";
 
@@ -389,7 +390,7 @@ export interface CommonGrantsExport {
 async function buildCommonGrants(ctx: PublicContext, funder: Ws, items: Item[], range: DateRange): Promise<CommonGrantsExport> {
   const opts = { baseUrl: ctx.config.baseUrl, webBaseUrl: ctx.config.webBaseUrl };
   // Published opportunities only, by the day they were published.
-  const opps = (await ctx.repos.table("opportunities").find({ workspace_id: funder.id }, { notNull: ["published_at"], orderBy: "published_at", ascending: true, limit: EXPORT_LIMIT })).filter((o) => within(o.published_at!.slice(0, 10), range));
+  const opps = (await ctx.repos.table("opportunities").find({ workspace_id: funder.id }, { notNull: ["published_at"], orderBy: "published_at", ascending: true, limit: EXPORT_LIMIT })).filter((o) => publiclyListed(o) && within(o.published_at!.slice(0, 10), range));
   const opportunities: OpportunityBase[] = [];
   for (const o of opps) {
     try {

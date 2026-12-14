@@ -544,5 +544,7 @@
   "kit.meet.lineTagged": "{recipient} ({tag}): {purpose}",
   "kit.meet.outro": "See every grant we have awarded: {link}",
   "kit.reminder.label": "Reminder",
-  "kit.reminder.text": "Two weeks left to apply: {title}, from {funder}. Apply by {date}.\n\n{link}"
+  "kit.reminder.text": "Two weeks left to apply: {title}, from {funder}. Apply by {date}.\n\n{link}",
+  "competitionInvite.subject": "{funder} invited {organization} to apply",
+  "competitionInvite.text": "{funder} invited {organization} to apply to {call}.\n\nOpen the invitation: {link}\n\nThe link works until {expires}."
 }

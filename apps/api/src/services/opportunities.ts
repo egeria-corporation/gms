@@ -6,6 +6,7 @@ import { isPlainObject, validateOpportunityTranslations, type OpportunityTransla
 import { ProjectionError, projectOpportunity, type FunderRow, type OpportunityBase, type OpportunityRow } from "@gms/protocol";
 import { parseRules, type Rule } from "@gms/rules";
 import { z } from "zod";
+import { APPLICATION_LIMITS, APPLY_ACCESS, VISIBILITIES, applyAccessOf, publishForVisibility, resolveOpportunityAccess, visibilityOf, type Visibility } from "./access.ts";
 import { forbidden } from "../auth/verify.ts";
 import { apiId } from "../lib/ids.ts";
 import { unprocessable } from "../lib/input.ts";
@@ -65,6 +66,9 @@ export const opportunityInput = z
       .strict()
       .optional(),
     customFields: json.optional(),
+    visibility: z.enum(VISIBILITIES).optional(),
+    applyAccess: z.enum(APPLY_ACCESS).optional(),
+    applicationLimit: z.enum(APPLICATION_LIMITS).optional(),
     /**
      * The title, summary and eligibility labels in other languages (`@gms/forms` OpportunityTranslations).
      * Stored as the CommonGrants custom field `translations`; the canonical fields keep the funder's language.
@@ -183,6 +187,9 @@ export const opportunityView = (o: Opp) => ({
   acceptedApplicantTypes: o.accepted_applicant_types,
   eligibilityRules: o.eligibility_rules,
   publish: o.publish,
+  visibility: visibilityOf(o),
+  applyAccess: applyAccessOf(o),
+  applicationLimit: o.application_limit,
   applicantOptions: applicantOptionsOf(o),
   customFields: o.custom_fields,
   translations: opportunityTranslationsOf(o) ?? {},
@@ -227,6 +234,25 @@ async function assertProgram(ctx: ServiceContext, workspaceId: string, programId
   if (programId) required(await ctx.repos.table("programs").one({ id: programId, workspace_id: workspaceId }), "Program");
 }
 
+/** Visibility, who can apply, and the derived public-page flag. A private program's new call is private and invited. */
+async function accessWrite(ctx: ServiceContext, workspaceId: string, programId: string | null | undefined, input: z.output<typeof opportunityPatch>, current?: Opp) {
+  const fromPage: Visibility | undefined = input.publish?.publicPage === false ? (current && visibilityOf(current) === "private" ? "private" : "unlisted") : input.publish?.publicPage === true ? "public" : undefined;
+  const resolved = await resolveOpportunityAccess(
+    ctx,
+    workspaceId,
+    programId ?? null,
+    { ...(input.visibility ? { visibility: input.visibility } : fromPage ? { visibility: fromPage } : {}), ...(input.applyAccess ? { applyAccess: input.applyAccess } : {}) },
+    current ? { visibility: visibilityOf(current), applyAccess: applyAccessOf(current) } : undefined,
+  );
+  const base = input.publish ? { ...((current?.publish as Record<string, unknown> | null) ?? { publicPage: true, openGrantsIndex: true, sitemap: true }), ...input.publish } : (current?.publish ?? { publicPage: true, openGrantsIndex: true, sitemap: true });
+  return {
+    visibility: resolved.visibility,
+    apply_access: resolved.applyAccess,
+    ...(input.applicationLimit !== undefined ? { application_limit: input.applicationLimit } : {}),
+    publish: publishForVisibility(resolved.visibility, base) as J,
+  };
+}
+
 export async function listOpportunities(ctx: ServiceContext, page: PageRequest, filter: { status?: string; programId?: string } = {}) {
   const ws = await authorize(ctx, { scope: "opportunities:read", kind: "funder" });
   const where = { workspace_id: ws.id, ...(filter.status ? { status: filter.status } : {}), ...(filter.programId ? { program_id: filter.programId } : {}) };
@@ -244,6 +270,7 @@ export async function createOpportunity(ctx: ServiceContext, input: z.output<typ
   if (input.eligibilityRules !== undefined) assertRules(input.eligibilityRules);
   assertNoTranslationsField(input.customFields);
   await assertProgram(ctx, ws.id, input.programId);
+  const access = await accessWrite(ctx, ws.id, input.programId, input);
   const translated = input.translations !== undefined ? { custom_fields: withTranslations(input.customFields, input.translations, input.eligibilityRules) } : {};
   const row = await guardWrite("An opportunity with this slug", () =>
     ctx.repos.table("opportunities").insert({
@@ -252,7 +279,7 @@ export async function createOpportunity(ctx: ServiceContext, input: z.output<typ
       ...translated,
       title: input.title,
       slug: input.slug ?? slugify(input.title),
-      ...(input.publish ? { publish: { publicPage: true, openGrantsIndex: true, sitemap: true, ...input.publish } } : {}),
+      ...access,
     }),
   );
   await audit(ctx, "opportunity.created", "opportunity", row.id, { title: row.title, slug: row.slug });
@@ -266,13 +293,17 @@ export async function updateOpportunity(ctx: ServiceContext, id: string, input: 
   if (current.published_at && input.translations !== undefined && (hasOtherLanguage(input.translations) || hasOtherLanguage(opportunityTranslationsOf(current)))) personPublishesTranslations(ctx, "Changing the other language of a published call");
   if (input.eligibilityRules !== undefined) assertRules(input.eligibilityRules);
   assertNoTranslationsField(input.customFields);
-  await assertProgram(ctx, ws.id, input.programId);
+  await assertProgram(ctx, ws.id, input.programId === undefined ? current.program_id : input.programId);
+  const touchesAccess = input.visibility !== undefined || input.applyAccess !== undefined || input.applicationLimit !== undefined || input.publish?.publicPage !== undefined || input.programId !== undefined;
+  const access = touchesAccess ? await accessWrite(ctx, ws.id, input.programId === undefined ? current.program_id : input.programId, input, current) : null;
   // New custom fields keep the stored translations unless the patch sets them; new rules drop the labels they no longer have.
   const translated =
     input.translations !== undefined || input.customFields !== undefined || input.eligibilityRules !== undefined
       ? { custom_fields: withTranslations(input.customFields ?? current.custom_fields, input.translations !== undefined ? input.translations : opportunityTranslationsOf(current), input.eligibilityRules ?? current.eligibility_rules) }
       : {};
-  const patch = { ...columns(input), ...translated, ...(input.publish ? { publish: { ...(current.publish as object), ...input.publish } as J } : {}) };
+  const accessPublish = access && access.publish && typeof access.publish === "object" ? (access.publish as Record<string, unknown>) : {};
+  const publishOnly = input.publish && input.publish.publicPage === undefined ? { publish: { ...(current.publish as object), ...input.publish, ...accessPublish } as J } : {};
+  const patch = { ...columns(input), ...translated, ...(access ?? {}), ...publishOnly };
   let cg: J | undefined;
   if (current.published_at) {
     // A published opportunity must stay a valid CommonGrants record: validate before anything is written.

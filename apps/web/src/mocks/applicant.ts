@@ -36,6 +36,7 @@ import type {
   DiscoverCompetition,
   EligibilityResult,
   MyApplication,
+  MyCompetitionInvitation,
   MyFunder,
   MyOrganization,
   OpenGrantsListing,
@@ -66,6 +67,8 @@ export const APPLICANT_IDS = {
   compHealth: "60000000-0000-7000-8000-000000000001",
   compClinic: "60000000-0000-7000-8000-000000000011",
   compHousing: "60000000-0000-7000-8000-000000000002",
+  compPrivate: "60000000-0000-7000-8000-000000000005",
+  oppPrivate: "50000000-0000-7000-8000-000000000005",
   oppHealth: "50000000-0000-7000-8000-000000000001",
   oppClinic: "50000000-0000-7000-8000-000000000011",
   oppHousing: "50000000-0000-7000-8000-000000000002",
@@ -119,6 +122,8 @@ export interface ApplicantStore {
   listed?: { opportunityId: string; slug: string; title: string; description: string; funding: Record<string, unknown>; funderWorkspaceId: string }[];
   funders: Record<string, { name: string; handle: string; brand: { accent: string; onAccent: string } }>;
   applications: AppRecord[];
+  /** Invitations to apply. The home hides the section when this is empty. */
+  competitionInvitations: MyCompetitionInvitation[];
   comments: Record<string, Comment[]>;
   attachments: Record<string, AppDocument[]>;
   threads: Thread[];
@@ -256,6 +261,17 @@ export function seedApplicantStore(): ApplicantStore {
         eligibility: () => ({ eligible: true, results: [rule("Operates in Cascade County", "pass", "Service area includes Cascade County")] }),
       },
       {
+        id: I.compPrivate,
+        opportunityId: I.oppPrivate,
+        slug: "valley-partners",
+        title: "Valley partners call",
+        description: "A private call. Alder Creek was invited.",
+        funding: usd(10000, 50000),
+        funderWorkspaceId: I.riverbend,
+        stages: [{ key: "application", label: "Application", opens: "2027-03-01T00:00:00Z", closes: "2027-09-30T17:00:00Z", forms: { [I.formLoi]: 2 } }],
+        eligibility: () => ({ eligible: true, results: [rule("Invited organization", "pass", "Alder Creek is invited")] }),
+      },
+      {
         id: I.compHousing,
         opportunityId: I.oppHousing,
         slug: "housing-stability-2027",
@@ -279,6 +295,18 @@ export function seedApplicantStore(): ApplicantStore {
         description: "School-linked counseling and peer support programs in Cascade County.",
         funding: usd(25000, 75000),
         funderWorkspaceId: I.cascade,
+      },
+    ],
+    competitionInvitations: [
+      {
+        id: "cvi-valley",
+        competitionId: `cmp_${I.compPrivate}`,
+        status: "sent",
+        callTitle: "Valley partners call",
+        funderName: "Riverbend Community Foundation",
+        funderHandle: "riverbend",
+        opportunitySlug: "valley-partners",
+        token: "gms_cvi_mockprivatecallinvitationtoken000000000000",
       },
     ],
     applications: [
@@ -665,6 +693,23 @@ export function createMockApplicantApi(opts: MockApplicantOptions): ApplicantApi
     async applications() {
       await signedIn();
       return store.applications.map(summary).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    },
+    async invitations() {
+      await signedIn();
+      return clone(store.competitionInvitations);
+    },
+    async lookupCompetitionInvitation(token) {
+      await signedIn();
+      const row = store.competitionInvitations.find((i) => i.token === token);
+      if (!row) throw new ApiError(404, "This invitation link is not valid");
+      return { status: row.status, funderName: row.funderName, funderHandle: row.funderHandle, callTitle: row.callTitle, opportunitySlug: row.opportunitySlug, competitionId: row.competitionId, emailMatches: true };
+    },
+    async acceptCompetitionInvitation(input) {
+      await signedIn();
+      const row = store.competitionInvitations.find((i) => i.token === input.token);
+      if (!row) throw new ApiError(404, "This invitation link is not valid");
+      row.status = "accepted";
+      return { status: "accepted", competitionId: row.competitionId };
     },
     async applicationStatus(id) {
       await signedIn();

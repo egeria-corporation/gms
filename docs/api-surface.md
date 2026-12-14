@@ -255,7 +255,9 @@ consent; it exists only as an explicit admin grant on a workspace API client (ph
 `award.created`, `award.status.changed`, `agreement.executed`, `tranche.due`,
 `tranche.status.changed`, `disbursement.status.changed` (relayed from Passport), `requirement.due`,
 `submission.received`, `submission.accepted`, `org.change.pending`, `approval.requested`, plus
-`approval.resolved` and `opportunity.published` (named in §10.9 and §11.3).
+`approval.resolved` and `opportunity.published` (named in §10.9 and §11.3), and
+`competition.invitation_sent`, `competition.invitation_resent`, `competition.invitation_revoked`,
+`competition.invitation_accepted`.
 
 Each delivery: `X-GMS-Timestamp` (Unix seconds), `X-GMS-Signature: v1=<hex HMAC-SHA256(secret, "<timestamp>.<body>")>`,
 `X-GMS-Event`, `X-GMS-Delivery`. Retries after 1 m, 5 m, 15 m, 1 h, 2 h, 4 h, 8 h and 8 h 39 m (24 hours

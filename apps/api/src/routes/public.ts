@@ -22,7 +22,9 @@ async function viewer(c: C): Promise<pub.Viewer | null> {
   await authenticate()(c, async () => {});
   const p = c.get("principal");
   const has = (s: string) => p.scopes.includes(s);
-  return { workspaceId: p.workspaceId, canReadDrafts: { opportunities: has("opportunities:read"), competitions: has("competitions:read"), forms: has("forms:read") } };
+  const raw = p.memberScope?.fundIds;
+  const fundIds = p.role === "admin" || p.role === null || raw === undefined || raw === null ? null : Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
+  return { workspaceId: p.workspaceId, canReadDrafts: { opportunities: has("opportunities:read"), competitions: has("competitions:read"), forms: has("forms:read") }, fundIds };
 }
 
 const uuid = (c: C, name: string, what: string) => {

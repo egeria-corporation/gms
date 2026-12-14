@@ -13,7 +13,7 @@ import { usePassportFlags } from "../../../api/launchHooks.ts";
 import { LevelBadge, VerificationBadge, StatusBadge } from "../../../components/status.tsx";
 import { EmptyState } from "../../../components/ui.tsx";
 import { formatDate } from "../../../lib/format.ts";
-import { loadDashboard, Messages, OrgLine, Payments, ReportsDue, Tasks, UpNextCard } from "../Dashboard.tsx";
+import { InvitedCalls, loadDashboard, Messages, OrgLine, Payments, ReportsDue, Tasks, UpNextCard } from "../Dashboard.tsx";
 import { t, useApplicantText } from "../i18n.ts";
 import { readinessWords } from "../../../lib/readinessText.ts";
 
@@ -108,6 +108,7 @@ export default function DashboardPhone() {
           <Loaded query={query} label={t("dashboardPhone.loadingYourDashboard")}>
             {(d) => (
               <>
+                <InvitedCalls />
                 <UpNextCard next={d.next} base={base} />
                 <Readiness readiness={d.readiness} base={base} />
                 <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="apps-h">

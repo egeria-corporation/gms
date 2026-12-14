@@ -92,6 +92,10 @@ const PERSONAL_ROUTES = new Set([
   "post /gms/award-invitations/lookup",
   "post /gms/award-invitations/accept",
   "post /gms/award-invitations/decline",
+  // A competition invitation is the same kind of link: the person it was sent to looks it up and
+  // accepts it. A sample token is refused as not valid (400), which is about the link, not a record.
+  "post /gms/my/invitations/lookup",
+  "post /gms/my/invitations/accept",
   "delete /gms/workspaces/{id}/members/me",
   "get /gms/config",
   "get /gms/mcp-connections",

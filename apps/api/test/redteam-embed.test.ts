@@ -88,16 +88,19 @@ async function both(h: Harness, handle: string, slug: string) {
 }
 
 describe("the apply widget's data and the public page", () => {
-  it("answers 404 wherever the page does: a draft, a call off its public page, an unknown funder or call", async () => {
+  it("answers 404 for a draft, an unknown funder or call, and opens an unlisted call for anyone with the link", async () => {
     const h = await harness();
     const { slugs } = await setup(h);
-    for (const [handle, slug] of [["riverbend", slugs.draft], ["riverbend", slugs.offPage], ["riverbend", "no-such-call"], ["nobody", slugs.open]] as const) {
+    for (const [handle, slug] of [["riverbend", slugs.draft], ["riverbend", "no-such-call"], ["nobody", slugs.open]] as const) {
       const r = await both(h, handle, slug);
       expect(r.page.status, `${handle}/${slug}`).toBe(404);
       expect(r.widget.status, `${handle}/${slug}`).toBe(404);
       expect(r.widget.text.toLowerCase()).not.toContain(MARK);
-      for (const word of ["Draft Call", "Off Page Call", "Hidden round"]) expect(r.widget.text).not.toContain(word);
+      for (const word of ["Draft Call", "Hidden round"]) expect(r.widget.text).not.toContain(word);
     }
+    const unlisted = await both(h, "riverbend", slugs.offPage);
+    expect([unlisted.page.status, unlisted.widget.status]).toEqual([200, 200]);
+    expect(unlisted.page.text).toContain("Off Page Call");
   });
 
   it("answers 404 for every call of a suspended funder", async () => {
@@ -138,13 +141,16 @@ describe("the apply widget's data and the public page", () => {
     for (const slug of [slugs.closed, slugs.forecast]) expect((JSON.parse((await both(h, "riverbend", slug)).widget.text) as { data: Widget }).data.acceptingApplications, slug).toBe(false);
   });
 
-  it("does not open a call when the page would not: closing it or taking it off the page closes the widget too", async () => {
+  it("keeps an unlisted call on its link and hides a private call", async () => {
     const h = await harness();
     const { slugs } = await setup(h);
     const officer = { ...bearer(await h.session(USER_OFFICER)).headers, "X-GMS-Workspace": WS_FUNDER };
     const [opp] = await h.repos.table("opportunities").find({ workspace_id: WS_FUNDER, slug: slugs.open });
     expect((await h.request(`/gms/opportunities/opp_${opp!.id}`, json(officer, { publish: { publicPage: false } }, "PATCH"))).status).toBe(200);
-    const r = await both(h, "riverbend", slugs.open);
-    expect([r.page.status, r.widget.status]).toEqual([404, 404]);
+    const unlisted = await both(h, "riverbend", slugs.open);
+    expect([unlisted.page.status, unlisted.widget.status]).toEqual([200, 200]);
+    expect((await h.request(`/gms/opportunities/opp_${opp!.id}`, json(officer, { visibility: "private", applyAccess: "invited" }, "PATCH"))).status).toBe(200);
+    const hidden = await both(h, "riverbend", slugs.open);
+    expect([hidden.page.status, hidden.widget.status]).toEqual([404, 404]);
   });
 });

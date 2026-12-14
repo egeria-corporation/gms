@@ -381,5 +381,16 @@
   "code.page_url_invalid": "Indique la dirección https de la página de su organización en LinkedIn, Facebook, Instagram, X, Bluesky o Threads.",
   "code.consent_needs_page": "Indique el enlace de su página antes de aceptar que la etiqueten.",
   "code.funder_only_setting": "Solo un financiador define la mención del comunicado de prensa y su descripción.",
-  "notFound.reminder": "No se encontró el recordatorio."
+  "notFound.reminder": "No se encontró el recordatorio.",
+  "code.private_needs_invited": "Una convocatoria privada está abierta solo a las organizaciones invitadas.",
+  "code.exceeds_program_visibility": "Esta convocatoria no puede ser más visible que su programa.",
+  "code.not_invited": "Esta convocatoria está abierta a organizaciones invitadas. Pida una invitación al financiador.",
+  "code.invitation_used": "Esta organización ya envió una solicitud, así que la invitación se mantiene. Rechace la solicitud si no va a continuar.",
+  "code.application_limit_reached": "Esta organización ya tiene una solicitud para esta convocatoria.",
+  "code.invitation_exists": "Esa organización ya tiene una invitación a esta competencia.",
+  "code.invitation_resent": "Esta invitación ya se reenvió una vez.",
+  "code.message_has_link": "La nota no puede contener una dirección web o de correo. La invitación ya incluye el enlace a la convocatoria.",
+  "code.no_email": "Esta invitación es para un espacio de trabajo. Está esperando en el inicio de esa organización.",
+  "code.unknown_applicant": "Ese espacio de trabajo no es de una organización solicitante.",
+  "code.wrong_workspace": "Acepte esta invitación en el espacio de trabajo al que se envió."
 }

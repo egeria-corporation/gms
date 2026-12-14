@@ -15,6 +15,8 @@ export const DEFAULT_GATED_TOOLS = [
   "decline_application",
   // Giving an award directly emails a person outside the GMS under the funder's name.
   "create_direct_award",
+  // Inviting an organization to a call emails someone under the funder's name.
+  "invite_to_competition",
   // Apply anywhere: recording what a person did elsewhere (submitted to a funder, the funder's answer).
   "record_outside_submission",
   "record_outside_decision",

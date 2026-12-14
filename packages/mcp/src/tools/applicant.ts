@@ -40,6 +40,7 @@ export const APPLICANT_TOOLS = {
   match_opengrants: tool("matchOpenGrants", "discovery", "Match this organization's profile against the OpenGrants index.", z.object({ limit: z.number().int().min(1).max(50).default(20) })),
   create_funding_alert: tool("createFundingAlert", "discovery", "Create an OpenGrants funding alert for a saved search.", z.object({ name: z.string().min(1).max(120), query: z.string().max(300), frequency: z.enum(["daily", "weekly"]).default("weekly") })),
 
+  list_my_invitations: tool("listMyInvitations", "applications:read", "List calls this workspace was invited to apply to. Empty when there are none.", z.object({})),
   list_applications: tool("listMyApplications", "applications:read", "List this workspace's applications across funders.", z.object({ status: z.array(applicationStatus).optional(), ...paging })),
   get_application: tool("getMyApplication", "applications:read", "Get one application: forms, responses with provenance, validation errors and status.", z.object({ applicationId })),
   start_application: tool("startApplication", "applications:write", "Start an application to a competition. Fields mapped from Passport arrive prefilled and marked.", z.object({ competitionId })),

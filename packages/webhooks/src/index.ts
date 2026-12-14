@@ -21,6 +21,10 @@ export const WEBHOOK_EVENT_TYPES = [
   "approval.requested",
   "approval.resolved",
   "opportunity.published",
+  "competition.invitation_sent",
+  "competition.invitation_resent",
+  "competition.invitation_revoked",
+  "competition.invitation_accepted",
 ] as const;
 export type WebhookEventType = (typeof WEBHOOK_EVENT_TYPES)[number];
 export const isWebhookEventType = (s: string): s is WebhookEventType => (WEBHOOK_EVENT_TYPES as readonly string[]).includes(s);

@@ -73,6 +73,9 @@ interface Draft {
   types: string[];
   rows: RuleRow[];
   publicPage: boolean;
+  visibility: "public" | "unlisted" | "private";
+  applyAccess: "open" | "invited";
+  applicationLimit: "none" | "per_competition" | "per_opportunity" | "per_program_per_fiscal_year";
   openGrantsIndex: boolean;
   sitemap: boolean;
   requirePassport: boolean;
@@ -103,7 +106,10 @@ function draftOf(o: Opportunity | undefined, programId: string): Draft {
     periodStart: other(o, "periodStart"),
     types: o?.acceptedApplicantTypes ?? ["non_profit_with_501c3"],
     rows: rulesToRows(o?.eligibilityRules),
-    publicPage: o?.publish.publicPage !== false,
+    publicPage: o?.publish.publicPage !== false && o?.visibility !== "private" && o?.visibility !== "unlisted",
+    visibility: o?.visibility ?? (o?.publish.publicPage === false ? "unlisted" : "public"),
+    applyAccess: o?.applyAccess ?? (o?.visibility === "private" ? "invited" : "open"),
+    applicationLimit: o?.applicationLimit ?? "per_competition",
     openGrantsIndex: o?.publish.openGrantsIndex !== false,
     sitemap: o?.publish.sitemap !== false,
     requirePassport: o?.publish.requirePassport === true,
@@ -200,7 +206,10 @@ function toInput(d: Draft): OpportunityInput {
     keyDates: { ...(d.opens ? { postDate: day(t("opportunityBuilder.date.opens"), d.opens) } : {}), ...(d.closes ? { closeDate: day(d.closesName.trim() || t("opportunityBuilder.date.closes"), d.closes) } : {}), ...(Object.keys(otherDates).length ? { otherDates } : {}) },
     acceptedApplicantTypes: d.types,
     eligibilityRules: rowsToRules(d.rows),
-    publish: { publicPage: d.publicPage, openGrantsIndex: d.openGrantsIndex, sitemap: d.sitemap, requirePassport: d.requirePassport, acceptSelfReported: d.acceptSelfReported },
+    visibility: d.visibility,
+    applyAccess: d.visibility === "private" ? "invited" : d.applyAccess,
+    applicationLimit: d.applicationLimit,
+    publish: { publicPage: d.visibility === "public" && d.publicPage, openGrantsIndex: d.openGrantsIndex, sitemap: d.sitemap, requirePassport: d.requirePassport, acceptSelfReported: d.acceptSelfReported },
     translations: { ...(d.languages.source !== "en" ? { source: d.languages.source } : {}), ...(d.languages.added ? { [d.languages.added]: d.languages.texts[d.languages.added] ?? {} } : {}) },
   };
 }
@@ -228,7 +237,9 @@ export function PreviewCard({ draft, brand, apply, closed = false }: { draft: Dr
               {count && <span>{count}</span>}
               <span>{draft.types.map(applicantTypeLabel).join(", ") || t("opportunityBuilder.noApplicantTypesChosen")}</span>
             </div>
-            {apply ? (
+            {draft.visibility === "private" ? (
+              <span className="small">{t("access.privateReason")}</span>
+            ) : apply ? (
               <span className="btn btn-tenant btn-sm u-align-self-flex-start" aria-hidden="true">
                 {t("opportunityBuilder.apply")}
               </span>
@@ -448,7 +459,7 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
         }
         actions={
           <>
-            {publicPath && opportunity?.published && (
+            {publicPath && opportunity?.published && draft.visibility !== "private" && (
               <Link to={publicPath} className="btn btn-secondary">
                 <Eye className="ic" aria-hidden="true" />
                 {t("opportunityBuilder.openPublicPage")}
@@ -630,6 +641,53 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
             {step === "publish" && (
               <>
                 <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-10px">
+                  <legend className="lbl u-margin-bottom-sp-2">{t("access.visibility")}</legend>
+                  <p className="help" id="access-visibility-help">{t("access.visibilityHelp")}</p>
+                  {(program?.visibility && program.visibility !== "public") && (
+                    <p className="small" id="access-ceiling">{t("access.programCeiling", { visibility: program.visibility === "private" ? t("access.private") : t("access.unlisted") })}</p>
+                  )}
+                  <label className="lbl" htmlFor="access-visibility">{t("access.visibility")}</label>
+                  <select
+                    id="access-visibility"
+                    className="input"
+                    aria-describedby="access-visibility-help"
+                    value={draft.visibility}
+                    onChange={(e) => {
+                      const visibility = e.target.value as Draft["visibility"];
+                      const ceiling = program?.visibility ?? "public";
+                      const rank = { private: 0, unlisted: 1, public: 2 };
+                      const next = rank[visibility] > rank[ceiling] ? ceiling : visibility;
+                      setDraft((d) => ({ ...d, visibility: next, publicPage: next === "public", applyAccess: next === "private" ? "invited" : d.applyAccess }));
+                      setDirty(true);
+                    }}
+                  >
+                    <option value="public">{t("access.public")}</option>
+                    <option value="unlisted">{t("access.unlisted")}</option>
+                    <option value="private">{t("access.private")}</option>
+                  </select>
+                  <label className="lbl" htmlFor="access-apply">{t("access.whoCanApply")}</label>
+                  <select
+                    id="access-apply"
+                    className="input"
+                    value={draft.visibility === "private" ? "invited" : draft.applyAccess}
+                    disabled={draft.visibility === "private"}
+                    aria-describedby={draft.visibility === "private" ? "access-private-reason" : undefined}
+                    onChange={(e) => set("applyAccess", e.target.value as Draft["applyAccess"])}
+                  >
+                    <option value="open">{t("access.applyOpen")}</option>
+                    <option value="invited">{t("access.applyInvited")}</option>
+                  </select>
+                  {draft.visibility === "private" && <p className="small" id="access-private-reason">{t("access.privateReason")}</p>}
+                  {draft.visibility === "unlisted" && <p className="small" id="access-unlisted-reason">{t("access.unlistedReason")}</p>}
+                  <label className="lbl" htmlFor="access-limit">{t("access.applicationLimit")}</label>
+                  <select id="access-limit" className="input" value={draft.applicationLimit} onChange={(e) => set("applicationLimit", e.target.value as Draft["applicationLimit"])}>
+                    <option value="none">{t("access.limit.none")}</option>
+                    <option value="per_competition">{t("access.limit.per_competition")}</option>
+                    <option value="per_opportunity">{t("access.limit.per_opportunity")}</option>
+                    <option value="per_program_per_fiscal_year">{t("access.limit.per_program_per_fiscal_year")}</option>
+                  </select>
+                </fieldset>
+                <fieldset className="u-border-0 u-padding-0 u-margin-0 u-display-flex u-flex-direction-column u-gap-10px">
                   <legend className="lbl u-margin-bottom-sp-2">
                     {t("opportunityBuilder.publishTargets")}
                   </legend>
@@ -641,7 +699,20 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
                     ] as const
                   ).map(([key, label, help]) => (
                     <label key={key} className="cb" htmlFor={`target-${key}`}>
-                      <input className="u-margin-top-3px" type="checkbox" id={`target-${key}`} checked={draft[key]} onChange={(e) => set(key, e.target.checked)} />
+                      <input
+                        className="u-margin-top-3px"
+                        type="checkbox"
+                        id={`target-${key}`}
+                        checked={key === "publicPage" ? draft.visibility === "public" : draft[key]}
+                        disabled={key === "publicPage" && draft.visibility !== "public"}
+                        aria-describedby={key === "publicPage" && draft.visibility === "private" ? "access-private-reason" : key === "publicPage" && draft.visibility === "unlisted" ? "access-unlisted-reason" : undefined}
+                        onChange={(e) => {
+                          if (key !== "publicPage") { set(key, e.target.checked); return; }
+                          const on = e.target.checked && (program?.visibility ?? "public") === "public";
+                          setDraft((d) => ({ ...d, publicPage: on, visibility: on ? "public" : d.visibility === "private" ? "private" : "unlisted" }));
+                          setDirty(true);
+                        }}
+                      />
                       <span>
                         <span className="b">{label}</span>
                         <span className="help u-display-block">
@@ -651,7 +722,7 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
                     </label>
                   ))}
                 </fieldset>
-                {opportunity?.published && opportunity.status !== "closed" && publicPath && (
+                {opportunity?.published && opportunity.status !== "closed" && publicPath && draft.visibility !== "private" && (
                   <div className="bnr bnr-ok" role="status">
                     <CircleCheck className="ic" aria-hidden="true" />
                     <div className="grow">
@@ -694,9 +765,9 @@ function Builder({ opportunity, programs, initialVisited, onSaved }: { opportuni
                     )}
                   </div>
                 )}
-                <EmbedPanel handle={ws.handle} funderName={ws.name} opportunity={opportunity} listed={opportunity?.publish.publicPage !== false} taking={taking} />
-                {opportunity && <SocialPanel key={`${opportunity.id}-${opportunity.updatedAt}`} subject={{ type: "opportunity", id: opportunity.id }} />}
-                {opportunity && <SyndicationPanel opportunity={opportunity} />}
+                <EmbedPanel handle={ws.handle} funderName={ws.name} opportunity={opportunity} listed={draft.visibility === "public"} taking={taking} held={draft.visibility === "private" ? t("access.privateReason") : draft.visibility === "unlisted" ? t("access.unlistedReason") : null} />
+                {opportunity && <SocialPanel key={`${opportunity.id}-${opportunity.updatedAt}`} subject={{ type: "opportunity", id: opportunity.id }} held={draft.visibility === "private" ? t("access.privateReason") : draft.visibility === "unlisted" ? t("access.unlistedReason") : null} />}
+                {opportunity && <SyndicationPanel opportunity={opportunity} held={draft.visibility === "private" ? t("access.privateReason") : draft.visibility === "unlisted" ? t("access.unlistedReason") : null} />}
               </>
             )}
             {step === "applications" && <ApplicationsStep opportunity={opportunity} competition={competition} base={base} publicPath={publicPath} onChanged={comps.reload} />}

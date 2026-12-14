@@ -169,7 +169,9 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
     acceptedApplicantTypes: o.acceptedApplicantTypes,
     acceptingApplications: accepting(w, o),
   });
-  const listed = (o: Opportunity) => o.published && o.publish.publicPage !== false;
+  const visibilityOf = (o: Opportunity) => o.visibility ?? (o.publish.publicPage === false ? "unlisted" : "public");
+  const listed = (o: Opportunity) => o.published && visibilityOf(o) === "public";
+  const readableByLink = (o: Opportunity) => o.published && visibilityOf(o) !== "private";
   const ruleLabels = (o: Opportunity) => {
     const parsed = parseRules(o.eligibilityRules);
     return parsed.ok && parsed.rules && "all" in parsed.rules ? parsed.rules.all.flatMap((r) => ("label" in r && r.label ? [r.label] : [])) : [];
@@ -279,7 +281,7 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
     },
     async publicOpportunity(handle, slug) {
       const w = publicFunderData(handle);
-      const opp = w.opportunities.find((o) => o.slug === slug && listed(o));
+      const opp = w.opportunities.find((o) => o.slug === slug && readableByLink(o));
       if (!opp) throw notFound("Opportunity");
       const labels = ruleLabels(opp);
       const bare = opp.id.replace(/^opp_/, "");
@@ -295,7 +297,7 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
     },
     async publicEmbed(handle, slug) {
       const w = publicFunderData(handle);
-      const opp = w.opportunities.find((o) => o.slug === slug && listed(o));
+      const opp = w.opportunities.find((o) => o.slug === slug && readableByLink(o));
       if (!opp) throw notFound("Opportunity");
       const labels = ruleLabels(opp);
       const funder = funderOf(w);
@@ -338,7 +340,7 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
       if (input.profile) checkProfile(input.profile);
       const record: WorkspaceRecord = { id: uuid(), kind: input.kind, handle: input.handle, displayName: input.displayName, legalName: input.profile?.legalName ?? input.legalName ?? null, passportOrgId: null, verificationLevel: null, profileSource: input.profile ? "self_declared" : "none", verification: { source: input.profile ? "self_declared" : "none", level: null }, profile: input.profile ? clone(input.profile) : null, brand: {}, settings: {}, status: "active" };
       const warnings = brandWrite(record, input.brand);
-      store.workspaces.push({ record, profile: { mission: null, website: null }, members: [{ userId: profile.userId, role: "admin", email: profile.email }], invitations: [], passport: { linked: false, passportOrgId: record.passportOrgId, check: { state: "fail", reason: "Connect Passport to pay. Awards still work without it" }, canDebit: null }, programs: [], rubrics: [], opportunities: [], competitions: [], forms: [] });
+      store.workspaces.push({ record, profile: { mission: null, website: null }, members: [{ userId: profile.userId, role: "admin", email: profile.email }], invitations: [], passport: { linked: false, passportOrgId: record.passportOrgId, check: { state: "fail", reason: "Connect Passport to pay. Awards still work without it" }, canDebit: null }, programs: [], rubrics: [], opportunities: [], competitions: [], applyInvitations: [], forms: [] });
       memberships.push({ id: record.id, handle: record.handle, name: record.displayName, kind: record.kind, role: "admin", requiresMfa: true });
       currentId = record.id;
       return clone({ workspace: record, warnings });
@@ -541,6 +543,45 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
       const comp = one((await ws()).competitions, id, "Competition");
       Object.assign(comp, { status: "closed", updatedAt: now() });
       return clone(comp);
+    },
+    async listCompetitionInvitations(competitionId) {
+      const w = await ws();
+      one(w.competitions, competitionId, "Competition");
+      return clone(w.applyInvitations.filter((i) => i.competitionId === competitionId || i.competitionId === `cmp_${competitionId.replace(/^cmp_/, "")}`));
+    },
+    async inviteToCompetition(competitionId, input) {
+      const w = await ws();
+      const comp = one(w.competitions, competitionId, "Competition");
+      if (!input.email && !input.applicantWorkspaceId) throw new ApiError(422, "Name an email address or an applicant workspace");
+      const row = {
+        id: crypto.randomUUID(),
+        competitionId: comp.id,
+        email: input.email ? `${input.email.slice(0, 1)}…@${input.email.split("@")[1] ?? ""}` : null,
+        applicantWorkspaceId: input.applicantWorkspaceId ?? null,
+        organizationName: input.organizationName ?? null,
+        status: "sent" as const,
+        expiresAt: "2027-05-01T00:00:00.000Z",
+        sentCount: 1,
+        acceptedWorkspaceId: null,
+        createdAt: now(),
+      };
+      w.applyInvitations.unshift(row);
+      return clone(row);
+    },
+    async resendCompetitionInvitation(invitationId) {
+      const w = await ws();
+      const row = w.applyInvitations.find((i) => i.id === invitationId);
+      if (!row) throw notFound("Invitation");
+      if (row.sentCount >= 2) throw new ApiError(409, "This invitation was already resent");
+      row.sentCount += 1;
+      return clone(row);
+    },
+    async revokeCompetitionInvitation(invitationId) {
+      const w = await ws();
+      const row = w.applyInvitations.find((i) => i.id === invitationId);
+      if (!row) throw notFound("Invitation");
+      row.status = "revoked";
+      return clone(row);
     },
     // Mirrors the Worker's quick setup: the same steps through this port's own writes, so the same
     // rules hold. It keeps what the funder set and reuses what an earlier run made.

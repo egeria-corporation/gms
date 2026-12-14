@@ -9,6 +9,7 @@ import { parseRules, type Rule } from "@gms/rules";
 import { notFound } from "../lib/errors.ts";
 import type { ServiceContext } from "./context.ts";
 import { publicFundOfOpportunity, publicFundsOf } from "./funds.ts";
+import { publiclyListed, readableByLink, staffMaySeePrivate, visibilityOf } from "./access.ts";
 import { eligibilityLabelsOf, funderOf, opportunityTranslationsOf } from "./opportunities.ts";
 import { contactsOf } from "./workspaces.ts";
 import { poweredByOf } from "./powered-by.ts";
@@ -21,6 +22,8 @@ export type PublicContext = Pick<ServiceContext, "repos" | "config" | "now">;
 export interface Viewer {
   workspaceId: string;
   canReadDrafts: { opportunities: boolean; competitions: boolean; forms: boolean };
+  /** A fund advisor's funds. Null means every fund of the workspace. */
+  fundIds?: readonly string[] | null;
 }
 
 type Opp = Row<"opportunities">;
@@ -28,7 +31,9 @@ type Comp = Row<"competitions">;
 const opts = (ctx: PublicContext) => ({ baseUrl: ctx.config.baseUrl, webBaseUrl: ctx.config.webBaseUrl });
 const stagesOf = (c: Comp): StageJson[] => (Array.isArray(c.stages) ? (c.stages as unknown as StageJson[]) : []);
 const listed = (o: Opp) => o.published_at !== null;
-const oppVisible = (o: Opp, v?: Viewer | null) => listed(o) || (!!v?.canReadDrafts.opportunities && v.workspaceId === o.workspace_id);
+/** A private call is never on a public read. Staff of the owning workspace are checked apart, with fund scope. */
+const oppVisible = (o: Opp, v?: Viewer | null) => visibilityOf(o) !== "private" && (listed(o) || (!!v?.canReadDrafts.opportunities && v.workspaceId === o.workspace_id));
+const staffViewer = (v?: Viewer | null) => (v ? { workspaceId: v.workspaceId, canRead: v.canReadDrafts.opportunities, fundIds: v.fundIds ?? null } : null);
 const compVisible = (c: Comp, v?: Viewer | null) => c.status !== "draft" || (!!v?.canReadDrafts.competitions && v.workspaceId === c.workspace_id);
 
 async function funders(ctx: PublicContext, ids: string[]) {
@@ -53,15 +58,16 @@ async function competitionInputs(ctx: PublicContext, comps: Comp[]) {
 export const CG_LIST_WINDOW = 5000;
 
 /**
- * Published opportunities, newest first, as CommonGrants `OpportunityBase`. A call whose public
- * page is off (`publish.publicPage: false`) is unlisted: it is left out of the list and of search
- * (services/search.ts reads this list), and stays readable by its id, like an unlisted link.
+ * Published opportunities, newest first, as CommonGrants `OpportunityBase`. An unlisted call
+ * (`visibility` unlisted, or `publish.publicPage: false` from before that column) is left out of
+ * the list and of search, and stays readable by its id. A private call is left out and is not
+ * readable by id (docs/access.md).
  */
 export async function cgListOpportunities(ctx: PublicContext, q: { status?: string; limit?: number; offset?: number } = {}) {
   const where = q.status ? { status: q.status } : {};
   // The switch lives in a JSON column the repositories cannot filter on, so the published set is
   // read in one window and paged here.
-  const listed = (await ctx.repos.table("opportunities").find(where, { notNull: ["published_at"], orderBy: "published_at", ascending: false, limit: CG_LIST_WINDOW })).filter((o) => publishFlag(o, "publicPage"));
+  const listed = (await ctx.repos.table("opportunities").find(where, { notNull: ["published_at"], orderBy: "published_at", ascending: false, limit: CG_LIST_WINDOW })).filter((o) => publiclyListed(o));
   const offset = q.offset ?? 0;
   const rows = listed.slice(offset, q.limit === undefined ? undefined : offset + q.limit);
   const total = listed.length;
@@ -73,7 +79,8 @@ export async function cgListOpportunities(ctx: PublicContext, q: { status?: stri
 /** `OpportunityDetails`: the opportunity with the competitions the caller may see. */
 export async function cgGetOpportunity(ctx: PublicContext, id: string, viewer?: Viewer | null) {
   const opp = await ctx.repos.table("opportunities").one({ id });
-  if (!opp || !oppVisible(opp, viewer)) throw notFound("Opportunity");
+  const staff = opp && visibilityOf(opp) === "private" ? await staffMaySeePrivate(ctx, opp, staffViewer(viewer)) : false;
+  if (!opp || (!staff && !oppVisible(opp, viewer))) throw notFound("Opportunity");
   const funder = await ctx.repos.table("workspaces").one({ id: opp.workspace_id });
   const comps = (await ctx.repos.table("competitions").find({ opportunity_id: opp.id }, { orderBy: "created_at" })).filter((c) => compVisible(c, viewer));
   return projectOpportunityDetails({ opportunity: opp as unknown as OpportunityRow, funder: funder ? funderOf(funder) : null, competitions: await competitionInputs(ctx, comps) }, opts(ctx));
@@ -83,15 +90,16 @@ export async function cgGetCompetition(ctx: PublicContext, id: string, viewer?: 
   const comp = await ctx.repos.table("competitions").one({ id });
   if (!comp || !compVisible(comp, viewer)) throw notFound("Competition");
   const opp = await ctx.repos.table("opportunities").one({ id: comp.opportunity_id });
-  // A competition is public only under a published opportunity.
-  if (!opp || !oppVisible(opp, viewer)) throw notFound("Competition");
+  // A competition is public only under a published opportunity. A private call is 404 unless the caller is staff of that workspace.
+  const staff = opp && visibilityOf(opp) === "private" ? await staffMaySeePrivate(ctx, opp, staffViewer(viewer)) : false;
+  if (!opp || (!staff && !oppVisible(opp, viewer))) throw notFound("Competition");
   const [input] = await competitionInputs(ctx, [comp]);
   return projectCompetition({ ...input!, opportunity: { id: opp.id, title: opp.title } });
 }
 
 /** form id → pinned versions, across every competition that is open or closed under a published opportunity. */
 async function publicFormPins(ctx: PublicContext): Promise<Map<string, Set<number>>> {
-  const published = await ctx.repos.table("opportunities").find({}, { notNull: ["published_at"] });
+  const published = (await ctx.repos.table("opportunities").find({}, { notNull: ["published_at"] })).filter((o) => visibilityOf(o) !== "private");
   const pins = new Map<string, Set<number>>();
   if (!published.length) return pins;
   const comps = await ctx.repos.table("competitions").find({ opportunity_id: published.map((o) => o.id), status: ["open", "closed"] });
@@ -206,7 +214,7 @@ async function activeFunder(ctx: PublicContext, handle: string) {
 /** Data for `/f/{handle}`: the funder's brand and its published opportunities. */
 export async function funderPage(ctx: PublicContext, handle: string) {
   const w = await activeFunder(ctx, handle);
-  const opps = (await ctx.repos.table("opportunities").find({ workspace_id: w.id }, { notNull: ["published_at"], orderBy: "published_at", ascending: false })).filter((o) => publishFlag(o, "publicPage"));
+  const opps = (await ctx.repos.table("opportunities").find({ workspace_id: w.id }, { notNull: ["published_at"], orderBy: "published_at", ascending: false })).filter((o) => publiclyListed(o));
   const open = await competitionsOf(ctx, opps.filter((o) => o.status === "open").map((o) => o.id), { status: "open" });
   const cards = opps.map((o) => card(o, acceptingApplications(o, open)));
   // Each fund with the ids of its opportunities on this page only (never one left off the page).
@@ -318,7 +326,8 @@ function pageText(o: Opp, rules: Rule | null, locale: Locale) {
 export async function opportunityPage(ctx: PublicContext, handle: string, slug: string, locale: Locale = DEFAULT_LOCALE) {
   const w = await activeFunder(ctx, handle);
   const opp = await ctx.repos.table("opportunities").one({ workspace_id: w.id, slug });
-  if (!opp || !listed(opp) || !publishFlag(opp, "publicPage")) throw notFound("Opportunity");
+  // Unlisted opens for anyone with the link. Private is 404, including by slug (docs/decisions.md, 2026-12-13).
+  if (!opp || !listed(opp) || !readableByLink(opp)) throw notFound("Opportunity");
   const comps = (await ctx.repos.table("competitions").find({ opportunity_id: opp.id }, { orderBy: "created_at" })).filter((c) => c.status !== "draft");
   const parsed = parseRules(opp.eligibility_rules);
   let commonGrants: unknown = opp.cg;
@@ -362,7 +371,7 @@ export const SWITCH_FACTS_CHECKED = "2026-11-15T00:00:00.000Z";
 
 /** The sitemap: funder and opportunity pages, the switch pages, the template gallery's approved items, and listed awards. */
 export async function sitemapEntries(ctx: PublicContext): Promise<{ loc: string; lastmod: string }[]> {
-  const published = (await ctx.repos.table("opportunities").find({}, { notNull: ["published_at"], orderBy: "published_at", ascending: false, limit: 5000 })).filter((o) => publishFlag(o, "sitemap") && publishFlag(o, "publicPage"));
+  const published = (await ctx.repos.table("opportunities").find({}, { notNull: ["published_at"], orderBy: "published_at", ascending: false, limit: 5000 })).filter((o) => publiclyListed(o) && publishFlag(o, "sitemap"));
   const byId = await funders(ctx, published.map((o) => o.workspace_id));
   const live = (id: string) => {
     const w = byId.get(id);
