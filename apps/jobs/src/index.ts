@@ -3,7 +3,7 @@
 // each handler builds the same stores the API Worker uses and calls a function exported by
 // `@gms/api/jobs`, so scheduled work goes through the same services, state machines and ledger.
 import { connectedAppPorts, MercuryBankFeed } from "@gms/connectors";
-import { archiveLedger, deliverWebhooks, evaluateRequirements, evaluateTranchesDue, handleQueueMessage, pollBanks, promptSocialReminders, reconcileStuckReleases, sendConnectorAlerts, sendDigests, sendKeepReminders, sendOutsideReminders, syncCalendars, syncPassport, SupabasePreferences, SupabaseRepos, SupabaseUserDirectory, type BaseContext, type QueueMessage } from "@gms/api/jobs";
+import { archiveLedger, deliverWebhooks, evaluateRequirements, evaluateTranchesDue, fetchDueBeacons, handleQueueMessage, pollBanks, promptSocialReminders, reconcileStuckReleases, sendConnectorAlerts, sendDigests, sendKeepReminders, sendOutsideReminders, syncCalendars, syncPassport, SupabasePreferences, SupabaseRepos, SupabaseUserDirectory, type BaseContext, type QueueMessage } from "@gms/api/jobs";
 import type { DbClient } from "@gms/db";
 import { SupabaseLedgerStore } from "@gms/ledger";
 import { ResendMailer } from "@gms/notify";
@@ -81,13 +81,13 @@ export function baseFor(env: Env, now: () => Date = () => new Date()): BaseConte
 /** The one Cron Trigger. Cloudflare's free plan allows 5 per account, so every schedule is derived from this tick. */
 export const CRON = "*/5 * * * *";
 
-export type JobName = "webhooks" | "tranches" | "tranche-reconcile" | "requirements" | "passport" | "mercury" | "org-changes" | "ledger-archive" | "digest-daily" | "digest-weekly" | "outside-deadlines" | "keep-reminders" | "connector-alerts" | "calendar-sync" | "social-reminders" | typeof CONTENT_DIGESTS_JOB;
+export type JobName = "webhooks" | "tranches" | "tranche-reconcile" | "requirements" | "draws" | "passport" | "mercury" | "org-changes" | "ledger-archive" | "digest-daily" | "digest-weekly" | "outside-deadlines" | "keep-reminders" | "connector-alerts" | "calendar-sync" | "social-reminders" | typeof CONTENT_DIGESTS_JOB;
 
 /**
  * The jobs that are due at a tick, by its scheduled time in UTC. Each job appears at most once, so a
  * moment that several schedules share (00:00 is also a quarter hour and an hour) runs it once:
  *   every 5 min            webhooks
- *   :00 :15 :30 :45        tranches, tranche-reconcile, requirements, then connector-alerts (Slack)
+ *   :00 :15 :30 :45        tranches, tranche-reconcile, requirements, draws (drand beacons), then connector-alerts (Slack)
  *   top of every hour      passport
  *   :30 every hour         calendar-sync (Google Calendar events)
  *   00:00 06:00 12:00 18:00 mercury
@@ -103,7 +103,7 @@ export function jobsDue(at: Date): JobName[] {
   const m = at.getUTCMinutes();
   const h = at.getUTCHours();
   const due: JobName[] = ["webhooks"];
-  if (m % 15 === 0) due.push("tranches", "tranche-reconcile", "requirements", "connector-alerts");
+  if (m % 15 === 0) due.push("tranches", "tranche-reconcile", "requirements", "draws", "connector-alerts");
   if (m === 0) due.push("passport");
   if (m === 30) due.push("calendar-sync");
   if (m === 0 && h % 6 === 0) due.push("mercury");
@@ -127,6 +127,8 @@ export async function runJob(name: JobName, base: BaseContext, env: Pick<Env, "L
       return reconcileStuckReleases(base);
     case "requirements":
       return evaluateRequirements(base);
+    case "draws":
+      return fetchDueBeacons(base);
     case "passport":
       return syncPassport(base);
     case "org-changes":

@@ -679,3 +679,15 @@ says which connected apps this server offers (`available.slack`, `googleCalendar
 | `POST /gms/translations/forms/{id}/draft`, `POST /gms/translations/opportunities/{id}/draft` | Implemented | `assist` with `forms:write` / `opportunities:write`, funders. The assistant's drafts of missing or stale texts; saves nothing; one call against the monthly quota (agents may draft) |
 | `GET /gms/public/funders/{handle}/opportunities/{slug}` | Changed | Title, summary and eligibility in the reader's language (`?lang=`, cookie, `Accept-Language`); `opportunity.language` and `opportunity.translations`; `Vary: Accept-Language, Cookie` |
 
+### Lotteries (`docs/lotteries.md`)
+
+| Route | Status | Notes |
+|---|---|---|
+| `GET/PUT /gms/competitions/{id}/selection` | Implemented | Rules for one stage. A lottery needs slots or a budget (`422 rules_invalid`). After the stage opens, `409 selection_rules_locked` |
+| `GET /gms/competitions/{id}/pool` | Implemented | The pool a draw would use. Read only |
+| `POST /gms/competitions/{id}/draw` | Implemented | A person (`403 approval_required` for an agent, including `approvals:bypass`). Waits on the beacon (`409 beacon_missing`), unknown eligibility (`409 eligibility_unresolved`) and unconfirmed near-duplicates (`409 near_duplicates`). A second call returns the first result |
+| `POST /gms/competitions/{id}/draw/correct` | Implemented | A person. Drops one selected application and promotes the next alternate |
+| `GET /gms/competitions/{id}/draw` | Implemented | The stored draw |
+| `GET /gms/public/funders/{handle}/opportunities/{slug}/draw` | Implemented | No token. Commit, beacon and result. No organization names. Hidden until `announceAt` |
+| MCP `get_selection_rules`, `preview_pool`, `get_draw`, `run_draw` | Implemented | `run_draw` always waits for a person. No public verify tool |
+

@@ -39,6 +39,7 @@ const Switch = publicScreen(() => import("../screens/public/Switch.tsx"));
 const SwitchSystem = publicScreen(() => import("../screens/public/SwitchSystem.tsx"));
 const FunderPage = publicScreen(() => import("../screens/public/FunderPage.tsx"));
 const OpportunityPage = publicScreen(() => import("../screens/public/OpportunityPage.tsx"));
+const DrawVerify = publicScreen(() => import("../screens/public/DrawVerify.tsx"));
 // Award sharing (v1.9.0): the grants a funder has awarded, and one award's page.
 const FunderAwards = publicScreen(() => import("../screens/public/FunderAwards.tsx"));
 const AwardPublic = publicScreen(() => import("../screens/public/AwardPublic.tsx"));
@@ -278,6 +279,7 @@ function AppRoutes() {
         <Route path="/" element={<Landing />} />
         <Route path="/f/:handle" element={<FunderPage />} />
         <Route path="/f/:handle/o/:slug" element={<OpportunityPage />} />
+        <Route path="/f/:handle/o/:slug/draw" element={<DrawVerify />} />
         <Route path="/f/:handle/awards" element={<FunderAwards />} />
         <Route path="/f/:handle/awards/:slug" element={<AwardPublic />} />
         <Route path="/f/:handle/:fundSlug" element={<FundPage />} />

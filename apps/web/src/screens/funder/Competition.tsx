@@ -16,6 +16,7 @@ import { StatusBadge } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Loading, PageHeader, problemFor, ReadinessChecklist } from "../../components/ui.tsx";
 import { formatDate } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
+import { SelectionPanel } from "./SelectionPanel.tsx";
 import { ShareToGalleryButton } from "./ShareToGallery.tsx";
 import { formatList } from "@gms/i18n";
 import { getLocale } from "../../i18n/index.tsx";
@@ -507,6 +508,8 @@ export default function Competition() {
                 </div>
               </>
             )}
+
+            {competition && competition.stages[0] && <SelectionPanel competitionId={competition.id} stage={competition.stages[0].key} />}
 
             {editing && competition && (
               <StagesDialog

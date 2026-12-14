@@ -28,6 +28,8 @@ const ROWS: readonly Row[] = [
   r("POST", "/gms/review-assignments", "assign_reviewer"),
   r("POST", "/gms/review-assignments/auto", "assign_reviewer"),
   r("POST", "/gms/decisions/propose", "propose_decision"),
+  r("POST", "/gms/competitions/:id/draw", "run_draw"),
+  r("POST", "/gms/competitions/:id/draw/correct", "run_draw"),
   r("POST", "/gms/decisions/commit", "commit_decisions"),
   r("POST", "/gms/awards", "create_award_from_application"),
   r("POST", "/gms/awards/direct", "create_direct_award"),

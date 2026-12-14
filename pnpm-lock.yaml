@@ -104,6 +104,9 @@ importers:
       '@gms/rules':
         specifier: workspace:*
         version: link:../../packages/rules
+      '@gms/selection':
+        specifier: workspace:*
+        version: link:../../packages/selection
       '@gms/social':
         specifier: workspace:*
         version: link:../../packages/social
@@ -190,6 +193,9 @@ importers:
       '@gms/rules':
         specifier: workspace:*
         version: link:../../packages/rules
+      '@gms/selection':
+        specifier: workspace:*
+        version: link:../../packages/selection
       '@gms/social':
         specifier: workspace:*
         version: link:../../packages/social
@@ -352,6 +358,8 @@ importers:
   packages/review: {}
 
   packages/rules: {}
+
+  packages/selection: {}
 
   packages/social: {}
 

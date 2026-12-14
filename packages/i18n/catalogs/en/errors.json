@@ -381,5 +381,15 @@
   "code.page_url_invalid": "Give the https address of your organization's page on LinkedIn, Facebook, Instagram, X, Bluesky or Threads.",
   "code.consent_needs_page": "Give your page's link before you agree to be tagged.",
   "code.funder_only_setting": "Only a funder sets the press release's credit wording and description.",
+  "code.selection_rules_locked": "Selection rules lock when the stage opens.",
+  "code.not_a_lottery": "This stage is decided by review.",
+  "code.beacon_missing": "The public randomness for this round is not available yet. The draw waits.",
+  "code.eligibility_unresolved": "Run draw stays off while an application's eligibility is unknown.",
+  "code.near_duplicates": "Confirm applications that share a name or a website before the draw.",
+  "code.rules_invalid": "A lottery needs a number of awards or a budget.",
+  "code.draw_not_ready": "The draw waits until the stage has opened.",
+  "code.empty_pool": "No eligible submitted application is in this draw.",
+  "code.commit_mismatch": "The stored commit does not match the secret.",
+  "code.not_selected": "Only a selected application can be taken out of a draw.",
   "notFound.reminder": "Reminder not found."
 }

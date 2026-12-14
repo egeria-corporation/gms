@@ -30,6 +30,7 @@
     "@gms/protocol": "workspace:*",
     "@gms/review": "workspace:*",
     "@gms/rules": "workspace:*",
+    "@gms/selection": "workspace:*",
     "@gms/social": "workspace:*",
     "@gms/webhooks": "workspace:*",
     "@gms/workflow": "workspace:*",

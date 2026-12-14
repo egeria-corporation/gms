@@ -3134,5 +3134,19 @@
   "formBuilder.publishBlockedDrafts": "Review the assistant's drafts before publishing.",
   "opportunityBuilder.translate.heading": "Languages",
   "opportunityBuilder.translate.intro": "Give the title, summary and eligibility rules in {language, select, en {English} es {Spanish} other {another language}}. People who read the public page in {language, select, en {English} es {Spanish} other {that language}} see them; the CommonGrants record keeps your own text and carries this one beside it.",
-  "moment.close": "Close"
+  "moment.close": "Close",
+  "selection.heading": "Selection",
+  "selection.method": "How this stage is decided",
+  "selection.review": "Review",
+  "selection.lottery": "Lottery",
+  "selection.reviewThenLottery": "Review, then lottery",
+  "selection.lotteryThenReview": "Lottery, then review",
+  "selection.slots": "Awards to draw",
+  "selection.alternates": "Alternates",
+  "selection.weightsNote": "Weights are 1 to 5. Weighting a protected class can be unlawful. Examples that stay clear of that: geography, organization size, request size, and first-time applicants.",
+  "selection.save": "Save selection",
+  "selection.run": "Run draw",
+  "selection.reviewReason": "This stage is decided by review.",
+  "selection.saved": "Selection saved",
+  "selection.drawn": "Draw recorded"
 }

@@ -8,6 +8,8 @@ import { ApiError } from "../lib/errors.ts";
 import { apiId, uuidOf } from "../lib/ids.ts";
 import { unprocessable } from "../lib/input.ts";
 import { audit, authorize, changeStatus, required, type ServiceContext } from "./context.ts";
+import { lockDueStages } from "./draws.ts";
+import { rulesProblem, selectionInput, selectionOf } from "./selection-rules.ts";
 import { APPLICANT_TYPES } from "./opportunities.ts";
 import type { Row } from "./repos/types.ts";
 
@@ -32,6 +34,8 @@ const stageInput = z
     anonymized: z.boolean().optional(),
     reviewMode: z.enum(["blind", "see_after_submit", "open"]).optional(),
     panelOpen: z.boolean().optional(),
+    /** Absent keeps the selection already saved on this stage. Review when the stage has none. */
+    selection: selectionInput.nullable().optional(),
   })
   .strict();
 const REVIEW_SETTINGS = ["anonymized", "reviewMode", "panelOpen"] as const;
@@ -147,9 +151,12 @@ export async function putStages(ctx: ServiceContext, id: string, input: z.output
     for (const from of s.entryFrom) if (!seen.has(from)) problems.push({ path: `stages.${i}.entryFrom`, message: `"${from}" is not an earlier stage` });
     if (s.opens && s.closes && Date.parse(s.opens) >= Date.parse(s.closes)) problems.push({ path: `stages.${i}.closes`, message: "A stage must close after it opens" });
     seen.add(s.key);
-    const before = stagesOf(current).find((x) => x.key === s.key) as Record<string, unknown> | undefined;
+    const before = stagesOf(current).find((x) => x.key === s.key) as (StageJson & Record<string, unknown>) | undefined;
     const kept = Object.fromEntries(REVIEW_SETTINGS.filter((k) => s[k] === undefined && before?.[k] !== undefined).map((k) => [k, before![k]]));
-    return { ...kept, ...s, forms: formKeys(s.forms), opens: s.opens ?? null, closes: s.closes ?? null, rubricId: s.rubricId ?? null, reviewers: s.reviewers ?? null };
+    const selection = s.selection === undefined ? before?.selection : s.selection;
+    const problem = rulesProblem(selection ?? undefined);
+    if (problem) problems.push({ path: `stages.${i}.selection`, message: problem });
+    return { ...kept, ...s, ...(selection ? { selection } : {}), forms: formKeys(s.forms), opens: s.opens ?? null, closes: s.closes ?? null, rubricId: s.rubricId ?? null, reviewers: s.reviewers ?? null };
   });
   const pinned = unionStageForms(stages);
   for (const p of (await pinnedForms(ctx, ws.id, pinned)).problems) {
@@ -269,9 +276,11 @@ export async function openCompetition(ctx: ServiceContext, id: string) {
     guard: async () => {
       const check = await buildChecklist(ctx, ws.id, comp);
       const first = check.items.find((i) => i.state !== "pass");
-      return first ? `The launch checklist has not passed: ${first.label.toLowerCase()} (${first.reason})` : null;
+      if (first) return `The launch checklist has not passed: ${first.label.toLowerCase()} (${first.reason})`;
+      return stagesOf(comp).map((s) => rulesProblem(selectionOf(s))).find((p) => p) ?? null;
     },
     write: async () => {
+      await lockDueStages(ctx, comp, { opening: true });
       const opp = required(await ctx.repos.table("opportunities").one({ id: comp.opportunity_id, workspace_id: ws.id }), "Opportunity");
       const { rows } = await pinnedForms(ctx, ws.id, pinnedOf(comp));
       const at = ctx.now().toISOString();

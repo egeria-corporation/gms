@@ -179,6 +179,8 @@ const DEFAULTS: Partial<Record<TableName, (at: string) => AnyRow>> = {
   // 0048: share-kit settings and the "Two weeks left" prompt.
   share_kit_profiles: () => ({ page_url: null, tag_consent: false, consented_at: null, consented_by: null, credit_wording: "funded_by", standard_description: null, updated_by: null }),
   social_reminder_prompts: (at) => ({ prompted_at: at, dismissed_at: null, dismissed_by: null }),
+  // 0051: one lottery draw per competition stage. The secret is encrypted; the result stays empty until the draw runs.
+  selection_draws: () => ({ beacon_randomness: null, pool_ids: [], pool_hash: null, result: null, corrections: [], announce_at: null }),
 };
 
 /** Unique constraints (`columns`, optionally only among rows where `whereNull` is NULL, `whereNotNull` is not, or every `whereEquals` column has its value: a partial unique index). */
@@ -187,6 +189,7 @@ const UNIQUE: Partial<Record<TableName, { columns: string[]; whereNull?: string;
   workspace_members: [{ columns: ["workspace_id", "user_id"] }],
   invitations: [{ columns: ["token_hash"] }],
   award_invitations: [{ columns: ["award_id"] }, { columns: ["token_hash"] }],
+  selection_draws: [{ columns: ["competition_id", "stage_key"] }],
   passport_links: [{ columns: ["workspace_id", "mode"], whereNull: "revoked_at" }],
   opportunities: [{ columns: ["workspace_id", "slug"] }],
   forms: [{ columns: ["id", "version"] }],
@@ -275,6 +278,7 @@ export const SAME_WORKSPACE: Partial<Record<TableName, Record<string, TableName>
   application_summaries: { application_id: "applications" },
   coi_policies: { competition_id: "competitions" },
   coi_signatures: { competition_id: "competitions" },
+  selection_draws: { competition_id: "competitions" },
   // 0034 checks these with its own trigger (gms.report_rows_check).
   report_schedules: { view_id: "report_views" },
   report_files: { view_id: "report_views", schedule_id: "report_schedules" },

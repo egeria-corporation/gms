@@ -3134,5 +3134,19 @@
   "formBuilder.publishBlockedDrafts": "Revise los borradores del asistente antes de publicar.",
   "opportunityBuilder.translate.heading": "Idiomas",
   "opportunityBuilder.translate.intro": "Escriba el título, el resumen y las reglas de elegibilidad en {language, select, en {inglés} es {español} other {otro idioma}}. Quienes lean la página pública en {language, select, en {inglés} es {español} other {ese idioma}} los verán; el registro de CommonGrants conserva su texto original y lleva este a su lado.",
-  "moment.close": "Cerrar"
+  "moment.close": "Cerrar",
+  "selection.heading": "Selección",
+  "selection.method": "Cómo se decide esta etapa",
+  "selection.review": "Revisión",
+  "selection.lottery": "Sorteo",
+  "selection.reviewThenLottery": "Revisión y luego sorteo",
+  "selection.lotteryThenReview": "Sorteo y luego revisión",
+  "selection.slots": "Subvenciones a sortear",
+  "selection.alternates": "Suplentes",
+  "selection.weightsNote": "Los pesos van de 1 a 5. Ponderar una clase protegida puede ser ilegal. Ejemplos que se mantienen al margen: geografía, tamaño de la organización, monto solicitado y organizaciones que presentan por primera vez.",
+  "selection.save": "Guardar la selección",
+  "selection.run": "Ejecutar el sorteo",
+  "selection.reviewReason": "Esta etapa se decide por revisión.",
+  "selection.saved": "Selección guardada",
+  "selection.drawn": "Sorteo registrado"
 }

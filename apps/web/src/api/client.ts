@@ -91,6 +91,30 @@ export interface Workspace {
   pendingApprovals: number;
 }
 
+/** The public lottery check. Organization names are not on it. */
+export interface PublicDraw {
+  stage: string;
+  method: string;
+  rules: { slots?: number; budgetMinor?: number; strata?: { key: string; slots: number }[]; alternates: number };
+  commit: string;
+  beaconRound: number;
+  beacon: string | null;
+  secret: string | null;
+  entries: { id: string; weight?: number; stratum?: string; amountMinor?: number }[];
+  poolHash: string | null;
+  result: { ordered: string[]; selected: string[]; alternates: { id: string; position: number }[]; rest: string[] } | null;
+  waiting: string | null;
+  yours: { position: number; outcome: "selected" | "alternate" | "not_drawn" } | null;
+}
+
+export interface SelectionRulesView {
+  stage: string;
+  method: string;
+  locked: boolean;
+  slots?: number;
+  alternates: number;
+}
+
 export interface GmsApi extends FunderApi, FunderMoneyApi, FunderFullApi, DirectAwardsApi, FundsApi {
   me(): Promise<Me>;
   /** Save the signed-in person's language; null clears it. */
@@ -107,6 +131,11 @@ export interface GmsApi extends FunderApi, FunderMoneyApi, FunderFullApi, Direct
   // ---- public pages: no sign-in, published fields only ----
   publicFunder(handle: string): Promise<FunderPageData>;
   publicOpportunity(handle: string, slug: string): Promise<OpportunityPageData>;
+  /** The public lottery check: commit, beacon, and result. No organization names. */
+  publicDraw(handle: string, slug: string): Promise<PublicDraw>;
+  selectionRules(competitionId: string, stage: string): Promise<SelectionRulesView>;
+  saveSelection(competitionId: string, input: { stage: string; selection: { method: "review" | "lottery" | "review_then_lottery" | "lottery_then_review"; slots?: number; alternates?: number } }): Promise<SelectionRulesView>;
+  runSelectionDraw(competitionId: string, input: { stage: string }): Promise<{ result: { selected: string[] } | null }>;
   /** The embeddable apply widget's data. Sent without a token or cookies, whoever is signed in. */
   publicEmbed(handle: string, slug: string): Promise<EmbedWidgetData>;
   /** The CommonGrants competition, with the forms it pins. */
@@ -331,6 +360,10 @@ export function createHttpApi(opts: HttpApiOptions): GmsApi & { http: Client<pat
     // The page's language on the address (the funder's own Spanish where it gave it), so it follows
     // the switcher without a cookie or a Spanish browser; the app remounts its routes on a change.
     publicOpportunity: (handle, slug) => get(`/gms/public/funders/${e(handle)}/opportunities/${e(slug)}?lang=${getLocale()}`),
+    publicDraw: (handle, slug) => get(`/gms/public/funders/${e(handle)}/opportunities/${e(slug)}/draw`),
+    selectionRules: (competitionId, stage) => get(`/gms/competitions/${e(competitionId)}/selection?stage=${e(stage)}`),
+    saveSelection: (competitionId, input) => call("PUT", `/gms/competitions/${e(competitionId)}/selection`, input),
+    runSelectionDraw: (competitionId, input) => call("POST", `/gms/competitions/${e(competitionId)}/draw`, input),
     publicEmbed: async (handle, slug) => {
       const res = await (opts.fetch ?? fetch)(`${opts.baseUrl}/gms/public/embed/funders/${e(handle)}/opportunities/${e(slug)}`, { credentials: "omit" });
       const json = (await res.json().catch(() => ({}))) as { data?: EmbedWidgetData; message?: string; errors?: unknown[] };

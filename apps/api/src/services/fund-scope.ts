@@ -171,6 +171,7 @@ const RULES: { [T in TableName]: Rule } = {
   requirements: parent("award_id", "awards", "Award"),
   review_assignments: parent("application_id", "applications", "Application"),
   reviews: parent("assignment_id", "review_assignments", "Review assignment"),
+  selection_draws: parent("competition_id", "competitions", "Competition"),
   rubrics: OPEN,
   // 0038: connected accounts and the Zernio profile are the workspace's (connecting is an admin's);
   // a post is its subject's (an opportunity or an award).

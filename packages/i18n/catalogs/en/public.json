@@ -1182,5 +1182,16 @@
   "join.funder.text": "Run your own calls and reviews alongside {name}, in your own funder workspace.",
   "join.funder.start": "Set up a funder workspace",
   "join.free": "Free for funders and applicants. Your workspace is your own: nothing in it is shared unless you share it.",
-  "partnersModeration.publicPageOf": "Open {name}'s public page"
+  "partnersModeration.publicPageOf": "Open {name}'s public page",
+  "draw.heading": "Check this draw",
+  "draw.lede": "The order comes from a published commit and public randomness. Run the same steps to see whether it matches.",
+  "draw.check": "Check this draw",
+  "draw.matches": "Matches",
+  "draw.doesNotMatch": "Does not match",
+  "draw.waiting": "Waiting for the public randomness",
+  "draw.noNames": "Organization names are not on this page.",
+  "draw.yourPosition": "Your position is {position}.",
+  "draw.selected": "Selected",
+  "draw.alternate": "Alternate",
+  "draw.notDrawn": "Not drawn"
 }

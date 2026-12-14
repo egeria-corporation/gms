@@ -50,6 +50,19 @@ export interface StageJson {
   entryFrom: string[];
   requiresSubmission: boolean;
   decisionRequired: boolean;
+  /** Lottery rules. Absent means review. Carried only inside customFields.gms.stages. */
+  selection?: {
+    method: "review" | "lottery" | "review_then_lottery" | "lottery_then_review";
+    slots?: number;
+    budgetMinor?: number;
+    strata?: { key: string; slots: number }[];
+    weights?: { tag: string; weight: number }[];
+    alternates?: number;
+    fixedAmountMinor?: number;
+    announceAt?: string | null;
+    commit?: string;
+    beaconRound?: number;
+  } | null;
 }
 
 export interface CompetitionRow {

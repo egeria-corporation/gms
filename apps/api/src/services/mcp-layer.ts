@@ -19,6 +19,7 @@ import * as collab from "./collaboration.ts";
 import * as alerts from "./connector-alerts.ts";
 import * as digests from "./content-digests.ts";
 import * as decisions from "./decisions.ts";
+import * as draws from "./draws.ts";
 import * as directAwards from "./direct-awards.ts";
 import * as competitions from "./competitions.ts";
 import { makeActor, type ServiceContext } from "./context.ts";
@@ -142,6 +143,10 @@ const IMPLEMENTED: Impl = {
   getCoiPolicy: (ctx, i) => reviews.getCoiPolicy(ctx, cmp(i.competitionId)),
   getConflictsRegister: (ctx, i) => reviews.getConflictsRegister(ctx, cmp(i.competitionId)),
   proposeDecision: (ctx, i) => decisions.proposeDecisions(ctx, cmp(i.competitionId), i.decisions.map((d) => ({ applicationUuid: app(d.applicationId), outcome: d.outcome, ...(d.amountMinor !== undefined ? { amountMinor: d.amountMinor } : {}), conditions: d.conditions, ...(d.rationale ? { rationale: d.rationale } : {}) }))),
+  getSelectionRules: (ctx, i) => draws.getSelectionRules(ctx, cmp(i.competitionId), i.stage),
+  previewPool: (ctx, i) => draws.previewPool(ctx, cmp(i.competitionId), i.stage),
+  runDraw: (ctx, i) => draws.runDraw(ctx, cmp(i.competitionId), { stage: i.stage, ...(i.confirmedIds ? { confirmedIds: i.confirmedIds } : {}) }),
+  getDraw: (ctx, i) => draws.getDraw(ctx, cmp(i.competitionId), i.stage),
   // Gated: this runs only after a person approved the call, as that person.
   commitDecisions: (ctx, i) => decisions.commitDecisions(ctx, cmp(i.competitionId), { decisionIds: i.decisionIds }),
   listAwards: (ctx, i) => awards.listAwards(ctx, paged(i), { status: i.status?.join(","), programId: i.programId, recipientWorkspaceId: i.recipientWorkspaceId }),
