@@ -207,6 +207,8 @@ export async function gateCompetitionInvite(ctx: ServiceContext, competitionId: 
 
 export async function inviteToCompetition(ctx: ServiceContext, competitionId: string, input: z.output<typeof inviteInput>, origin: { address: string | null } = { address: null }) {
   const { ws, competition, opportunity } = await gateCompetitionInvite(ctx, competitionId);
+  const senderId = ctx.actor.userId;
+  if (!senderId) throw forbidden("person_required", "A signed-in person sends an invitation");
   if (input.applicantWorkspaceId) {
     const applicant = await ctx.repos.table("workspaces").one({ id: input.applicantWorkspaceId, kind: "applicant" });
     if (!applicant) throw new ApiError(422, "unknown_applicant", "That workspace is not an applicant workspace.");
@@ -216,7 +218,7 @@ export async function inviteToCompetition(ctx: ServiceContext, competitionId: st
   const level = verificationOf(funder!).level;
   const verified = level !== null && (FUNDER_VERIFIED_LEVELS as readonly string[]).includes(level);
   const recipient = input.email ?? `workspace:${input.applicantWorkspaceId}`;
-  const key: SendKey = { workspaceId: ws.id, senderId: ctx.actor.userId, addressKey: origin.address, recipientDigest: await sha256b64url(recipient) };
+  const key: SendKey = { workspaceId: ws.id, senderId, addressKey: origin.address, recipientDigest: await sha256b64url(recipient) };
   const limits = limitsFor(verified);
   const counted = await limiterFor(ctx).claim(key, limits, ctx.now());
   if (!counted.ok) throw overLimit(counted.limit, limits, verified);
@@ -236,7 +238,7 @@ export async function inviteToCompetition(ctx: ServiceContext, competitionId: st
       expires_at: new Date(now.getTime() + COMPETITION_INVITE_TTL_DAYS * DAY_MS).toISOString(),
       sent_count: 1,
       last_sent_at: now.toISOString(),
-      created_by: ctx.actor.userId,
+      created_by: senderId,
     });
   } catch (e) {
     await limiterFor(ctx).release(counted.sendId, now).catch(() => undefined);
