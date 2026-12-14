@@ -62,28 +62,10 @@ alter table public.consents add constraint consents_basis_check
   check (basis in ('application', 'passport_grant', 'shared_submission', 'award', 'funder_share'));
 
 -- Funders talk to each other on a share. Applicants never see that thread.
-do $$
-declare c name;
-begin
-  for c in
-    select con.conname from pg_constraint con
-    join pg_class rel on rel.oid = con.conrelid
-    join pg_namespace nsp on nsp.oid = rel.relnamespace
-    where nsp.nspname = 'public' and rel.relname = 'threads' and con.contype = 'c'
-      and pg_get_constraintdef(con.oid) ilike '%visibility in%'
-  loop
-    execute format('alter table public.threads drop constraint %I', c);
-  end loop;
-  for c in
-    select con.conname from pg_constraint con
-    join pg_class rel on rel.oid = con.conrelid
-    join pg_namespace nsp on nsp.oid = rel.relnamespace
-    where nsp.nspname = 'public' and rel.relname = 'threads' and con.contype = 'c'
-      and pg_get_constraintdef(con.oid) ilike '%subject_type in%'
-  loop
-    execute format('alter table public.threads drop constraint %I', c);
-  end loop;
-end $$;
+-- Postgres prints a column check as `visibility = ANY (ARRAY[...])`, so a search for
+-- `visibility in` never finds the constraint 0006 created, and adding it again fails.
+alter table public.threads drop constraint if exists threads_visibility_check;
+alter table public.threads drop constraint if exists threads_subject_type_check;
 
 alter table public.threads add constraint threads_visibility_check
   check (visibility in ('shared', 'funder_internal', 'applicant_internal', 'funders'));
