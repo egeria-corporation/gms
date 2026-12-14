@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(22);
+select plan(23);
 
 select tables_are(
   'public',
@@ -38,7 +38,8 @@ select tables_are(
     'syndication_sends',
     'history_applications', 'history_reviews', 'history_reports',
     'peer_invitations', 'referral_links', 'referral_joins', 'directory_listings',
-    'share_kit_profiles', 'shares', 'social_reminder_prompts'
+    'share_kit_profiles', 'shares', 'social_reminder_prompts',
+    'application_partners', 'sponsored_projects', 'application_edits'
   ],
   'public schema has exactly the GMS tables'
 );
@@ -67,7 +68,7 @@ select is_empty(
 
 select is_empty(
   $$ select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
-     where n.nspname = 'public' and c.relkind = 'r' and c.relname not in ('ledger_events', 'ledger_archives')
+     where n.nspname = 'public' and c.relkind = 'r' and c.relname not in ('ledger_events', 'ledger_archives', 'application_edits')
        and not exists (select 1 from pg_trigger tg where tg.tgrelid = c.oid and tg.tgname = c.relname || '_touch_updated_at') $$,
   'every mutable table has the updated_at trigger'
 );
@@ -98,6 +99,7 @@ select is_empty(
   'connector_accounts.secret_enc is not readable by authenticated'
 );
 select table_privs_are('public', 'ledger_events', 'service_role', array['INSERT', 'SELECT'], 'service_role may only INSERT and SELECT ledger_events');
+select table_privs_are('public', 'application_edits', 'service_role', array['INSERT', 'SELECT'], 'service_role may only INSERT and SELECT application_edits');
 select table_privs_are('public', 'ledger_archives', 'service_role', array['INSERT', 'SELECT'], 'service_role may only INSERT and SELECT ledger_archives');
 select table_privs_are('public', 'tranches', 'service_role', array['DELETE', 'INSERT', 'SELECT', 'UPDATE'], 'service_role has DML but not TRUNCATE on ordinary tables');
 

@@ -383,6 +383,7 @@
   "code.funder_only_setting": "Solo un financiador define la mención del comunicado de prensa y su descripción.",
   "code.reviewer_competition_only": "El rol de revisor es solo para una convocatoria.",
   "code.share_needs_one_party": "Indique el espacio de trabajo con el que comparte, o una dirección de correo, y solo uno de los dos.",
+  "code.library_copy_only": "Copie una respuesta compartida o un documento compartido a su propia biblioteca.",
   "code.not_copyable": "Copie una convocatoria o un programa. Las solicitudes no se copian.",
   "notFound.reminder": "No se encontró el recordatorio."
 }

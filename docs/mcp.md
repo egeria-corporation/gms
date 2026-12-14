@@ -162,6 +162,13 @@ Some actions need a person. When an agent calls a gated tool, nothing happens ye
 | `revoke_share` | `competitions:write` | — | Revoke a share this funder created. |
 | `request_applicant_consent_for_share` | `competitions:write` | Approval | Ask the applicant to let the receiving funder see the material this share names. Until they agree, the share grants nothing. |
 | `refer_application` | `competitions:write` | Approval | Refer an application. The receiving funder sees nothing until the applicant grants consent. |
+| `list_application_collaborators` | `applications:read` | — | Collaborators, named partners, and the fiscal sponsor. A funder sees the named partners only. See `docs/applicant-collaboration.md`. |
+| `invite_application_collaborator` | `applications:write` | Approval | Invite another organization to edit or comment. They cannot submit or withdraw. |
+| `add_application_partner` | `applications:write` | Approval | Name a partner. The award still goes to the lead. |
+| `confirm_partnership` | `applications:write` | — | The named partner confirms or declines. A person. |
+| `set_fiscal_sponsor` | `applications:write` | Approval | Name the fiscal sponsor. They must approve before submit. |
+| `approve_as_sponsor` | `applications:write` | Person only | Approve as the fiscal sponsor. An agent cannot file this. |
+| `send_shared_report` | `requirements:write` | Approval | Send one accepted report to other funders' requirements. Each copy carries that funder's addendum only. |
 | `get_approval` | any | — | Get the status of an approval request created by a gated tool: pending, approved, rejected, executed (with the result) or failed. |
 
 #### Outside applications, writing faster and keeping awards (v1.5.0 and v1.6.0)

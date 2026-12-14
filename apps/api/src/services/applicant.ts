@@ -23,6 +23,7 @@ const MAX_UPLOAD = 25 * 1024 * 1024;
 
 async function applicantApp(ctx: ServiceContext, appId: string, scope: "applications:read" | "applications:write") {
   const found = await access(ctx, appId, scope);
+  if (found.side === "collaborator") throw new ApiError(403, "insufficient_role", "Only the organization that owns this application can do that");
   if (found.side !== "applicant") throw new ApiError(403, "wrong_workspace_kind", "This action belongs to applicant workspaces");
   return found;
 }

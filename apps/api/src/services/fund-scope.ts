@@ -78,6 +78,10 @@ const RULES: { [T in TableName]: Rule } = {
   application_events: parent("application_id", "applications", "Application"),
   application_summaries: parent("application_id", "applications", "Application"),
   applications: parent("opportunity_id", "opportunities", "Opportunity"),
+  // 0053: partners, a sponsored project, and collaborator edits belong to the applicant, not a fund.
+  application_edits: OPEN,
+  application_partners: OPEN,
+  sponsored_projects: OPEN,
   // An approval about a record of the funds, or one the advisor's own agent filed about no record.
   approvals: { kind: "check", allowed: async (r, v) => (r.subject_id ? subjectInScope(v, r.subject_type, r.subject_id) : !!v.userId && typeof r.requested_by === "string" && (r.requested_by === `user:${v.userId}` || r.requested_by.startsWith(`user:${v.userId}/`))) },
   assist_calls: OPEN,

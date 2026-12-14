@@ -21,6 +21,8 @@ namespace GMS.Models {
     award: "award",
     submission: "submission",
     docket: "docket",
+    answer: "answer",
+    document: "document",
   }
 
   union ShareRoleName {

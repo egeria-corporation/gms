@@ -2533,5 +2533,19 @@
   "moment.withTheFunder": "It's with the funder.",
   "moment.offered": "An award is ready.",
   "moment.executed": "The agreement is signed.",
-  "moment.close": "Close"
+  "moment.close": "Close",
+  "coalition.title": "People on this application",
+  "coalition.meta": "A collaborator can edit answers. Only this organization can submit or withdraw.",
+  "coalition.sponsored": "Sponsored project of {sponsor}",
+  "coalition.waitingForSponsor": "Waiting for the sponsor",
+  "coalition.approved": "Sponsor approved",
+  "coalition.approve": "Approve as sponsor",
+  "coalition.partners": "Partners",
+  "coalition.notConfirmed": "Not confirmed",
+  "coalition.confirmed": "Confirmed",
+  "coalition.declined": "Declined",
+  "coalition.summary": "Project summary",
+  "coalition.save": "Save this summary",
+  "coalition.lastEditor": "Last edited by {name}",
+  "coalition.you": "you"
 }

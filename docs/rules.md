@@ -36,6 +36,10 @@ A JSON DSL stored on the opportunity (`opportunities.eligibility_rules`).
   should carry `"missing": "unknown"`. CommonGrants applicant types (`non_profit_with_501c3`, …)
   describe an opportunity (`acceptedApplicantTypes`); they are not values of `org.orgType.code`.
   The same paths without the `org.` prefix are the form builder's prefill list (`PREFILL_PATHS`).
+  A sponsored project is checked as the project for every path except tax status. `profile.commonApp.irs`
+  comes from the fiscal sponsor's Passport profile, because the award recipient is the sponsor, and a
+  pass on that path stands even when the project itself has no Passport record. The rest of the
+  profile, including budget and organization type, stays the project's. See `docs/applicant-collaboration.md`.
 - **Operators**: `eq`, `neq`, `in`, `nin`, `gt`, `gte`, `lt`, `lte`, `exists`, `matches`.
   `in`/`nin` on an array-valued field match when any member is listed. `gt`…`lte` compare numbers,
   strings (ISO dates sort correctly), or positions in `order` for ordinal scales.

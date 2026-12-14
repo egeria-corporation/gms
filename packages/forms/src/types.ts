@@ -160,7 +160,7 @@ export interface FormDefinition {
  * `self_declared`: prefilled from the profile an organization without Passport entered itself (shown as "you entered").
  * `assist`: text the drafting assistant wrote and a person accepted (listed in the application's "AI use" note).
  */
-export type ProvenanceSource = "passport" | "self_declared" | "library" | "prior_submission" | "qbo" | "user" | "assist" | `agent:${string}`;
+export type ProvenanceSource = "passport" | "self_declared" | "library" | "prior_submission" | "qbo" | "user" | "assist" | `agent:${string}` | `collaborator:${string}`;
 /** Every fixed provenance value (agents add `agent:<clientId>`). The database checks hold the same list. */
 export const PROVENANCE_SOURCES = ["passport", "self_declared", "library", "prior_submission", "qbo", "user", "assist"] as const;
 export type Provenance = Record<string, ProvenanceSource>;

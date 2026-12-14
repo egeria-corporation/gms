@@ -9,6 +9,7 @@ import { z } from "zod";
 import { ApiError } from "../lib/errors.ts";
 import { apiId } from "../lib/ids.ts";
 import { draftAgreement, awardFields } from "./agreements.ts";
+import { awardRecipientId } from "./applicant-collaboration.ts";
 import { recipientEmails, sendLetter, transitionApp, type App } from "./apply.ts";
 import { STAFF_ROLES, createOfferedAward, emitFor, fundingOf, humanOnly, minorOf, readDefaults, type Award } from "./awards.ts";
 import { audit, authorize, required, type ServiceContext, type ServiceWorkspace } from "./context.ts";
@@ -193,10 +194,12 @@ export async function commitDecisions(ctx: ServiceContext, competitionId: string
       if (d.outcome === "approve") {
         app = await recommend(ctx, app);
         app = await transitionApp(ctx, app, "accept", "funder", { decisionId: d.id }, { amountMinor: d.amount_minor });
-        award = await createOfferedAward(ctx, { workspaceId: ws.id, recipientWorkspaceId: app.applicant_workspace_id, applicationId: app.id, opportunityId: app.opportunity_id, programId: program?.id ?? null, title: app.title, awardedMinor: d.amount_minor!, requestedMinor: app.requested_amount_minor, currency: d.currency, conditions: d.conditions }, defaults);
+        const recipient = required(await ctx.repos.table("workspaces").one({ id: await awardRecipientId(ctx, app) }), "Applicant");
+        const awardEmail = await recipientEmails(ctx, recipient);
+        award = await createOfferedAward(ctx, { workspaceId: ws.id, recipientWorkspaceId: recipient.id, applicationId: app.id, opportunityId: app.opportunity_id, programId: program?.id ?? null, title: app.title, awardedMinor: d.amount_minor!, requestedMinor: app.requested_amount_minor, currency: d.currency, conditions: d.conditions }, defaults);
         const draft = defaults.noAgreementRequired ? null : await draftAgreement(ctx, award, null);
         agreementId = draft ? apiId("agreement", draft.id) : undefined;
-        letter = await sendLetter(ctx, "award_agreement", email, (await awardFields(ctx, award)).fields, { type: "award", id: award.id, workspaceId: ws.id }, { recipientWorkspaceId: applicant.id });
+        letter = await sendLetter(ctx, "award_agreement", awardEmail, (await awardFields(ctx, award)).fields, { type: "award", id: award.id, workspaceId: ws.id }, { recipientWorkspaceId: recipient.id });
       } else if (d.outcome === "decline") {
         app = await transitionApp(ctx, app, "decline", "funder", { decisionId: d.id }, { rationale: d.rationale });
         letter = await sendLetter(ctx, "decline", email, { ...letterBase, decision: { message: d.rationale ?? "" } }, { type: "application", id: app.id, workspaceId: ws.id }, { recipientWorkspaceId: applicant.id });
@@ -233,7 +236,8 @@ export async function createAwardFromApplication(ctx: ServiceContext, applicatio
   if (await ctx.repos.table("awards").one({ application_id: app.id, parent_award_id: null })) throw new ApiError(409, "award_exists", "This application already has an award");
   const { program } = await competitionOf(ctx, ws, app.competition_id);
   const defaults = readDefaults(program);
-  const award = await createOfferedAward(ctx, { workspaceId: ws.id, recipientWorkspaceId: app.applicant_workspace_id, applicationId: app.id, opportunityId: app.opportunity_id, programId: program?.id ?? null, title: app.title, awardedMinor: input.amountMinor, requestedMinor: app.requested_amount_minor, currency: input.currency, conditions: input.conditions, ...(input.startDate && input.endDate ? { period: { startDate: input.startDate, endDate: input.endDate } } : {}) }, defaults);
+  const recipientId = await awardRecipientId(ctx, app);
+  const award = await createOfferedAward(ctx, { workspaceId: ws.id, recipientWorkspaceId: recipientId, applicationId: app.id, opportunityId: app.opportunity_id, programId: program?.id ?? null, title: app.title, awardedMinor: input.amountMinor, requestedMinor: app.requested_amount_minor, currency: input.currency, conditions: input.conditions, ...(input.startDate && input.endDate ? { period: { startDate: input.startDate, endDate: input.endDate } } : {}) }, defaults);
   const draft = defaults.noAgreementRequired ? null : await draftAgreement(ctx, award, null);
   return { awardId: apiId("award", award.id), agreementId: draft ? apiId("agreement", draft.id) : null, status: award.status };
 }

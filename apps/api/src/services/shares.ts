@@ -36,8 +36,8 @@ export function shareObjectId(objectType: ShareObject, id: string): string {
 
 const dead = (share: Share, now: string) => !!share.revoked_at || (!!share.expires_at && share.expires_at <= now);
 
-async function owned(ctx: ServiceContext, workspaceId: string, objectType: ShareObject, objectId: string): Promise<Row<"programs"> | Row<"competitions"> | Row<"applications"> | Row<"awards"> | Row<"submissions"> | null> {
-  const table = objectType === "program" ? "programs" : objectType === "award" ? "awards" : objectType === "application" ? "applications" : objectType === "submission" ? "submissions" : "competitions";
+async function owned(ctx: ServiceContext, workspaceId: string, objectType: ShareObject, objectId: string): Promise<Row<"programs"> | Row<"competitions"> | Row<"applications"> | Row<"awards"> | Row<"submissions"> | Row<"answers"> | Row<"documents"> | null> {
+  const table = objectType === "program" ? "programs" : objectType === "award" ? "awards" : objectType === "application" ? "applications" : objectType === "submission" ? "submissions" : objectType === "answer" ? "answers" : objectType === "document" ? "documents" : "competitions";
   return ctx.repos.table(table).one({ id: objectId, workspace_id: workspaceId });
 }
 

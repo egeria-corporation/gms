@@ -21,6 +21,7 @@ import { assistRoutes } from "./gms/assist.ts";
 import { translationRoutes } from "./gms/translations.ts";
 import { fundRoutes } from "./gms/funds.ts";
 import { shareRoutes } from "./gms/shares.ts";
+import { applicantCollaborationRoutes } from "./gms/applicant-collaboration.ts";
 import { designRoutes } from "./gms/design.ts";
 import { digestRoutes } from "./gms/digests.ts";
 import { adminRoutes } from "./gms/admin.ts";
@@ -198,6 +199,7 @@ gms.route("/", socialRoutes);
 gms.route("/", fundRoutes);
 // One funder shares one record with another funder (docs/sharing.md).
 gms.route("/", shareRoutes);
+gms.route("/", applicantCollaborationRoutes);
 // Send to the funder, and the guest reviewer loop (C4).
 gms.route("/", sendPackageRoutes);
 gms.route("/", guestReviewRoutes);

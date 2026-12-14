@@ -33,9 +33,11 @@ import { createMockFunderMoneyApi } from "./funderMoney.ts";
 import { createMockFunderFullApi } from "./funderFull.ts";
 import { createMockDirectAwardsApi } from "./directAwards.ts";
 import { createMockFundsApi } from "./funds.ts";
+import { createMockCoalitionApi } from "./coalition.ts";
 import { createMockSharesApi } from "./shares.ts";
 import type { FundsApi } from "../api/funds.ts";
 import type { SharesApi } from "../api/shares.ts";
+import type { CoalitionApi } from "../api/coalition.ts";
 import { STARTER_FORM, STARTER_RUBRIC, STARTER_STAGE, starterFormTitle, starterRubricName } from "./quickSetup.ts";
 import { assertMockSso } from "./sso.ts";
 import { demoNow } from "./clock.ts";
@@ -252,7 +254,7 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
   };
   const directAwards = createMockDirectAwardsApi({ ...funderCtx, me, applicantInfo }, { ...funderMocks, ...funderFull });
 
-  const api: Omit<GmsApi, keyof FundsApi | keyof SharesApi> = {
+  const api: Omit<GmsApi, keyof FundsApi | keyof SharesApi | keyof CoalitionApi> = {
     me,
     savePreferences,
     claimPassportSecondStep,
@@ -683,5 +685,5 @@ export function createMockApi(opts: MockApiOptions): GmsApi {
     },
   };
   // Funds (v1.9.0): funds, advisors and the public fund page, over these workspaces; the reads above narrowed to a fund advisor's funds.
-  return { ...api, ...createMockFundsApi({ ...funderCtx, me, store }, api), ...createMockSharesApi() };
+  return { ...api, ...createMockFundsApi({ ...funderCtx, me, store }, api), ...createMockSharesApi(), ...createMockCoalitionApi() };
 }

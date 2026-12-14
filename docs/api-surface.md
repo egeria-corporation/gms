@@ -694,6 +694,14 @@ says which connected apps this server offers (`available.slack`, `googleCalendar
 | `POST /gms/shares/link-awards` | Implemented | A viewer share each way. Writes no payment |
 | `POST /gms/shares/{id}/assign-reviewer` | Implemented | Assigns a person from the receiving funder to one submitted application |
 | `POST /gms/shares/{id}/comment` | Implemented | A `funders` thread. Applicants cannot read it |
+| `GET /gms/applications/{id}/coalition` | Implemented | Collaborators, named partners, and the fiscal sponsor. A funder sees the named partners and the sponsor, not the collaborators |
+| `POST /gms/applications/{id}/collaborators` | Implemented | Invites an editor or a commenter. A person; an agent waits (`invite_application_collaborator`) |
+| `POST /gms/applications/{id}/partners` | Implemented | Names a partner. The award still goes to the lead (`add_application_partner`) |
+| `POST /gms/applications/{id}/partners/{partnerId}/confirm` | Implemented | The named partner confirms or declines. A person |
+| `POST /gms/applications/{id}/sponsor` | Implemented | Names the fiscal sponsor and invites them (`set_fiscal_sponsor`) |
+| `POST /gms/applications/{id}/sponsor/approve` | Implemented | The sponsor approves. A signed-in person only (`approve_as_sponsor`) |
+| `POST /gms/submissions/{id}/share-report` | Implemented | Sends one accepted report to other funders' requirements (`send_shared_report`) |
+| `POST /gms/library/copies` | Implemented | Copies a shared answer or document into the caller's workspace |
 
-Webhook events: `share.created`, `share.revoked`, `share.consent_requested`, `share.consent_granted`, `application.referred`.
+Webhook events: `share.created`, `share.revoked`, `share.consent_requested`, `share.consent_granted`, `application.referred`, `application.collaborator_invited`, `application.sponsor_approved`, `submission.shared_report`.
 

@@ -286,9 +286,19 @@ export function projectFormResponse(row: FormResponseRow): AppFormResponse {
   return validated("AppFormResponse", AppFormResponseSchema, response as AppFormResponse);
 }
 
+export interface ProjectedPartner {
+  name: string;
+  role: string;
+  status: string;
+  budgetShareMinor: number | null;
+  verified: boolean;
+}
+
 export interface ApplicationInput {
   application: ApplicationRow;
   formResponses: FormResponseRow[];
+  /** Named partners. Validated with the rest of the application, inside customFields.gms. */
+  partners?: ProjectedPartner[];
 }
 
 const isLevel = (value: unknown): value is VerificationLevel => (VERIFICATION_LEVELS as readonly unknown[]).includes(value);
@@ -320,7 +330,15 @@ export function projectApplication(input: ApplicationInput): ApplicationBase {
     customFields: {
       ...passportCustomFields({ verificationLevel: row.verification_level_at_submit as VerificationLevel | null, attestationUrl: row.attestation_url }),
       gms: gmsField(
-        { id: prefixedId("application", row.id), status: row.status, stage: row.stage, requestedAmount: requested, eligibility: row.eligibility, applicantWorkspaceId: row.applicant_workspace_id },
+        {
+          id: prefixedId("application", row.id),
+          status: row.status,
+          stage: row.stage,
+          requestedAmount: requested,
+          eligibility: row.eligibility,
+          applicantWorkspaceId: row.applicant_workspace_id,
+          ...(input.partners?.length ? { partners: input.partners } : {}),
+        },
         "OpenGrants GMS workflow state",
       ),
     },

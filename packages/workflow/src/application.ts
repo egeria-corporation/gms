@@ -20,6 +20,8 @@ export interface ApplicationContext {
   requiredFormsComplete?: boolean;
   /** submit: the competition (or the current stage) is open. */
   stageOpen?: boolean;
+  /** submit: a fiscal sponsor has approved. Undefined when the application has no sponsor. */
+  sponsorApproved?: boolean;
   /** request_revision: what the applicant is asked to change. */
   revisionNote?: string;
   /** accept / decline / waitlist: the committed decision this status follows from. */
@@ -51,11 +53,13 @@ export const applicationMachine = createMachine<ApplicationStatus, ApplicationAc
       to: "submitted",
       actors: ["applicant"],
       guard: (ctx) =>
-        ctx.stageOpen === false
-          ? "This stage is closed to submissions."
-          : ctx.requiredFormsComplete
-            ? null
-            : "Every required form must be complete before submitting.",
+        ctx.sponsorApproved === false
+          ? "The fiscal sponsor has to approve this application before it can be submitted."
+          : ctx.stageOpen === false
+            ? "This stage is closed to submissions."
+            : ctx.requiredFormsComplete
+              ? null
+              : "Every required form must be complete before submitting.",
       patch: (ctx) => ({ submitted_at: ctx.now ?? null }),
       events: ["application.submitted", "application.status.changed"],
     },

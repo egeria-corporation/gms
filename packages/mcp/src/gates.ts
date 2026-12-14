@@ -25,6 +25,12 @@ export const DEFAULT_GATED_TOOLS = [
   "create_share",
   "refer_application",
   "request_applicant_consent_for_share",
+  // Applicant collaboration. A person does these; an agent waits. Approving as the sponsor is
+  // person-only and is not in this list: an agent cannot file it.
+  "invite_application_collaborator",
+  "add_application_partner",
+  "set_fiscal_sponsor",
+  "send_shared_report",
 ] as const;
 
 /** Gated for every agent, whatever the token grants and whatever a workspace configures. This is

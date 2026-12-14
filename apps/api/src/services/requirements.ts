@@ -15,7 +15,7 @@ import { awardFields } from "./agreements.ts";
 import { primaryEmail } from "./apply.ts";
 import { namesShared, orgFacts, sharesWith, sharingWith, verificationShared } from "./profile.ts";
 import { STAFF_ROLES, emitFor, type Award } from "./awards.ts";
-import { audit, authorize, required, type ServiceContext, type ServiceWorkspace } from "./context.ts";
+import { audit, authorize, emit, requireApproval, required, type ServiceContext, type ServiceWorkspace } from "./context.ts";
 import { byLocale, memberAddressLocales } from "./recipient-locale.ts";
 import { toDefinition } from "./forms.ts";
 import { normalizePreferences } from "./notifications.ts";
@@ -447,7 +447,7 @@ export const reviewInput = z.object({ note: z.string().trim().max(5000).optional
 export async function acceptSubmission(ctx: ServiceContext, submissionId: string, input: z.output<typeof reviewInput> = {}) {
   const { s, side, ws } = await accessSubmission(ctx, submissionId, true);
   if (side !== "funder" || (ws.role !== null && !(REQUIREMENT_STAFF as readonly string[]).includes(ws.role))) throw new ApiError(403, "forbidden", "Only the funder's program or finance staff can accept a report");
-  if (s.shared_from_submission_id) throw new ApiError(409, "shared_submission", "A report shared by a grantee is for reference; there is nothing to accept");
+  if (s.shared_from_submission_id && !s.requirement_id) throw new ApiError(409, "shared_submission", "A report shared by a grantee is for reference; there is nothing to accept");
   let sub = s;
   if (sub.status === "submitted") sub = await moveSubmission(ctx, sub, "start_review", "funder");
   sub = await moveSubmission(ctx, sub, "accept", "funder", { ...(input.note ? { reviewNote: input.note } : {}) });
@@ -617,6 +617,56 @@ export async function shareSubmission(ctx: ServiceContext, submissionId: string,
     await ctx.ports.mailer.send({ from: ctx.config.mailFrom, to: [to], subject: mail.subject, text: mail.text, html: mail.html, locale }).catch(() => undefined);
   }
   return { sharedSubmissionId: apiId("submission", copy.id), funder: { workspaceId: target.id, name: target.display_name, handle: target.handle }, fields: input.fields ?? "all" };
+}
+
+export const sharedReportInput = z
+  .object({
+    targets: z
+      .array(
+        z.object({
+          requirementId: z.uuid(),
+          addendum: z.record(z.string(), z.unknown()).optional(),
+        }),
+      )
+      .min(1)
+      .max(20),
+  })
+  .strict();
+
+/**
+ * Send one accepted report to other funders' requirements. Each copy is bound to that funder's
+ * requirement, carries that funder's addendum only, and moves through that requirement's own
+ * workflow. A `shared_submission` consent is recorded for each funder.
+ */
+export async function sendSharedReport(ctx: ServiceContext, submissionId: string, input: z.output<typeof sharedReportInput>) {
+  requireApproval(ctx, "Sending a report to another funder");
+  const { s, side, ws } = await accessSubmission(ctx, submissionId, true);
+  if (side !== "recipient") throw new ApiError(403, "forbidden", "Only the grantee can send a report");
+  if (s.status !== "accepted") throw new ApiError(409, "not_accepted", "Only an accepted report can be sent to another funder");
+  const sent = [];
+  for (const target of input.targets) {
+    const req = await ctx.repos.table("requirements").one({ id: target.requirementId });
+    const award = req ? await ctx.repos.table("awards").one({ id: req.award_id }) : null;
+    if (!req || !award || award.recipient_workspace_id !== ws.id) throw notFound("Requirement");
+    if (["accepted", "waived"].includes(req.status)) throw new ApiError(409, "requirement_closed", `This requirement is ${req.status}`);
+    if (!(await ctx.repos.table("consents").one({ applicant_workspace_id: ws.id, funder_workspace_id: award.workspace_id, basis: "shared_submission", revoked_at: null }))) {
+      await ctx.repos.table("consents").insert({ applicant_workspace_id: ws.id, funder_workspace_id: award.workspace_id, basis: "shared_submission", scopes: ["submission:read"], granted_by: ctx.actor.userId, granted_at: ctx.now().toISOString() });
+    }
+    let copy = await ctx.repos.table("submissions").insert({ workspace_id: award.workspace_id, requirement_id: req.id, award_id: award.id, status: "draft", shared_from_submission_id: s.id });
+    const rows = await ctx.repos.table("form_responses").find({ submission_id: s.id });
+    for (const row of rows) {
+      const response = { ...(row.response as JsonObject), ...(target.addendum ?? {}) };
+      await ctx.repos.table("form_responses").insert({ workspace_id: award.workspace_id, submission_id: copy.id, form_id: row.form_id, form_version: row.form_version, response: response as Resp["response"], provenance: row.provenance, status: "complete" });
+    }
+    copy = await moveSubmission(ctx, copy, "submit", "applicant", { formsComplete: true });
+    let current = req;
+    if (current.status === "scheduled") current = await moveRequirement(ctx, current, "mark_due", "system");
+    if (current.status === "due" || current.status === "overdue" || current.status === "returned") current = await moveRequirement(ctx, current, "submit", "applicant");
+    await audit(ctx, "submission.shared_report", "submission", copy.id, { fromSubmissionId: s.id, requirementId: req.id }, award.workspace_id);
+    await emit(ctx, "submission.shared_report", { submissionId: copy.id, requirementId: req.id, applicantWorkspaceId: ws.id });
+    sent.push({ submissionId: apiId("submission", copy.id), requirementId: apiId("requirement", req.id), requirementStatus: current.status, addendum: Object.keys(target.addendum ?? {}) });
+  }
+  return { sent };
 }
 
 // ------------------------------------------------------------------------------------ evaluators

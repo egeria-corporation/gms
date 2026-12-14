@@ -12,6 +12,7 @@ import { fanOut, isWebhookEventType } from "@gms/webhooks";
 import { z } from "zod";
 import { ApiError, notFound } from "../lib/errors.ts";
 import { apiId } from "../lib/ids.ts";
+import { blendSponsorTaxStatus, collaboratorRole, namedPartners, recordEdit, sponsoredProject } from "./applicant-collaboration.ts";
 import { audit, authorize, requireApproval, required, type ServiceContext, type ServiceWorkspace } from "./context.ts";
 import { poweredByOf } from "./powered-by.ts";
 import { byLocale, memberAddressLocales } from "./recipient-locale.ts";
@@ -124,8 +125,9 @@ const outcomesOnly = (e: App["eligibility"]): App["eligibility"] => {
 /** The CommonGrants record of an application; for a reviewer, masked and without who the applicant is. */
 export async function project(ctx: ServiceContext, app: App, reviewer: ReviewerView | null = null): Promise<ApplicationBase> {
   const rows = await responsesOf(ctx, app.id);
+  const partners = reviewer ? [] : await namedPartners(ctx, app.id);
   if (!reviewer) {
-    const out = projectApplication({ application: appRow(app), formResponses: rows.map(respRow) });
+    const out = projectApplication({ application: appRow(app), formResponses: rows.map(respRow), ...(partners.length ? { partners } : {}) });
     // Inside customFields, as CommonGrants requires: whether the applicant is verified with Passport,
     // so "not verified" and "Passport with no level" read differently (review NP-17).
     const gms = (out.customFields as Record<string, { value?: Record<string, unknown> }> | undefined)?.gms?.value;
@@ -156,7 +158,7 @@ export async function access(
   appId: string,
   scope: "applications:read" | "applications:write" | "applications:submit",
   opts: { reviewers?: boolean } = {},
-): Promise<{ app: App; side: "applicant" | "funder"; ws: ServiceWorkspace; reviewer: ReviewerView | null }> {
+): Promise<{ app: App; side: "applicant" | "funder" | "collaborator"; ws: ServiceWorkspace; reviewer: ReviewerView | null }> {
   const ws = await authorize(ctx, { scope });
   const app = await ctx.repos.table("applications").one({ id: appId });
   if (app && app.applicant_workspace_id === ws.id && ws.kind === "applicant") {
@@ -171,6 +173,13 @@ export async function access(
     if (reviewer && !(opts.reviewers && (await reviewerApplicationIds(ctx, ws))?.has(app.id))) throw notFound("Application");
     return { app, side: "funder", ws, reviewer };
   }
+  if (app && ws.kind === "applicant" && ws.id !== app.applicant_workspace_id) {
+    const role = await collaboratorRole(ctx, ws.id, app);
+    if (role) {
+      if (scope === "applications:submit" || (scope === "applications:write" && role !== "editor")) throw new ApiError(403, "insufficient_role", "Only the organization that owns this application can submit or withdraw it, and only an editor can change answers");
+      return { app, side: "collaborator", ws, reviewer: null };
+    }
+  }
   throw notFound("Application");
 }
 
@@ -182,10 +191,11 @@ function checked(def: FormDefinition, response: JsonObject, provenance: Provenan
   return { status: computeResponseStatus(def, response, provenance), validation_errors: validateResponse(def, response).validationErrors as unknown as Resp["validation_errors"] };
 }
 
-export async function runRules(ctx: ServiceContext, opportunityId: string, applicant: Ws, responses: Resp[], applicantType?: string): Promise<Evaluation & { evaluatedAt: string; factsSource: string }> {
+export async function runRules(ctx: ServiceContext, opportunityId: string, applicant: Ws, responses: Resp[], applicantType?: string, profileOverride?: unknown): Promise<Evaluation & { evaluatedAt: string; factsSource: string }> {
   const opp = required(await ctx.repos.table("opportunities").one({ id: opportunityId }), "Opportunity");
   const parsed = parseRules(opp.eligibility_rules);
   const facts = orgFacts(applicant);
+  const profile = profileOverride === undefined ? facts.profile : (profileOverride as typeof facts.profile);
   const form = Object.fromEntries(responses.map((r) => [r.form_id, r.response as Record<string, unknown>]));
   // What the organization entered itself counts only as far as the funder accepts it; facts only
   // Passport holds cannot be checked without Passport (packages/rules).
@@ -193,9 +203,15 @@ export async function runRules(ctx: ServiceContext, opportunityId: string, appli
   const declaredType = facts.source === "self_declared" ? ((facts.org.orgType as { term?: string } | undefined)?.term ?? undefined) : undefined;
   const type = applicantType ?? declaredType;
   const typeFromProfile = applicantType === undefined && declaredType !== undefined;
-  const opts = { selfReported: facts.source === "passport" ? [] : ["org", "profile", ...(typeFromProfile ? ["applicant"] : [])], acceptSelfReported: applicantOptionsOf(opp).acceptSelfReported, passportFacts: facts.source === "passport" };
+  const sponsored = profileOverride !== undefined;
+  const opts = {
+    selfReported: facts.source === "passport" ? [] : ["org", "profile", ...(typeFromProfile ? ["applicant"] : [])],
+    acceptSelfReported: applicantOptionsOf(opp).acceptSelfReported,
+    passportFacts: facts.source === "passport" || sponsored,
+    ...(sponsored ? { trustedPaths: ["profile.commonApp.irs"] } : {}),
+  };
   // Rules that do not parse cannot decide anything: the result is `unknown`, for a person to look at.
-  const result: Evaluation = parsed.ok ? evaluate(parsed.rules, { org: facts.org, profile: facts.profile ?? undefined, form, applicant: { type } }, opts) : { eligible: "unknown", results: [] };
+  const result: Evaluation = parsed.ok ? evaluate(parsed.rules, { org: facts.org, profile: profile ?? undefined, form, applicant: { type } }, opts) : { eligible: "unknown", results: [] };
   return { ...result, evaluatedAt: ctx.now().toISOString(), factsSource: facts.source };
 }
 
@@ -424,10 +440,12 @@ export async function writeFormResponse(ctx: ServiceContext, app: App, formId: s
 }
 
 export async function putFormResponse(ctx: ServiceContext, appId: string, formId: string, input: z.output<typeof formResponseInput>) {
-  const { app, side } = await access(ctx, appId, "applications:write");
-  if (side !== "applicant") throw new ApiError(403, "forbidden", "Only the applicant can edit a form response");
-  // An agent's edits are marked as the agent's, so the applicant can see what it wrote.
-  const { formResponse: out, rejected } = await writeFormResponse(ctx, app, formId, input.response as JsonObject, ctx.actor.kind === "user" ? "user" : `agent:${ctx.actor.clientId}`);
+  const found = await access(ctx, appId, "applications:write");
+  if (found.side !== "applicant" && found.side !== "collaborator") throw new ApiError(403, "forbidden", "Only the applicant can edit a form response");
+  // An agent's edits are marked as the agent's. A collaborator's edits name that person.
+  const actor: ProvenanceSource = found.side === "collaborator" ? `collaborator:${ctx.actor.id}` : ctx.actor.kind === "user" ? "user" : `agent:${ctx.actor.clientId}`;
+  const { formResponse: out, changed, rejected } = await writeFormResponse(ctx, found.app, formId, input.response as JsonObject, actor);
+  if (found.side === "collaborator") await recordEdit(ctx, found.app, formId, changed, found.ws.id);
   // Passport-owned fields are not editable here; the caller is told which writes were ignored.
   return rejected.length ? { ...out, customFields: { ...out.customFields, gmsRejected: { name: "gmsRejected", fieldType: "array" as const, value: rejected, description: "Fields that follow Passport and cannot be edited here" } } } : out;
 }
@@ -485,7 +503,8 @@ export async function submitApplication(ctx: ServiceContext, appId: string): Pro
   const opp = required(await ctx.repos.table("opportunities").one({ id: app.opportunity_id }), "Opportunity");
   const applicant = required(await ctx.repos.table("workspaces").one({ id: app.applicant_workspace_id }), "Workspace");
   const funder = required(await ctx.repos.table("workspaces").one({ id: app.workspace_id }), "Workspace");
-  await assertPassportIfRequired(ctx, opp, applicant, "submit");
+  const sponsorship = await sponsoredProject(ctx, app.id);
+  await assertPassportIfRequired(ctx, opp, sponsorship?.sponsor ?? applicant, "submit");
 
   const required_ = Object.keys(stageForms(competition, app.stage));
   const all = await responsesOf(ctx, app.id);
@@ -510,8 +529,11 @@ export async function submitApplication(ctx: ServiceContext, appId: string): Pro
   const stage = stagesOf(competition).find((s) => s.key === app.stage);
   const closes = stage?.closes ? Date.parse(stage.closes) : NaN;
   const stageOpen = competition.status === "open" && !(closes <= ctx.now().getTime());
-  const eligibility = await runRules(ctx, opp.id, applicant, all, fields.applicantType);
-  const facts = orgFacts(applicant);
+  const sponsorFacts = sponsorship ? orgFacts(sponsorship.sponsor) : null;
+  const projectFacts = orgFacts(applicant);
+  const sponsorIrs = (sponsorFacts?.profile as { commonApp?: { irs?: unknown } } | null)?.commonApp?.irs;
+  const eligibility = await runRules(ctx, opp.id, applicant, all, fields.applicantType, sponsorIrs ? blendSponsorTaxStatus(projectFacts.profile, sponsorIrs) : undefined);
+  const facts = sponsorFacts ?? projectFacts;
   const at = ctx.now().toISOString();
 
   // Everything the submission stamps is written before the status moves, so a refused
@@ -533,7 +555,7 @@ export async function submitApplication(ctx: ServiceContext, appId: string): Pro
     const snapshot = (asked?.payload as { snapshot?: Record<string, JsonObject> } | undefined)?.snapshot;
     if (asked && snapshot) revision = { requestedAt: asked.created_at, message: (asked.payload as { message?: string }).message ?? null, changes: diffRevision(snapshot, await revisionSnapshot(ctx, app)) };
   }
-  const submitted = await transitionApp(ctx, stamped, "submit", "applicant", { requiredFormsComplete: true, stageOpen }, { stage: app.stage, eligible: eligibility.eligible, verificationLevel: facts.level, ...(revision ? { revision } : {}) }, { verification: verificationOf(applicant) });
+  const submitted = await transitionApp(ctx, stamped, "submit", "applicant", { requiredFormsComplete: true, stageOpen, ...(sponsorship ? { sponsorApproved: sponsorship.approved } : {}) }, { stage: app.stage, eligible: eligibility.eligible, verificationLevel: facts.level, ...(revision ? { revision } : {}) }, { verification: verificationOf(sponsorship?.sponsor ?? applicant) });
   await ctx.repos.table("form_responses").update({ application_id: app.id, stage: app.stage, locked_at: null }, { locked_at: at });
 
   // Applying is the consent that lets this funder read the cached record for this application.

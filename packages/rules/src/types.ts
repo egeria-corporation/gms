@@ -74,6 +74,11 @@ export interface EvaluateOptions {
   acceptSelfReported?: boolean;
   /** False when the applicant has no Passport record: rules on Passport-only facts are `unknown`. */
   passportFacts?: boolean;
+  /**
+   * Paths a pass may stand on even when that source is self-reported. A sponsored project's tax
+   * status comes from the sponsor's Passport record.
+   */
+  trustedPaths?: readonly string[];
 }
 
 /**

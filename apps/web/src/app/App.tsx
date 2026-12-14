@@ -109,6 +109,7 @@ const ADashboard = lazy(() => import("../screens/applicant/Dashboard.tsx"));
 const AOrganization = lazy(() => import("../screens/applicant/Organization.tsx"));
 const AFindFunding = lazy(() => import("../screens/applicant/FindFunding.tsx"));
 const AEditor = lazy(() => import("../screens/applicant/Editor.tsx"));
+const ACoalition = lazy(() => import("../screens/applicant/Coalition.tsx"));
 const AEditorSubmit = lazy(() => import("../screens/applicant/EditorSubmit.tsx"));
 const AConfirmation = lazy(() => import("../screens/applicant/Confirmation.tsx"));
 const AApplicationStatus = lazy(() => import("../screens/applicant/ApplicationStatus.tsx"));
@@ -393,6 +394,7 @@ function AppRoutes() {
             {/* Applicant workspace */}
             <Route path="organization" element={a(<Responsive desktop={<AOrganization />} phone={<AOrganizationPhone />} />)} />
             <Route path="find" element={a(<AFindFunding />)} />
+            <Route path="applications/:appId/coalition" element={a(<ACoalition />)} />
             <Route path="applications/:appId/edit" element={a(<Responsive desktop={<AEditor />} phone={<AEditorPhone />} />)} />
             <Route path="applications/:appId/edit/submit" element={a(<AEditorSubmit />)} />
             <Route path="applications/:appId/submitted" element={a(<AConfirmation />)} />
