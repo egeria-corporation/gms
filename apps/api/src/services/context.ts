@@ -154,6 +154,8 @@ export interface ServicePorts {
   creationLimiter?: CreationLimiter;
   /** Direct-award invitation emails per funder workspace over a rolling day (Postgres); in memory for one isolate otherwise. */
   invitationLimiter?: InvitationLimiter;
+  /** Competition invitation emails, counted on their own table (migration 0050). */
+  competitionInvites?: InvitationLimiter;
   /** Creating and claiming a direct award, each in one transaction (Postgres); over the repositories otherwise. */
   directAwards?: DirectAwardStore;
   /** Consulting requests counted and recorded in one step (Postgres); over the repositories for one isolate otherwise. */

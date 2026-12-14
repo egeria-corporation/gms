@@ -21,6 +21,7 @@ import * as digests from "./content-digests.ts";
 import * as decisions from "./decisions.ts";
 import * as directAwards from "./direct-awards.ts";
 import * as competitions from "./competitions.ts";
+import * as invitations from "./competition-invitations.ts";
 import { makeActor, type ServiceContext } from "./context.ts";
 import { assertApprovalInFundScope } from "./fund-scope.ts";
 import * as drafting from "./drafting.ts";
@@ -109,6 +110,13 @@ const IMPLEMENTED: Impl = {
   getOpportunitySyndication: (ctx, i) => syndication.syndicationOf(ctx, uuidOf("opportunity", i.opportunityId, "Opportunity")),
   listCompetitions: (ctx, i) => competitions.listCompetitions(ctx, i.opportunityId ? { opportunityId: uuidOf("opportunity", i.opportunityId, "Opportunity") } : {}),
   getCompetition: (ctx, i) => competitions.getCompetition(ctx, uuidOf("competition", i.competitionId, "Competition")),
+  listCompetitionInvitations: (ctx, i) => invitations.listCompetitionInvitations(ctx, uuidOf("competition", i.competitionId, "Competition")),
+  inviteToCompetition: (ctx, i) => invitations.inviteToCompetition(ctx, uuidOf("competition", i.competitionId, "Competition"), input(invitations.inviteInput, { email: i.email, applicantWorkspaceId: i.applicantWorkspaceId, organizationName: i.organizationName, message: i.message })),
+  revokeCompetitionInvitation: (ctx, i) => invitations.revokeCompetitionInvitation(ctx, i.invitationId),
+  listMyInvitations: async (ctx) => {
+    const email = ctx.actor.userId && ctx.ports.directory ? (await ctx.ports.directory.lookup([ctx.actor.userId])).get(ctx.actor.userId)?.email ?? null : null;
+    return invitations.listMyInvitations(ctx, email);
+  },
   quickSetupCompetition: (ctx, i) => quickSetup.quickSetupCompetition(ctx, uuidOf("opportunity", i.opportunityId, "Opportunity")),
   listForms: (ctx, i) => (i.library ? forms.listLibrary(ctx, paged(i)) : forms.listForms(ctx, paged(i), { purpose: i.purpose })),
   getForm: (ctx, i) => forms.getForm(ctx, frm(i.formId), i.version),

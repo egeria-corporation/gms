@@ -14,7 +14,8 @@ import { cleanLine, cleanText } from "@gms/notify";
 import { listMyDocuments } from "./organization.ts";
 import { OUTSIDE_ROLES, createOutside } from "./outside.ts";
 import { orgFacts } from "./profile.ts";
-import { acceptingApplications, publishFlag } from "./public.ts";
+import { publiclyListed } from "./access.ts";
+import { acceptingApplications } from "./public.ts";
 import { OpenGrantsProfileError, OpenGrantsUnavailableError, OpenGrantsUnsupportedError, sha256Hex, type OpenGrantsListing, type OpenGrantsTool, type OrgSearchContext } from "./ports.ts";
 import type { Row } from "./repos/types.ts";
 
@@ -391,7 +392,7 @@ function orgContext(ws: Ws): OrgSearchContext {
 export async function discoverCompetitions(ctx: ServiceContext) {
   const ws = await authorize(ctx, { scope: "discovery", kind: "applicant" });
   const me = required(await ctx.repos.table("workspaces").one({ id: ws.id }), "Workspace");
-  const published = (await ctx.repos.table("opportunities").find({ status: ["open", "forecasted", "closed"] }, { notNull: ["published_at"], orderBy: "published_at", ascending: false, limit: 5000 })).filter((o) => publishFlag(o, "publicPage"));
+  const published = (await ctx.repos.table("opportunities").find({ status: ["open", "forecasted", "closed"] }, { notNull: ["published_at"], orderBy: "published_at", ascending: false, limit: 5000 })).filter((o) => publiclyListed(o));
   if (!published.length) return [];
   const funderRows = await ctx.repos.table("workspaces").find({ id: [...new Set(published.map((o) => o.workspace_id))] });
   const funders = new Map(funderRows.filter((w) => w.kind === "funder" && w.status === "active").map((w) => [w.id, w] as const));

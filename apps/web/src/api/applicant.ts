@@ -98,6 +98,19 @@ export interface OpenGrantsListing {
 
 export type OpenGrantsTool = "search" | "match" | "eligibility" | "alerts";
 
+/** A call this workspace was invited to apply to. */
+export interface MyCompetitionInvitation {
+  id: string;
+  competitionId: string;
+  status: "sent" | "accepted" | "revoked" | "expired";
+  callTitle: string;
+  funderName: string;
+  funderHandle: string;
+  opportunitySlug: string;
+  /** Present on the invitation link's page, so Accept can be finished there. */
+  token?: string;
+}
+
 export interface ApplicantApi {
   // ---- Passport record ----
   organization(): Promise<MyOrganization>;
@@ -119,6 +132,11 @@ export interface ApplicantApi {
 
   // ---- applications ----
   applications(): Promise<MyApplication[]>;
+  /** Calls this workspace was invited to apply to. Empty when there are none. */
+  invitations(): Promise<MyCompetitionInvitation[]>;
+  acceptCompetitionInvitation(input: { token: string; workspaceId: string }): Promise<{ status: string; competitionId: string }>;
+  /** What an invitation link is for, before the person accepts it. */
+  lookupCompetitionInvitation(token: string): Promise<{ status: string; funderName: string; funderHandle: string; callTitle: string; opportunitySlug: string; competitionId: string; emailMatches: boolean }>;
   applicationStatus(id: string): Promise<ApplicationStatusView>;
   /** `utmSource` when the person came from a shared social link, a feed item or a PND listing (lib/socialLanding.ts). */
   startApplication(competitionId: string, opts?: { utmSource?: "social" | "feed" | "pnd" }): Promise<Application>;
@@ -344,6 +362,9 @@ export function createHttpApplicantApi(opts: HttpApplicantOptions): ApplicantApi
     },
 
     applications: () => get("/gms/my/applications"),
+    invitations: async () => (await get<{ items: MyCompetitionInvitation[] }>("/gms/my/invitations")).items,
+    acceptCompetitionInvitation: (input) => call("POST", "/gms/my/invitations/accept", input),
+    lookupCompetitionInvitation: (token) => call("POST", "/gms/my/invitations/lookup", { token }),
     applicationStatus: (id) => get(`${my(id)}/status`),
     // The source travels in the query string: the CommonGrants start body takes no other field.
     startApplication: async (competitionId, opts) => toApplication(await call<CgApplication>("POST", `/common-grants/applications/start${opts?.utmSource && ["social", "feed", "pnd"].includes(opts.utmSource) ? `?utm_source=${opts.utmSource}` : ""}`, { competitionId: bare(competitionId) })),

@@ -191,6 +191,7 @@ export const ROUTES: Record<string, RouteCase[]> = {
   "/apply/:handle/:slug": [one("/apply/riverbend/community-health-2027", "applicant-admin")],
   "/invitations/accept": [one("/invitations/accept?token=gms_inv_mock_guest_reviewer", "signed-out")],
   "/invitations/draft": [one("/invitations/draft?token=gms_inv_mock_cowriter", "applicant-admin")],
+  "/invitations/competition": [one("/invitations/competition?token=gms_cvi_mockprivatecallinvitationtoken000000000000", "applicant-admin")],
   "/notifications": [one("/notifications", "funder-admin")],
   "/account": [one("/account", "funder-admin")],
   "/account/agents": [one("/account/agents", "funder-admin")],

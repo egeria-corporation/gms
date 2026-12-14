@@ -16,6 +16,7 @@ import { StatusBadge } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Loading, PageHeader, problemFor, ReadinessChecklist } from "../../components/ui.tsx";
 import { formatDate } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
+import { Invitations } from "./Invitations.tsx";
 import { ShareToGalleryButton } from "./ShareToGallery.tsx";
 import { formatList } from "@gms/i18n";
 import { getLocale } from "../../i18n/index.tsx";
@@ -261,6 +262,7 @@ export default function Competition() {
   const formOf = (id: string) => loaded?.forms.find((f) => f.id === id);
   const rubricOf = (id: string | null | undefined) => loaded?.rubrics.find((r) => r.id === id);
   const publicPath = opportunity ? `/f/${ws.handle}/o/${opportunity.slug}` : "";
+  const privateCall = opportunity?.visibility === "private";
   const writeError = create.error ?? open.error ?? close.error;
 
   return (
@@ -277,7 +279,9 @@ export default function Competition() {
               badge={competition && <StatusBadge kind="competition" status={competition.status} />}
               meta={
                 <>
-                  {opportunity.published ? (
+                  {opportunity.published && privateCall ? (
+                    <span>{t("access.privateReason")}</span>
+                  ) : opportunity.published ? (
                     <Link to={publicPath} className="row u-gap-5px">
                       <ExternalLink className="ic ic-sm" aria-hidden="true" />
                       {publicPath}
@@ -497,7 +501,7 @@ export default function Competition() {
                           {t("funderCompetition.openCompetition")}
                         </button>
                       )}
-                      {competition.status !== "draft" && opportunity.published && (
+                      {competition.status !== "draft" && opportunity.published && !privateCall && (
                         <Link to={publicPath} className="btn btn-sm btn-primary">
                           {t("funderCompetition.viewPublicPage")}
                         </Link>
@@ -505,6 +509,7 @@ export default function Competition() {
                     </div>
                   </section>
                 </div>
+                {competition && <Invitations competitionId={competition.id} />}
               </>
             )}
 

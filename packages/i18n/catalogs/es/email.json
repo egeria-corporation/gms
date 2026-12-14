@@ -544,5 +544,7 @@
   "kit.meet.lineTagged": "{recipient} ({tag}): {purpose}",
   "kit.meet.outro": "Vea todas las subvenciones que hemos otorgado: {link}",
   "kit.reminder.label": "Recordatorio",
-  "kit.reminder.text": "Quedan dos semanas para enviar su solicitud: {title}, de {funder}. La fecha límite es el {date}.\n\n{link}"
+  "kit.reminder.text": "Quedan dos semanas para enviar su solicitud: {title}, de {funder}. La fecha límite es el {date}.\n\n{link}",
+  "competitionInvite.subject": "{funder} invitó a {organization} a presentar una solicitud",
+  "competitionInvite.text": "{funder} invitó a {organization} a presentar una solicitud para {call}.\n\nAbra la invitación: {link}\n\nEl enlace funciona hasta el {expires}."
 }

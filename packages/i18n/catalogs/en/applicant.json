@@ -2531,5 +2531,12 @@
   "moment.withTheFunder": "It's with the funder.",
   "moment.offered": "An award is ready.",
   "moment.executed": "The agreement is signed.",
-  "moment.close": "Close"
+  "moment.close": "Close",
+  "access.invitedToApply": "Invited to apply",
+  "access.invitedBy": "{funder} invited you to apply to {call}.",
+  "access.accept": "Accept invitation",
+  "access.accepted": "Accepted. You can start the application.",
+  "access.statusSent": "Sent",
+  "access.start": "Start application",
+  "access.invalidLink": "This invitation link is not valid. Ask the funder to send it again."
 }

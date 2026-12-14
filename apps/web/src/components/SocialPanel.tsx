@@ -21,7 +21,7 @@ import { formatDateAs } from "../lib/format.ts";
 import { translator } from "../i18n/index.tsx";
 
 const t = translator("shared");
-export function SocialPanel({ subject }: { subject: SocialSubject }) {
+export function SocialPanel({ subject, held = null }: { subject: SocialSubject; held?: string | null }) {
   const ws = useCurrentWorkspace();
   const [search] = useSearchParams();
   const [composing, setComposing] = useState(0);
@@ -50,6 +50,7 @@ export function SocialPanel({ subject }: { subject: SocialSubject }) {
     }
   }, [canWrite, data?.draft.reminder, search]);
 
+  if (held) return <Notice tone="neu" title={held} />;
   if (!ws || q.status === "loading" || (q.status === "ready" && !q.data)) return null;
   // A record this person cannot see, or a server without the feature: say nothing.
   if (q.status === "error" && q.error instanceof ApiError && (q.error.status === 404 || q.error.status === 403)) return null;

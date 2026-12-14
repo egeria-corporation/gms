@@ -32,6 +32,7 @@ import { publicFundsOf } from "./funds.ts";
 import { funderOf } from "./opportunities.ts";
 import { sha256Hex } from "./ports.ts";
 import { namesOf, orgFacts, verificationOf } from "./profile.ts";
+import { publiclyListed } from "./access.ts";
 import { acceptingApplications, card, publishFlag, ruleLabels, type PublicContext } from "./public.ts";
 import { RepoError, type Row } from "./repos/types.ts";
 
@@ -102,10 +103,10 @@ export interface PublicCall {
 
 const publishOf = (o: Pick<Opp, "publish">): Record<string, unknown> => (o.publish as Record<string, unknown> | null) ?? {};
 /** In the open-call feeds unless the funder took it out (`publish.feeds: false`). */
-export const feedsOn = (o: Pick<Opp, "publish">) => publishFlag(o, "feeds");
+export const feedsOn = (o: Pick<Opp, "publish" | "visibility">) => publiclyListed(o) && publishFlag(o, "feeds");
 const liveFunder = (w: Ws | undefined): w is Ws => !!w && w.kind === "funder" && w.status === "active";
-/** Published, with its public page on, under an active funder: the page anyone can open. */
-const pageLive = (o: Opp, w: Ws | undefined): w is Ws => o.published_at !== null && publishFlag(o, "publicPage") && liveFunder(w);
+/** Published and public (not unlisted or private), under an active funder. */
+const pageLive = (o: Opp, w: Ws | undefined): w is Ws => o.published_at !== null && publiclyListed(o) && liveFunder(w);
 
 async function competitionsOf(ctx: PublicContext, oppIds: string[]): Promise<Comp[]> {
   const out: Comp[] = [];
@@ -423,7 +424,7 @@ export const openGrantsFeedQuery = z
  * does not list a record OpenGrants holds means it is gone.
  */
 export async function openGrantsIndexFeed(ctx: PublicContext, q: z.output<typeof openGrantsFeedQuery>): Promise<{ items: OpportunityBase[]; total: number }> {
-  const opps = (await ctx.repos.table("opportunities").find({ status: ["open", "forecasted", "closed"] }, { notNull: ["published_at"], orderBy: "updated_at", ascending: true, limit: 10_000 })).filter((o) => publishFlag(o, "openGrantsIndex") && (!q.modifiedSince || Date.parse(o.updated_at) > Date.parse(q.modifiedSince)));
+  const opps = (await ctx.repos.table("opportunities").find({ status: ["open", "forecasted", "closed"] }, { notNull: ["published_at"], orderBy: "updated_at", ascending: true, limit: 10_000 })).filter((o) => publiclyListed(o) && publishFlag(o, "openGrantsIndex") && (!q.modifiedSince || Date.parse(o.updated_at) > Date.parse(q.modifiedSince)));
   const wsIds = [...new Set(opps.map((o) => o.workspace_id))];
   const funders = new Map((wsIds.length ? await ctx.repos.table("workspaces").find({ id: wsIds }) : []).map((w) => [w.id, w]));
   const listed = opps.filter((o) => pageLive(o, funders.get(o.workspace_id))).sort((a, b) => a.updated_at.localeCompare(b.updated_at) || a.id.localeCompare(b.id));

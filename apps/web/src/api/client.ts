@@ -11,6 +11,7 @@ import type {
   Checklist,
   Competition,
   CompetitionInput,
+  CompetitionInvitation,
   CreateWorkspaceInput,
   EvaluateInput,
   Evaluation,
@@ -151,6 +152,11 @@ export interface GmsApi extends FunderApi, FunderMoneyApi, FunderFullApi, Direct
   launchCheck(id: string): Promise<Checklist>;
   openCompetition(id: string): Promise<Competition>;
   closeCompetition(id: string): Promise<Competition>;
+  /** Invitations to apply to one competition. A fund advisor sees only their funds. */
+  listCompetitionInvitations(competitionId: string): Promise<CompetitionInvitation[]>;
+  inviteToCompetition(competitionId: string, input: { email?: string; applicantWorkspaceId?: string; organizationName?: string; message?: string }): Promise<CompetitionInvitation>;
+  resendCompetitionInvitation(invitationId: string): Promise<CompetitionInvitation>;
+  revokeCompetitionInvitation(invitationId: string): Promise<CompetitionInvitation>;
   /**
    * Quick setup for an opportunity: a one-stage draft competition from its dates, a starter
    * application form (published, pinned) and a starter rubric. Keeps what the funder set and
@@ -382,6 +388,10 @@ export function createHttpApi(opts: HttpApiOptions): GmsApi & { http: Client<pat
     launchCheck: (id) => call("POST", `/gms/competitions/${e(id)}/launch-check`, {}),
     openCompetition: (id) => call("POST", `/gms/competitions/${e(id)}/open`, {}),
     closeCompetition: (id) => call("POST", `/gms/competitions/${e(id)}/close`, {}),
+    listCompetitionInvitations: async (id) => (await get<{ items: CompetitionInvitation[] }>(`/gms/competitions/${e(id)}/invitations`)).items,
+    inviteToCompetition: (id, input) => call("POST", `/gms/competitions/${e(id)}/invitations`, input),
+    resendCompetitionInvitation: (id) => call("POST", `/gms/competition-invitations/${e(id)}/resend`, {}),
+    revokeCompetitionInvitation: (id) => call("POST", `/gms/competition-invitations/${e(id)}/revoke`, {}),
     quickSetup: (opportunityId) => call("POST", `/gms/opportunities/${e(opportunityId)}/quick-setup`, {}),
 
     listForms: () => all("/gms/forms?pageSize=100"),

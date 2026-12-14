@@ -381,5 +381,16 @@
   "code.page_url_invalid": "Give the https address of your organization's page on LinkedIn, Facebook, Instagram, X, Bluesky or Threads.",
   "code.consent_needs_page": "Give your page's link before you agree to be tagged.",
   "code.funder_only_setting": "Only a funder sets the press release's credit wording and description.",
-  "notFound.reminder": "Reminder not found."
+  "notFound.reminder": "Reminder not found.",
+  "code.private_needs_invited": "A private call is open only to invited organizations.",
+  "code.exceeds_program_visibility": "This call cannot be more visible than its program.",
+  "code.not_invited": "This call is open to invited organizations. Ask the funder for an invitation.",
+  "code.invitation_used": "This organization already submitted an application, so the invitation stays. Decline the application if you are not moving ahead.",
+  "code.application_limit_reached": "This organization already has an application for this call.",
+  "code.invitation_exists": "That organization already has an invitation to this competition.",
+  "code.invitation_resent": "This invitation was already resent once.",
+  "code.message_has_link": "The note cannot contain a web or email address. The invitation already links to the call.",
+  "code.no_email": "This invitation is for a workspace. It is waiting on that organization's home.",
+  "code.unknown_applicant": "That workspace is not an applicant workspace.",
+  "code.wrong_workspace": "Accept this invitation in the workspace it was sent to."
 }

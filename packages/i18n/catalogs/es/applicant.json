@@ -2531,5 +2531,12 @@
   "moment.withTheFunder": "Ya está con el financiador.",
   "moment.offered": "Hay una subvención lista.",
   "moment.executed": "El convenio está firmado.",
-  "moment.close": "Cerrar"
+  "moment.close": "Cerrar",
+  "access.invitedToApply": "Invitaciones para solicitar",
+  "access.invitedBy": "{funder} le invitó a solicitar {call}.",
+  "access.accept": "Aceptar invitación",
+  "access.accepted": "Aceptada. Puede empezar la solicitud.",
+  "access.statusSent": "Enviada",
+  "access.start": "Empezar la solicitud",
+  "access.invalidLink": "Este enlace de invitación no es válido. Pida a la entidad financiadora que lo envíe de nuevo."
 }

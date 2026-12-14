@@ -12,6 +12,7 @@ import { fanOut, isWebhookEventType } from "@gms/webhooks";
 import { z } from "zod";
 import { ApiError, notFound } from "../lib/errors.ts";
 import { apiId } from "../lib/ids.ts";
+import { applicationLimitOf, assertApplicationLimit, assertCanApply } from "./access.ts";
 import { audit, authorize, requireApproval, required, type ServiceContext, type ServiceWorkspace } from "./context.ts";
 import { poweredByOf } from "./powered-by.ts";
 import { byLocale, memberAddressLocales } from "./recipient-locale.ts";
@@ -365,11 +366,13 @@ export async function startApplication(ctx: ServiceContext, input: z.output<type
   const competition = await ctx.repos.table("competitions").one({ id: input.competitionId });
   const opp = competition ? await ctx.repos.table("opportunities").one({ id: competition.opportunity_id }) : null;
   if (!competition || !opp || competition.status === "draft" || !opp.published_at) throw notFound("Competition");
+  await assertCanApply(ctx, opp, competition.id, ws.id);
   await assertPassportIfRequired(ctx, opp, applicant, "start");
 
-  // Starting twice returns the application already in progress.
+  // Starting twice returns the application already in progress, unless the call allows more than one.
   const existing = (await ctx.repos.table("applications").find({ competition_id: competition.id, applicant_workspace_id: ws.id })).find((a) => a.status !== "withdrawn" && a.status !== "declined");
-  if (existing) return { application: await project(ctx, existing), created: false };
+  if (existing && applicationLimitOf(opp) !== "none") return { application: await project(ctx, existing), created: false };
+  await assertApplicationLimit(ctx, opp, competition.id, ws.id);
   if (competition.status !== "open") throw new ApiError(409, "competition_closed", "This competition is not open to new applications");
 
   const stage = firstStage(competition);
@@ -485,6 +488,7 @@ export async function submitApplication(ctx: ServiceContext, appId: string): Pro
   const opp = required(await ctx.repos.table("opportunities").one({ id: app.opportunity_id }), "Opportunity");
   const applicant = required(await ctx.repos.table("workspaces").one({ id: app.applicant_workspace_id }), "Workspace");
   const funder = required(await ctx.repos.table("workspaces").one({ id: app.workspace_id }), "Workspace");
+  await assertCanApply(ctx, opp, competition.id, app.applicant_workspace_id);
   await assertPassportIfRequired(ctx, opp, applicant, "submit");
 
   const required_ = Object.keys(stageForms(competition, app.stage));

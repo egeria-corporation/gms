@@ -2604,10 +2604,15 @@ export type Database = {
           status: string;
           title: string;
           updated_at: string;
+          visibility: string;
+          apply_access: string;
+          application_limit: string;
           workspace_id: string;
         };
         Insert: {
           accepted_applicant_types?: string[];
+          application_limit?: string;
+          apply_access?: string;
           cg?: Json | null;
           created_at?: string;
           custom_fields?: Json;
@@ -2623,10 +2628,13 @@ export type Database = {
           status?: string;
           title: string;
           updated_at?: string;
+          visibility?: string;
           workspace_id: string;
         };
         Update: {
           accepted_applicant_types?: string[];
+          application_limit?: string;
+          apply_access?: string;
           cg?: Json | null;
           created_at?: string;
           custom_fields?: Json;
@@ -2642,6 +2650,7 @@ export type Database = {
           status?: string;
           title?: string;
           updated_at?: string;
+          visibility?: string;
           workspace_id?: string;
         };
         Relationships: [];
@@ -3318,9 +3327,109 @@ export type Database = {
         };
         Relationships: [];
       };
+      competition_invitation_sends: {
+        Row: {
+          address_key: string | null;
+          created_at: string;
+          id: string;
+          recipient_digest: string;
+          sender_user_id: string;
+          sent_at: string;
+          updated_at: string;
+          workspace_id: string;
+        };
+        Insert: {
+          address_key?: string | null;
+          created_at?: string;
+          id?: string;
+          recipient_digest: string;
+          sender_user_id: string;
+          sent_at?: string;
+          updated_at?: string;
+          workspace_id: string;
+        };
+        Update: {
+          address_key?: string | null;
+          created_at?: string;
+          id?: string;
+          recipient_digest?: string;
+          sender_user_id?: string;
+          sent_at?: string;
+          updated_at?: string;
+          workspace_id?: string;
+        };
+        Relationships: [];
+      };
+      competition_invitations: {
+        Row: {
+          accepted_at: string | null;
+          accepted_by: string | null;
+          accepted_workspace_id: string | null;
+          applicant_workspace_id: string | null;
+          competition_id: string;
+          created_at: string;
+          created_by: string;
+          email: string | null;
+          expires_at: string;
+          id: string;
+          last_sent_at: string;
+          message: string | null;
+          organization_name: string | null;
+          revoked_at: string | null;
+          sent_count: number;
+          status: string;
+          token_hash: string;
+          updated_at: string;
+          workspace_id: string;
+        };
+        Insert: {
+          accepted_at?: string | null;
+          accepted_by?: string | null;
+          accepted_workspace_id?: string | null;
+          applicant_workspace_id?: string | null;
+          competition_id: string;
+          created_at?: string;
+          created_by: string;
+          email?: string | null;
+          expires_at: string;
+          id?: string;
+          last_sent_at?: string;
+          message?: string | null;
+          organization_name?: string | null;
+          revoked_at?: string | null;
+          sent_count?: number;
+          status?: string;
+          token_hash: string;
+          updated_at?: string;
+          workspace_id: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          accepted_by?: string | null;
+          accepted_workspace_id?: string | null;
+          applicant_workspace_id?: string | null;
+          competition_id?: string;
+          created_at?: string;
+          created_by?: string;
+          email?: string | null;
+          expires_at?: string;
+          id?: string;
+          last_sent_at?: string;
+          message?: string | null;
+          organization_name?: string | null;
+          revoked_at?: string | null;
+          sent_count?: number;
+          status?: string;
+          token_hash?: string;
+          updated_at?: string;
+          workspace_id?: string;
+        };
+        Relationships: [];
+      };
       programs: {
         Row: {
           awards_confidential: boolean;
+          visibility: string;
           budget_amount_minor: number | null;
           created_at: string;
           currency: string;
@@ -3345,6 +3454,7 @@ export type Database = {
           fund_id?: string | null;
           id?: string;
           name: string;
+          visibility?: string;
           owner_user_id?: string | null;
           updated_at?: string;
           workspace_id: string;
@@ -3360,6 +3470,7 @@ export type Database = {
           fund_id?: string | null;
           id?: string;
           name?: string;
+          visibility?: string;
           owner_user_id?: string | null;
           updated_at?: string;
           workspace_id?: string;
@@ -4616,4 +4727,4 @@ export type Tables<T extends TableName> = PublicTables[T]["Row"];
 export type TablesInsert<T extends TableName> = PublicTables[T]["Insert"];
 export type TablesUpdate<T extends TableName> = PublicTables[T]["Update"];
 
-export const TABLE_NAMES = ["agreements","alert_deliveries","alert_subscriptions","amendments","answers","api_clients","application_events","application_summaries","applications","approvals","assist_calls","award_invitation_sends","award_invitations","awards","bank_transactions","budgets","calendar_feeds","calendar_links","coi_policies","coi_signatures","competitions","connector_accounts","consents","consulting_requests","custom_mcp_servers","decisions","digest_sends","digest_subscriptions","directory_listings","discover_saved","documents","form_responses","forms","funder_records","funds","gallery_items","gallery_submissions","grantee_records","history_applications","history_reports","history_reviews","import_mappings","import_rows","import_runs","inbound_events","invitations","ledger_archives","ledger_events","mcp_connections","messages","oauth_clients_dynamic","oauth_codes","oauth_grants","oauth_refresh_tokens","opportunities","org_change_inbox","outside_answers","outside_applications","outside_obligation_series","outside_obligations","outside_questions","package_sends","passport_account_links","passport_link_requests","passport_links","passport_second_steps","payment_schedules","peer_invitations","programs","referral_joins","referral_links","reminder_sends","report_files","report_schedules","report_views","requirements","review_assignments","reviews","rubrics","share_kit_profiles","social_accounts","social_posts","social_profiles","social_reminder_prompts","submissions","syndication_sends","tasks","templates","threads","tranches","user_preferences","webhook_deliveries","webhook_subscriptions","workspace_creation_counts","workspace_members","workspace_sso_domains","workspaces"] as const satisfies readonly TableName[];
+export const TABLE_NAMES = ["agreements","alert_deliveries","alert_subscriptions","amendments","answers","api_clients","application_events","application_summaries","applications","approvals","assist_calls","award_invitation_sends","award_invitations","awards","bank_transactions","budgets","calendar_feeds","calendar_links","coi_policies","competition_invitation_sends","competition_invitations","coi_signatures","competitions","connector_accounts","consents","consulting_requests","custom_mcp_servers","decisions","digest_sends","digest_subscriptions","directory_listings","discover_saved","documents","form_responses","forms","funder_records","funds","gallery_items","gallery_submissions","grantee_records","history_applications","history_reports","history_reviews","import_mappings","import_rows","import_runs","inbound_events","invitations","ledger_archives","ledger_events","mcp_connections","messages","oauth_clients_dynamic","oauth_codes","oauth_grants","oauth_refresh_tokens","opportunities","org_change_inbox","outside_answers","outside_applications","outside_obligation_series","outside_obligations","outside_questions","package_sends","passport_account_links","passport_link_requests","passport_links","passport_second_steps","payment_schedules","peer_invitations","programs","referral_joins","referral_links","reminder_sends","report_files","report_schedules","report_views","requirements","review_assignments","reviews","rubrics","share_kit_profiles","social_accounts","social_posts","social_profiles","social_reminder_prompts","submissions","syndication_sends","tasks","templates","threads","tranches","user_preferences","webhook_deliveries","webhook_subscriptions","workspace_creation_counts","workspace_members","workspace_sso_domains","workspaces"] as const satisfies readonly TableName[];

@@ -11,7 +11,9 @@ import { forbidden } from "../../auth/verify.ts";
 import { created, ok, pageInfo, paginated } from "../../lib/errors.ts";
 import { bareUuid, uuidOf } from "../../lib/ids.ts";
 import { parse } from "../../lib/input.ts";
+import { addressKey } from "../../lib/rate-limit.ts";
 import * as competitions from "../../services/competitions.ts";
+import * as invitations from "../../services/competition-invitations.ts";
 import * as eligibility from "../../services/eligibility.ts";
 import * as forms from "../../services/forms.ts";
 import * as opportunities from "../../services/opportunities.ts";
@@ -20,7 +22,7 @@ import * as quickSetup from "../../services/quick-setup.ts";
 import { jsonBody, page, svc, versionQuery } from "../http.ts";
 
 export const designRoutes = new Hono<AppEnv>();
-for (const prefix of ["programs", "opportunities", "competitions", "forms", "rubrics", "eligibility"]) {
+for (const prefix of ["programs", "opportunities", "competitions", "competition-invitations", "forms", "rubrics", "eligibility"]) {
   designRoutes.use(`/${prefix}`, authenticate());
   designRoutes.use(`/${prefix}/*`, authenticate());
 }
@@ -102,6 +104,17 @@ designRoutes.put("/competitions/:id/rubric", async (c) => c.json(ok(await compet
 designRoutes.post("/competitions/:id/launch-check", async (c) => c.json(ok(await competitions.launchCheck(await svc(c), compId(c)))));
 designRoutes.post("/competitions/:id/open", async (c) => c.json(ok(await competitions.openCompetition(await svc(c), compId(c)))));
 designRoutes.post("/competitions/:id/close", async (c) => c.json(ok(await competitions.closeCompetition(await svc(c), compId(c)))));
+designRoutes.get("/competitions/:id/invitations", async (c) => c.json(ok(await invitations.listCompetitionInvitations(await svc(c), compId(c)))));
+designRoutes.get("/competitions/:id/invitees", async (c) => c.json(ok(await invitations.suggestInvitees(await svc(c), compId(c)))));
+designRoutes.post("/competitions/:id/invitations", async (c) => {
+  const origin = { address: addressKey((name) => c.req.header(name), c.env.TRUSTED_PROXY === "true") };
+  return c.json(created(await invitations.inviteToCompetition(await svc(c), compId(c), parse(invitations.inviteInput, await jsonBody(c)), origin)), 201);
+});
+designRoutes.post("/competition-invitations/:id/resend", async (c) => {
+  const origin = { address: addressKey((name) => c.req.header(name), c.env.TRUSTED_PROXY === "true") };
+  return c.json(ok(await invitations.resendCompetitionInvitation(await svc(c), bareUuid(c.req.param("id"), "Invitation"), origin)));
+});
+designRoutes.post("/competition-invitations/:id/revoke", async (c) => c.json(ok(await invitations.revokeCompetitionInvitation(await svc(c), bareUuid(c.req.param("id"), "Invitation")))));
 
 // ---- forms ----
 designRoutes.get("/forms", async (c) => {

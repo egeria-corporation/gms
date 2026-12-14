@@ -2,7 +2,7 @@
 // Applicant dashboard: Passport readiness, applications in flight, payments and reports from the
 // grants on record, the latest shared message and open tasks.
 import { Link } from "react-router";
-import { CircleCheck, CircleDashed, CircleX, Info, Search } from "lucide-react";
+import { CircleCheck, CircleDashed, CircleX, Info, Mail, Search } from "lucide-react";
 import type { ApplicantApi, ApplicantReadiness, AwardDetail, MyApplication, Task, Thread } from "../../api/applicant.ts";
 import { useApplicantQuery } from "../../api/applicantHooks.ts";
 import { useAppConfig, usePassportFlags } from "../../api/launchHooks.ts";
@@ -24,6 +24,38 @@ import { t, useApplicantText } from "./i18n.ts";
 import { readinessWords } from "../../lib/readinessText.ts";
 
 const OPEN: MyApplication["status"][] = ["draft", "submitted", "screening", "under_review", "revision_requested", "interview", "recommended", "waitlisted"];
+
+/** Calls this workspace was invited to apply to. Hidden when there are none. */
+export function InvitedCalls() {
+  const q = useApplicantQuery((api) => api.invitations(), []);
+  if (q.status !== "ready" || q.data.length === 0) return null;
+  return (
+    <section className="card" aria-labelledby="invited-title">
+      <div className="card-h">
+        <h2 className="fs-md u-display-flex u-align-items-center u-gap-sp-2" id="invited-title">
+          <Mail className="ic" aria-hidden="true" />
+          {t("access.invitedToApply")}
+        </h2>
+      </div>
+      <ul className="card-b stack-10 u-list-style-none u-padding-0 u-margin-0">
+        {q.data.map((row) => (
+          <li key={row.id} className="u-display-flex u-flex-direction-column u-gap-sp-2">
+            <p>{t("access.invitedBy", { funder: row.funderName, call: row.callTitle })}</p>
+            <span className="row u-gap-sp-1">
+              {row.status === "accepted" ? <CircleCheck className="ic" aria-hidden="true" /> : <Mail className="ic" aria-hidden="true" />}
+              <span>{row.status === "accepted" ? t("access.accepted") : t("access.statusSent")}</span>
+            </span>
+            {row.token && row.status !== "accepted" && (
+              <Link to={`/invitations/competition?token=${encodeURIComponent(row.token)}`} className="btn btn-secondary">
+                {t("access.accept")}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export interface DashboardData {
   readiness: ApplicantReadiness;
@@ -516,6 +548,7 @@ export default function Dashboard() {
               const reports = d.awards.flatMap((w) => w.requirements.filter((r) => !["accepted", "waived"].includes(r.status)).map((r) => ({ w, r })));
               return (
                 <>
+                  <InvitedCalls />
                   <UpNextCard next={d.next} base={base} />
                   {d.missing.length > 0 && (
                     <Notice tone="neu" title={t("dashboard.missing", { parts: formatList(t.locale, d.missing.map(missingPart)) })}>
