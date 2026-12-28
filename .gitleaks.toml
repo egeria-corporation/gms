@@ -37,4 +37,10 @@ regexes = [
   # mock mode (apps/web/src/mocks/awardSharing.ts)
   '''^7k2m9x4qp1ad$''',
   '''^3d8f2c6b9e1a$''',
+  # Public GA4 measurement id for the hosted GMS. It is not a credential: every tagged page sends it.
+  '''^G-3PL114JXKN$''',
+  '''^VITE_GA4_MEASUREMENT_ID=G\-3PL114JXKN$''',
+  # Published lottery vector on the unmerged lotteries branch. The full-history scan walks that
+  # branch too. A fixed phrase, not a credential.
+  '''^gms-lottery-v1$''',
 ]
