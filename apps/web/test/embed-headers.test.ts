@@ -61,6 +61,7 @@ describe("framing the apply widget", () => {
   const configs = [
     ["no extras", headersFile(API, SB), contentSecurityPolicy(API, SB)],
     ["the Picker and Userback", headersFile(API, SB, GOOGLE, USERBACK), contentSecurityPolicy(API, SB, GOOGLE, USERBACK)],
+    ["the Picker, Userback and Analytics", headersFile(API, SB, GOOGLE, USERBACK, "G-3PL114JXKN"), contentSecurityPolicy(API, SB, GOOGLE, USERBACK, "G-3PL114JXKN")],
   ] as const;
 
   it.each(configs)("allows any site to frame /embed/* only (%s)", (_name, file) => {

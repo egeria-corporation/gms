@@ -18,6 +18,8 @@ export const env = {
   googleOAuthClientId: (raw.VITE_GOOGLE_OAUTH_CLIENT_ID ?? "").trim(),
   /** Userback's public access token. Unset (the default) means no feedback widget, no script, no extra CSP origin. */
   userbackToken: (raw.VITE_USERBACK_TOKEN ?? "").trim(),
+  /** GA4 measurement id (`G-…`). Unset (the default) means no Analytics script and no extra CSP origin. */
+  ga4MeasurementId: (raw.VITE_GA4_MEASUREMENT_ID ?? "").trim(),
   /** True unless VITE_USE_MOCKS is "false" and both an API and a Supabase project are configured. */
   useMocks: raw.VITE_USE_MOCKS !== "false" || !trim(raw.VITE_API_BASE_URL) || !trim(raw.VITE_SUPABASE_URL),
 } as const;

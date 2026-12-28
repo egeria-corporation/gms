@@ -14,6 +14,7 @@ Read at build time (`src/env.ts`); all are public values.
 | `VITE_PASSPORT_BASE_URL` | Passport, default `https://passport.opengrants.io` |
 | `VITE_GOOGLE_PICKER_API_KEY`, `VITE_GOOGLE_OAUTH_CLIENT_ID` | Optional, both or neither. Switch on "Export to Drive" (the Google Picker). The client id must be the Google OAuth client the Composio auth config uses, because `drive.file` grants are per Google Cloud project. Without both, the export control says it is not configured and the Content-Security-Policy names no Google origin |
 | `VITE_USERBACK_TOKEN` | Optional. Userback's public access token. Shows the feedback button and adds Userback's origins to the Content-Security-Policy. Unset (the default) and in mock mode nothing loads |
+| `VITE_GA4_MEASUREMENT_ID` | Optional. A GA4 measurement id (`G-…`). Loads gtag.js and adds Google Analytics origins to the Content-Security-Policy. Unset (the default) and in mock mode nothing loads. The hosted OpenGrants build sets `G-3PL114JXKN` |
 
 With both Google values set, `build/headers.ts` adds exactly these to the CSP: scripts from
 `https://apis.google.com` and `https://accounts.google.com/gsi/client`, frames from
@@ -21,6 +22,13 @@ With both Google values set, `build/headers.ts` adds exactly these to the CSP: s
 and endpoint, and `Cross-Origin-Opener-Policy: same-origin-allow-popups` (Google's sign-in pop-up
 must answer this window). This list has not been run against Google yet; if the Picker reports a
 blocked resource, add that origin here and to `test/launch.test.tsx`.
+
+With `VITE_GA4_MEASUREMENT_ID` set, `build/headers.ts` adds `https://www.googletagmanager.com` to
+`script-src` and, to `connect-src`, that origin plus `https://www.google-analytics.com`,
+`https://*.google-analytics.com`, `https://analytics.google.com`, `https://*.analytics.google.com`,
+`https://www.google.com` and `https://stats.g.doubleclick.net`. `img-src` already allows any https origin. Scripts stay free of
+`'unsafe-inline'`: the loader in `src/lib/ga4.ts` inserts the external tag and sends a sanitized
+`page_view` on each client-side route change.
 
 Payments through Passport and the assistant are switched on the API (`PAYMENTS_FACILITATED`,
 `ASSISTANT_ENABLED`); the web app reads them from `GET /gms/config` and `GET /gms/assist/status`.

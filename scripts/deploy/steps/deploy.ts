@@ -148,6 +148,8 @@ export async function deploy(ctx: Ctx): Promise<Result> {
         ...(config.passport ? { VITE_PASSPORT_BASE_URL: config.passportUrl } : {}),
         // Optional: Userback's public access token for the feedback widget. Passed only when the environment has one.
         ...(ctx.env.VITE_USERBACK_TOKEN?.trim() ? { VITE_USERBACK_TOKEN: ctx.env.VITE_USERBACK_TOKEN.trim() } : {}),
+        // Optional: GA4 measurement id. Passed only when the environment has one.
+        ...(ctx.env.VITE_GA4_MEASUREMENT_ID?.trim() ? { VITE_GA4_MEASUREMENT_ID: ctx.env.VITE_GA4_MEASUREMENT_ID.trim() } : {}),
       },
     ],
   ];

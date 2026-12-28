@@ -53,6 +53,7 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars[format('{0}_SUPABASE_URL', env.ENV_PREFIX)] }}
           VITE_SUPABASE_ANON_KEY: ${{ vars[format('{0}_SUPABASE_ANON_KEY', env.ENV_PREFIX)] }}
           VITE_PASSPORT_BASE_URL: ${{ vars[format('{0}_PASSPORT_BASE_URL', env.ENV_PREFIX)] }}
+          VITE_GA4_MEASUREMENT_ID: G-3PL114JXKN
         run: pnpm --filter @gms/web build
       - name: Deploy the web Worker
         run: pnpm --filter @gms/web exec wrangler deploy --env ${{ inputs.environment }}
