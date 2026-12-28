@@ -357,6 +357,16 @@ describe("deploy", () => {
     expect((await withToken.step("deploy", "--yes", "--replace-dns")).r.code).toBe("ok");
     expect(withToken.calls.find((c) => c.args.join(" ").includes("@gms/web build"))!.env).toMatchObject({ VITE_USERBACK_TOKEN: "A-test" });
   });
+  it("passes the optional GA4 measurement id into the web build only when the environment has one", async () => {
+    const without = makeFake();
+    await ready(without, "--host", "grants.example.org");
+    expect((await without.step("deploy", "--yes", "--replace-dns")).r.code).toBe("ok");
+    expect(without.calls.find((c) => c.args.join(" ").includes("@gms/web build"))!.env).not.toHaveProperty("VITE_GA4_MEASUREMENT_ID");
+    const withId = makeFake({ env: { VITE_GA4_MEASUREMENT_ID: "G-3PL114JXKN" } });
+    await ready(withId, "--host", "grants.example.org");
+    expect((await withId.step("deploy", "--yes", "--replace-dns")).r.code).toBe("ok");
+    expect(withId.calls.find((c) => c.args.join(" ").includes("@gms/web build"))!.env).toMatchObject({ VITE_GA4_MEASUREMENT_ID: "G-3PL114JXKN" });
+  });
   it("deploys the same version again when init changed a choice that shapes the build, refreshing the Worker configs", async () => {
     const f = makeFake();
     await ready(f, "--host", "grants.example.org", "--passport", "off");

@@ -163,6 +163,7 @@ Set each secret with `wrangler secret put <NAME> --env production`, in `apps/api
 | `ZERNIO_API_KEY`, `ZERNIO_WEBHOOK_SECRET` | api | Optional (v1.9.0). Social posting through Zernio, which a person approves post by post (`docs/social.md`): the API key, and the signing secret of the Zernio webhook endpoint `{GMS_BASE_URL}/webhooks/zernio`. Without both, every social control is hidden |
 | `VITE_GOOGLE_OAUTH_CLIENT_ID`, `VITE_GOOGLE_PICKER_API_KEY` | web build | Optional, build-time and public (not Worker secrets). The Google Picker: the funder's Drive export and (v1.12.0) applicants' "Attach from Google Drive". The OAuth client's authorised JavaScript origin is the web origin; the API key is restricted to the Google Picker API and that origin. With both set the Content-Security-Policy allows `accounts.google.com`, `apis.google.com` and `docs.google.com` |
 | `VITE_USERBACK_TOKEN` | web build | Optional, build-time (not a Worker secret). Userback's public access token for the feedback button. Leave it unset to load nothing and keep the Content-Security-Policy unchanged |
+| `VITE_GA4_MEASUREMENT_ID` | web build | Optional, build-time (not a Worker secret). A GA4 measurement id (`G-…`). Leave it unset to load nothing and keep the Content-Security-Policy unchanged. The hosted OpenGrants build sets `G-3PL114JXKN` |
 
 Non-secret variables live in `[env.production.vars]`: `GMS_BASE_URL`, `WEB_BASE_URL`,
 `OAUTH_ISSUER`, `PASSPORT_BASE_URL`, `PASSPORT_ISSUER`, `OPENGRANTS_API_URL`, `ASSISTANT_ENABLED`,
@@ -242,6 +243,13 @@ Optional: `VITE_USERBACK_TOKEN` is the public access token of a Userback project
 build time, the app shows Userback's feedback button and the Content-Security-Policy adds Userback's
 origins (`static.userback.io`, `api.userback.io`, `events.userback.io`). When it is unset, which is
 the default, nothing loads and the policy is unchanged. Self-hosters normally leave it unset.
+
+Optional: `VITE_GA4_MEASUREMENT_ID` is a GA4 measurement id. When it is set at build time, the app
+loads gtag.js and the Content-Security-Policy adds Google Analytics origins
+(`www.googletagmanager.com`, `www.google-analytics.com`, `*.google-analytics.com`,
+`analytics.google.com`, `*.analytics.google.com`, `www.google.com`, `stats.g.doubleclick.net`). When it is unset, which is the
+default, nothing loads and the policy is unchanged. Self-hosters normally leave it unset, or set
+their own property's id.
 
 Route the web Worker to your host with a custom domain in `apps/web/wrangler.jsonc`. The API
 Worker's routes (`/gms/*`, `/common-grants/*`, `/oauth/*`, `/.well-known/*`, `/mcp*`,

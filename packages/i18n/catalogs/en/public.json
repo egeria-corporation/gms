@@ -906,6 +906,8 @@
   "landing.faq.n5.n0": "Who can see my organization's information?",
   "landing.whoCanSee.plain": "Only funders you apply to or accept an award from.",
   "landing.whoCanSee.withFeedback": "Only funders you apply to or accept an award from. If you use the Feedback button, your note and a screenshot of the page go to Userback, the tool we use to collect feedback; sign-in codes, security keys and bank details are left out of screenshots.",
+  "landing.whoCanSee.withAnalytics": "Only funders you apply to or accept an award from. This site uses Google Analytics to count visits and page views; invitation tokens and sign-in codes in the address are left out of those reports.",
+  "landing.whoCanSee.withFeedbackAndAnalytics": "Only funders you apply to or accept an award from. If you use the Feedback button, your note and a screenshot of the page go to Userback, the tool we use to collect feedback; sign-in codes, security keys and bank details are left out of screenshots. This site uses Google Analytics to count visits and page views; invitation tokens and sign-in codes in the address are left out of those reports.",
   "landing.passportPitch": "Add OpenGrants Passport, a free, verified profile for your organization that you set up once and share with the funders you choose. It's optional.",
   "migrationRequestForm.required.name": "Give your name",
   "migrationRequestForm.required.email": "Give your work email",

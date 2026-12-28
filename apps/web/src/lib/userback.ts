@@ -32,8 +32,13 @@ type UserbackWindow = { Userback?: UserbackApi };
 /** The widget loads only with a token and outside mock mode. */
 export const userbackActive = (cfg: { token: string; useMocks: boolean }): boolean => cfg.token.trim() !== "" && !cfg.useMocks;
 
-/** The landing page answer, in the page's language, with the disclosure only when the widget is active. */
-export const whoCanSeeAnswer = (active: boolean): string => translate("public", active ? "landing.whoCanSee.withFeedback" : "landing.whoCanSee.plain");
+/** The landing page answer, in the page's language, with a disclosure for each third party that is on. */
+export function whoCanSeeAnswer(feedback: boolean, analytics = false): string {
+  if (feedback && analytics) return translate("public", "landing.whoCanSee.withFeedbackAndAnalytics");
+  if (feedback) return translate("public", "landing.whoCanSee.withFeedback");
+  if (analytics) return translate("public", "landing.whoCanSee.withAnalytics");
+  return translate("public", "landing.whoCanSee.plain");
+}
 
 const userData = (u: FeedbackUser) => ({ id: u.id, info: { name: u.name, email: u.email } });
 

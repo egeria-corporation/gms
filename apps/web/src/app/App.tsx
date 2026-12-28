@@ -8,6 +8,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useState, type ComponentTyp
 import { Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router";
 import { RequireAuth } from "../auth/RequireAuth.tsx";
 import { createServices, ServicesProvider, useServices, type Services } from "./services.tsx";
+import { GaBridge } from "./GaBridge.tsx";
 import { UserbackBridge } from "./UserbackBridge.tsx";
 import { useIsPhone } from "./usePhone.ts";
 import { useCurrentWorkspace, WorkspaceProvider, type WorkspaceKind } from "./workspace.tsx";
@@ -271,6 +272,7 @@ function AppRoutes() {
   useLayoutEffect(() => pageChanged(), [location.pathname, location.search]);
   return (
     <Suspense fallback={<div className={embedded ? "gms embed" : "gms gms-frame"} aria-busy="true" />}>
+      {!embedded && <GaBridge />}
       {!embedded && <UserbackBridge />}
       {!embedded && <SkipLink />}
       {mock && !embedded && <DemoRibbon />}

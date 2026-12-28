@@ -17,6 +17,7 @@ of `apps/api/wrangler.toml`. There is no separate staging environment: every dep
 | Email | Resend, from `noreply@gms.opengrants.io`. Supabase Auth sends sign-in codes through Resend SMTP with its own key |
 | Assistant | On, model `claude-sonnet-5-5`, 100 uses per workspace per month (`ASSISTANT_MONTHLY_QUOTA`) |
 | Feedback | Userback widget, switched on by `VITE_USERBACK_TOKEN` at build time |
+| Analytics | Google Analytics 4, switched on by `VITE_GA4_MEASUREMENT_ID=G-3PL114JXKN` at build time |
 
 ## Why the layout differs from the production layout
 
@@ -97,7 +98,7 @@ order: the database first, then the API, the jobs Worker and the web app.
    project's settings.
 
    ```bash
-   VITE_USE_MOCKS=false VITE_API_BASE_URL=https://gms.opengrants.io VITE_SUPABASE_URL=https://xjgyeotefkjqhiusuuan.supabase.co VITE_SUPABASE_ANON_KEY=<anon key> VITE_PASSPORT_BASE_URL=https://passport.opengrants.io VITE_PASSPORT_WEB_URL=https://app.passport.opengrants.io VITE_USERBACK_TOKEN=<Userback access token> pnpm --filter @gms/web build
+   VITE_USE_MOCKS=false VITE_API_BASE_URL=https://gms.opengrants.io VITE_SUPABASE_URL=https://xjgyeotefkjqhiusuuan.supabase.co VITE_SUPABASE_ANON_KEY=<anon key> VITE_PASSPORT_BASE_URL=https://passport.opengrants.io VITE_PASSPORT_WEB_URL=https://app.passport.opengrants.io VITE_USERBACK_TOKEN=<Userback access token> VITE_GA4_MEASUREMENT_ID=G-3PL114JXKN pnpm --filter @gms/web build
    ```
 
 9. Build and deploy the front Worker. **Always pass `--redirect-from`.** `wrangler deploy` replaces

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useServices } from "../../app/services.tsx";
 import { env } from "../../env.ts";
+import { ga4Active } from "../../lib/ga4.ts";
 import { userbackActive, whoCanSeeAnswer } from "../../lib/userback.ts";
 import { usePassportFlags } from "../../api/launchHooks.ts";
 import { PassportButton } from "../../components/PassportButton.tsx";
@@ -55,7 +56,7 @@ const FAQ = (): Array<[string, string]> => ([
   [tr("landing.faq.n2.n0"), tr("landing.faq.n2.n1")],
   [tr("landing.faq.n3.n0"), tr("landing.faq.n3.n1")],
   [tr("landing.faq.n4.n0"), tr("landing.faq.n4.n1")],
-  [tr("landing.faq.n5.n0"), whoCanSeeAnswer(userbackActive({ token: env.userbackToken, useMocks: env.useMocks }))],
+  [tr("landing.faq.n5.n0"), whoCanSeeAnswer(userbackActive({ token: env.userbackToken, useMocks: env.useMocks }), ga4Active({ measurementId: env.ga4MeasurementId, useMocks: env.useMocks }))],
 ]);
 
 function Header() {
