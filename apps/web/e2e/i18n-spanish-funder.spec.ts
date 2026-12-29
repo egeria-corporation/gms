@@ -17,7 +17,8 @@ test("a funder in Spanish opens Applications, opens one, and records a review sc
   await test.step("open Applications", async () => {
     await railLink(page, "Solicitudes").click();
     await expect(page.getByRole("heading", { level: 1, name: "Solicitudes" })).toBeVisible();
-    await expect(page.getByRole("tab", { name: /^Por evaluar/ })).toBeVisible();
+    await expect(page.getByRole("tab", { name: /^Mi cola de evaluación/ })).toBeVisible();
+    await page.getByRole("button", { name: /^Filtros/ }).click();
     await page.getByLabel("Etapa").selectOption({ label: "Letter of intent" });
     await page.getByLabel("Elegibilidad").selectOption({ label: "Cumple" });
   });

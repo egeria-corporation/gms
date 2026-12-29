@@ -4,18 +4,20 @@
 // agent's proposed declines wait here for a person to approve or reject them.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { ArrowDown, ArrowUp, Bot, Inbox, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Inbox, X } from "lucide-react";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
 import type { Approval, InboxApplication, Rendered } from "../../api/funder.ts";
 import { useServices } from "../../app/services.tsx";
 import { useWorkspace } from "../../app/workspace.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
+import { useToast } from "../../components/Toast.tsx";
 import { FunderShell } from "../../components/shells.tsx";
 import { STATUS, StatusBadge, VerificationBadge, WorkspaceName } from "../../components/status.tsx";
 import { EmptyState, ErrorBanner, Field, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatMinor } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
 import { ApplicationPeek } from "./ApplicationPeek.tsx";
+import { ApplicationTriage } from "./ApplicationTriage.tsx";
 import ApplicationsEmpty from "./ApplicationsEmpty.tsx";
 import { approvalTargets, Avatar, EligibilityMark, usePeople } from "./shared.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
@@ -152,6 +154,7 @@ export default function Applications() {
       /* a private window keeps the choice for this visit */
     }
   }, [compact, densityKey]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
   const [declining, setDeclining] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -186,6 +189,14 @@ export default function Applications() {
     return since ? Math.max(0, Math.floor((appNow().getTime() - Date.parse(since)) / 86_400_000)) : null;
   };
   const decide = useApiMutation((api, a: Approval, approve: boolean) => api.decideApproval(a.id, { approve }));
+  const toast = useToast();
+  const decideProposal = async (approval: Approval, approve: boolean) => {
+    if (!(await decide.run(approval, approve))) return;
+    approvals.reload();
+    list.reload();
+    totals.reload();
+    toast({ message: t(approve ? "funderApplications.decisionIsFinal" : "funderApplications.proposalSetAside") });
+  };
   const [cursor, setCursor] = useState(-1);
   const visibleRef = useRef<InboxApplication[]>([]);
   const cursorRef = useRef(cursor);
@@ -263,7 +274,7 @@ export default function Applications() {
   const tags = [...new Set(rows.flatMap((r) => r.tags))];
   const filtered = FILTER_KEYS.some((k) => params.get(k)) || viewKey !== "all";
   const openId = params.get("open");
-  const visible = rows.filter((r) => viewKey !== "agent" || proposals.has(r.id));
+  const visible = rows;
   visibleRef.current = visible;
   // Nothing in the inbox yet: send the funder to a competition they can still open.
   // When every competition is already open, the opportunities list is where the next one starts.
@@ -330,13 +341,13 @@ export default function Applications() {
                 {viewCount(v) !== null && <span className="n">{viewCount(v)}</span>}
               </button>
             ))}
-            <button type="button" role="tab" aria-selected={viewKey === "agent"} className={viewKey === "agent" ? "tab on" : "tab"} onClick={() => setParams({ view: "agent" })}>
-              <Bot className="ic" aria-hidden="true" />
-              {t.rich("funderApplications.agentProposals", { size: proposals.size, span: (chunks) => <span className="n">{chunks}</span> })}
-            </button>
           </div>
 
-          <div className="filterbar">
+          <button type="button" className="btn btn-sm" aria-expanded={filtersOpen} aria-controls="queue-filters" onClick={() => setFiltersOpen((open) => !open)}>
+            {t("funderApplications.filters")}
+            {FILTER_KEYS.filter((k) => params.get(k)).length > 0 && <span className="n">{FILTER_KEYS.filter((k) => params.get(k)).length}</span>}
+          </button>
+          <div id="queue-filters" className="filterbar" hidden={!filtersOpen} role="group" aria-label={t("funderApplications.filters")}>
             {select("stage", t("funderApplications.filter.stage"), [...new Map(stages.map((s) => [s.key, s.label])).entries()])}
             {select("status", t("funderApplications.filter.status"), Object.entries(STATUS.application).filter(([k]) => k !== "draft").map(([k, v]) => [k, v.label]))}
             {select("eligibility", t("funderApplications.filter.eligibility"), [["true", t("funderApplications.filter.pass")], ["false", t("funderApplications.filter.fail")], ["unknown", t("funderApplications.filter.unknown")]])}
@@ -350,7 +361,7 @@ export default function Applications() {
             )}
           </div>
 
-          <p className="small muted">{t("funderApplications.keyHint")}</p>
+          <p className="small muted key-hint">{t("funderApplications.keyHint")}</p>
 
           {note && (
             <div className="bnr bnr-ok" role="status">
@@ -358,6 +369,7 @@ export default function Applications() {
             </div>
           )}
           {decide.error !== null && <ErrorBanner error={decide.error} />}
+          <ApplicationTriage approvals={[...proposals.values()]} base={base} deciding={decide.state === "saving"} onDecide={(approval, approve) => void decideProposal(approval, approve)} />
 
           {selected.length > 0 && (
             <div className="bulkbar" role="status">
@@ -398,13 +410,10 @@ export default function Applications() {
                   </tr>
                 </thead>
                 <tbody>
-                  {rows
-                    .filter((r) => viewKey !== "agent" || proposals.has(r.id))
-                    .map((r) => {
-                      const proposal = proposals.get(r.id);
+                  {rows.map((r) => {
                       const to = `${base}/applications/${r.id}`;
                       return (
-                        <tr key={r.id} id={`app-row-${r.id}`} tabIndex={-1} className={[proposal ? "agent" : selected.includes(r.id) ? "sel" : "", cursor >= 0 && visible[cursor]?.id === r.id ? "kbd-on" : ""].filter(Boolean).join(" ") || undefined}>
+                        <tr key={r.id} id={`app-row-${r.id}`} tabIndex={-1} className={[selected.includes(r.id) ? "sel" : "", cursor >= 0 && visible[cursor]?.id === r.id ? "kbd-on" : ""].filter(Boolean).join(" ") || undefined}>
                           <td>
                             <input type="checkbox" aria-label={t("funderApplications.select", { name: r.applicant.name ?? r.title })} checked={selected.includes(r.id)} onChange={() => toggle(r.id)} />
                           </td>
@@ -428,32 +437,10 @@ export default function Applications() {
                             <Link to={to} className="text-ink-700">
                               {r.title}
                             </Link>
-                            {proposal && (
-                              <div className="attrib proposal-line">
-                                <Bot className="ic" aria-hidden="true" />
-                                {t.rich("funderApplications.agentProposedDecline", { agent: proposal.requestedBy.clientId ?? t("funderApplications.anAgent"), ag: (chunks) => <span className="ag">{chunks}</span> })}
-                                <button type="button" className="btn btn-sm btn-primary" disabled={decide.state === "saving"} onClick={async () => (await decide.run(proposal, true)) && (approvals.reload(), list.reload(), totals.reload())}>
-                                  {t("funderApplications.approve")}
-                                </button>
-                                <button type="button" className="btn btn-sm btn-danger" disabled={decide.state === "saving"} onClick={async () => (await decide.run(proposal, false)) && approvals.reload()}>
-                                  {t("funderApplications.reject")}
-                                </button>
-                                <Link to={`${base}/approvals`} className="small b" aria-label={t("funderApplications.openTheApprovalRequest")}>
-                                  {t("funderApplications.open")}
-                                </Link>
-                              </div>
-                            )}
                           </td>
                           <td>{stageLabel(r.stage)}</td>
                           <td>
-                            {proposal ? (
-                              <span className="bdg bdg-agent">
-                                <Bot className="ic" aria-hidden="true" />
-                                {t("funderApplications.declineProposed")}
-                              </span>
-                            ) : (
-                              <StatusBadge kind="application" status={r.status} />
-                            )}
+                            <StatusBadge kind="application" status={r.status} />
                           </td>
                           <td>
                             <EligibilityMark value={r.eligibility} />

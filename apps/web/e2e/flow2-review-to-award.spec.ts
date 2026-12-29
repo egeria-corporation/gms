@@ -9,9 +9,10 @@ test("review to award", async ({ app: page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Applications" })).toBeVisible();
 
   await test.step("open a letter of intent that passed eligibility", async () => {
-    await page.getByRole("tab", { name: /Needs screening/ }).click();
-    await expect(page.getByRole("tab", { name: /Needs screening/ })).toHaveAttribute("aria-selected", "true");
+    await page.getByRole("tab", { name: /My screening queue/ }).click();
+    await expect(page.getByRole("tab", { name: /My screening queue/ })).toHaveAttribute("aria-selected", "true");
     await page.getByRole("tab", { name: /^All/ }).click();
+    await page.getByRole("button", { name: /^Filters/ }).click();
     await page.getByLabel("Stage").selectOption({ label: "Letter of intent" });
     await page.getByLabel("Eligibility").selectOption({ label: "Pass" });
     await page.getByRole("table", { name: "Applications" }).getByRole("link", { name: "Community Health Worker Corps" }).click();

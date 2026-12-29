@@ -41,12 +41,12 @@ test("agent triage with a human gate", async ({ app: page }) => {
   // its seeded state), its proposals are waiting for a person.
   await test.step("agent-proposed declines carry the agent's name and wait for approval", async () => {
     await start(page, "/w/riverbend/applications");
-    await page.getByRole("tab", { name: /^Agent proposals/ }).click();
-    const table = page.getByRole("table", { name: "Applications" });
-    const pine = table.getByRole("row").filter({ hasText: "Pine Ridge Youth Alliance" });
-    await expect(pine).toContainText("Riverbend Triage Agent proposed a decline · awaiting approval");
-    await expect(pine).toContainText("Decline proposed");
-    await pine.getByRole("link", { name: "Open the approval request" }).click();
+    const card = page.getByRole("region", { name: /Review together/ });
+    await expect(card).toContainText("Riverbend Triage Agent");
+    await expect(card).toContainText("A person decides.");
+    const pine = page.getByRole("table", { name: "Applications" }).getByRole("row").filter({ hasText: "Pine Ridge Youth Alliance" });
+    await expect(pine).not.toContainText("awaiting approval");
+    await card.getByRole("link", { name: "Open the approval request" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Approvals" })).toBeVisible();
   });
 

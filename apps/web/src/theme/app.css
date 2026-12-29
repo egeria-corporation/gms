@@ -273,6 +273,9 @@ a.card:hover, a.stat:hover, button.card:hover { transform: translateY(-1px); box
 .app-peek .card-h h2 { margin: 0; overflow-wrap: anywhere; }
 .app-peek .iconbtn { flex: none; }
 tr.kbd-on { outline: 2px solid var(--teal-700); outline-offset: -2px; }
+.key-hint { margin: var(--sp-2) 0 var(--sp-3); }
+#queue-filters { margin-top: var(--sp-3); }
+#queue-filters[hidden] { display: none; }
 .tbl .sel td { background: var(--teal-100); }
 .tbl .agent td { background: transparent; }
 .tbl .agent td:first-child { box-shadow: inset 3px 0 0 var(--s-agent-fg); }
