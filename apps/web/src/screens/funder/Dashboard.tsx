@@ -3,7 +3,6 @@
 // committed money by program, open tasks, agent requests awaiting approval, and payee alerts
 // (holds, destination changes, level drops) as Passport reports them. A published opportunity that
 // is not taking applications sits in Needs attention, with a way to start, not in the checklist.
-import { useState } from "react";
 import { useAppConfig } from "../../api/launchHooks.ts";
 import { Link } from "react-router";
 import { Bot, Briefcase, CirclePause, ClipboardCheck, Eye, Gavel, Info } from "lucide-react";
@@ -14,9 +13,11 @@ import { FunderShell } from "../../components/shells.tsx";
 import { DigestPrompt } from "../../components/DigestPrompt.tsx";
 import { AnimatedNumber, EmptyState, ErrorBanner, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatDate, formatMinor } from "../../lib/format.ts";
+import { canWritePrograms, isReviewOnly } from "../../lib/roles.ts";
 import { appNow } from "../../lib/now.ts";
 import { ActivityTimeline } from "../../components/ActivityTimeline.tsx";
 import { ApprovalCard } from "./Approvals.tsx";
+import { ReviewerHome } from "./ReviewerHome.tsx";
 import { approvalSubjects, timeAgo, usePeople } from "./shared.tsx";
 import { publishedNotTaking } from "./applicationsStatus.tsx";
 import { useFundFilter } from "../../components/FundSwitcher.tsx";
@@ -64,11 +65,13 @@ export default function Dashboard() {
   const appIds = inFund ? new Set((fundApps ?? []).map((a) => a.id)) : null;
   const reviewsOpen = assignments.data?.filter((a) => ["assigned", "coi_declared", "in_progress"].includes(a.status) && (!appIds || appIds.has(a.applicationId))) ?? [];
   const toCountersign = fundAwards?.filter((a) => a.status === "accepted").length ?? 0;
+  const role = ws.member.role ?? "admin";
+  const reviewHome = isReviewOnly(role);
+  const mayCreate = canWritePrograms(role);
   const firstRun = programs.status === "ready" && programs.data.length === 0;
   // Published opportunities applicants can find but cannot apply to yet.
   const notTaking = fundOpportunities && competitions.data ? fundOpportunities.filter((o) => publishedNotTaking(o, competitions.data!)) : [];
   const today = appNow();
-  const [showNext, setShowNext] = useState(false);
   const hello = today.getHours() < 12 ? t("funderDashboard.goodMorning") : today.getHours() < 18 ? t("funderDashboard.goodAfternoon") : t("funderDashboard.goodEvening");
   // Dated work first, then whatever has been waiting longest. An accepted award has no
   // waiting-since time on the payload, so it sorts after anything with a date.
@@ -82,7 +85,6 @@ export default function Dashboard() {
     if (a.deadline !== b.deadline) return a.deadline - b.deadline;
     return a.waited - b.waited;
   });
-  const nextRows = showNext ? next : next.slice(0, 3);
   const subjects = approvalSubjects(apps.data?.items ?? [], assignments.data ?? []);
 
   return (
@@ -107,7 +109,7 @@ export default function Dashboard() {
               </>
             }
             actions={
-              programs.status !== "ready" ? null : firstRun ? (
+              !mayCreate || programs.status !== "ready" ? null : firstRun ? (
                 <Link to={`${base}/programs`} className="btn btn-primary">
                   {t("funderDashboard.createAProgram")}
                 </Link>
@@ -118,61 +120,27 @@ export default function Dashboard() {
               )
             }
           />
-          {!firstRun && <p className="text-ink-700">{t("funderDashboard.todaySentence", { open, reviews: reviewsOpen.length, sign: toCountersign })}</p>}
 
-          {firstRun ? (
+          {reviewHome ? (
+            <ReviewerHome handle={ws.handle} />
+          ) : firstRun ? (
             <div className="card">
               <EmptyState
                 icon={Briefcase}
-                title={t("funderDashboard.startWithAProgram")}
+                title={mayCreate ? t("funderDashboard.startWithAProgram") : t("funderDashboard.noProgramYet")}
                 actions={
-                  <Link to={`${base}/programs`} className="btn btn-primary">
-                    {t("funderDashboard.createAProgram")}
-                  </Link>
+                  mayCreate ? (
+                    <Link to={`${base}/programs`} className="btn btn-primary">
+                      {t("funderDashboard.createAProgram")}
+                    </Link>
+                  ) : undefined
                 }
               >
-                {t("funderDashboard.aProgramHoldsA")}
+                {mayCreate ? t("funderDashboard.aProgramHoldsA") : t("funderDashboard.whoCreatesProgram")}
               </EmptyState>
             </div>
           ) : (
             <>
-              <section className="card" aria-labelledby="next-h">
-                <div className="card-h">
-                  <h2 id="next-h" className="fs-xl">{t("funderDashboard.yourNextThree")}</h2>
-                  {next.length > 3 && !showNext && (
-                    <button type="button" className="btn btn-ghost" onClick={() => setShowNext(true)}>
-                      {t("funderDashboard.seeAll")}
-                    </button>
-                  )}
-                </div>
-                {nextRows.length === 0 ? (
-                  <div className="card-b muted">{t("funderDashboard.nothingNext")}</div>
-                ) : (
-                  <ul>
-                    {nextRows.map((row) => (
-                      <li key={row.id} className="row hairline pad-row">
-                        <span className="grow">{row.title}</span>
-                        {row.kind === "task" && row.task && (
-                          <button type="button" className="btn btn-sm btn-secondary" onClick={async () => (await done.run(row.task!)) && tasks.reload()}>
-                            {t("funderDashboard.markDone")}
-                          </button>
-                        )}
-                        {row.kind === "approval" && (
-                          <Link to={`${base}/approvals`} className="btn btn-sm btn-secondary">
-                            {t("funderDashboard.reviewRequest")}
-                          </Link>
-                        )}
-                        {row.kind === "award" && row.href && (
-                          <Link to={row.href} className="btn btn-sm btn-secondary">
-                            {t("funderDashboard.countersignAgreement")}
-                          </Link>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-
 <div className="grid-main-side">
                   <div className="stack-20">
                   <section className="card" aria-labelledby="pipeline-h">
@@ -319,21 +287,39 @@ export default function Dashboard() {
                     </div>
                     {tasks.status === "error" && <ErrorBanner error={tasks.error} onRetry={tasks.reload} />}
                     {done.error !== null && <ErrorBanner error={done.error} />}
-                    {tasks.data?.length === 0 && <div className="card-b muted">{t("funderDashboard.nothingWaitingOnYou")}</div>}
+                    {next.length === 0 && <div className="card-b muted">{t("funderDashboard.nothingWaitingOnYou")}</div>}
                     <ul>
-                      {tasks.data?.map((task) => {
-                        const overdue = task.dueAt !== null && Date.parse(task.dueAt) < today.getTime();
+                      {next.map((row) => {
+                        if (row.kind === "task" && row.task) {
+                          const task = row.task;
+                          const overdue = task.dueAt !== null && Date.parse(task.dueAt) < today.getTime();
+                          return (
+                            <li key={row.id} className="row hairline pad-row u-gap-sp-3">
+                              <input type="checkbox" aria-label={t("funderDashboard.done", { title: task.title })} checked={false} onChange={async () => (await done.run(task)) && tasks.reload()} />
+                              {task.subjectType === "application" && task.subjectId ? (
+                                <Link to={`${base}/applications/${task.subjectId}`} className="grow text-ink-700">
+                                  {task.title}
+                                </Link>
+                              ) : (
+                                <span className="grow">{task.title}</span>
+                              )}
+                              {task.dueAt && <span className={overdue ? "small b text-dng" : "small muted"}>{overdue ? t("funderDashboard.overdue") : ""}{formatDate(task.dueAt)}</span>}
+                            </li>
+                          );
+                        }
                         return (
-                          <li key={task.id} className="row hairline pad-row u-gap-sp-3">
-                            <input type="checkbox" aria-label={t("funderDashboard.done", { title: task.title })} checked={false} onChange={async () => (await done.run(task)) && tasks.reload()} />
-                            {task.subjectType === "application" && task.subjectId ? (
-                              <Link to={`${base}/applications/${task.subjectId}`} className="grow text-ink-700">
-                                {task.title}
+                          <li key={row.id} className="row hairline pad-row u-gap-sp-3">
+                            <span className="grow">{row.title}</span>
+                            {row.kind === "approval" && (
+                              <Link to={`${base}/approvals`} className="btn btn-sm btn-secondary">
+                                {t("funderDashboard.reviewRequest")}
                               </Link>
-                            ) : (
-                              <span className="grow">{task.title}</span>
                             )}
-                            {task.dueAt && <span className={overdue ? "small b text-dng" : "small muted"}>{overdue ? t("funderDashboard.overdue") : ""}{formatDate(task.dueAt)}</span>}
+                            {row.kind === "award" && row.href && (
+                              <Link to={row.href} className="btn btn-sm btn-secondary">
+                                {t("funderDashboard.countersignAgreement")}
+                              </Link>
+                            )}
                           </li>
                         );
                       })}

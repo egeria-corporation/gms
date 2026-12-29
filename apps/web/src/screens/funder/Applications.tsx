@@ -357,9 +357,6 @@ export default function Applications() {
                               <Link to={to} className="nm ellipsis" title={r.applicant.name ?? r.title}>
                                 {r.applicant.name ?? t("funderApplications.applicant")}
                               </Link>
-                              <span className="ellipsis text-ink-700" title={r.title}>
-                                {r.title}
-                              </span>
                               <div className="sub">
                                 <VerificationBadge verification={r.applicant.verification} level={r.applicant.level ?? r.verificationLevelAtSubmit} />
                                 <WorkspaceName name={r.applicant.workspaceName} />

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { App } from "../src/app/App.tsx";
@@ -28,9 +28,10 @@ describe("section progress", () => {
         <App services={createMockServices({ session: demoSession() })} />
       </MemoryRouter>,
     );
-    const card = (await screen.findAllByRole("link", { name: /Mobile Health Navigation/ })).find((a) => a.getAttribute("href")?.includes("/edit"));
-    if (!card) throw new Error("missing application card");
-    expect(card).toHaveTextContent(label);
+    const upNext = await screen.findByRole("region", { name: "Up next" });
+    expect(upNext).toHaveTextContent("Mobile Health Navigation for Rural Families");
+    expect(upNext).toHaveTextContent(label);
+    expect(within(upNext).getByRole("link", { name: "Fix" })).toHaveAttribute("href", expect.stringContaining("/edit"));
     dashboard.unmount();
     const editor = render(
       <MemoryRouter initialEntries={[`/w/alder-creek/applications/app_${APPLICANT_IDS.appHealth}/edit`]}>

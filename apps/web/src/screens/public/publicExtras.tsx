@@ -176,6 +176,12 @@ export function OpportunityDocuments({ handle, slug }: { handle: string; slug: s
   return query.status === "ready" ? <DocumentList documents={query.data} /> : null;
 }
 
+/** Published and built-in questions that ask the same thing, ignoring case and extra space. */
+export function sameQuestion(a: string, b: string): boolean {
+  const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+  return norm(a) === norm(b);
+}
+
 /** The funder's own published questions, as extra entries in an opportunity's FAQ list. */
 export function PublishedFaq({ handle }: { handle: string }) {
   const query = useFullQuery((api) => api.publicExtras(handle), [handle]);
@@ -190,6 +196,12 @@ export function PublishedFaq({ handle }: { handle: string }) {
       ))}
     </>
   );
+}
+
+/** Published questions for a funder, so a page can skip a built-in that repeats one. */
+export function usePublishedQuestions(handle: string): string[] {
+  const query = useFullQuery((api) => api.publicExtras(handle), [handle]);
+  return query.status === "ready" ? query.data.faq.map((f) => f.question) : [];
 }
 
 /**

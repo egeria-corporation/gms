@@ -86,7 +86,6 @@ export function seedFullStore(store: ApplicantStore): FullStore {
         faq: [
           { question: "Do we need a Passport record to apply?", answer: "Yes. Applications start from your organization's Passport record, so legal name, tax status and documents arrive already filled in. Creating one is free." },
           { question: "Can a fiscally sponsored project apply?", answer: "Yes, through its fiscal sponsor's Passport record. Name the project in the application title." },
-          { question: "How are payments made?", answer: "Through OpenGrants Passport, to the destination your organization has verified there. The foundation never sees or stores your bank details." },
         ],
         contactEmail: "grants@riverbendcf.example",
       },

@@ -8,7 +8,7 @@ test("report and share", async ({ app: page }) => {
   await start(page, "/w/alder-creek");
 
   await test.step("open the report that is due", async () => {
-    const due = page.getByRole("region", { name: "Next up" });
+    const due = page.getByRole("region", { name: "Up next" });
     const report = due.getByRole("link", { name: /Final report.*Clinic Navigation Pilot/ });
     await expect(report).toBeVisible();
     await report.click();

@@ -22,7 +22,7 @@ import { formatAwardRange, formatDate } from "../../lib/format.ts";
 import { DeadlineBadge } from "./FunderPage.tsx";
 import { PublicFrame, PublicState } from "./PublicFrame.tsx";
 import { openBlob } from "../../lib/browser.ts";
-import { OpportunityDocuments, PublishedFaq, UnverifiedFunderBanner } from "./publicExtras.tsx";
+import { OpportunityDocuments, PublishedFaq, sameQuestion, UnverifiedFunderBanner, usePublishedQuestions } from "./publicExtras.tsx";
 import { useServices } from "../../app/services.tsx";
 
 import { translator } from "../../i18n/index.tsx";
@@ -167,6 +167,8 @@ export default function OpportunityPage() {
   const shown = page.status === "ready" ? (page.data.competitions.find((c) => c.status === "open") ?? page.data.competitions[0]) : undefined;
   const competitionId = shown?.id;
   const forms = useApiQuery(async (api) => (competitionId ? Object.values((await api.publicCompetition(competitionId)).forms.forms) : []), [competitionId]);
+  const publishedQuestions = usePublishedQuestions(handle);
+  const asked = (q: string) => publishedQuestions.some((p) => sameQuestion(p, q));
 
   if (page.status === "loading") return <PublicState title={t("opportunityPage.loading")} />;
   if (page.status === "error") {
@@ -366,6 +368,7 @@ export default function OpportunityPage() {
             <span className="eyebrow">{t("opportunityPage.commonQuestions")}</span>
             <h2 className="u-margin-top-6px">{t("opportunityPage.faq")}</h2>
             <PublishedFaq handle={funder.handle} />
+            {!asked(t("opportunityPage.doINeedPassportTo")) && (
             <details open>
               <summary>
                 {t("opportunityPage.doINeedPassportTo")}
@@ -377,6 +380,8 @@ export default function OpportunityPage() {
                   t(passportFlags.payments ? "opportunityPage.passportRecommendedPayments" : "opportunityPage.passportRecommended", { name: funder.name })}
               </p>
             </details>
+            )}
+            {!asked(t("opportunityPage.canAConsultantHelpUs")) && (
             <details>
               <summary>
                 {t("opportunityPage.canAConsultantHelpUs")}
@@ -384,6 +389,8 @@ export default function OpportunityPage() {
               </summary>
               <p>{t("opportunityPage.yesFromTeamAccessYou")}</p>
             </details>
+            )}
+            {!asked(t("opportunityPage.howArePaymentsMade")) && (
             <details>
               <summary>
                 {t("opportunityPage.howArePaymentsMade")}
@@ -395,6 +402,7 @@ export default function OpportunityPage() {
                   : t("opportunityPage.awardsArePaidInScheduled2", { name: funder.name })}
               </p>
             </details>
+            )}
           </section>
         </div>
       </PublicFrame>

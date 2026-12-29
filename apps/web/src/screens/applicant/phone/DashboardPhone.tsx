@@ -13,7 +13,9 @@ import { usePassportFlags } from "../../../api/launchHooks.ts";
 import { LevelBadge, VerificationBadge, StatusBadge } from "../../../components/status.tsx";
 import { EmptyState } from "../../../components/ui.tsx";
 import { formatDate } from "../../../lib/format.ts";
-import { loadDashboard, Messages, OrgLine, Payments, ReportsDue, Tasks, UpNextCard } from "../Dashboard.tsx";
+import { appNow } from "../../../lib/now.ts";
+import { pickUpNext } from "../../../lib/upNext.ts";
+import { loadDashboard, Messages, PassportStatusLine, Payments, ReportsDue, Tasks, UpNextCard } from "../Dashboard.tsx";
 import { t, useApplicantText } from "../i18n.ts";
 import { readinessWords } from "../../../lib/readinessText.ts";
 
@@ -32,6 +34,9 @@ function Readiness({ readiness, base }: { readiness: ApplicantReadiness; base: s
           {readiness.linked ? t("dashboardPhone.passportReadiness") : t("dashboardPhone.readiness")}
         </h3>
         {readiness.linked ? <LevelBadge level={readiness.level} /> : <VerificationBadge verification={{ source: "self_declared", level: null }} />}
+      </div>
+      <div className="card-b u-padding-bottom-0">
+        <PassportStatusLine linked={readiness.linked} level={readiness.level} />
       </div>
       <div className="card-b u-padding-sp-3-sp-4-sp-4 u-display-flex u-flex-direction-column u-gap-10px">
         <ul className="rc fs-lg">
@@ -106,11 +111,14 @@ export default function DashboardPhone() {
             </h2>
           </div>
           <Loaded query={query} label={t("dashboardPhone.loadingYourDashboard")}>
-            {(d) => (
+            {(d) => {
+              const featured = pickUpNext({ ...d.next, now: appNow() }, base);
+              const rest = d.applications.filter((a) => a.id !== featured?.subjectId);
+              return (
               <>
-                <UpNextCard next={d.next} base={base} />
+                <UpNextCard next={d.next} base={base} progress={featured ? d.progress[featured.subjectId] : undefined} />
                 <Readiness readiness={d.readiness} base={base} />
-                <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="apps-h">
+                {(rest.length > 0 || !featured) && <section className="u-display-flex u-flex-direction-column u-gap-10px" aria-labelledby="apps-h">
                   <div className="row u-justify-content-space-between">
                     <h3 className="fs-lg" id="apps-h">
                       {t("dashboardPhone.activeApplications")}
@@ -119,23 +127,23 @@ export default function DashboardPhone() {
                       {t("dashboardPhone.findFunding")}
                     </Link>
                   </div>
-                  {d.applications.length ? (
-                    d.applications.map((a) => <ApplicationCard key={a.id} app={a} base={base} progress={d.progress[a.id]} />)
-                  ) : (
+                  {rest.length ? (
+                    rest.map((a) => <ApplicationCard key={a.id} app={a} base={base} progress={d.progress[a.id]} />)
+                  ) : featured ? null : (
                     <div className="card">
                       <EmptyState icon={Search} title={t("dashboardPhone.nothingInProgress")} actions={<Link to={`${base}/find`} className="btn btn-primary">{t("dashboardPhone.findFunding")}</Link>}>
                         {t("dashboardPhone.startAnApplicationWithYourPassport")}
                       </EmptyState>
                     </div>
                   )}
-                </section>
+                </section>}
                 {d.awards.length > 0 && <ReportsDue awards={d.awards} base={base} />}
                 {d.awards.length > 0 && <Payments awards={d.awards} base={base} phone />}
                 <Messages threads={d.threads} applications={d.applications} base={base} />
                 <Tasks tasks={d.tasks} applications={d.applications} base={base} />
-                <OrgLine linked={d.readiness.linked} level={d.readiness.level} to={`${base}/organization`} />
               </>
-            )}
+              );
+            }}
           </Loaded>
         </main>
       </PhoneShell>
