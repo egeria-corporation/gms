@@ -58,7 +58,7 @@ function Bars({ rows, total, format }: { rows: { label: string; value: number }[
           <div className="trk" role="img" aria-label={`${r.label}: ${format(r.value)}`}>
             <div className="f1" style={{ width: total ? `${Math.max(2, (r.value / total) * 100)}%` : "0%" }}></div>
           </div>
-          <span className="num">{format(r.value)}</span>
+          <span className="num bar-amt">{format(r.value)}</span>
         </div>
       ))}
     </div>
@@ -124,16 +124,17 @@ export function PortfolioExtras() {
           <span className="small muted">{t("analyticsExtras.assignedSubmitted")}</span>
         </div>
         <div className="card-b u-display-flex u-flex-direction-column u-gap-10px">
+          {assignments.status === "loading" && <Loading label={t("analyticsExtras.loadingReviewers")} />}
           {assignments.status === "error" && <ErrorBanner error={assignments.error} onRetry={assignments.reload} />}
           {assignments.status === "ready" && !reviewers.length && <p className="muted small">{t("analyticsExtras.noReviewsHaveBeen")}</p>}
-          {reviewers.map(([userId, r]) => (
+          {assignments.status === "ready" && reviewers.map(([userId, r]) => (
             <div className="bar-h" key={userId}>
               <span className="b">{person(userId)?.name ?? t("analyticsExtras.reviewer")}</span>
               <div className="trk" role="img" aria-label={t("analyticsExtras.ofSubmitted", { submitted: r.submitted, assigned: r.assigned })}>
                 <div className="f1" style={{ width: most ? `${(r.submitted / most) * 100}%` : "0%" }}></div>
                 <div className="f2" style={{ width: most ? `${((r.assigned - r.submitted) / most) * 100}%` : "0%" }}></div>
               </div>
-              <span className="num">
+              <span className="num bar-amt">
                 {r.assigned} · {r.submitted}
               </span>
             </div>
@@ -157,11 +158,14 @@ export function PortfolioExtras() {
           </div>
         </div>
         <div className="card-b">
-          {orgs.status === "ready" && lensTotal < MIN_GROUP ? (
+          {orgs.status === "loading" && <Loading label={t("analyticsExtras.loadingEquity")} />}
+          {orgs.status === "error" && <ErrorBanner error={orgs.error} onRetry={orgs.reload} />}
+          {orgs.status === "ready" && lensTotal < MIN_GROUP && (
             <EmptyState icon={ChartColumn} title={lens === "awards" ? t("analyticsExtras.notEnoughAwardsTo") : t("analyticsExtras.notEnoughApplicantsTo")}>
               {t("analyticsExtras.aBreakdownAppearsOnce", { MIN_GROUP })}
             </EmptyState>
-          ) : (
+          )}
+          {orgs.status === "ready" && lensTotal >= MIN_GROUP && (
             <>
               {charted.rows.length > 0 && <Bars rows={charted.rows} total={lensTotal} format={(n) => `${n} · ${lensTotal ? Math.round((n / lensTotal) * 100) : 0}%`} />}
               {charted.omitted > 0 && <p className="small muted">{t("analyticsExtras.organizationsLeftOut", { count: charted.omitted })}</p>}

@@ -69,6 +69,20 @@ describe("dashboard", () => {
     expect(screen.queryByRole("heading", { name: "Start with a program" })).not.toBeInTheDocument();
   });
 
+  it("reads committed versus paid as a table of the same numbers", async () => {
+    open("/w/riverbend");
+    expect(await screen.findByRole("button", { name: "Show as table" })).toBeInTheDocument();
+    expect(document.querySelector(".trk.labeled .f1 .seg-name")?.textContent).toBe("Paid");
+    expect(document.querySelector(".trk.labeled .f2 .seg-name")?.textContent).toBe("Committed");
+    expect(screen.queryByText(/^Dark:/)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Show as table" }));
+    expect(screen.getByRole("columnheader", { name: "Program" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Committed" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Paid" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Budget" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Show as chart" })).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("orders a phone Today as approvals, deadlines, activity, pipeline, then stats", async () => {
     const cssPath = [join(process.cwd(), "src/theme/screens.css"), join(process.cwd(), "apps/web/src/theme/screens.css")].find((p) => existsSync(p));
     const css = readFileSync(cssPath!, "utf8");
