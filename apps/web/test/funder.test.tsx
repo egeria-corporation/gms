@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Funder work screens against the mock API: each renders from data and each action round-trips.
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router";
@@ -10,6 +12,7 @@ import { demoSession } from "../src/mocks/auth.ts";
 import { MOCK_IDS, USERS } from "../src/mocks/funder.ts";
 import { IDS } from "../src/mocks/store.ts";
 import { browser } from "../src/screens/shared/OAuthConsent.tsx";
+import { viewport } from "./setup.ts";
 
 function Where() {
   const l = useLocation();
@@ -64,6 +67,32 @@ describe("dashboard", () => {
     expect(screen.queryByRole("link", { name: "Create a program" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "New opportunity" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Start with a program" })).not.toBeInTheDocument();
+  });
+
+  it("orders a phone Today as approvals, deadlines, activity, pipeline, then stats", async () => {
+    const cssPath = [join(process.cwd(), "src/theme/screens.css"), join(process.cwd(), "apps/web/src/theme/screens.css")].find((p) => existsSync(p));
+    const css = readFileSync(cssPath!, "utf8");
+    for (const rule of [".today-board { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-5); }", ".today-approvals { order: 1; }", ".today-deadlines { order: 2; }", ".today-activity { order: 3; }", ".today-pipeline { order: 4; }", ".today-stats { order: 5; }", ".phone-upnext { order: 1; }", ".phone-messages { order: 2; }", ".phone-readiness { order: 3; }", ".phone-rest { order: 4; }"]) {
+      expect(css).toContain(rule);
+    }
+    viewport.phone = true;
+    try {
+      open("/w/riverbend");
+      expect(await screen.findByRole("heading", { name: "Approvals" })).toBeInTheDocument();
+      expect(document.querySelector(".today-approvals")).toBeTruthy();
+      expect(document.querySelector(".today-deadlines")).toBeTruthy();
+      expect(document.querySelector(".today-activity")).toBeTruthy();
+      expect(document.querySelector(".today-pipeline")).toBeTruthy();
+      expect(document.querySelector(".today-stats")).toBeTruthy();
+      expect(document.querySelector("details.today-chart")).toBeTruthy();
+      await waitFor(() => expect(document.querySelector(".today-deadlines")?.textContent ?? "").toContain("Full proposal"));
+      expect(document.querySelector(".today-deadlines")?.textContent ?? "").not.toContain("Letter of intent");
+      expect(await screen.findByText("Blocks payment")).toBeInTheDocument();
+      expect(screen.getByText("Blocks release")).toBeInTheDocument();
+      expect(screen.getAllByText("Nothing to do").length).toBeGreaterThan(0);
+    } finally {
+      viewport.phone = false;
+    }
   });
 });
 

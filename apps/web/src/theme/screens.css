@@ -38,6 +38,29 @@ html, .phone-scroll, .gms-frame > .shell { overflow-anchor: none; }
   .gms .main [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
   .gms .main [class*="u-grid-template-columns-"] { grid-template-columns: minmax(0, 1fr); }
   .fld-row, .elig, .band, .diff .cols, .grid-2, .grid-3, .grid-4, .grid-main-side, .editor-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Today on a phone: the thing a person must decide, then what is dated, then what happened. Stats stay a 2×2. */
+  .today-stats.grid-4 { grid-template-columns: 1fr 1fr; }
+  .today-board { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-5); }
+  .today-board .card, .today-board .today-stats { width: 100%; max-width: 100%; }
+  .today-main, .today-side { display: contents; }
+  .today-deadlines { display: block; }
+  .today-approvals { order: 1; }
+  .today-deadlines { order: 2; }
+  .today-activity { order: 3; }
+  .today-pipeline { order: 4; }
+  .today-stats { order: 5; }
+  .today-chart { order: 6; }
+  .today-rest, .today-tasks, .today-alerts { order: 7; }
+  .pipe-closes, .task-dated { display: none; }
+  .today-page .ph .btn, .today-board .btn, .today-board summary, .today-board a.small, .review-q .btn, .phone-home .btn, .phone-home a.small { min-height: 44px; }
+  .today-board summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; min-height: 44px; }
+  .today-board summary::-webkit-details-marker { display: none; }
+  .today-board input[type="checkbox"] { width: 44px; height: 44px; }
+  .phone-home { display: flex; flex-direction: column; gap: 16px; }
+  .phone-upnext { order: 1; }
+  .phone-messages { order: 2; }
+  .phone-readiness { order: 3; }
+  .phone-rest { order: 4; }
   .rail { flex-basis: 100%; }
   .mdl, .mdl-lg { width: calc(100% - 24px); }
 }

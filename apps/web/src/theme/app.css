@@ -364,6 +364,14 @@ a.card:hover, a.stat:hover, button.card:hover { transform: translateY(-1px); box
 
 /* ---- hold / freeze banner ---- */
 .bnr { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: var(--r-sm); border: 1px solid; }
+/* Today lists a payee alert quietly. Tint only a row that blocks a payment or a release. */
+.alert-quiet { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.alert-quiet .grow { flex: 1 1 12rem; min-width: min(100%, 12rem); }
+.alert-quiet.alert-block { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; }
+.alert-quiet.alert-block[data-tone="danger"] { background: var(--s-dng-bg); border-color: var(--s-dng-bd); }
+.alert-block a { color: var(--ink-900); text-decoration: underline; text-underline-offset: 2px; }
+.alert-quiet.alert-block[data-tone="warn"] { background: var(--s-warn-bg); border-color: var(--s-warn-bd); }
+.today-deadlines { display: none; }
 .bnr .grow { flex: 1 1 12rem; min-width: min(100%, 12rem); }
 .bnr .ic { width: 18px; height: 18px; margin-top: 1px; }
 .bnr .t { font-weight: 700; }
