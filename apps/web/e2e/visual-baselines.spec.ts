@@ -2,13 +2,52 @@
 // Visual baselines for the Tended screens, in mock mode. Three projects (playwright.config.ts):
 // 1440×900, 390×844, and 1440×900 with reduced motion. deviceScaleFactor is 1 in every project.
 // The clock is frozen so "due in N days" does not move the picture. Axe runs on the same pages.
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { dismissMoment } from "./helpers.ts";
 
 const require = createRequire(import.meta.url);
 const AXE = require.resolve("axe-core/axe.min.js");
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
+/**
+ * The GitHub runner rasterizes the webfonts a pixel or two differently from the machine that
+ * recorded these baselines, which also moves the page height by that much. A missing or shifted
+ * section is larger than either allowance.
+ */
+const RASTER_SLACK_PX = 4;
+const RASTER_RATIO = 0.02;
+
+/** PNG IHDR height. The baseline is the height the runner has to meet. */
+function pngHeight(file: string): number | null {
+  try {
+    const buf = readFileSync(file);
+    if (buf.length < 24 || buf[0] !== 0x89) return null;
+    return buf.readUInt32BE(20);
+  } catch {
+    return null;
+  }
+}
+
+async function matchBaseline(page: Page, testInfo: TestInfo, name: string): Promise<void> {
+  const expectedHeight = pngHeight(testInfo.snapshotPath(`${name}.png`));
+  if (expectedHeight !== null) {
+    const actualHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+    expect(Math.abs(actualHeight - expectedHeight), `${name} page height`).toBeLessThanOrEqual(RASTER_SLACK_PX);
+    await page.evaluate((height) => {
+      document.documentElement.style.minHeight = `${height}px`;
+      document.documentElement.style.maxHeight = `${height}px`;
+      document.documentElement.style.overflow = "hidden";
+    }, expectedHeight);
+  }
+  await expect(page).toHaveScreenshot(`${name}.png`, {
+    fullPage: true,
+    animations: "disabled",
+    caret: "hide",
+    scale: "css",
+    maxDiffPixelRatio: RASTER_RATIO,
+  });
+}
 
 const SCREENS = [
   { name: "funder-today", path: "/w/riverbend" },
@@ -45,7 +84,7 @@ async function axeViolations(page: Page): Promise<string[]> {
 }
 
 for (const screen of SCREENS) {
-  test(screen.name, async ({ page }) => {
+  test(screen.name, async ({ page }, testInfo) => {
     const problems: string[] = [];
     page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
     page.on("console", (m) => {
@@ -75,7 +114,7 @@ for (const screen of SCREENS) {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `${screen.name} sideways scroll`).toBeLessThanOrEqual(1);
     }
-    await expect(page).toHaveScreenshot(`${screen.name}.png`, { fullPage: true, animations: "disabled", caret: "hide", scale: "css" });
+    await matchBaseline(page, testInfo, screen.name);
     expect(problems, `${screen.name} console`).toEqual([]);
   });
 }
