@@ -57,6 +57,7 @@ describe("the form renderer in Spanish", () => {
     const indirect = within(budget).getByLabelText("Monto de Indirect");
     await userEvent.clear(indirect);
     await userEvent.type(indirect, "18000");
+    await userEvent.tab();
     expect(within(budget).getAllByRole("alert")[0]).toHaveTextContent("El total del presupuesto supera el monto solicitado por $3,000.");
   });
 

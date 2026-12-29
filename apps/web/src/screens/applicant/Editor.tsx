@@ -119,6 +119,8 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   const [showAll, setShowAll] = useState(false);
   const [submitOpen, setSubmitOpen] = useState(openSubmit && canSubmit);
   const [submit, setSubmit] = useState<{ state: "idle" | "sending"; error?: unknown }>({ state: "idle" });
+  const [triedSubmit, setTriedSubmit] = useState(false);
+  const errorSummary = useRef<HTMLDivElement>(null);
   const [libraryOpen, setLibraryOpen] = useState(false);
   // Phone: the validation, comments and assignments panel is a sheet above the bottom tabs.
   // It starts open when this stage already has something to fix, so the errors are not hidden.
@@ -222,6 +224,25 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
     });
   }, [landSection, showAll, active]);
 
+  // A link clicked while a save is still going out waits, then follows. The bar already says "Saving…".
+  useEffect(() => {
+    if (save.state !== "saving") return;
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      const href = anchor.getAttribute("href");
+      if (!href || href.startsWith("#") || anchor.target === "_blank") return;
+      event.preventDefault();
+      event.stopPropagation();
+      void saving.current.finally(() => {
+        if (/^https?:\/\//.test(href)) window.location.assign(href);
+        else navigate(href);
+      });
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [save.state, navigate]);
+
   // FormView draws one card per group; give each an anchor the rail and the Fix links can reach.
   const formRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -312,6 +333,40 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
     return { ready: fail === 0, summary: { pass: items.length - fail - unk, fail, unknown: unk }, items };
   }, [stageErrors.length, sections.length, eligibility, data.readiness, base]);
 
+  const closeWhenSaved = (close: () => void) => {
+    if (save.state === "saving") {
+      void saving.current.finally(close);
+      return;
+    }
+    close();
+  };
+  const openField = (field: string) => {
+    setShowAll(true);
+    setSubmitOpen(false);
+    const section = sectionFor(sections, field);
+    // The dialog returns focus to its opener as it closes. Focus the field after that.
+    window.setTimeout(() => {
+      const nodes = [...(formRef.current?.querySelectorAll<HTMLElement>("[data-field]") ?? [])];
+      const root = nodes.find((el) => {
+        const marked = el.getAttribute("data-field") ?? "";
+        return marked === field || field.startsWith(`${marked}/`);
+      });
+      const target = root?.querySelector<HTMLElement>("input, textarea, select, [role='textbox']") ?? root;
+      if (section) goTo(section.label);
+      target?.focus();
+    }, 0);
+  };
+  const askSubmit = () => {
+    if (submit.state === "sending") return;
+    if (!checklist.ready) {
+      setShowAll(true);
+      setTriedSubmit(true);
+      requestAnimationFrame(() => errorSummary.current?.focus());
+      return;
+    }
+    void onSubmit();
+  };
+
   const onSubmit = async () => {
     setSubmit({ state: "sending" });
     try {
@@ -341,6 +396,11 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
   // Library answers go into free-text fields only: never into a value that comes from Passport.
   const fromPassport = passportFieldPaths(def);
   const textFields = Object.entries(def.jsonSchema.properties ?? {}).filter(([k, s]) => s.type === "string" && !s.enum && !s.format && !rejected.includes(`/${k}`) && !fromPassport.includes(`/${k}`));
+  const fieldProblems = stageErrors.map((e, i) => ({ key: `${e.field}-${i}`, field: e.field, text: `${fieldLabel(def, e.field)}: ${validationMessage(e)}` }));
+  const otherProblems = checklist.items
+    .filter((item) => item.state === "fail" && (item.key !== "sections" || stageErrors.length === 0))
+    .map((item) => ({ key: item.key, field: null as string | null, text: `${item.label}. ${item.reason}` }));
+  const problems = [...fieldProblems, ...otherProblems];
   const here = peers.find((p): p is Peer & { section: string } => typeof p.section === "string" && p.section.length > 0);
 
   return (
@@ -827,7 +887,7 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
         />
       )}
 
-      <Dialog open={submitOpen} onClose={() => setSubmitOpen(false)} labelledBy="submit-title" size="lg">
+      <Dialog open={submitOpen} onClose={() => closeWhenSaved(() => setSubmitOpen(false))} labelledBy="submit-title" size="lg">
         <div className="hd">
           <div>
             <h2 id="submit-title" className="fs-2xl">
@@ -837,11 +897,42 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
               {[summary?.funder.name, summary?.opportunity.title, summary?.stage.label].filter(Boolean).join(" · ")}
             </p>
           </div>
-          <button className="iconbtn" type="button" aria-label={t("editor.close")} onClick={() => setSubmitOpen(false)}>
+          <button className="iconbtn" type="button" aria-label={t("editor.close")} onClick={() => closeWhenSaved(() => setSubmitOpen(false))}>
             <X className="ic ic-md" aria-hidden="true" />
           </button>
         </div>
         <div className="bd u-gap-10px">
+          {triedSubmit && !checklist.ready && (
+            <div ref={errorSummary} id="submit-errors" className="bnr bnr-dng submit-errors" role="alert" tabIndex={-1}>
+              <CircleX className="ic" aria-hidden="true" />
+              <div>
+                <div className="t">{t("editor.thereIsAProblem")}</div>
+                <p className="d">{t("editor.fixTheFailingChecksBeforeSubmitting")}</p>
+                {problems.length > 0 && (
+                  <ul className="d">
+                    {problems.map((p) => (
+                      <li key={p.key}>
+                        {p.field ? (
+                          <a
+                            href={`#${p.field}`}
+                            onClick={(ev) => {
+                              ev.preventDefault();
+                              const field = p.field;
+                              if (field) openField(field);
+                            }}
+                          >
+                            {p.text}
+                          </a>
+                        ) : (
+                          p.text
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          )}
           <ReadinessChecklist checklist={checklist} />
           {submit.error && submitProblems.length === 0 ? <ErrorBanner error={submit.error} title={t("editor.theApplicationWasNotSubmitted")} /> : null}
           {submitProblems.length > 0 && (
@@ -884,22 +975,17 @@ function EditorBody({ data, openSubmit, phone }: { data: EditorData; openSubmit:
           </p>
         </div>
         <div className="ft">
-          <button className="btn btn-secondary" type="button" onClick={() => setSubmitOpen(false)}>
+          <button className="btn btn-secondary" type="button" onClick={() => closeWhenSaved(() => setSubmitOpen(false))}>
             {t("editor.cancel")}
           </button>
-          <button className="btn btn-primary btn-lg" type="button" onClick={onSubmit} disabled={!checklist.ready || submit.state === "sending"} aria-describedby={checklist.ready ? undefined : "submit-why"}>
+          <button className="btn btn-primary btn-lg" type="button" onClick={askSubmit} disabled={submit.state === "sending"} aria-describedby={triedSubmit && !checklist.ready ? "submit-errors" : undefined}>
             {submit.state === "sending" ? t("editor.submitting") : t("editor.submitApplication")}
           </button>
-          {!checklist.ready && (
-            <span id="submit-why" className="sr">
-              {t("editor.fixTheFailingChecksBeforeSubmitting")}
-            </span>
-          )}
         </div>
       </Dialog>
 
-      <Dialog open={libraryOpen} onClose={() => setLibraryOpen(false)} labelledBy="lib-title">
-        <InsertAnswer answers={data.answers} fields={textFields.map(([k]) => ({ key: k, label: fieldLabel(def, `/${k}`) }))} onInsert={insertAnswer} onClose={() => setLibraryOpen(false)} />
+      <Dialog open={libraryOpen} onClose={() => closeWhenSaved(() => setLibraryOpen(false))} labelledBy="lib-title">
+        <InsertAnswer answers={data.answers} fields={textFields.map(([k]) => ({ key: k, label: fieldLabel(def, `/${k}`) }))} onInsert={insertAnswer} onClose={() => closeWhenSaved(() => setLibraryOpen(false))} />
       </Dialog>
     </>
   );

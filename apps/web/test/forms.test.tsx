@@ -51,6 +51,7 @@ describe("FormView · edit widgets", () => {
     const amount = screen.getByLabelText(/Requested amount/);
     await userEvent.clear(amount);
     await userEvent.type(amount, "$120,000");
+    await userEvent.tab();
     expect(last().requestedAmount).toEqual({ amount: "120000", currency: "USD" });
   });
 
@@ -101,6 +102,7 @@ describe("FormView · edit widgets", () => {
   it("repeating group adds and removes rows up to its limit", async () => {
     const { last } = draw();
     const staff = screen.getByRole("group", { name: /Key staff/ });
+    expect(within(staff).getByLabelText("FTE, row 1").closest("td")).toHaveClass("cell-num");
     await userEvent.click(within(staff).getByRole("button", { name: /Add key staff/ }));
     await userEvent.type(within(staff).getByLabelText("Name, row 3"), "Jamal Reed");
     expect((last().keyStaff as JsonObject[])[2]).toEqual({ name: "Jamal Reed" });
@@ -189,6 +191,7 @@ describe("FormView · rules and validation", () => {
     const indirect = within(budget).getByLabelText("Amount for Indirect");
     await userEvent.clear(indirect);
     await userEvent.type(indirect, "18000");
+    await userEvent.tab();
     expect(within(budget).getByTestId("budget-total")).toHaveTextContent("$153,000");
     expect(within(budget).getByTestId("budget-total")).toHaveClass("over");
     expect(within(budget).getAllByRole("alert")[0]).toHaveTextContent("exceeds the requested amount by $3,000");

@@ -11,6 +11,7 @@ import type { Query } from "../../api/hooks.ts";
 import { Dialog } from "../../components/Dialog.tsx";
 import { ErrorBanner, Field, problemFor } from "../../components/ui.tsx";
 import { formatDate } from "../../lib/format.ts";
+import { actOnEnter } from "../../lib/keys.ts";
 import { t } from "./i18n.ts";
 
 /** The picker value that opens the invite dialog instead of assigning anyone. */
@@ -67,8 +68,7 @@ export function InvitePicker({ id, value, onChoose, onInvite, children, ...rest 
           keyed.current = false;
         }}
         onKeyDown={(e: KeyboardEvent<HTMLSelectElement>) => {
-          if (pending && e.key === "Enter") {
-            e.preventDefault();
+          if (pending && actOnEnter(e)) {
             invite();
             return;
           }

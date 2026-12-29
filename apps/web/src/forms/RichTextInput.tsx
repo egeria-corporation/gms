@@ -5,6 +5,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Bold, Italic, Link2, List, ListOrdered } from "lucide-react";
 import { sanitizeRichText, stripTags } from "@gms/forms";
+import { actOnEnter } from "../lib/keys.ts";
 import { t } from "../screens/applicant/i18n.ts";
 
 const SAFE_HREF = /^(https?:\/\/|mailto:)/i;
@@ -152,10 +153,7 @@ export function RichTextInput({ id, labelId, value, disabled, invalid, required,
               setLinkError(null);
             }}
             onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                addLink();
-              }
+              if (actOnEnter(e)) addLink();
             }}
           />
           <button type="button" className="btn btn-secondary" onClick={addLink}>

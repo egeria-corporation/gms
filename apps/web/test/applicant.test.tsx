@@ -163,10 +163,15 @@ describe("apply: start, prefill, edit, validate, submit", () => {
     expect(within(screen.getByRole("navigation", { name: "Application sections" })).getByText(/In progress · \d+ to fix/)).toBeInTheDocument();
     expect(within(panel).getByText("501(c)(3) in good standing")).toBeInTheDocument();
 
-    // Submit is blocked while a check fails.
+    // Submit stays available. A failing check focuses the summary instead of sending.
     await userEvent.click(screen.getByRole("button", { name: "Review and submit" }));
     const dialog = screen.getByRole("dialog", { name: "Ready to submit?" });
-    expect(within(dialog).getByRole("button", { name: "Submit application" })).toBeDisabled();
+    const submit = within(dialog).getByRole("button", { name: "Submit application" });
+    expect(submit).toBeEnabled();
+    await userEvent.click(submit);
+    const summary = within(dialog).getByRole("alert");
+    expect(summary).toHaveTextContent("There is a problem");
+    await waitFor(() => expect(document.activeElement).toBe(summary));
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
 
     // Editing a field autosaves only that field.

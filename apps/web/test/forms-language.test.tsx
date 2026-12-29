@@ -44,6 +44,7 @@ describe("FormView in the reader's language", () => {
     const amount = screen.getByLabelText("Monto de Materiales");
     await userEvent.clear(amount);
     await userEvent.type(amount, "900");
+    await userEvent.tab();
     expect((last().budget as JsonObject[]).find((r) => r.category === "Supplies")).toMatchObject({ amount: { amount: "900", currency: "USD" } });
     // Everything was translated: no note.
     expect(screen.queryByTestId("form-language-note")).toBeNull();

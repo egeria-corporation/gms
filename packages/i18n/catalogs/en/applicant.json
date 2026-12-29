@@ -515,6 +515,7 @@
   "editor.whoOwnsEachSectionAConsultant": "Who owns each section. A consultant only sees the applications they are scoped to.",
   "editor.unassigned": "Unassigned",
   "editor.readyToSubmit": "Ready to submit?",
+  "editor.thereIsAProblem": "There is a problem",
   "editor.close": "Close",
   "editor.theApplicationWasNotSubmitted": "The application was not submitted",
   "editor.yourOrganizationIsNotVerifiedWith": "Your organization is not verified with OpenGrants Passport",
