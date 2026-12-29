@@ -111,6 +111,23 @@ describe("dashboard", () => {
 });
 
 describe("applications inbox", () => {
+  it("opens the row under the keyboard beside the queue", async () => {
+    open("/w/riverbend/applications");
+    const row = rowOf(await screen.findByRole("link", { name: "Alder Creek Family Services" }).then((el) => el.textContent ?? ""));
+    const title = within(row).getAllByRole("link")[1]?.textContent ?? "";
+    await userEvent.keyboard("j{Enter}");
+    const peek = await screen.findByRole("heading", { name: title });
+    expect(peek).toHaveFocus();
+    expect(where()).toMatch(/open=/);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(where()).not.toMatch(/open=/));
+    expect(row).toHaveFocus();
+    await userEvent.click(screen.getByRole("button", { name: "Compact" }));
+    expect(row.closest("table")).toHaveClass("tbl-compact");
+    const appCss = [join(process.cwd(), "src/theme/app.css"), join(process.cwd(), "apps/web/src/theme/app.css")].find((p) => existsSync(p));
+    expect(readFileSync(appCss!, "utf8")).toContain(".tbl-compact .ent .sub, .tbl-compact .proposal-line { display: none; }");
+  });
+
   it("lists applications and keeps filters in the URL", async () => {
     open("/w/riverbend/applications");
     expect(await screen.findByRole("link", { name: "Alder Creek Family Services" })).toBeInTheDocument();

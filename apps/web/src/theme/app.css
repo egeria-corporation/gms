@@ -264,7 +264,15 @@ a.card:hover, a.stat:hover, button.card:hover { transform: translateY(-1px); box
 .tbl td { height: var(--row-h); padding: 0 12px; border-bottom: 1px solid var(--line-subtle); vertical-align: middle; white-space: nowrap; }
 .tbl tr:last-child td { border-bottom: 0; }
 .tbl tbody tr:hover td { background: var(--og-gray-50); }
-.tbl-compact td { height: 32px; font-size: var(--fs-xs); }
+.tbl-compact td { height: 32px; font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 18rem; }
+.tbl-compact .ent .sub, .tbl-compact .proposal-line { display: none; }
+.tbl thead.stick-head th { background: var(--surface); }
+.queue-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem); gap: var(--sp-4); align-items: start; }
+.app-peek { position: sticky; top: var(--sp-4); max-height: calc(100dvh - var(--sp-8)); overflow: auto; }
+.app-peek .card-h { flex-wrap: nowrap; align-items: flex-start; }
+.app-peek .card-h h2 { margin: 0; overflow-wrap: anywhere; }
+.app-peek .iconbtn { flex: none; }
+tr.kbd-on { outline: 2px solid var(--teal-700); outline-offset: -2px; }
 .tbl .sel td { background: var(--teal-100); }
 .tbl .agent td { background: transparent; }
 .tbl .agent td:first-child { box-shadow: inset 3px 0 0 var(--s-agent-fg); }

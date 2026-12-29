@@ -2,7 +2,7 @@
 // The applications inbox. Views, filters, sort and page live in the URL so a view can be linked
 // and comes back after a reload. Bulk decline previews the letter before anything is sent, and an
 // agent's proposed declines wait here for a person to approve or reject them.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ArrowDown, ArrowUp, Bot, Inbox, X } from "lucide-react";
 import { useApiMutation, useApiQuery } from "../../api/hooks.ts";
@@ -15,6 +15,7 @@ import { STATUS, StatusBadge, VerificationBadge, WorkspaceName } from "../../com
 import { EmptyState, ErrorBanner, Field, Loading, PageHeader } from "../../components/ui.tsx";
 import { formatMinor } from "../../lib/format.ts";
 import { appNow } from "../../lib/now.ts";
+import { ApplicationPeek } from "./ApplicationPeek.tsx";
 import ApplicationsEmpty from "./ApplicationsEmpty.tsx";
 import { approvalTargets, Avatar, EligibilityMark, usePeople } from "./shared.tsx";
 import { intlLocale } from "../../i18n/index.tsx";
@@ -185,6 +186,55 @@ export default function Applications() {
     return since ? Math.max(0, Math.floor((appNow().getTime() - Date.parse(since)) / 86_400_000)) : null;
   };
   const decide = useApiMutation((api, a: Approval, approve: boolean) => api.decideApproval(a.id, { approve }));
+  const [cursor, setCursor] = useState(-1);
+  const visibleRef = useRef<InboxApplication[]>([]);
+  const cursorRef = useRef(cursor);
+  cursorRef.current = cursor;
+  const closePeek = () => {
+    const id = params.get("open");
+    const next = new URLSearchParams(params);
+    next.delete("open");
+    setParams(next);
+    window.setTimeout(() => {
+      if (id) document.getElementById(`app-row-${id}`)?.focus();
+    }, 0);
+  };
+  useEffect(() => {
+    const typing = (target: EventTarget | null) => target instanceof HTMLElement && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || typing(event.target)) return;
+      const list = visibleRef.current;
+      const focusRow = (index: number) => {
+        const row = list[index];
+        if (!row) return;
+        setCursor(index);
+        document.getElementById(`app-row-${row.id}`)?.focus();
+      };
+      if (event.key === "j" || event.key === "k") {
+        event.preventDefault();
+        if (!list.length) return;
+        const current = cursorRef.current;
+        focusRow(event.key === "j" ? Math.min(list.length - 1, current + 1) : Math.max(0, current < 0 ? 0 : current - 1));
+      } else if (event.key === "Enter") {
+        const el = event.target;
+        if (el instanceof HTMLElement && (el.tagName === "BUTTON" || el.tagName === "A" || el.tagName === "SUMMARY")) return;
+        event.preventDefault();
+        if (!list.length) return;
+        const index = cursorRef.current < 0 ? 0 : cursorRef.current;
+        const row = list[index];
+        if (!row) return;
+        setCursor(index);
+        const next = new URLSearchParams(params);
+        next.set("open", row.id);
+        setParams(next);
+      } else if (event.key === "Escape" && params.get("open")) {
+        event.preventDefault();
+        closePeek();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [params, setParams]);
 
   const set = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(params);
@@ -212,6 +262,9 @@ export default function Applications() {
   const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   const tags = [...new Set(rows.flatMap((r) => r.tags))];
   const filtered = FILTER_KEYS.some((k) => params.get(k)) || viewKey !== "all";
+  const openId = params.get("open");
+  const visible = rows.filter((r) => viewKey !== "agent" || proposals.has(r.id));
+  visibleRef.current = visible;
   // Nothing in the inbox yet: send the funder to a competition they can still open.
   // When every competition is already open, the opportunities list is where the next one starts.
   const toOpen = (competitions.data ?? []).find((c) => c.status === "draft") ?? (competitions.data ?? []).find((c) => c.status !== "open");
@@ -246,7 +299,8 @@ export default function Applications() {
     <>
       <title>{t("funderApplications.applications2", { name: ws.name })}</title>
       <FunderShell active="Applications">
-        <main className="main" data-density={compact ? "compact" : undefined}>
+        <main className={openId ? "main queue-split" : "main"} data-density={compact ? "compact" : undefined}>
+          <div className="queue-main">
           <PageHeader
             crumbs={[{ label: ws.name, to: base }, { label: t("funderApplications.applications3") }]}
             title={t("funderApplications.applications3")}
@@ -296,6 +350,8 @@ export default function Applications() {
             )}
           </div>
 
+          <p className="small muted">{t("funderApplications.keyHint")}</p>
+
           {note && (
             <div className="bnr bnr-ok" role="status">
               <div className="t">{note}</div>
@@ -324,7 +380,7 @@ export default function Applications() {
           {list.status === "ready" && (
             <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t("funderApplications.applicationsScrollable")}>
               <table className={compact ? "tbl tbl-compact" : "tbl"} aria-label={t("funderApplications.applications3")}>
-                <thead>
+                <thead className="stick-head">
                   <tr>
                     <th className="u-width-sp-9">
                       <input type="checkbox" aria-label={t("funderApplications.selectAllOnThis")} checked={allSelected} onChange={() => setSelected(allSelected ? [] : rows.map((r) => r.id))} />
@@ -348,7 +404,7 @@ export default function Applications() {
                       const proposal = proposals.get(r.id);
                       const to = `${base}/applications/${r.id}`;
                       return (
-                        <tr key={r.id} className={proposal ? "agent" : selected.includes(r.id) ? "sel" : undefined}>
+                        <tr key={r.id} id={`app-row-${r.id}`} tabIndex={-1} className={[proposal ? "agent" : selected.includes(r.id) ? "sel" : "", cursor >= 0 && visible[cursor]?.id === r.id ? "kbd-on" : ""].filter(Boolean).join(" ") || undefined}>
                           <td>
                             <input type="checkbox" aria-label={t("funderApplications.select", { name: r.applicant.name ?? r.title })} checked={selected.includes(r.id)} onChange={() => toggle(r.id)} />
                           </td>
@@ -441,6 +497,8 @@ export default function Applications() {
               </button>
             </nav>
           )}
+          </div>
+          {openId && <ApplicationPeek id={openId} base={base} onClose={closePeek} />}
         </main>
       </FunderShell>
       {declining && (
